@@ -57,3 +57,17 @@ Thay 13 file SHP trong `assets/usa_t1/`: sprite `usrngr`, `usthnt`, `usmtr` và 
 - **Kích thước:** chiều cao đứng tăng 1–2 pixel (Ranger 27–29, Tank Hunter 28–32, Mortarman 23–27), vẫn thấp hơn Guardian GI gốc (29–32).
 - Phương án `Bulldog_Close` (cameo Bulldog nhìn gần) chưa được dùng.
 - Cần thử trong game: lính đi và bắn ở cả 8 hướng; biểu tượng trong thanh xây dựng, kể cả khi đơn vị cấp cao.
+
+## Cập nhật: V6 (Ranger đội mũ) và Vehicle V7 (xe lớn hơn)
+- **Sprite lính V6** (`usrngr`, `usthnt`, `usmtr`): Ranger có mũ bảo hiểm rằn ri mới. Mẫu nghiêng trái/phải khớp lính gốc; chiều cao đứng Ranger 27–31, Tank Hunter 28–33, Mortarman 23–28 (Guardian GI gốc 29–32). Số khung giữ nguyên.
+- **Model xe V7** (`usbdg*`, `usbrd*`, 4 VXL và 1 HVA thay đổi): lớn hơn rõ rệt, nhiều voxel hơn.
+
+| | V4 | V7 |
+|---|---|---|
+| Bulldog | ~5,3 nghìn voxel | **7.563** (thân 54×37×16, xích 41×33) |
+| Bradley | ~4 nghìn voxel | **6.057** (thân 48×33×28) |
+
+- **Điểm bắn (FLH) đã cập nhật** trong `mod/artmod.ini` cho khớp model lớn hơn: Bulldog `231,0,110` cho cả 4 vũ khí; Bradley pháo `83,0,131`, tên lửa phòng không `32,27,164`. Khớp từng giá trị với file `FLH_only.txt` của gói V7.
+- Rules không đổi so với bản trước.
+- Gói V6 còn kèm `MO_Optional` (model Cryo Tank, Apocalypse cho Mental Omega) và gói V7 có thư mục `MO`: **không dùng** cho mod này và không đưa vào repo.
+- Cần thử: xoay tháp, bắn thẳng và chéo ở thường và Elite, cho xe đi qua cầu và đứng sát nhau, kiểm tra cả hai vũ khí của Bradley. Chưa đo FPS; xe nhiều voxel hơn có thể nặng hơn khi đông.
