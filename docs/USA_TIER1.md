@@ -36,3 +36,16 @@ Phobos: `AttachEffectTypes`, `DisableWeapons`, `OpenTopped.*`, `CanTarget`, `Air
   - Hiệu ứng riêng: `USMPUF` (chớp đầu nòng, 10 khung), `USMBST` (nổ, 18 khung).
 - Thêm 5 file SHP: `usmtr`, `umtric`, `umtrel`, `usmpuf`, `usmbst`.
 - Cần thử thêm: bắn vào công trình cách 6 ô, cụm bộ binh, xe tăng; địch áp sát dưới 2,5 ô; đồng bộ khói và điểm phóng ở các hướng; tầm trên địa hình cao; Mortarman làm hành khách Bradley (xe có thưởng tầm bắn). AI chưa biết đơn vị này.
+
+## Cập nhật: hình ảnh xe V4 (Bulldog và Bradley)
+Thay 8 file `usbdg*`, `usbrd*` (VXL và HVA); không đổi INI, cameo hay đăng ký. Cấu trúc giữ nguyên: thân 2 limb 8 khung HVA, tháp 1 limb 1 khung.
+
+| | V2 (voxel) | V4 (voxel) | Thay đổi chính |
+|---|---|---|---|
+| Bulldog thân | 3.852 | 3.971 | rộng và cao thêm 1 voxel, 20 màu |
+| Bulldog xích | 160 | 312 | xích rộng hơn, nhiều chi tiết hơn |
+| Bulldog tháp | 1.555 | 1.055 | gọn hơn (hẹp từ 10,8 xuống 8,9), màu đội 16% còn 12% |
+| Bradley thân | 3.289 | 3.437 | thêm chi tiết, 28 màu |
+| Bradley tháp | 590 | 601 | gần như giữ nguyên |
+
+Đây là chỉnh nhẹ, chưa phải nâng mức chi tiết lên nhiều (tổng Bulldog ~5,3 nghìn, Bradley ~4 nghìn voxel). Đầu nòng (phía trước tháp) vẫn ở vị trí cũ nên `PrimaryFireFLH` giữ nguyên, nhưng cần xem lại khi bắn ở 8 hướng. Chưa chạy trong game.
