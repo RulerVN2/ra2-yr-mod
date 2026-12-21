@@ -1,1 +1,27 @@
 # ra2-yr-mod
+
+Mod cho **Command & Conquer: Red Alert 2 – Yuri's Revenge** (chạy trên Ares + Phobos), làm theo kiểu Mental Omega.
+
+> Repo này **chỉ chứa phần của mod và công cụ**. Dữ liệu game gốc (EA), file `.mix` và nội dung mod của người khác **không** được đưa lên đây.
+
+## Cấu trúc
+| Thư mục | Nội dung |
+|---|---|
+| `mod/` | Phần INI của mod, nạp thêm vào bộ INI nền bằng `[#include]` |
+| `tools/ra2lint.py` | Script kiểm tra tĩnh INI (không cần chạy game) |
+| `tests/` | Test cho script kiểm tra |
+| `docs/` | Quy trình làm việc, ghi chú |
+| `base/` | **Bạn tự đặt** bộ INI nền ở đây (đã được `.gitignore`, không bị đẩy lên) |
+
+## Bắt đầu
+1. Copy cả thư mục game Steam sang chỗ riêng (vd `D:\RA2Dev`). Không sửa thư mục Steam.
+2. Cài Ares, Syringe, Phobos; cho game chạy được ở chế độ cửa sổ.
+3. Đặt `rulesmd.ini`, `artmd.ini` (và các INI nền khác) vào `base/`.
+4. Kiểm tra: `python3 tools/ra2lint.py --rules base/rulesmd.ini --art base/artmd.ini --overlay-rules mod/rulesmod.ini --overlay-art mod/artmod.ini`
+5. Nạp mod vào game: thêm hai dòng này dưới `[#include]` trong `rulesmd.ini` / `artmd.ini` của thư mục dev rồi chép file `mod/` vào cạnh nó:
+   - rules: `+=rulesmod.ini`
+   - art: `+=artmod.ini`
+6. Vào skirmish, xác nhận thay đổi đầu tiên (xem `mod/rulesmod.ini`).
+
+## Quy trình
+Mỗi lần sửa: chạy `ra2lint` -> thử trong game -> nếu lỗi, dán log + ảnh chụp cho Claude. Chi tiết: `docs/WORKFLOW.md`.
