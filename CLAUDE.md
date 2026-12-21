@@ -6,3 +6,7 @@
 - Không đưa lên repo công khai: file game gốc, `.mix`, INI của Mental Omega, PB_LAB hay người khác.
 - Mỗi lần sửa chạy `python3 tools/ra2lint.py ...` và `python3 -m unittest discover -s tests`. Lỗi mới lặp lại thì thêm luật và test.
 - Không chạy được game ở môi trường AI; người dùng thử bằng map test và báo log.
+
+## Nguyên tắc thiết kế
+- **Độ chi tiết model (voxel/sprite) tăng theo tier của đơn vị.** Tier 1 cố ý đơn giản, nhẹ; tier cao thì chi tiết hơn. Đừng coi model Tier 1 ít voxel là thiếu sót; chỉ so sánh model với các đơn vị cùng tier.
+- Số liệu hiện có (voxel, thân + tháp): Bulldog ~5,3 nghìn, Bradley ~4 nghìn (Tier 1). Hai mốc tham khảo cho tier cao: HTNK2 ~20 nghìn, L1A5 ~31 nghìn (của người khác, không nằm trong repo).
