@@ -49,3 +49,11 @@ Thay 8 file `usbdg*`, `usbrd*` (VXL và HVA); không đổi INI, cameo hay đăn
 | Bradley tháp | 590 | 601 | gần như giữ nguyên |
 
 Đây là chỉnh nhẹ, chưa phải nâng mức chi tiết lên nhiều (tổng Bulldog ~5,3 nghìn, Bradley ~4 nghìn voxel). Đầu nòng (phía trước tháp) vẫn ở vị trí cũ nên `PrimaryFireFLH` giữ nguyên, nhưng cần xem lại khi bắn ở 8 hướng. Chưa chạy trong game.
+
+## Cập nhật: hình ảnh V5 (lính và cameo)
+Thay 13 file SHP trong `assets/usa_t1/`: sprite `usrngr`, `usthnt`, `usmtr` và 10 cameo (`ubdg`, `ubrd`, `umtr`, `urng`, `uthn`, mỗi loại thường `ic` và Elite `el`). INI giữ nguyên; số khung SHP không đổi (304, 304, 464) nên `UST1Seq` và `USMortarSeq` vẫn đúng.
+
+- **Hướng nhìn:** V3 có thứ tự 8 hướng lệch so với lính gốc (nguyên nhân khả dĩ của hiện tượng "moonwalk"). V5 có mẫu nghiêng trái/phải của Ranger khớp lính gốc (khung 2–3 nghiêng trái, 6–7 nghiêng phải). Tank Hunter nhìn bằng mắt thì khớp mẫu, nhưng chưa kiểm chứng trong game.
+- **Kích thước:** chiều cao đứng tăng 1–2 pixel (Ranger 27–29, Tank Hunter 28–32, Mortarman 23–27), vẫn thấp hơn Guardian GI gốc (29–32).
+- Phương án `Bulldog_Close` (cameo Bulldog nhìn gần) chưa được dùng.
+- Cần thử trong game: lính đi và bắn ở cả 8 hướng; biểu tượng trong thanh xây dựng, kể cả khi đơn vị cấp cao.
