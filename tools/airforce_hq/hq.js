@@ -261,7 +261,10 @@ function scaffold(cut){                             // gian giao vang va can cau
  rod(tip,[tip[0],tip[1],cut+6],.62,57,4);box(tip[0],tip[1],cut+3,6,4,3,85)
 }
 let cutZ=1e9
+const dropControl=require('./drop')({bevel,box,cyl,ring,rod,pipe,face,circ,loft,PI,S,C,TAU,home})
+let withDrop=false
 function build(phase){
+ if(withDrop){group=9;dropControl(step,df)}
  apron();tug(-9,0)
  group=1;service(1)
  group=2;service(-1)
@@ -274,8 +277,9 @@ function build(phase){
 }
 const B=Buffer.alloc
 function render(stage=1,broken=false,k=0,part="all"){
+ withDrop=part==='drop'                               // nang cap: dung ca toa nha de che khuat dung, chi xuat phan nang cap
  faces=[];df=broken;step=k;let grow=clamp((stage-.12)/.74);cutZ=stage<1?1+94*grow:1e9;build(stage)
- let color=new Uint8Array(nn),bright=new Float32Array(nn),depth=new Float32Array(nn).fill(-1e4),shad=new Float32Array(nn).fill(-1e4)
+ let color=new Uint8Array(nn),grp=new Uint8Array(nn),bright=new Float32Array(nn),depth=new Float32Array(nn).fill(-1e4),shad=new Float32Array(nn).fill(-1e4)
  const proj=([x,y,z])=>[(W/2+15+(x-y)*Q)*ss,(T/2+37.5+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z]
  const sun=([x,y,z])=>[ss*(W/2+15+(x-y)*Q+z*.59),ss*(T/2+37.5+(x+y)*Q*.5-z*.165),z]
  let polygons=[]
@@ -305,7 +309,7 @@ function render(stage=1,broken=false,k=0,part="all"){
      let d=d0+(d1-d0)*f+(d2-d0)*g2,i=y*w+x,zz=pts[0][2]+(pts[q][2]-pts[0][2])*f+(pts[q+1][2]-pts[0][2])*g2
      if(zz>top)continue
      if(sh?d<0:(d*.5-(y/ss-T/2-37.5))<-.002)continue
-     if(d>=D[i]-.0001){D[i]=d;if(!sh){let fresh=top<1e8&&zz>top-2.2&&steep;color[i]=fresh?179:col;bright[i]=br*(g>0&&g<5?.80+.20*min(1,max(0,zz-2)/15):1)}}
+     if(d>=D[i]-.0001){D[i]=d;if(!sh){let fresh=top<1e8&&zz>top-2.2&&steep;color[i]=fresh?179:col;grp[i]=g;bright[i]=br*(g>0&&g<5?.80+.20*min(1,max(0,zz-2)/15):1)}}
     }
    }
   }
@@ -313,11 +317,12 @@ function render(stage=1,broken=false,k=0,part="all"){
  scan(true);scan(false)
  let out=B(sz),shadow=B(sz),T0=T/2+37.5
  for(let v=0;v<T;v++)for(let u=0;u<W;u++){
-  let nc=0,sm=0,rm=0,rt=0,r=0,g=0,b=0,idx=v*W+u,hot=0
+  let nc=0,sm=0,rm=0,rt=0,r=0,g=0,b=0,idx=v*W+u,hot=0,mine=0
   for(let j=0;j<ss;j++)for(let i=0;i<ss;i++){
    let x=u*ss+i,y=v*ss+j,p=y*w+x,c=color[p]
    if(shad[p]>0)sm++
    if(!c)continue
+   if(grp[p]===9)mine++
    let z=(depth[p]*.5-(y/ss-T0))*.8,shx=R(x+.59*z*ss),shy=R(y+.835*z*ss)
    let L=bright[p],shade=shad[shy*w+shx]>z+1.6
    if(c>=193&&c<=197)L=1.04;else if(shade)L*=.73
@@ -332,7 +337,7 @@ function render(stage=1,broken=false,k=0,part="all"){
    nc++
   }
   if(sm>=4)shadow[idx]=1
-  if(nc<4)continue
+  if(nc<4||part==='drop'&&mine<nc*.5)continue
   let x=u-W/2,y=v-T/2,noise=((x*661+y*10331+x*y*17)&63)/63-.5
   // mau phe tinh rieng, khong tron do goc vao pixel ben canh
   let isTeam=rm>=nc*.5,mm=max(1,nc-rm);r/=mm;g/=mm;b/=mm;if(isTeam){r=rt/rm;if(df)g=b=0}

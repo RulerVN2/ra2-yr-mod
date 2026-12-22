@@ -90,6 +90,7 @@ def shock(k):                                                           # dan ch
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
     return add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45))
 def rifle(k): return add(*[(shot(k, 820, .5, .16, 2.1, .13), i * k.j(.082, .03), 1 - .08 * i) for i in range(3)])          # moi lan ban la mot loat 3 vien
+def hmg(k): return add(*[(shot(k, 520, .5, .2, 2.5, .16), i * k.j(.098, .03), 1 - .06 * i) for i in range(3)], (metal(k, (1900, 3100), .012), .32, .07))   # .50: cham va day hon sung truong
 def apgun(k): return shot(k, 430, .4, .2, 2.6, .14)
 def coax(k): return add((shot(k, 640, .55, .13, 2.2, .1), 0, 1), (shot(k, 700, .5, .13, 2.2, .1), .045, .75))               # hai nong lech nhau
 def shotgun(k):
@@ -125,6 +126,7 @@ SOUNDS = {
     'USRangerAttack':      (rifle,    'urnga', 4, 60, 4, 6),
     'USTankHunterAttack':  (hunter,   'uthna', 3, 62, 4, 7),
     'USMortarAttack':      (mortar,   'umtra', 3, 72, 4, 7),
+    'USHumveeAttack':      (hmg,      'uhmga', 4, 60, 4, 6),
     'USApacheGunAttack':   (apgun,    'uapga', 4, 58, 5, 6),
     'USApacheRocketAttack':(aprocket, 'uapra', 3, 58, 4, 8),
     'USApacheLaserAttack': (lair,     'uapla', 3, 72, 4, 5),

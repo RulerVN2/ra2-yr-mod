@@ -54,3 +54,5 @@ save('ggafhq_b',lamp)
 let frames=[]
 for(let i=1;i<=30;i++)frames.push(render(i/30,false,0))
 save('ggafhqmk',frames)
+// nang cap Drop Control: 24 khung thuong, 24 khung hu hai
+save('ggafdc',[false,true].flatMap(d=>Array.from({length:24},(_,k)=>[render(1,d,k,'drop')[0],empty])))

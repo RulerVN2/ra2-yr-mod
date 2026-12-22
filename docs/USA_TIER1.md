@@ -8,6 +8,7 @@ Thay 4 lựa chọn cũ của nước **Americans** bằng 4 đơn vị mới. C
 | Tank Hunter (`USTHNT`) | Guardian GI (`GGI`) | 400 | 150 | 4 | Barracks (`GAPILE`) |
 | Bulldog Battle Tank (`USBDG`) | Grizzly (`MTNK`) | 750 | 350 | 7 | War Factory (`GAWEAP`) |
 | Bradley IFV (`USBRD`) | IFV (`FV`) | 600 | 200 | 10 | War Factory (`GAWEAP`) |
+| Humvee (`USHMV`) | thêm mới | 400 | 170 | 11 | War Factory (`GAWEAP`) |
 
 ## Điểm đặc biệt
 - **Bulldog**: pháo chính 105 mm (67 sát thương) đánh xe và công trình. Đạn phụ 34 sát thương chỉ đánh bộ binh địch và gây hiệu ứng **choáng** 24 khung (đứng yên, khóa vũ khí; không cộng dồn, có thể làm mới).
@@ -101,3 +102,9 @@ Mọi chỉ số, 17 kiểu vũ khí và cách đổi tháp chép theo `[FV]` c�
 - Tháp 1 đến 4 dựng bằng `tools/make_bradley_turrets.py`; script in ra điểm bắn cho `artmod.ini`.
 - Xác xe lúc nổ luôn hiện tháp 0.
 - Chưa thử trong game.
+
+## Humvee (ID `USHMV`)
+Xe nhẹ Tier 1: nhanh nhất trong các xe Mỹ mới, tầm nhìn 9 ô, dùng trinh sát và diệt bộ binh. Không chở quân, không cán lính.
+- Trạm súng .50 điều khiển từ trong xe (không có xạ thủ trên nóc): 26 sát thương, nhịp 20, tầm 5,5; Elite 32, nhịp 16, tầm 6. Đầu đạn `USHMGWH` mạnh với bộ binh và xe nhẹ, còn 20 đến 30% với giáp nặng.
+- Đủ bộ: VXL thân và tháp, cameo thường và Elite, tiếng súng `USHumveeAttack`, hai hoạt ảnh nổ `USHMVDIE`, `USHMVDI2`.
+- Dựng lại: `python3 tools/make_humvee.py`, cameo bằng `tools/make_drop_cameos.py`.

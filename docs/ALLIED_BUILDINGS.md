@@ -25,3 +25,15 @@ Thay Spy Satellite Uplink của riêng America; các nước Đồng Minh khác 
 - Allied Battle Lab dùng chung cho mọi nước nên không đổi điều kiện; khóa Tier 3 đặt trên từng đơn vị của America. AI chưa biết xây trạm này.
 - Hình công trình dựng bằng `node tools/orbital_uplink/build.js <thư mục>`, hiệu ứng bằng `tools/make_orbital_fx.py`, cameo bằng `tools/make_orbital_cameos.py`. Không lấy hình của game gốc.
 - Quy ước cameo support power: PCX 256 màu, 60 x 48, một biểu tượng lớn, hai tông màu, viền kính. Cameo đơn vị và công trình giữ kiểu tranh SHP để hai loại nút không lẫn nhau.
+
+## Drop Control (ID `USDROP`, hình `GAAFDC`)
+Nâng cấp gắn lên Air Force Command của America (`PowersUpBuilding=AMRADR`), giá 800, -50 điện, tối đa một cái. Thả lính không còn đi kèm sẵn Air Force Command mà chuyển hẳn sang đây.
+
+| Support power | Thả | Hồi |
+|---|---|---|
+| Airborne (`AmericanParaDropSpecial`) | 5 Ranger, 2 Tank Hunter | 4 phút |
+| Vehicle Drop (`USVehicleDropSW`) | 1 Bradley, 2 Humvee | 6 phút, ngừng khi thiếu điện |
+
+- Hình nâng cấp dựng trong `tools/airforce_hq/drop.js`, vẽ chung khung với tòa nhà nên khớp vị trí; 24 khung thường, 24 khung hư hại.
+- Cameo nâng cấp có thêm ô mũi tên trắng ở góc phải; dùng quy ước này cho mọi nâng cấp công trình về sau.
+- `AIBuildThis=yes` để AI Mỹ vẫn có thả lính.
