@@ -6,61 +6,58 @@ import numpy as np
 from polish_abrams import load, save
 from make_f22 import shell
 
-VOX, HATCH = 1.8, 20.0                                  # voxel moi don vi; cua noc nam o goc toa do nen thap khong can TurretOffset
+VOX, HATCH = 2.2, 20.0                                  # voxel moi don vi; cua noc nam o goc toa do nen thap khong can TurretOffset
 I = lambda q, xs, ys: np.interp(q, xs, ys)
 
 def grid(x0, x1, y1, z0, z1):
     X = np.arange(x0, x1, 1 / VOX); Y = np.arange(-y1, y1 + .01, 1 / VOX); Y -= Y.mean(); return np.meshgrid(X, Y, np.arange(z0, z1, 1 / VOX), indexing='ij')
 
-TONE = np.arange(256); TONE[84:93] = [89, 88, 89, 90, 91, 92, 93, 94, 95]           # ha ve tong xam xanh toi chung cua quan My
-
 def body():
-    x, y, z = grid(-1.5, 38, 11.8, 0, 17); a = abs(y); C = np.zeros(x.shape, np.uint8)
+    x, y, z = grid(-1.5, 38, 12, 0, 17.4); a = abs(y); C = np.zeros(x.shape, np.uint8); AX = (7, 30)
     def put(m, c): C[m] = c
-    # son nguy trang o vuong mem, hai sac gan nhau
-    u, v = np.floor(x / 2.3), np.floor((z + y * .6) / 2.3); camo = (np.sin(u * 1.7 + v * .9) + np.sin(v * 2.1 - u * .6 + 1.3)) > .62
-    wheel = lambda r: np.minimum(np.hypot(x - 7, z - 4.1), np.hypot(x - 30, z - 4.1)) < r
+    wheel = lambda r: np.minimum(np.hypot(x - AX[0], z - 4.3), np.hypot(x - AX[1], z - 4.3)) < r
     put((a < 8) & (z > 2.6) & (z < 7) & (x > 1.5) & (x < 35.5), 58)                    # gam
     side = np.where(z < 9, 10.7, 10.7 - (z - 9) * .18)
-    # than duoi va chan bun
+    # than duoi: mang phang, canh tren sang, bac cua toi
     top = I(x, [0, 1.2, 12.5, 13, 37], [8.2, 8.9, 10.2, 10.8, 10.8]); low = I(x, [0, 1.5, 34.5, 36.6], [5.2, 3.8, 3.8, 6.2])
-    hull = (x > .4) & (x < 36.6) & (a < side) & (z < top) & (z > low)
-    put(hull, 90); put(hull & camo, 92); put(hull & (z > top - .7), 87); put(hull & (z > top - .7) & camo, 89)
-    # nap may noi, doc ve phia mui
-    hood = (x > .6) & (x < 13.2) & (a < 6.7 - np.clip(z - 10.4, 0, 2) * .5) & (z >= 8) & (z < I(x, [.6, 13.2], [9.6, 12]))
-    put(hood, 88); put(hood & camo, 90); put(hood & (z > I(x, [.6, 13.2], [9, 11.4])) & (a < 2.1) & (x > 3), 19)     # vach mau phe tren nap may
-    put(hood & (abs(x - 8.2) < 1.2) & (a > 3.2) & (a < 5.4) & (z > 10), 58)                                          # khe thoat gio
-    # hoc banh
-    put(wheel(5.3) & (a > 6.8) & (z < 9.2), 0); put(wheel(5.3) & (a > 6.3) & (a <= 6.8) & (z < 9.2) & (z > 2.6), 60)
+    hull = (x > .4) & (x < 36.6) & (a < side) & (z < top) & (z > low); skin = hull & (a > side - .7)
+    put(hull, 91); put(hull & (z > top - .7), 89); put(skin & (z < 5.2), 94)
+    put(skin & (x > 14.8) & (x < 25.8) & (z > 6.2) & (z < 8.4), 19)                                                  # vach mau phe lien hai cua
+    for q in (14.4, 20.3, 26.2): put(skin & (abs(x - q) < .35) & (z > 4.4), 57)
+    for q in (19, 24.9): put(skin & (abs(x - q) < .65) & (abs(z - 9.4) < .4), 57)
+    # nap may: doc ve mui, hai gan chim, vach mau phe giua, luoi thoat gio
+    ht = I(x, [.6, 13.2], [9.6, 12.2]); hood = (x > .6) & (x < 13.2) & (a < 6.9 - np.clip(z - 10.4, 0, 2) * .5) & (z >= 8) & (z < ht); hs = hood & (z > ht - .8)
+    put(hood, 91); put(hs, 88); put(hs & (a < 2) & (x > 2.4) & (x < 11.8), 19); put(hs & (abs(a - 2.5) < .35) & (x > 2), 57); put(hs & (abs(x - 12.5) < .35), 57)
+    lv = hs & (a > 3.6) & (a < 5.6) & (x > 6.4) & (x < 10.6); put(lv, 60); put(lv & (np.floor(x * 1.1) % 2 == 0), 57)
+    # hoc banh, vanh chan bun
+    put(wheel(5.4) & (a > 6.8) & (z < 9.4), 0); put(wheel(5.4) & (a > 6.3) & (a <= 6.8) & (z < 9.4) & (z > 2.6), 60); put(wheel(6.1) & ~wheel(5.4) & skin & (z > 5), 95)
     # ca bin: kinh nghieng truoc, duoi vat
-    half = 10.2 - np.clip(z - 10.6, 0, 9) * .30; roof = I(x, [13, 15, 26.2, 36.4], [10.8, 15.9, 15.9, 10.9])
-    cab = (x > 13) & (x < 36.4) & (a < half) & (z >= 10.2) & (z < roof)
-    put(cab, 89); put(cab & camo, 91); put(cab & (z > roof - .75), 85); put(cab & (z > roof - .75) & camo, 87)
-    put(cab & (x > 27.6) & (x < 33) & (a < 6.6) & (z > roof - .8), 19)                                               # nap sau mau phe
-    put(cab & (x > 27.6) & (x < 33) & (a < .5) & (z > roof - .8), 58); put(cab & (abs(x - 26.9) < .4), 58)
-    ws = cab & (x < 15.3) & (z > 11.4) & (z < 15.2) & (a < 8); put(ws, 199); put(ws & (z > 13.2), 197); put(ws & (z > 14.3), 195); put(ws & (a < .55), 57)
-    win = cab & (a > half - 1.1) & (z > 11.5) & (z < 14.9); put(win & (((x > 16.2) & (x < 20)) | ((x > 21.4) & (x < 25.4))), 198); put(win & (z > 13.7) & (((x > 16.2) & (x < 20)) | ((x > 21.4) & (x < 25.4))), 196)
-    # cua, gan cua, bac len
-    skin = hull & (a > side - .75)
-    for q in (14.8, 20.6, 25.8): put(skin & (abs(x - q) < .35) & (z > 4.4), 57)
-    for q in (17.7, 23.2): put(skin & (abs(abs(x - q) - abs(z - 7.4) * .55) < .3) & (z > 5.3) & (z < 9.6) & (abs(x - q) < 1.6), 94); put(skin & (abs(x - q - 1.9) < .5) & (abs(z - 9.9) < .4), 58)
-    put((x > 13.4) & (x < 24.6) & (a > 9.6) & (a < 11.3) & (z > 3.2) & (z < 4.2), 57)
-    # banh xe
-    for q in (7, 30):
-        r = np.hypot(x - q, z - 4.1); w = (r < 4.15) & (a > 7.3) & (a < 11.4); tread = np.floor(np.arctan2(z - 4.1, x - q) * 9 / np.pi) % 2 == 0
-        put(w, 60); put(w & (r > 3.5) & tread, 57); put(w & (r < 2.3) & (a > 10.6), 87); put(w & (r < 2.3) & (r > 1.75) & (a > 10.2), 58); put(w & (r < .8) & (a > 10.2), 57)
+    half = 10.3 - np.clip(z - 10.6, 0, 9) * .32; roof = I(x, [13, 15.4, 26.2, 36.4], [10.8, 16.1, 16.1, 11])
+    cab = (x > 13) & (x < 36.4) & (a < half) & (z >= 10.2) & (z < roof); rf = cab & (z > roof - .8); cs = cab & (a > half - 1)
+    put(cab, 91); put(rf, 88); put(cs & (z < 11.1), 93)
+    ws = cab & (x < 15.9) & (z > 11.2) & (z < 15.4) & (a < 8.6) & (z > roof - 1.6); put(ws, 57); gl = ws & (z > 11.8) & (z < 15) & (a < 8) & (a > .5); put(gl, 198); put(gl & (z > 13.9), 196)
+    for l, r in ((15.6, 19.7), (21, 25.5)):                                                                          # kinh cua: vien toi, vet sang phia tren
+        w = cs & (x > l) & (x < r) & (z > 11.3) & (z < 15.2); put(w, 57); g = w & (x > l + .6) & (x < r - .6) & (z > 11.9) & (z < 14.7); put(g, 198); put(g & (z > 13.7), 196)
+    # duoi vat: hai canh nap mau phe
+    dk = rf & (x > 28.2) & (x < 33.8); put(dk & (a > 1) & (a < 6.6), 19); put(rf & (x > 27.6) & (x < 34.4) & (a < 7.2) & ((x < 28.2) | (x > 33.8) | (a > 6.6)), 57); put(rf & (a < .45) & (x > 28) & (x < 34), 57); put(cab & (abs(x - 26.9) < .4), 57)
+    put(cs & (x > 28.6) & (x < 32) & (z > 11.3) & (z < roof - 1.6) & (np.floor(z * 1.1) % 2 == 0), 57)                   # khe gio hong sau
+    # bac len, banh xe
+    put((x > 13.6) & (x < 24.6) & (a > 9.6) & (a < 11.4) & (z > 3) & (z < 4.1), 57)
+    for q in AX:
+        r = np.hypot(x - q, z - 4.3); an = np.arctan2(z - 4.3, x - q); w = (r < 4.45) & (a > 7.2) & (a < 11.7); put(w, 60); put(w & (r > 3.7) & (np.floor(an * 9 / np.pi) % 2 == 0), 57)
+        put(w & (r < 2.7) & (a > 11.1), 0); h = (a > 10.4) & (a <= 11.1); put(h & (r < 2.7), 57); put(h & (r < 2.3), 91); put(h & (r < 2) & (r > 1.2) & (np.floor(an * 2.5 / np.pi) % 2 == 0), 57); put((r < .8) & (a > 10.4) & (a < 11.6), 88)
     # mat truoc: luoi tan nhiet, den, can, khung chong va
-    f = (x < 1.3) & (x > .3) & (a < 6.2) & (z > 6.1) & (z < 9.4); put(f, 88); put(f & (abs((a % 1.7) - .85) < .45) & (z > 6.6) & (z < 9), 61)
-    lamp = (x < 1.4) & (x > .1) & (np.hypot(a - 8.2, z - 7.4) < 1.25); put(lamp, 57); put(lamp & (np.hypot(a - 8.2, z - 7.4) < .95), 33)
-    put((x < 1.4) & (x > .1) & (a > 9.5) & (a < 10.4) & (abs(z - 7.4) < .6), 179)
-    put((x > -.9) & (x < .7) & (a < 9.6) & (z > 3.9) & (z < 5.5), 57); put((x > -1.4) & (x < -.6) & (abs(a - 3.6) < .45) & (z > 4) & (z < 9.8), 58); put((x > -1.4) & (x < -.6) & (a < 4) & ((abs(z - 9.6) < .4) | (abs(z - 7.4) < .3)), 58)
+    f = (x < 1.3) & (x > .3) & (a < 6.4) & (z > 6) & (z < 9.4); put(f, 89); put(f & (a < 5.9) & (np.floor(a / .85 + .5) % 2 == 0) & (z > 6.5) & (z < 9), 61)
+    lamp = (x < 1.4) & (x > .1) & (np.hypot(a - 8.2, z - 7.4) < 1.35); put(lamp, 57); put(lamp & (np.hypot(a - 8.2, z - 7.4) < .95), 33)
+    put((x < 1.4) & (x > .1) & (a > 9.6) & (a < 10.5) & (abs(z - 7.4) < .6), 179)
+    put((x > -.9) & (x < .7) & (a < 9.8) & (z > 3.7) & (z < 5.4), 57); put((x > -1.4) & (x < -.6) & (abs(a - 4) < .5) & (z > 4) & (z < 9.8), 57); put((x > -1.4) & (x < -.6) & (a < 4.4) & ((abs(z - 9.5) < .45) | (abs(z - 7.3) < .4)), 57)
     # duoi xe: den, can, banh du phong; ong xa cao, ang ten
-    put((x > 36.2) & (x < 37.4) & (a < 9.2) & (z > 4.6) & (z < 6), 57); put((x > 36.1) & (x < 36.9) & (abs(a - 9.1) < .9) & (z > 7.4) & (z < 9), 200)
-    put((x > 36.3) & (x < 37.7) & (np.hypot(y + 2.4, z - 8.6) < 2.7), 60); put((x > 37.2) & (x < 37.7) & (np.hypot(y + 2.4, z - 8.6) < 1.3), 57)
-    put((np.hypot(x - 12.4, y - 9.4) < .7) & (z > 9.8) & (z < 15.4), 57)
-    put((np.hypot(x - 35, y + 9.6) < .45) & (z > 10) & (z < 16.9), 58)
-    put((x > 17.2) & (x < 23) & (np.hypot(x - 20, y) < 4.6) & (z > 15.4) & (z < 16.2), 57)                          # vanh cua noc
-    return TONE[C].astype(np.uint8), (HATCH - (x.max() + .5 / VOX), y.min() - .5 / VOX, 0.)
+    put((x > 36.2) & (x < 37.4) & (a < 9.4) & (z > 4.4) & (z < 6), 57); put((x > 36.1) & (x < 36.9) & (abs(a - 9.1) < .9) & (z > 7.4) & (z < 9), 200)
+    sp = np.hypot(y + 2.4, z - 9); put((x > 36.3) & (x < 37.8) & (sp < 3), 60); put((x > 37.2) & (x < 37.8) & (sp < 1.7), 92); put((x > 37.2) & (x < 37.9) & (sp < .7), 57)
+    put((np.hypot(x - 12.6, y - 9.4) < .8) & (z > 9.8) & (z < 15.6), 57); put((np.hypot(x - 12.6, y - 9.4) < 1.1) & (z > 10.4) & (z < 13.2), 60)
+    put((np.hypot(x - 35, y + 9.4) < .5) & (z > 10) & (z < 17.3), 57)
+    put((np.hypot(x - 20, y) < 5.4) & (z > 15.4) & (z < 16.5), 57)                                                    # vanh cua noc
+    return C, (HATCH - (x.max() + .5 / VOX), y.min() - .5 / VOX, 0.)
 
 def turret():
     """tram sung .50 dieu khien tu trong xe: khong co xa thu, co cum kinh ngam ben hong"""
@@ -80,6 +77,7 @@ def turret():
 if __name__ == '__main__':
     nj, out = sys.argv[1:3]; nn = np.array(json.load(open(nj))['nn']); head, L = load('assets/usa_t1/usbdgtur.vxl'); t0 = L[0][0]
     for name, (C, mn) in (('ushmv', body()), ('ushmvtur', turret())):
+        q = (C >= 88) & (C < 95); C[q] += 1                                         # cung nac xam xanh voi Bradley, Bulldog
         V = shell(C, nn); d = np.array(C.shape); mx = np.array(mn) + d / VOX; t = t0[:64] + struct.pack('<6f', *mn, *mx) + bytes([int(q) for q in d]) + t0[91:]
         save(f'{out}/{name}.vxl', head, [(t, V)]); h = open('assets/usa_t1/usbdgtur.hva', 'rb').read(); open(f'{out}/{name}.hva', 'wb').write(h[:16] + struct.pack('<2I', 1, 1) + h[24:40] + struct.pack('<12f', 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0)); print(name, len(V), list(d), np.round(mn, 1), np.round(mx, 1))
     print('FLH', [round(6.034 * v) for v in (14.4, 0, 19.6)])

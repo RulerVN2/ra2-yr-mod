@@ -72,7 +72,8 @@ function result(){
   if(team>=n*.8)sprite[l]=cl(R(33-t/(16*team)),16,31)
   else if(gold>=7)sprite[l]=gold>=16?cl(R(181-(g/n-175)*.04),176,185):185
   else if(hot>=5)sprite[l]=hot>=11?200:202
-  else{let f=cl((n+team)/20,.5,1)/n,q=v=>cl((255*(v*f/255)**1.45-60)*1.22+56,0,255);sprite[l]=nearest(q(r),q(g),q(b))}   // tong tram, toi sau nhu sprite goc
+  else{let f=cl((n+team)/20,.5,1)/n,q=v=>cl((255*(v*f/255)**1.45-60)*1.22+56,0,255);r=q(r);g=q(g);b=q(b);if(max(r,g,b)-min(r,g,b)<45){let m=max(r,g,b),k=m>104?(104+(m-104)*.42)/m:1;r*=k;g*=k;b*=k}   // ha trang xuong xam sang, khong choi hon linh goc
+   sprite[l]=nearest(r,g,b)}   // tong tram, toi sau nhu sprite goc
  }
  for(let i=0;i<W*W;i++){if(shade[i]&&!sprite[i])sprite[i]=12;shade[i]=0}      // bong den ve lien than nhu bo binh goc
  return [sprite,shade]

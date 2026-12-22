@@ -110,10 +110,11 @@ def soldier(u, P):
 def frame_of(d, up=V(0, 0, 1)):
     x = unit(d); y = unit(np.cross(up, x)); return np.stack([x, y, np.cross(x, y)], 1)
 
+CL = 1.18                                                                 # co sung cua Ranger: chia ra khoi nguoi cho ro dang
 def carbine(p, d):
     def w(f, P):
-        R = frame_of(V(*d)); o = V(*p) + V(P.get('hx', 0), 0, P['hip']); g = lambda *q: R @ V(*q) + o
-        def bx(c, h, m): f.box(g(*c), h, m, .15, raw=True); f.b[-1] = (*f.b[-1][:2], R, *f.b[-1][3:])
+        R = frame_of(V(*d)); o = V(*p) + V(P.get('hx', 0), 0, P['hip']); g = lambda *q: R @ (V(*q) * CL) + o
+        def bx(c, h, m): f.box(g(*c), np.array(h) * V(CL, 1.08, CL), m, .15, raw=True); f.b[-1] = (*f.b[-1][:2], R, *f.b[-1][3:])
         f.cap(g(-4.6, 0, -.3), g(-1.6, 0, 0), .62, 'black', raw=True); bx((-4.9, 0, -.6), (.5, .45, 1.1), 'black')
         bx((0, 0, 0), (1.9, .6, .85), 'gun'); f.cap(g(1.8, 0, .1), g(5, 0, .1), .72, 'coyote2', raw=True)
         f.cap(g(5, 0, .1), g(6.6, 0, .1), .42, 'gun', raw=True); f.cap(g(6.6, 0, .1), g(9, 0, .1), .66, 'black', raw=True)
@@ -174,7 +175,7 @@ def mortar(f, tip=0, smoke=0, flash=0):
     return q
 
 # ---------- tu the ----------
-STAND = [(.9, 2.2, 0), (-1.1, -2.2, 0)]
+STAND = [(.9, 2.2, 0), (-1.1, -2.2, 0)]; WIDE = [(2.7, 3.1, 0), (-2.9, -2.9, 0)]                     # WIDE: Ranger dung dang chan, san sang ban
 # Dang chay do theo linh goc (GGI, Boris, Virus): 6 khung moi huong. Moi chan: cham dat phia truoc, than vuot qua, dap,
 # nhac got, hat chan ra sau, rut ve truoc. Ban chan tru lui deu 4,5 px moi khung nen khong truot tren dat.
 FOOT = [(6.6, 0, 0), (2.1, 0, 0), (-2.4, 0, 0), (-7.2, .5, -.7), (-9.6, 2.7, -1.3), (-1.6, 3.2, -.6)]      # (truoc sau, cao, mui giay chuc)
@@ -184,7 +185,7 @@ def gait(k, L=1., w=1.7, lean=LEAN):
     return dict(feet=[(q[i][0] * L, w * s, q[i][1]) for i, s in ((0, 1), (1, -1))], toe=[(1, .1 * s, q[i][2]) for i, s in ((0, 1), (1, -1))],
                 hip=12.8 + BOB[k % 3], hx=-.4, lean=lean, nod=-.25, twist=.13 * np.cos(np.pi * k / 3))
 
-READY = carbine((3.6, -.4, 5.0), (1, .42, -.42)); RUN = carbine((6.2, -.8, 5.2), (1, .30, -.22)); AIM = carbine((5.2, -1.7, 9.9), (1, .06, 0)); RECO = carbine((4.5, -1.7, 10.2), (1, .06, .1))
+READY = carbine((4.6, -1.3, 5.6), (1, .26, -.24)); RUN = carbine((6.2, -.8, 5.2), (1, .30, -.22)); AIM = carbine((5.2, -1.7, 9.9), (1, .06, 0)); RECO = carbine((4.5, -1.7, 10.2), (1, .06, .1))
 SHOU = launcher((1.2, -3.6, 11.2), (1, 0, .07)); SHOF = launcher((1.4, -3.6, 11.3), (1, 0, 0)); SHOR = launcher((.5, -3.6, 11.6), (1, 0, .12))
 KIT0 = (.4, 5.6, 10.6); PREST = pistol((3.0, -4.6, -1.0), (1, .15, -.75), KIT0); HIPK = (-.6, 4.3, 14.6)      # tui xach tay trai; khi ban thi treo ben hong
 PAIM = pistol((8.0, -.6, 8.6), (1, .02, 0), HIPK); PREC = pistol((7.2, -.6, 9.3), (1, .02, .22), HIPK); PLOW = pistol((6.4, -1.4, 5.4), (1, .1, -.35), HIPK)
@@ -198,20 +199,20 @@ def compose(u, i):
     if u == 'usmed': return medic(i)
     gun = u == 'usrngr'; rest = READY if gun else SHOU
     if u != 'usmtr':
-        if i < 8: return soldier(u, dict(hip=14.2, feet=STAND, hands=N2, wpn=rest)), i
+        if i < 8: return soldier(u, dict(hip=13.5 if gun else 14.2, feet=WIDE if gun else STAND, lean=.1 if gun else 0, hands=N2, wpn=rest)), i
         if i < 56: return soldier(u, dict(gait((i - 8) % 6, lean=LEAN if gun else .30), hands=N2, wpn=RUN if gun else SHOU)), (i - 8) // 6
         i += 16                                                          # cac khung sau giu cach danh so cu (di bo 8 khung)
         if i < 120:
             k = (i - 72) % 6; W = [rest, AIM, AIM, RECO, AIM, AIM] if gun else [SHOU, SHOF, SHOF, SHOR, SHOF, SHOF]
             return soldier(u, dict(hip=13.2, feet=[(3.2, 2.4, 0), (-3.4, -2.4, 0)], lean=[.05, .12, .12, .02, .08, .1][k], hands=N2, wpn=W[k], flash=k == 2)), (i - 72) // 6
         if i < 132:
-            k = i - 120; a = np.sin(np.pi * k / 11); P = dict(hip=14.2, feet=STAND, hands=N2, wpn=rest, look=.75 * np.sin(2 * np.pi * k / 12), nod=.1 * a)
+            k = i - 120; a = np.sin(np.pi * k / 11); P = dict(hip=13.5 if gun else 14.2, feet=WIDE if gun else STAND, lean=.1 if gun else 0, hands=N2, wpn=rest, look=.75 * np.sin(2 * np.pi * k / 12), nod=.1 * a)
             if gun and 3 <= k <= 8: P['hands'] = [V(1.8, 3.6, 27), None]
             return soldier(u, P), 4
         if i < 144: return die(u, i - 132, lambda a: soldier(u, dict(hip=14.2 - 3.5 * a, feet=STAND, lean=.35 * a, hands=N2, wpn=rest))), 4
         k = i - 144; h = np.sin(np.pi * k / 7)
         W = carbine((2.4, -3.4, 5 + 11 * h), (1 - .7 * h, .42 * (1 - h), -.42 + 1.4 * h)) if gun else launcher((1.2 + 1.5 * h, -3.6, 11.2 + 4 * h), (1 - .4 * h, 0, .07 + h))
-        return soldier(u, dict(hip=14.2, feet=STAND, hands=[V(1, 5, 19 + 11 * h) if gun and h > .3 else None, None], wpn=W)), 4
+        return soldier(u, dict(hip=13.5 if gun else 14.2, feet=WIDE if gun else STAND, hands=[V(1, 5, 19 + 11 * h) if gun and h > .3 else None, None], wpn=W)), 4
     def slung(f, P):                                                     # vac ong coi sau lung
         f.cap((-3.6, 4.2, 2.6), (-3.0, -3.6, 14.2), 1.2, 'olive'); f.cap((-3.05, -3.0, 13.3), (-2.95, -4.2, 15), 1.45, 'gun'); f.cap((-3.25, -.6, 9.6), (-3.2, -1.3, 10.7), 1.4, 'team')
         f.cap((-5.6, -3.6, 3), (-5.6, -3.2, 10.5), .55, 'steel'); return {}

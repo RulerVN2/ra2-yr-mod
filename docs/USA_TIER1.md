@@ -92,14 +92,14 @@ Mọi chỉ số, 17 kiểu vũ khí và cách đổi tháp chép theo `[FV]` c�
 
 | Tháp | File | Lính |
 |---|---|---|
-| 0 tên lửa | `usbrdtur` (mẫu cũ, không đổi) | Xe trống |
+| 0 tên lửa | `usbrdtur` | Xe trống |
 | 1 súng | `usbrdtur1` | Ranger, PeaceTrooper, Mortarman, G.I., Conscript, SEAL, Tanya, Sniper, Flak Trooper |
 | 2 cần sửa chữa | `usbrdtur2` | Engineer |
 | 3 công nghệ cao | `usbrdtur3` | Tesla Trooper, Crazy Ivan, Yuri, Desolator, Chrono Legionnaire, Terrorist, Initiate, Virus |
 | 4 bệ tên lửa nặng | `usbrdtur4` | Tank Hunter, Guardian GI |
 
 - Khác IFV gốc: thêm tháp 4 (`TurretCount=5`, `GuardianTurretIndex=4`); IFV gốc dùng tháp 3 cho Guardian GI. Vũ khí vẫn là `CRMissileLauncher`.
-- Tháp 1 đến 4 dựng bằng `tools/make_bradley_turrets.py`; script in ra điểm bắn cho `artmod.ini`.
+- Thân và cả năm tháp dựng bằng `tools/make_bradley.py`; script in ra điểm bắn cho `artmod.ini`.
 - Xác xe lúc nổ luôn hiện tháp 0.
 - Chưa thử trong game.
 
@@ -118,3 +118,13 @@ Xe nhẹ Tier 1: nhanh nhất trong các xe Mỹ mới, tầm nhìn 9 ô, dùng 
 - America không xây được Mirage Tank (`MGTK`), Battle Fortress (`BFRT`), Prism Tank (`SREF`): `ForbiddenHouses=Americans`. Các nước Đồng minh khác giữ nguyên.
 - AI: các đội hình dùng ba xe này trong `aimd.ini` là chung cho cả phe, nên AI Mỹ mất thêm lựa chọn cho tới khi có đội hình riêng.
 - Mọi bộ binh chiến đấu có `Fearless=yes`: trúng đạn vẫn đứng, không nằm bò. Hệ quả: không còn được giảm sát thương khi nằm (`ProneDamage`). Dân thường giữ như gốc.
+
+## Dựng lại hình Bulldog, Bradley, Humvee
+Ba xe cũ bị lốm đốm khi thu về cỡ trong game, lệch hẳn với Linebacker và Skyhammer. Dựng lại từ đầu, giữ dáng, kích thước và chỉ số.
+- Mảng giáp phẳng, gân ghép tối, màu phe gom thành vạch lớn: Bulldog ở má tháp, nòng và váy sườn; Bradley ở vạch hông và ống tên lửa; Humvee ở cửa, nắp máy và nắp sau.
+- Bỏ sơn ô vuông của Humvee, cửa kính có viền tối. Bánh xe có rãnh và mâm riêng.
+- Điểm bắn: Bulldog và Humvee giữ nguyên; Bradley đổi theo tháp mới.
+- Dựng lại: `python3 tools/make_bulldog.py`, `tools/make_bradley.py`, `tools/make_humvee.py` với `<normals.json> assets/usa_t1`. Không chạy lại `calm_units.py` cho Bulldog và Bradley.
+- Hoạt ảnh nổ của ba xe dựng lại bằng `tools/make_wrecks.py` cho khớp mẫu mới. Cameo giữ nguyên.
+- Ranger: đứng dang chân, súng đưa ra xa người và dài hơn, điểm bắn `96,10,135`.
+- Chưa thử trong game.
