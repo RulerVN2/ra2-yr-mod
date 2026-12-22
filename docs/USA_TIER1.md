@@ -79,4 +79,5 @@ Thay 13 file SHP trong `assets/usa_t1/`: sprite `usrngr`, `usthnt`, `usmtr` và 
 - **Ranger:** đồ rằn ri, mũ coyote gắn kính nhìn đêm và tai nghe, áo giáp ba túi đạn, bộ đàm, đệm gối, bao súng, súng có ống giảm thanh.
 - **Tank Hunter:** đồ xám xanh, mũ xám, kính bảo hộ, hai quả đạn dự phòng sau lưng. Ống phóng ngắn khoảng một phần ba và mảnh hơn một nửa; điểm bắn `73,20,110` thành `58,20,110`.
 - **Mortarman:** rằn ri sa mạc, mũ tai bèo, tay áo xắn, ba lô lớn; khi đi vác ống cối trên lưng.
-- Chưa thử trong game. Cameo chưa đổi.
+- Cameo mới render từ chính model lính bằng `tools/make_infantry_cameo.py`. Bộ cameo vẽ tay cũ nằm trong `mod/reserve/cameo_cu/`; muốn dùng lại thì chép đè vào thư mục game.
+- Chưa thử trong game.
