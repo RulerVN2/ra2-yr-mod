@@ -81,3 +81,7 @@ Thay 13 file SHP trong `assets/usa_t1/`: sprite `usrngr`, `usthnt`, `usmtr` và 
 - **Mortarman:** rằn ri sa mạc, mũ tai bèo, tay áo xắn, ba lô lớn; khi đi vác ống cối trên lưng.
 - Cameo giữ bộ vẽ tay cũ theo ý người dùng. `tools/make_infantry_cameo.py` render được bộ khác từ model lính, hiện không dùng.
 - Chưa thử trong game.
+
+### Làm dịu màu (`tools/calm_units.py`)
+- Bulldog, Bradley: bớt lốm đốm, tông xám xanh trầm hơn, bánh và xích tối lại.
+- Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.

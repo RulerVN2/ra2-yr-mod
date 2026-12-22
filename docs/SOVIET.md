@@ -10,3 +10,7 @@
   - Bộ số của V7 (`339,53,135`) không hợp vì nòng V9 cao và xa hơn.
 - Chưa thử trong game. Cần xem: bắn 8 hướng cả thường và Elite, tên lửa bắn máy bay, xe đứng sát nhau, đi qua cầu, FPS khi đông.
 - Khôi phục xe gốc: xóa `[APOC] Image=SVAPX` trong `mod/rulesmod.ini`.
+
+### Làm dịu màu (`tools/calm_units.py`)
+- Apocalypse V9: chỉ dịu đinh tán và chấm sáng, giữ quạt máy, nòng và phù hiệu.
+- Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.

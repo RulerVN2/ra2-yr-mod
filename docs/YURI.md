@@ -15,3 +15,7 @@
 - File: 6 file `yust*` trong `assets/yuri/`. Model sinh bằng `tools/make_stingray.py`; sửa hình thì sửa script rồi chạy lại.
 - Chưa thử trong game.
 - Bật: chép mục trong `mod/reserve/stingray.ini` vào `mod/rulesmod.ini`; khi đó nó thay Lasher Tank.
+
+### Làm dịu màu (`tools/calm_units.py`)
+- Stingray (dự trữ): thân tối hơn cho hợp tông Yuri. Lasher không đổi.
+- Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.

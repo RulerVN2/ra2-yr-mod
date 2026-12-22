@@ -23,3 +23,7 @@
 - Bay theo mẫu Warhawk: `JumpjetSpeed` 30 lên 34, `JumpjetHeight` 500 lên 600, thêm `JumpjetAccel=12`, `JumpjetTurnRate=8`, `PitchSpeed=1.1`; `JumpjetCrash` 40 xuống 30.
 - Vừa bay vừa bắn: `OpportunityFire`, `MobileFire`, cả 4 vũ khí có `OmniFire=yes` và `OmniFire.TurnToTarget=no` (Phobos). Đạn súng máy có thể lệch hướng nòng khi bay ngang.
 - Vì `JumpjetClimb=6` mà độ cao tăng, thời gian lên hết độ cao dài hơn bản trước. Muốn đúng nguyên bản V3 thì đặt `22`.
+
+### Làm dịu màu (`tools/calm_units.py`)
+- Apache: sơn trắng đổi sang xám xanh cùng tông quân Mỹ; nền phù hiệu đại bàng đổi sang màu phe.
+- Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.
