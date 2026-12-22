@@ -165,6 +165,10 @@ def mark(k):                                                             # ba ti
     beep = lambda f, T: tone(T, f, f, .1, T * .7, saw, .001) * np.minimum(1, (T - t_(T)) / .006)
     lock = add((beep(1050, .055), 0, .6), (beep(1050, .055), .11, .6), (beep(1400, .055), .22, .6), (beep(2100, .22), .33, .7))
     return k.reverb(np.tanh(1.3 * add((lock, 0, 1), (laser(k, 3200, 260, .5, .06, .12, .7, .5), .36, .7))), .6, .2, 3500)
+def heal(k):                                                             # may hoi mau: ba not am di len tren nen u diu, khong gat
+    n = lambda f, T: tone(T, f, f, .02, T * .45) + .35 * tone(T, 2 * f, 2 * f, .03, T * .3) + .12 * tone(T, 3 * f, 3 * f, .03, T * .2)
+    T = .62; t = t_(T); hum = (np.sin(2 * np.pi * 110 * t) + .5 * np.sin(2 * np.pi * 220.7 * t)) * np.sin(np.pi * t / T)**1.2 * (1 + .25 * np.sin(2 * np.pi * 11 * t))
+    return k.reverb(np.tanh(add((hum, 0, .55), (n(440, .22), 0, .5), (n(554, .22), .09, .5), (n(659, .36), .18, .6), (k.burst(.4, 1500, 6000, lambda f: 1, lambda f: .12), 0, .04))), .5, .25, 4200)
 def skylaunch(k):                                                       # ray dien tu nap roi phong, dong co drone vut di
     t = t_(.42); hum = np.sin(2 * np.pi * (90 * t + 620 * t**2)) * np.clip(t / .3, 0, 1) * np.clip((.42 - t) / .02, 0, 1)
     return weigh(k, k.reverb(np.tanh(1.3 * add((hum, 0, .5), (metal(k, (410, 690, 1230), .05, .2), .40, .35), (tone(.3, 240, 60, .05, .1), .40, .8), (rocket(k, 1.0, 3000, 1.2, .8), .41, .9))), .6, .18, 3800), .32, .6, (.41,), 1.2)
@@ -221,6 +225,7 @@ SOUNDS = {
     'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 8),
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 60, 5, 5),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
+    'USMedicHeal':         (heal,     'umedh', 2, 38, 3, 3),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
     'USResupply':          (supply,   'uarsd', 2, 74, 1, 2),
     'USLinebackerGun':    (aagun,    'ulbga', 4, 58, 4, 6),

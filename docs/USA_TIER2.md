@@ -53,19 +53,21 @@ Máy bay chính của Mỹ, thay Harrier (ID `ORCA`). Các nước Đồng minh 
 - AI Mỹ không còn ra Robot Tank vì `aimd.ini` gốc gọi ID cũ.
 
 ## Combat Medic (ID `USCMED`)
-Quân y đi cùng bộ binh. Ý tưởng, chỉ số và tranh cameo từ gói `USA_Combat_Medic`; hình trong trận dựng lại bằng `tools/make_infantry.py` cho cùng tỉ lệ, bóng và dáng chạy với Ranger.
+Quân y đi cùng bộ binh, hồi máu bằng tia đỏ theo cách của Mental Omega, vẫn có súng lục tự vệ. Ý tưởng và tranh cameo từ gói `USA_Combat_Medic`; hình trong trận dựng bằng `tools/make_infantry.py`.
 
 | Mục | Giá trị |
 |---|---|
 | Mở khóa | Barracks + Armory (như Mortarman), chỉ nước Mỹ; xây Armory lần đầu được tặng 2 lính |
-| Giá / máu / giáp / tốc độ | 450 / 130 / flak / 5 |
-| Hồi máu | 12 máu mỗi 30 khung hình cho mọi bộ binh phe mình và đồng minh trong 2,5 ô; không tự hồi cho mình |
-| Súng lục | 9 sát thương (Elite 12), tầm 3. Tự bắn bộ binh; xe và công trình chỉ bắn khi được ra lệnh, sát thương 10 đến 30% |
-| Trong Bradley | Kiểu sửa chữa (`IFVMode=1`) như Engineer |
+| Giá / máu / giáp / tốc độ | 450 / 130 / flak / 5, tự hồi máu |
+| Hồi máu | 20 máu mỗi 30 khung hình cho bộ binh phe mình và đồng minh bị thương trong 3 ô; vừa đi vừa hồi, nhiều Medic thì cộng dồn |
+| Hình và tiếng | Mỗi người bị thương có một tia đỏ nối với Medic, kèm tiếng `USMedicHeal`. Không ai bị thương thì không có gì |
+| Súng lục | 9 sát thương (Elite 12), tầm 3. Tự bắn và bắn trả bộ binh; xe và công trình chỉ bắn khi được ra lệnh |
+| Trong Bradley và IFV | Xe tự hồi máu bộ binh: 50 máu mỗi 25 khung hình, từng người một, tầm 5 (ô vũ khí 13, `IFVMode=12`) |
 
-- Hồi máu tự động, vừa đi vừa hồi, nhiều Medic thì cộng dồn. Không hồi cho xe và công trình.
-- Sửa so với gói gốc: gói gốc dùng `ExpireWeapon` trên hiệu ứng gắn sẵn với `Delays=0`. Theo mã nguồn Phobos 0.4.0.2 (`AttachEffectClass::HasExpired`), hiệu ứng loại này được làm mới chứ không hết hạn, nên không bao giờ hồi máu. Bản này dùng chuỗi: hoạt ảnh lặp `USCMFX` → `USCMTick` lên chính Medic → `USCMPulse` 1 khung hình → `USCMAid`.
-- `USCMFX` (`tools/make_medic_fx.py`): hai dấu cộng xanh bay lên cạnh lính. Nó hiện theo nhịp, kể cả khi không có ai bị thương.
+- Khác MO ở một điểm: Medic của MO không có súng và hồi máu bằng chính vũ khí của mình. Vũ khí hồi máu có sát thương âm, và game coi đơn vị có sát thương trung bình âm là lính chữa, chỉ tìm đồng đội chứ không tự bắn địch. Vì vậy súng lục là vũ khí chính, còn hồi máu chạy bằng chuỗi hiệu ứng riêng.
+- Chuỗi hiệu ứng (đối chiếu mã nguồn Phobos 0.4.0.2): `USCMFX` trong suốt đếm nhịp → `USCMTick` → `USCMPulse` → `USCMAid` hồi máu quanh Medic. Ai chưa đầy máu thì nhận `USCMCare` → `USCMLink` → `USCMBeam` (tia nối về Medic).
+- Đừng xóa `uscmfx.shp` hay dòng `Animation=USCMFX`: hình trong suốt nhưng nó giữ nhịp hồi máu.
+- `ImmuneToCrit=yes` để Medic không tự chiếu tia vào mình. Medic đứng cạnh nhau vẫn hồi máu cho nhau, chỉ là không hiện tia.
 - Tư thế: xách túi cứu thương khi đứng và chạy, hai tay cầm súng khi bắn, quỳ mở túi (Idle1), gọi bộ đàm (Idle2), hai kiểu chết.
 - Dựng lại: `python3 tools/make_infantry.py <pal.json> <out> usmed`, đổi tên thành `uscmed.shp`.
 - Điểm bắn của Ranger và Tank Hunter nâng lên đúng đầu nòng (đo trên sprite).

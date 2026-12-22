@@ -1,25 +1,11 @@
-"""Hieu ung cap cuu cua Combat Medic: hai dau cong nho bay len canh linh, 30 khung = mot vong lap (hai nhip hoi mau).
-Chay: python3 tools/make_medic_fx.py <thu_muc_ra>      (chi so mau theo unittem.pal, art can AltPalette=yes)
+"""Nhip hoi mau cua Combat Medic: 30 khung trong suot. Hoat anh nay la dong ho (art Damage.Delay + Weapon=USCMTick),
+nen phai co file du 30 khung; xoa file hoac bo Animation= thi Medic het hoi mau. USCMSND dung chung file de phat tieng.
+Chay: python3 tools/make_medic_fx.py <thu_muc_ra>
 """
-import sys
-import numpy as np
-from make_infantry import write_shp
+import struct, sys
 
-GREEN, DARK, WHITE = 4, 3, 15
-
-def plus(a, x, y, t):
-    """t 0..1: hien ra, bay len, mo dan"""
-    arm = 1 if t < .12 or t > .8 else 2; pts = {(0, 0)} | {(d * i, 0) for i in range(1, arm + 1) for d in (1, -1)} | {(0, d * i) for i in range(1, arm + 1) for d in (1, -1)}
-    if .12 <= t <= .66:
-        for i, j in pts: a[y + j + 1, x + i + 1] = DARK                   # bong lech goc, giu ro hinh dau cong
-    for i, j in pts: a[y + j, x + i] = GREEN if t < .8 else DARK
-    if t < .66: a[y, x] = WHITE
-
-def frame(k):
-    a = np.zeros((64, 64), np.uint8)
-    for s, x, y in ((0, 42, 19), (9, 22, 16)):
-        if 0 <= k - s < 15: t = (k - s) / 14; plus(a, x, y - int(round(10 * t)), t)
-    return a
-
+N, W, H = 30, 64, 64
 if __name__ == '__main__':
-    write_shp(sys.argv[1] + '/uscmfx.shp', [frame(k) for k in range(30)])
+    # moi khung la 1 diem anh mau 0 (trong suot): co du lieu that, khong dua vao cach game xu ly khung rong
+    head = struct.pack('<4H', 0, W, H, N); at = 8 + 24 * N; rec = b''.join(struct.pack('<4HB3x4x4xI', W // 2, H // 2, 1, 1, 0, at + 8 * k) for k in range(N))
+    open(sys.argv[1] + '/uscmfx.shp', 'wb').write(head + rec + bytes(8 * N))
