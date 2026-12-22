@@ -177,7 +177,7 @@ namespace RA2TestClient
                     bool up = drop && list[i].Id == "AMRADR";
                     st.Add(string.Join(",", new[] { me, list[i].Id, s.Health.ToString(), spots[i].X.ToString(), spots[i].Y.ToString(), "64", "None", "0", "0", "1", up ? "1" : "0", "0", up ? "USDROP" : "None", "None", "None", "0", "0" }));
                 }
-                Troops(un, inf, used, me, Expand(s.Of("Vehicles")), Expand(s.Of("Infantry")), 66, 96, new[] { 80, 82, 78, 72, 70, 68 }, new[] { 76, 74 }, "0", s.Rank, s.Health, "Guard");
+                Troops(un, inf, used, me, Expand(s.Of("Vehicles")), Expand(s.Of("Infantry")), 62, 100, new[] { 80, 82, 78, 72, 70, 68 }, new[] { 76, 74 }, "0", s.Rank, s.Health, "Guard");
                 // ben kia: luon co nha chinh va dien de tran khong ket thuc va nha phong thu co dien
                 string m = s.FightBack ? "Guard" : "Sleep"; int bx = 72;
                 st.Add(foe + ",NACNST,256,70,42,64,None,0,0,1,0,0,None,None,None,0,0"); st.Add(foe + ",NAPOWR,256,78,42,64,None,0,0,1,0,0,None,None,None,0,0"); st.Add(foe + ",NAPOWR,256,83,42,64,None,0,0,1,0,0,None,None,None,0,0");

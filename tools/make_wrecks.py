@@ -15,6 +15,8 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'uslbk':  dict(out='uslbkdie', W=180, H=180, kind='pop', up=5.4, to=(-20, 26), spin=(4.6, 1.1), a=.62, fire=1.15, rockets=6),
     'usskyh': dict(out='usskhdie', W=200, H=190, kind='pop', up=4.6, to=(22, 26), spin=(3.6, .8), a=.62, fire=1.2),   # lay than va be phong tach roi, xem make_skyhammer.py
     'usm1':   dict(out='usm1die', W=180, H=180, kind='jet', a=.62, fire=1.25),
+    'acmir':  dict(out='acmirdie', W=190, H=180, kind='pop', up=4.8, to=(-20, 26), spin=(4.8, 1.2), a=.62, fire=1.1),   # ham sung tach roi, xem make_allied_tanks.py
+    'acprs':  dict(out='acprsdie', W=190, H=190, kind='pop', up=5.6, to=(20, 26), spin=(4.4, -1.3), a=.62, fire=1.2),
     'svapx':  dict(out='svapxdie', W=200, H=210, kind='pop', up=3.6, to=(-22, 30), spin=(2.9, .5), a=.62, fire=1.6, boom=26),
     'ltnk':   dict(out='ltnkdie', W=150, H=150, kind='pop', up=4.4, to=(8, -26), spin=(4.4, -1.2), a=.62, fire=.8, yuri=True),
 }
