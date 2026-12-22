@@ -33,3 +33,4 @@ Phong cách chung cho đơn vị của Mỹ: góc máy thấp và sát, xe choá
 - `don_vi` nằm trong bảng `UNITS` của script; thêm xe mới chỉ cần một dòng (file VXL, góc quay, bề rộng, màu đất).
 - Trong art: `CameoPCX=`, `AltCameoPCX=` (Elite). Cameo SHP cũ vẫn giữ; muốn quay lại thì xóa hai dòng này.
 - Bộ binh: `python3 tools/make_infantry_cameo.py <thu_muc_ra>`, dùng tranh nửa người trong `tools/cameo_src` (cắt từ gói V5 và gói PeaceTrooper), cùng khung và kiểu chữ.
+- Bộ binh, bản tự dựng bằng khối 3D (dự trữ, chưa dùng): `python3 tools/make_sculpt_cameo.py <thu_muc_ra> <ranger|hunter|mortar|peace>`, kết quả ở `mod/reserve/cameo_tu_dung`. Cùng tên file với bản đang dùng, chép đè vào `assets` là đổi.
