@@ -92,6 +92,9 @@ def shock(k):                                                           # dan ch
 def rifle(k): return add(*[(shot(k, 820, .5, .16, 2.1, .13), i * k.j(.082, .03), 1 - .08 * i) for i in range(3)])          # moi lan ban la mot loat 3 vien
 def hmg(k): return add(*[(shot(k, 520, .5, .2, 2.5, .16), i * k.j(.098, .03), 1 - .06 * i) for i in range(3)], (metal(k, (1900, 3100), .012), .32, .07))   # .50: cham va day hon sung truong
 def apgun(k): return shot(k, 430, .4, .2, 2.6, .14)
+def aagun(k): return add(*[(shot(k, 560, .42, .15, 2.3, .11), i * k.j(.052, .04), 1 - .07 * i) for i in range(4)], (metal(k, (1700, 2900), .012), .24, .06))       # bon nong lien thanh, mot tieng moi loat
+def aarocket(k): return rocket(k, .75, 2600, .9, .95)
+def laa(k): return add(*[(laser(k, 3600 - 150 * i, 400, .3, .035, .07, .35, .3), i * .05, 1 - .1 * i) for i in range(4)])
 def coax(k): return add((shot(k, 640, .55, .13, 2.2, .1), 0, 1), (shot(k, 700, .5, .13, 2.2, .1), .045, .75))               # hai nong lech nhau
 def shotgun(k):
     b = add((shot(k, 330, .55, .36, 3, .22), 0, 1), (cannon(k, .5, .3, 2), 0, .5)); c = k.burst(.05, 700, 9000, lambda f: 1, lambda f: .009)
@@ -145,6 +148,9 @@ SOUNDS = {
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 72, 5, 5),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
+    'USLinebackerGun':    (aagun,    'ulbga', 4, 60, 4, 6),
+    'USLinebackerRocket': (aarocket, 'ulbma', 3, 52, 4, 8),
+    'USLinebackerLaser':  (laa,      'ulbla', 3, 70, 4, 5),
     'USSkyLaunch':         (skylaunch,'uskla', 2, 68, 3, 4),
     'USSkyBombAttack':     (skybomb,  'uskba', 3, 72, 3, 5),
 }

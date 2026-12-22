@@ -30,6 +30,7 @@
   - M1 Abrams thành `USM1L`: súng máy thành hai tia đỏ.
   - Apache thành `USAPCHL`: súng máy mũi thành laser 2 x 42 (Elite 2 x 50), chỉ bắn bộ binh. Tên lửa giữ nguyên.
   - Robot Tank thành `USROBOL`: pháo chính thành laser 60 sát thương.
+  - Linebacker thành `USLBKL`: bốn nòng súng thành bốn tia laser phòng không.
 - Mất trạm: xe đã nâng cấp giữ laser, xe mới chờ xây lại. Thiếu điện không ảnh hưởng.
 - `AIBuildThis=no` vì AI chưa dùng Abrams và Apache.
 - Nòng laser Apache dựng bằng `tools/make_apache_laser.py`.
@@ -68,3 +69,21 @@ Xe công thành phóng drone, dựng theo ý tưởng gói `Athena Drone Cannon 
 - Cameo đang dùng kiểu ảnh chụp: `usskyic.pcx`, `usskyel.pcx` (`tools/make_hero_cameo.py`); bản SHP cũ giữ làm dự phòng.
 - Mã dựng: `tools/make_skyhammer.py`, cameo `tools/make_skyhammer_cameo.py`, âm thanh `USSkyLaunch`, `USSkyBombAttack`.
 - AI chưa biết sản xuất. Chưa thử trong game.
+
+## Linebacker (ID `USLBK`, bản laser `USLBKL`)
+Xe phòng không chuyên biệt. Tên lấy từ M6 Linebacker có thật của Mỹ; thân kiểu xe xích bộ binh Mỹ, tháp kiểu Shilka và Tunguska, laser lấy cảm hứng từ Aeroblaze của Mental Omega. Model tự dựng.
+
+| Mục | Giá trị |
+|---|---|
+| Mở khóa | War Factory + Allied Battle Lab + Orbital Uplink |
+| Giá / máu / giáp / tốc độ | 1.200 / 380 / medium / 6 |
+| Mục tiêu | Chỉ máy bay và đơn vị bay, tầm 10; không bắn được mặt đất |
+| Súng | 4 nòng x 16 (Elite 20), nổ mảnh lan 0,5 ô |
+| Laser | 4 tia x 21 (Elite 26), không lan, xuyên giáp tốt hơn |
+| Tên lửa | loạt 4 quả x 50 (Elite 62), cả hai bản |
+
+- Cách bắn: súng (hoặc laser) khoảng 85 khung hình, rồi một loạt 4 tên lửa, rồi lặp lại. Dùng `Gattling.Cycle` của Ares.
+- Sát thương trung bình tính trên giấy vào máy bay giáp nhẹ: khoảng 63 mỗi 15 khung hình; bản laser khoảng 80. Flak Track là 21, Aegis Cruiser là 100.
+- Mỗi nòng và mỗi ống phóng có điểm bắn riêng (`WeaponNFLH.BurstM` của Phobos), in ra từ `tools/make_linebacker.py`.
+- Có xác nổ hai kiểu, âm thanh riêng cho súng, tên lửa và laser.
+- Chưa thử trong game. AI chưa biết sản xuất.

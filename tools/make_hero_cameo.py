@@ -106,6 +106,7 @@ UNITS = {
     'humvee': ('HUMVEE', 'ushmv', dict(parts=tank(T1, 'ushmv', .25), yaw=38, el=14, span=53, cx=29, cy=23, hz=17, ground=(186, 152, 106), seed=47)),
     'robot': ('ROBOT TANK', 'usrob', dict(parts=tank(T2, 'usrob', .1), yaw=-40, el=20, span=46, cx=31, cy=21.5, hz=18, ground=(122, 126, 132), seed=58, emit=(9, 33, 193, 194))),
     'abrams': ('M1 ABRAMS', 'usm1', dict(parts=tank(T3, 'usm1', .08), yaw=40, el=13, span=66, cx=30, cy=23, hz=17, ground=(178, 140, 100), seed=15)),
+    'linebacker': ('LINEBACKER', 'uslbk', dict(parts=tank(T3, 'uslbk', .12), yaw=-38, el=11, span=47, cx=30, cy=22.5, hz=26, ground=(160, 134, 98), seed=83, emit=(9, 33), cloud=.50)),
     'apache': ('APACHE', 'usapc', dict(parts=[(T2 + 'usapch.vxl', 0.)], yaw=40, el=9, span=62, cx=31, cy=21, hz=36, dist=170, shine=.45, gloss=.55, vox=2.6, ground=(120, 116, 84), seed=66)),
     'raptor': ('F-22 RAPTOR', 'usf22', dict(parts=[(T2 + 'usf22.vxl', 0.)], yaw=-52, el=30, span=55, cx=31, cy=21, hz=90, seed=71, emit=(182,), gloss=.7, tone=.80, cloud=.60)),
 }
