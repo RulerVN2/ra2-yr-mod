@@ -1,5 +1,6 @@
 // Allied Air Force Command HQ — native 3D scene to indexed RA2 building sprites
-const fs=require('fs'),pal=require('./unitt.json')
+const fs=require('fs'),pal=require('./unitt.json').slice()
+pal[98]=[214,142,52];pal[99]=[250,200,100]                    // den trong nha chua: chi dung khi dung, luc xuat quy ve bang mau game
 const {PI,round:R,ceil,floor:F,min,max,sin:S,cos:C,sqrt,abs,hypot:H}=Math,TAU=PI*2,Q=Math.SQRT1_2
 const W=244,T=236,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h
 let faces=[],df=false,step=0,group=0,stage=1,rot=0,damage=0
@@ -57,40 +58,28 @@ function apron(){
  for(let i=-3;i<6;i++)for(let j=-4;j<4;j++){
   let x=(i+.5)*cell/4,y=(j+.5)*cell/4
   if(x< -23)continue
-  box(x,y,z,cell/4-.55,cell/4-.55,.08,[49,50,51,50,51][(i*3+j+30)%5])
+  box(x,y,z,cell/4-.55,cell/4-.55,.08,[52,52,53,52,53][(i*3+j+30)%5])
  }
- for(let d of [-1,1]){
-  box(22,d*39,z+.11,76,1,.16,39)
-  for(let x of [-17,60])for(let y=3;y<39;y+=5)box(x,d*y,z+.12,2.2,3.5,.13,54)
-  for(let x=17;x<=25;x+=2)box(x,d*36,z+.22,1.15,4.35,.2,34)
-  for(let y=6;y<35;y+=9)box(21.2,y*d,z+.23,.92,4.4,.16,36)
- }
- for(let x of [15.6,26.8])box(x,0,z+.12,1.25,77,.15,181)
+ for(let d of [-1,1])box(21.2,d*39,z+.11,78,1.3,.16,37)
+ box(21.2,0,z+.12,1.9,77,.15,182)
  for(let x of [-18.7,61])box(x,0,z+.11,1.45,72,.16,20)
  // Dock indices in the same order as DockingOffset0..3
  const digits=['010110010010111','111001111100111','111001111001111','101101111001001']
  for(let l=0;l<4;l++){
   let x=(l>>1)*cell,y=(l%2-.5)*cell
-  for(let d of [-1,1]){
-   for(let k of [-1,1]){
-    box(x+13*d,y+9.5*k,z+.16,1.38,8,.15,37)
-    box(x+9.5*d,y+13*k,z+.16,8,1.38,.15,37)
-    box(x+11.2*d,y+11.2*k,z+.16,1.55,1.55,.17,182)
-   }
-   box(x,y+d*10,z+.12,1.1,5,.17,184)
+  for(let d of [-1,1])for(let k of [-1,1]){
+   box(x+15*d,y+12*k,z+.16,1.9,6,.15,37)
+   box(x+12.9*d,y+15*k,z+.16,6,1.9,.15,37)
   }
   // Stencilled number and docking centre
-  for(let i=0;i<15;i++)if(digits[l][i]==1)box(x+(F(i/3)-2)*2.03,y+(1-i%3)*2.13,z+.21,2.1,2.14,.21,36)
-  box(x+10,y,z+.14,4.25,1.15,.15,183)
-  box(x+11.5,y,z+.14,1.1,6,.15,183)
-  for(let u of [-6,6])box(x-10,y+u,z+.14,4,1,.13,184)
+  for(let i=0;i<15;i++)if(digits[l][i]==1)box(x+(F(i/3)-2)*3.5,y+(1-i%3)*3.6,z+.21,3.6,3.7,.21,34)
  }
  // flush service drains and inset light wells
  for(let y=-31;y<=31;y+=4)box(-20,y,z+.2,1.5,2.85,.3,57)
  for(let x of [-14,56])for(let y of [-38,0,38]){
   box(x,y,z+.24,3.6,3.3,1,58,1);box(x,y,z+1.24,2.05,2.05,.26,df?54:178)
  }
- for(let y=-30;y<=30;y+=10)for(let x of [15.6,26.8])box(x,y,z+.25,2.4,2,.45,57)
+ for(let y=-30;y<=30;y+=10)for(let x of [18.4,24])box(x,y,z+.25,2,1.8,.45,58)
 }
 function service(d){
  let y=28*d,x=home
@@ -145,10 +134,14 @@ function shaft(){
  box(x,0,17,36.5,34.5,3.2,20,4)
  bevel(x,0,20,35,34,4,81,5)
  // center service shutter and caution rails
- box(x+18,0,8,1,19,10,60)
- for(let z=9;z<18;z+=2)box(x+18.7,0,z,1,16,1.16,49)
- box(x+19,0,17.5,2,20,1,38)
- for(let d of [-1,1])box(x+19,9.7*d,9,2,1.6,8,183)
+ box(x+19.4,0,2.4,3,29,16,56)
+ box(x+21,0,2.6,.6,22,14,df?60:98)
+ box(x+21.3,0,2.6,.5,22,3,df?61:99)
+ box(x+21.5,0,12.6,.6,22,4,50)
+ box(x+21.5,0,2.6,.8,1.5,10,57)
+ for(let d of [-1,1]){box(x+21.5,d*5.5,2.6,.8,1.1,10,58);box(x+21.8,12.6*d,2.6,2,3.2,14,84)}
+ box(x+22.4,0,16.6,4.4,31,2.4,19)
+ box(x+22.4,0,19,4.2,30.6,.8,82)
  for(let h of [10,13,16])box(x,17.45,h,25,1,1.35,57)
  let prev
  for(let [z,a,b,col] of [[24,17,16,88],[28,15,14,88],[31,15,14,19],[47,11,11,84],[52,13,12,88],[55,17,15,54],[60,19,16,85]]){
@@ -230,7 +223,7 @@ function radar(k){
 }
 function lights(k){
  for(let d of [-1,1]){
-  for(let x of [15.6,26.8])for(let i=0;i<7;i++){
+  for(let x of [18.4,24])for(let i=0;i<7;i++){
    let y=i*10-30
    if(df&&y>0)continue
    if(i===F(k/3)%7||i===F(k/3-1)%7)box(x,y,deckZ+.71,2.1,1.92,.51,9)
@@ -297,6 +290,7 @@ function render(stage=1,broken=false,k=0,part="all"){
    let ao=0
    for(let d of [5,-5,w*5,-w*5])if(depth[p+d]-depth[p]>3)ao++
    L*=1-.086*ao
+   if(c==98||c==99)L=1
    if(c==200||c==6||c==9||c==179||c==201||c==193)L=1
    if(c>=200&&c<=203||c==6)hot++
    if(c>=16&&c<=31){rm++;rt+=pal[c][0]*L}
@@ -333,7 +327,7 @@ function match(r,g,b){
  let i0=0,d0=1e8
  for(let i=32;i<=203;i++){
   if(i===64)i=80
-  if(i===100)i=176
+  if(i===98)i=176
   let a=pal[i],d=(a[0]-r)**2*.34+(a[1]-g)**2*.45+(a[2]-b)**2*.21
   if(d<d0){i0=i;d0=d}
  }

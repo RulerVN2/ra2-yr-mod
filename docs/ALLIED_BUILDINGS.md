@@ -3,6 +3,6 @@
 ## Air Force Command HQ (hình `GAAFHQ`)
 - Thay hình cho cả hai bản: Mỹ (ID `AMRADR`) và các nước Đồng minh khác (ID `GAAIRC`). Chỉ đổi `Image`, nên giá, máu, radar, 4 chỗ đáp và lính dù của Mỹ giữ nguyên.
 - Lớp hình: công trình `ggafhq`, sân đỗ `ggafhqbb`, radar quay `ggafhq_a`, đèn `ggafhq_b`, dựng `ggafhqmk`, cameo `afhqicon`.
-- So với gói gốc: sửa lỗi màu phe loang thành nâu đỏ ở viền sân đỗ và huy hiệu. Cameo giữ nguyên.
+- So với gói gốc: hết lỗi màu phe loang thành nâu đỏ; sân đỗ bỏ vạch vụn, số ô lớn hơn, một vạch vàng ở giữa; cửa nhà chứa sáng đèn dưới mái che màu phe (tắt khi công trình hư hại). Dáng, kích thước, vị trí đáp và cameo giữ nguyên.
 - Dựng lại: `node tools/airforce_hq/build.js assets/allied`.
 - Chưa thử trong game.
