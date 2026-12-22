@@ -71,3 +71,5 @@ Thay 13 file SHP trong `assets/usa_t1/`: sprite `usrngr`, `usthnt`, `usmtr` và 
 - Rules không đổi so với bản trước.
 - Gói V6 còn kèm `MO_Optional` (model Cryo Tank, Apocalypse cho Mental Omega) và gói V7 có thư mục `MO`: **không dùng** cho mod này và không đưa vào repo.
 - Cần thử: xoay tháp, bắn thẳng và chéo ở thường và Elite, cho xe đi qua cầu và đứng sát nhau, kiểm tra cả hai vũ khí của Bradley. Chưa đo FPS; xe nhiều voxel hơn có thể nặng hơn khi đông.
+
+**Kết quả thử trong game:** người dùng xác nhận bộ binh đã hết "moonwalk" với sprite V6.
