@@ -73,3 +73,10 @@ Thay 13 file SHP trong `assets/usa_t1/`: sprite `usrngr`, `usthnt`, `usmtr` và 
 - Cần thử: xoay tháp, bắn thẳng và chéo ở thường và Elite, cho xe đi qua cầu và đứng sát nhau, kiểm tra cả hai vũ khí của Bradley. Chưa đo FPS; xe nhiều voxel hơn có thể nặng hơn khi đông.
 
 **Kết quả thử trong game:** người dùng xác nhận bộ binh đã hết "moonwalk" với sprite V6.
+
+## Cập nhật: dựng lại sprite bộ binh (V7)
+- Ba lính được render lại từ hình khối 3D bằng `tools/make_infantry.py`. Số khung, thứ tự khung và 8 hướng giữ nguyên nên `UST1Seq`, `USMortarSeq` không đổi.
+- **Ranger:** đồ rằn ri, mũ coyote gắn kính nhìn đêm và tai nghe, áo giáp ba túi đạn, bộ đàm, đệm gối, bao súng, súng có ống giảm thanh.
+- **Tank Hunter:** đồ xám xanh, mũ xám, kính bảo hộ, hai quả đạn dự phòng sau lưng. Ống phóng ngắn khoảng một phần ba và mảnh hơn một nửa; điểm bắn `73,20,110` thành `58,20,110`.
+- **Mortarman:** rằn ri sa mạc, mũ tai bèo, tay áo xắn, ba lô lớn; khi đi vác ống cối trên lưng.
+- Chưa thử trong game. Cameo chưa đổi.
