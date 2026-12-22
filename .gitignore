@@ -9,3 +9,6 @@ base/*
 *.csf
 *.fnt
 __pycache__/
+
+# Model goc cua game da sua (khong dua len repo cong khai)
+ltnk*
