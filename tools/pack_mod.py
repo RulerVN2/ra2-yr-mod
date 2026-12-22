@@ -11,7 +11,7 @@ import argparse, glob, os, re, shutil, struct, sys, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LMD = 'local mix database.dat'
-INIS = {'rulesmd.ini': 'rulesmod.ini', 'artmd.ini': 'artmod.ini', 'aimd.ini': None, 'soundmd.ini': None, 'uimd.ini': None}
+INIS = {'rulesmd.ini': 'rulesmod.ini', 'artmd.ini': 'artmod.ini', 'aimd.ini': None, 'soundmd.ini': 'soundmod.ini', 'uimd.ini': None}
 
 
 def mix_id(name):
@@ -162,6 +162,7 @@ def main(argv=None):
         for x in sorted(set(m.notes)): print('   luu y:', x)
     for n, p in A.items(): shutil.copy(p, os.path.join(dev, n))
     for f in ('rulesmod.ini', 'artmod.ini'): shutil.copy(os.path.join(ROOT, 'mod', f), dev)
+    if 'soundmd.ini' in ini: open(os.path.join(dev, 'soundmd.ini'), 'wb').write(ini['soundmd.ini'])      # ban nen khong co [#include], nen dua ban da tron
     for name, files in (('expandmd50.mix', {n: open(p, 'rb').read() for n, p in A.items()}), ('expandmd51.mix', ini)):
         b = build_mix(files); back = read_mix(b); back.pop(LMD)
         assert back == {k.lower(): v for k, v in files.items()}, 'doc lai khong khop'

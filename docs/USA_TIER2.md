@@ -42,5 +42,5 @@ Máy bay chính của Mỹ, thay Harrier (ID `ORCA`). Các nước Đồng minh 
 - Có Laser Tech Center: máy bay tự đổi sang `USF22L`, thêm 2 phao laze trên vai. Bộ binh thì dùng laze (5 phát mỗi lượt, 45 sát thương, lan 1 ô), xe và công trình vẫn dùng tên lửa. Mỗi lượt tốn 1 đạn.
 - Ở bản laze, tên lửa để 0% với bộ binh để game tự chọn laze; vì vậy tên lửa không còn gây sát thương lan cho lính.
 - Cần Phobos: `Strafing.*`, `FireFLH.BurstN`, `ConvertN`.
-- Model: `python3 tools/make_f22.py <normals.json> assets/usa_t2`. Dài 50 đơn vị, sải khoảng 36, vừa ô đỗ. Giọng nói và âm thanh mượn của Harrier.
+- Model: `python3 tools/make_f22.py <normals.json> assets/usa_t2`. Dài 50 đơn vị, sải khoảng 36, vừa ô đỗ. Giọng nói và tiếng động cơ mượn của Harrier.
 - Chưa thử trong game. AI chưa biết sản xuất F-22 (`aimd.ini` chưa sửa).
