@@ -27,3 +27,20 @@
 ### Làm dịu màu (`tools/calm_units.py`)
 - Apache: sơn trắng đổi sang xám xanh cùng tông quân Mỹ; nền phù hiệu đại bàng đổi sang màu phe.
 - Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.
+
+## F-22 Raptor (ID `USF22`, bản laze `USF22L`)
+Máy bay chính của Mỹ, thay Harrier (ID `ORCA`). Các nước Đồng minh khác vẫn dùng Harrier, Hàn Quốc vẫn dùng Black Eagle.
+
+| Mục | F-22 | Harrier |
+|---|---|---|
+| Giá / máu | 1.400 / 170 | 1.200 / 150 |
+| Một lượt bay | 2 tên lửa x 105 | 1 tên lửa x 150 |
+| Lên xe hạng nặng | 210 | 150 |
+| Lên công trình gỗ / thép / bê tông | 126 / 115 / 94 | 150 / 150 / 112 |
+| Elite | 3 tên lửa x 140, tầm 8 | 300, tầm 9 |
+
+- Có Laser Tech Center: máy bay tự đổi sang `USF22L`, thêm 2 phao laze trên vai. Bộ binh thì dùng laze (5 phát mỗi lượt, 45 sát thương, lan 1 ô), xe và công trình vẫn dùng tên lửa. Mỗi lượt tốn 1 đạn.
+- Ở bản laze, tên lửa để 0% với bộ binh để game tự chọn laze; vì vậy tên lửa không còn gây sát thương lan cho lính.
+- Cần Phobos: `Strafing.*`, `FireFLH.BurstN`, `ConvertN`.
+- Model: `python3 tools/make_f22.py <normals.json> assets/usa_t2`. Dài 50 đơn vị, sải khoảng 36, vừa ô đỗ. Giọng nói và âm thanh mượn của Harrier.
+- Chưa thử trong game. AI chưa biết sản xuất F-22 (`aimd.ini` chưa sửa).
