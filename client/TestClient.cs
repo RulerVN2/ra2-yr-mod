@@ -42,8 +42,12 @@ namespace RA2TestClient
         }
         public List<KeyValuePair<string, string>> Items(string sec)
         {
-            var r = new List<KeyValuePair<string, string>>(); int a, b; if (!Find(sec, out a, out b)) return r;
-            for (int i = a + 1; i < b; i++) { string c = Code(lines[i]); int e = c.IndexOf('='); if (e > 0) r.Add(new KeyValuePair<string, string>(c.Substring(0, e).Trim(), c.Substring(e + 1).Trim())); }
+            var r = new List<KeyValuePair<string, string>>(); bool on = false;                                       // gom ca cac muc trung ten
+            foreach (string l in lines)
+            {
+                string h = Head(l); if (h != null) { on = string.Equals(h, sec, StringComparison.OrdinalIgnoreCase); continue; }
+                if (!on) continue; string c = Code(l); int e = c.IndexOf('='); if (e > 0) r.Add(new KeyValuePair<string, string>(c.Substring(0, e).Trim(), c.Substring(e + 1).Trim()));
+            }
             return r;
         }
         public string Get(string sec, string key, string def)
@@ -69,8 +73,15 @@ namespace RA2TestClient
             Set(sec, (n + 1).ToString(), val);
         }
         // tron file mod (dung "+=") vao INI da tron san; chay lai nhieu lan van ra mot ket qua
+        void Fold()
+        {
+            var first = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase); var order = new List<List<string>>(); var cur = new List<string>(); order.Add(cur);
+            foreach (string l in lines) { string h = Head(l); if (h == null) { cur.Add(l); continue; } if (!first.TryGetValue(h, out cur)) { cur = new List<string> { l }; first[h] = cur; order.Add(cur); } }
+            lines.Clear(); foreach (var o in order) lines.AddRange(o);
+        }
         public void Merge(Ini mod, bool plus)
         {
+            Fold();
             foreach (string s in mod.Sections().Distinct(StringComparer.OrdinalIgnoreCase))
                 foreach (var p in mod.Items(s)) if (p.Key == "+") AddToList(s, p.Value, plus); else Set(s, p.Key, p.Value);
         }

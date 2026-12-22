@@ -47,6 +47,9 @@ class Lists(unittest.TestCase):
             f = A.get(R.get(i, {}).get('Image', i), {}).get('Foundation')
             if f and v.split('|')[2] != '0': self.assertEqual(f, 'x'.join(v.split('|')[2:]), i)
 
+    def test_no_repeated_section(self):
+        h = [l.strip() for l in open(os.path.join(ROOT, 'mod', 'dev', 'test.ini')) if l.startswith('[')]; self.assertEqual(len(h), len(set(h)))
+
     def test_drop_buttons(self):
         D = lambda s: TEST[s]['Deliver.Types'].split(',')
         self.assertEqual(set(D('USTestArmySW')), set(U['Infantry']) | set(U['Vehicles']))
@@ -115,11 +118,11 @@ class Run(unittest.TestCase):
         open(os.path.join(s.web, 'mod.zip'), 'wb').write(b.getvalue()); return {'RA2TC_MOD': s.url + 'mod.zip'}
 
     def test_update(s):
-        f = {f'assets/x/f{i}.shp': str(i) for i in range(60)}; f.update({'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'art', 'mod/soundmod.ini': '[SoundList]\n+=NewSound\n[NewSound]\nVolume=70\n', 'mod/dev/test.ini': '[SuperWeaponTypes]\n+=Cheat\n[Cheat]\nA=2\n', 'client/TestClient.cs': 'x', 'client/TestClient.bat': 'y', 'docs/a.md': 'no'})
-        s.put('rulesmod.ini', 'old'); s.put('ltnk.vxl', 'mine'); s.put('soundmd.ini', '; dau\r\n[SoundList]\r\n0=A\r\n1=B\r\n\r\n[A]\r\nVolume=5\r\n'); s.put('test.ini', '[SuperWeaponTypes]\r\n+=Mine\r\n[Mine]\r\nX=1\r\n[Cheat]\r\nA=1\r\n'); e = s.mod_zip(f); s.cli('--update', **e)
+        f = {f'assets/x/f{i}.shp': str(i) for i in range(60)}; f.update({'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'art', 'mod/soundmod.ini': '[SoundList]\n+=NewSound\n[NewSound]\nVolume=70\n', 'mod/dev/test.ini': '[SuperWeaponTypes]\n+=Cheat\n[Cheat]\nA=2\n[SuperWeaponTypes]\n+=Base\n', 'client/TestClient.cs': 'x', 'client/TestClient.bat': 'y', 'docs/a.md': 'no'})
+        s.put('rulesmod.ini', 'old'); s.put('ltnk.vxl', 'mine'); s.put('soundmd.ini', '; dau\r\n[SoundList]\r\n0=A\r\n1=B\r\n\r\n[A]\r\nVolume=5\r\n'); s.put('test.ini', '[SuperWeaponTypes]\r\n+=Mine\r\n[Mine]\r\nX=1\r\n[SuperWeaponTypes]\r\n+=Cheat\r\n[Cheat]\r\nA=1\r\n'); e = s.mod_zip(f); s.cli('--update', **e)
         s.assertEqual(s.get('rulesmod.ini'), b'new'); s.assertEqual(s.get('ltnk.vxl'), b'mine'); s.assertFalse(os.path.exists(os.path.join(s.g, 'a.md'))); s.assertEqual(s.get('f3.shp'), b'3'); s.assertEqual(s.get('_mod_client/version.txt'), b'a' * 40)
         q = s.get('soundmd.ini').decode(); s.assertIn('1=B\r\n2=NewSound', q); s.assertIn('Volume=70', q); s.assertTrue(q.startswith('; dau'))
-        t = s.get('test.ini').decode(); s.assertIn('+=Mine\r\n+=Cheat', t); s.assertIn('A=2', t); s.assertNotIn('A=1', t)
+        t = s.get('test.ini').decode(); s.assertIn('+=Mine\r\n+=Cheat\r\n+=Base', t); s.assertEqual((t.count('[SuperWeaponTypes]'), t.count('+=Cheat')), (1, 1)); s.assertIn('A=2', t); s.assertNotIn('A=1', t)
         bk = os.path.join(s.h, 'backup'); s.assertEqual(open(os.path.join(bk, os.listdir(bk)[0], 'rulesmod.ini')).read(), 'old')
         s.assertIn('mới nhất', s.cli('--update', **e)); s.assertEqual(len(os.listdir(bk)), 1); s.assertEqual(s.get('test.ini').decode(), t)
         del f['assets/x/f3.shp']; s.assertIn('1 file bỏ', s.cli('--update', **s.mod_zip(f))); s.assertFalse(os.path.exists(os.path.join(s.g, 'f3.shp'))); s.assertTrue(os.path.exists(os.path.join(s.g, 'ltnk.vxl')))
