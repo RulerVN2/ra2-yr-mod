@@ -1,5 +1,5 @@
 """Client thu mod: danh sach don vi, ban do sinh ra, cap nhat, cai Spawner, bao loi. Phan chay that can mono + mcs, khong co thi bo qua."""
-import base64, hashlib, http.server, io, json, os, shutil, struct, subprocess, sys, tempfile, threading, unittest, zipfile
+import base64, hashlib, http.server, io, json, os, re, shutil, struct, subprocess, sys, tempfile, threading, unittest, zipfile
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from veterancy_table import load
 
@@ -46,6 +46,12 @@ class Lists(unittest.TestCase):
         for i, v in U['Buildings'].items():
             f = A.get(R.get(i, {}).get('Image', i), {}).get('Foundation')
             if f and v.split('|')[2] != '0': self.assertEqual(f, 'x'.join(v.split('|')[2:]), i)
+
+    def test_every_text_has_english(self):
+        t = re.sub(r'(?m)^\s*//.*$|\s//\s.*$', '', open(os.path.join(CL, 'TestClient.cs'), encoding='utf8').read()); s = r'"((?:[^"\\]|\\.)*)"'; vn = lambda x: re.search('[\u00c0-\u1ef9]', x)
+        pairs = re.findall(r'L\.S\(' + s + ', ' + s, t); self.assertGreater(len(pairs), 80); rest = re.sub(r'L\.S\(' + s + ', ' + s, '', t)
+        self.assertEqual([x for x in re.findall(s, rest) if vn(x)], ['Tiếng Việt'])
+        for v, e in pairs: self.assertFalse(vn(e), e); self.assertEqual(sorted(re.findall(r'{\d}', v)), sorted(re.findall(r'{\d}', e)), v)
 
     def test_no_repeated_section(self):
         h = [l.strip() for l in open(os.path.join(ROOT, 'mod', 'dev', 'test.ini')) if l.startswith('[')]; self.assertEqual(len(h), len(set(h)))
@@ -127,6 +133,8 @@ class Run(unittest.TestCase):
         s.assertIn('mới nhất', s.cli('--update', **e)); s.assertEqual(len(os.listdir(bk)), 1); s.assertEqual(s.get('test.ini').decode(), t)
         del f['assets/x/f3.shp']; s.assertIn('1 file bỏ', s.cli('--update', **s.mod_zip(f))); s.assertFalse(os.path.exists(os.path.join(s.g, 'f3.shp'))); s.assertTrue(os.path.exists(os.path.join(s.g, 'ltnk.vxl')))
 
+    def test_english(s): s.put('_mod_client/settings.ini', '[Match]\nlang=en\n'); s.assertIn('1 changed, 63 new', s.cli('--update', **s.full()))
+    def full(s): s.put('rulesmod.ini', 'old'); return s.mod_zip({**{f'assets/x/f{i}.shp': str(i) for i in range(60)}, 'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'a', 'client/a.cs': '1', 'client/b.ini': '2'})
     def test_update_refuses_wrong_zip(s): s.put('rulesmod.ini', 'old'); s.cli('--update', ok=False, **s.mod_zip({'mod/rulesmod.ini': 'x'})); s.assertEqual(s.get('rulesmod.ini'), b'old')
 
     def spawner(s, digest=None):

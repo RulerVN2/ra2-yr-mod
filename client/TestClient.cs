@@ -100,6 +100,9 @@ namespace RA2TestClient
         }
     }
 
+    // Hai ngon ngu: moi cau hien ra viet kem ban tieng Anh ngay canh. tests/test_client.py kiem tra khong sot cau nao.
+    static class L { public static bool En; public static string S(string vi, string en, params object[] a) { string t = En ? en : vi; return a.Length == 0 ? t : string.Format(t, a); } }
+
     enum Mode { Range, Skirmish, MapFile }
 
     class Setup
@@ -291,7 +294,7 @@ namespace RA2TestClient
         // Tai ban moi nhat cua mod, chi thay file da doi. File cu duoc cat vao _mod_client/backup.
         public string Update(Action<string> say)
         {
-            say("Đang tải mod..."); byte[] z = Get(ModZip, kb => say("Đang tải mod: " + kb + " KB")); string sha = Regex.Match(Encoding.ASCII.GetString(z, Math.Max(0, z.Length - 40), Math.Min(40, z.Length)), "^[0-9a-f]{40}$").Value;
+            say(L.S("Đang tải mod...", "Downloading mod...")); byte[] z = Get(ModZip, kb => say(L.S("Đang tải mod: {0} KB", "Downloading mod: {0} KB", kb))); string sha = Regex.Match(Encoding.ASCII.GetString(z, Math.Max(0, z.Length - 40), Math.Min(40, z.Length)), "^[0-9a-f]{40}$").Value;
             var want = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); byte[] sound = null;
             using (var a = new ZipArchive(new MemoryStream(z), ZipArchiveMode.Read))
                 foreach (var e in a.Entries)
@@ -303,7 +306,7 @@ namespace RA2TestClient
                     else if (p == "client/TestClient.bat") want[e.Name] = Read(e);
                     else if (d[0] == "client" && d.Length == 2) want[Home + "/" + e.Name] = Read(e);
                 }
-            if (!want.ContainsKey("rulesmod.ini") || want.Count < 50) throw new Exception("Gói tải về không giống mod (chỉ có " + want.Count + " file). Chưa thay gì.");
+            if (!want.ContainsKey("rulesmod.ini") || want.Count < 50) throw new Exception(L.S("Gói tải về không giống mod (chỉ có {0} file). Chưa thay gì.", "The download does not look like the mod (only {0} files). Nothing was changed.", want.Count));
             if (sound != null && Has("soundmd.ini")) { Ini s = Ini.Load(P("soundmd.ini")); s.Merge(new Ini(Ini.Raw.GetString(sound)), false); want["soundmd.ini"] = Ini.Raw.GetBytes(s.ToString()); }
             if (want.ContainsKey("test.ini") && Has("test.ini")) { Ini s = Ini.Load(P("test.ini")); s.Merge(new Ini(Ini.Raw.GetString(want["test.ini"])), true); want["test.ini"] = Ini.Raw.GetBytes(s.ToString()); }     // giu phan rieng cua nguoi dung
             string list = P(Home, "files.txt"), back = P(Home, "backup", DateTime.Now.ToString("yyyyMMdd-HHmmss")); int changed = 0, added = 0, gone = 0;
@@ -315,7 +318,7 @@ namespace RA2TestClient
             }
             if (File.Exists(list)) foreach (string f in File.ReadAllLines(list)) if (f.Length > 0 && !want.ContainsKey(f) && !f.Contains("..") && File.Exists(P(f))) { Keep(back, f, P(f)); File.Delete(P(f)); gone++; }                  // chi xoa file do client tung cai
             File.WriteAllLines(list, want.Keys.Where(k => k != "soundmd.ini" && k != "test.ini").ToArray()); if (sha.Length > 0) File.WriteAllText(P(Home, "version.txt"), sha);
-            return changed + added + gone == 0 ? "Mod đã là bản mới nhất." : "Đã cập nhật: " + changed + " file đổi, " + added + " file mới, " + gone + " file bỏ." + (want.ContainsKey(Home + "/TestClient.cs") && !SameClient() ? " Client có bản mới: đóng rồi mở lại TestClient.bat." : "");
+            return changed + added + gone == 0 ? L.S("Mod đã là bản mới nhất.", "The mod is up to date.") : L.S("Đã cập nhật: {0} file đổi, {1} file mới, {2} file bỏ.", "Updated: {0} changed, {1} new, {2} removed.", changed, added, gone) + (want.ContainsKey(Home + "/TestClient.cs") && !SameClient() ? L.S(" Client có bản mới: đóng rồi mở lại TestClient.bat.", " The client has a new version: close it and open TestClient.bat again.") : "");
         }
         bool SameClient() { string a = P(Home, "TestClient.cs"), b = P(Home, "built.txt"); return !File.Exists(b) || File.Exists(a) && File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b)); }
         static void Keep(string back, string name, string file) { string t = Path.Combine(back, name); Directory.CreateDirectory(Path.GetDirectoryName(t)); File.Copy(file, t, true); }
@@ -323,18 +326,18 @@ namespace RA2TestClient
         // Lay CnCNet Spawner tu trang phat hanh chinh thuc, doi chieu ma SHA-256 neu GitHub cung cap
         public string InstallSpawner(Action<string> say)
         {
-            say("Đang tìm bản CnCNet Spawner mới nhất..."); string j = Encoding.UTF8.GetString(Get(SpawnerApi, null)); string url = null, digest = "";
+            say(L.S("Đang tìm bản CnCNet Spawner mới nhất...", "Looking for the latest CnCNet Spawner...")); string j = Encoding.UTF8.GetString(Get(SpawnerApi, null)); string url = null, digest = "";
             foreach (Match m in Regex.Matches(j, "\"browser_download_url\"\\s*:\\s*\"([^\"]+/CnCNet-Spawner-v?[0-9][0-9.]*\\.zip)\"")) url = m.Groups[1].Value;
-            if (url == null) throw new Exception("Không thấy file CnCNet-Spawner-<phiên bản>.zip trên trang phát hành.");
+            if (url == null) throw new Exception(L.S("Không thấy file CnCNet-Spawner-<phiên bản>.zip trên trang phát hành.", "No CnCNet-Spawner-<version>.zip on the release page."));
             int at = j.IndexOf(url, StringComparison.Ordinal), from = j.LastIndexOf("\"name\"", at, StringComparison.Ordinal); Match dg = Regex.Match(j.Substring(Math.Max(0, from), at - Math.Max(0, from)), "\"digest\"\\s*:\\s*\"sha256:([0-9a-f]{64})\""); if (dg.Success) digest = dg.Groups[1].Value;
-            say("Đang tải " + url.Substring(url.LastIndexOf('/') + 1)); byte[] z = Get(url, null);
-            if (digest.Length > 0) { string got = string.Concat(SHA256.Create().ComputeHash(z).Select(x => x.ToString("x2")).ToArray()); if (got != digest) throw new Exception("File tải về sai mã SHA-256, đã bỏ."); }
+            say(L.S("Đang tải {0}", "Downloading {0}", url.Substring(url.LastIndexOf('/') + 1))); byte[] z = Get(url, null);
+            if (digest.Length > 0) { string got = string.Concat(SHA256.Create().ComputeHash(z).Select(x => x.ToString("x2")).ToArray()); if (got != digest) throw new Exception(L.S("File tải về sai mã SHA-256, đã bỏ.", "The download has a wrong SHA-256 and was discarded.")); }
             using (var a = new ZipArchive(new MemoryStream(z), ZipArchiveMode.Read))
             {
-                var dll = a.Entries.FirstOrDefault(e => e.Name.Equals(SpawnerDll, StringComparison.OrdinalIgnoreCase)); if (dll == null) throw new Exception("Trong gói không có " + SpawnerDll + ".");
+                var dll = a.Entries.FirstOrDefault(e => e.Name.Equals(SpawnerDll, StringComparison.OrdinalIgnoreCase)); if (dll == null) throw new Exception(L.S("Trong gói không có {0}.", "The package has no {0}.", SpawnerDll));
                 File.WriteAllBytes(P(SpawnerDll), Read(dll)); var lic = a.Entries.FirstOrDefault(e => e.Name == "LICENSE.md"); Directory.CreateDirectory(P(Home)); if (lic != null) File.WriteAllBytes(P(Home, "CnCNet-Spawner-LICENSE.md"), Read(lic));
             }
-            return "Đã cài CnCNet Spawner " + Regex.Match(url, "download/([^/]+)/").Groups[1].Value + ".";
+            return L.S("Đã cài CnCNet Spawner {0}.", "CnCNet Spawner {0} installed.", Regex.Match(url, "download/([^/]+)/").Groups[1].Value);
         }
 
         // Gom log, anh chup va cau hinh thanh mot ZIP; an ten tai khoan Windows, khong kem file .dmp
@@ -345,8 +348,8 @@ namespace RA2TestClient
             {
                 Action<string, byte[]> put = (n, b) => { using (var o = z.CreateEntry(n).Open()) o.Write(b, 0, b.Length); };
                 Action<string, string> text = (n, p) => { try { using (var r = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) { var m = new MemoryStream(); r.CopyTo(m); string t = Ini.Raw.GetString(m.ToArray()); if (user.Length > 2) t = Regex.Replace(t, Regex.Escape(user), "USER", RegexOptions.IgnoreCase); put(n, Ini.Raw.GetBytes(t)); } } catch (IOException) { } };
-                var info = new StringBuilder("Mô tả: " + note + "\r\nMod: " + (Commit.Length > 0 ? Commit : "không rõ") + "\r\n");
-                foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", SpawnerDll }) info.Append(f + ": " + (Has(f) ? new FileInfo(P(f)).Length + " byte, bản " + FileVersionInfo.GetVersionInfo(P(f)).FileVersion : "KHÔNG CÓ") + "\r\n");
+                var info = new StringBuilder(L.S("Mô tả: ", "Note: ") + note + "\r\nMod: " + (Commit.Length > 0 ? Commit : "?") + "\r\n");
+                foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", SpawnerDll }) info.Append(f + ": " + (Has(f) ? new FileInfo(P(f)).Length + L.S(" byte, bản ", " bytes, version ") + FileVersionInfo.GetVersionInfo(P(f)).FileVersion : L.S("KHÔNG CÓ", "MISSING")) + "\r\n");
                 put("thong_tin.txt", new UTF8Encoding(true).GetPreamble().Concat(Encoding.UTF8.GetBytes(info.ToString())).ToArray());
                 string dbg = P("debug"); if (Directory.Exists(dbg)) foreach (string f in Directory.GetFiles(dbg, "*.log").OrderByDescending(File.GetLastWriteTime).Take(2)) text("log/" + Path.GetFileName(f), f);
                 foreach (string f in new[] { "syringe.log", "spawn.ini", "debug.log", "except.txt" }) if (Has(f)) text(f, P(f));
@@ -383,15 +386,16 @@ namespace RA2TestClient
 
     class MainForm : Form
     {
-        static readonly string[] Sides = { "Mỹ (America)", "Hàn Quốc", "Pháp", "Đức", "Anh", "Libya", "Iraq", "Cuba", "Nga", "Yuri" }, Colors = { "Vàng", "Đỏ", "Xanh dương", "Xanh lá", "Cam", "Xanh trời", "Tím", "Hồng" };
+        static string[] Sides { get { return new[] { L.S("Mỹ (America)", "America"), L.S("Hàn Quốc", "Korea"), L.S("Pháp", "France"), L.S("Đức", "Germany"), L.S("Anh", "Great Britain"), "Libya", "Iraq", "Cuba", L.S("Nga", "Russia"), "Yuri" }; } }
+        static string[] Colors { get { return new[] { L.S("Vàng", "Yellow"), L.S("Đỏ", "Red"), L.S("Xanh dương", "Blue"), L.S("Xanh lá", "Green"), L.S("Cam", "Orange"), L.S("Xanh trời", "Sky blue"), L.S("Tím", "Purple"), L.S("Hồng", "Pink") }; } }
         static readonly int[] Money = { 10000, 30000, 100000, 500000 }, Hp = { 256, 110, 50 };
         readonly Game game; readonly Units units; readonly Dictionary<string, Control> inputs = new Dictionary<string, Control>(); readonly RadioButton[] modes = new RadioButton[3];
-        ComboBox side, color, money, speed, enemy, enemySide, rank, health; CheckBox fast, fight; TextBox mapPath, note; Label status, checks; Button play, update, spawner; Panel own, foe, info; Label infoText; readonly List<Control> rangeOnly = new List<Control>(); bool was, waiting; int crashes; DateTime started; readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 1000 };
+        ComboBox side, color, money, speed, enemy, enemySide, rank, health; CheckBox fast, fight; TextBox mapPath, note; Label status, checks; Button play, update, spawner; Panel own, foe, info; Label infoText; readonly List<Control> rangeOnly = new List<Control>(); bool was, waiting; int crashes; Button lang; static DateTime started = DateTime.Now; static string keep = ""; public bool Again; readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 1000 };
 
         public MainForm(Game g)
         {
             game = g; units = new Units(g.P(Game.Home, "units.ini")); Text = "US Mod Test Client"; ClientSize = new Size(1100, 712); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; BackColor = Ui.Bg; ForeColor = Ui.Text; Font = Ui.F; AutoScaleMode = AutoScaleMode.None; StartPosition = FormStartPosition.CenterScreen;
-            Header(); Left_(); Range(); Footer(); Load_(); Sync(); Checks(); crashes = game.Snapshots().Length; timer.Tick += (s, e) => Watch(); timer.Start(); FormClosing += (s, e) => Save_();
+            Header(); Left_(); Range(); Footer(); Load_(); Sync(); Checks(); crashes = game.Snapshots().Length; timer.Tick += (s, e) => Watch(); timer.Start(); FormClosing += (s, e) => { timer.Stop(); Save_(); };
         }
         void Header()
         {
@@ -402,22 +406,23 @@ namespace RA2TestClient
                 using (var b = new LinearGradientBrush(new Rectangle(0, 0, 1100, 84), Color.FromArgb(38, 52, 76), Ui.Panel, 0f)) e.Graphics.FillRectangle(b, 0, 0, 1100, 84);
                 if (art != null) e.Graphics.DrawImage(art, 1100 - art.Width - 14, 84 - art.Height, art.Width, art.Height); using (var q = new SolidBrush(Ui.Blue)) e.Graphics.FillRectangle(q, 0, 81, 1100, 3);
             };
-            Ui.Label(p, "US MOD TEST CLIENT", 20, 12, 420, Ui.Big, Ui.Text); Ui.Label(p, "Chọn bên ngoài, bấm một nút là vào thẳng trận", 21, 46, 460, Ui.F, Ui.Dim);
+            Ui.Label(p, "US MOD TEST CLIENT", 20, 12, 420, Ui.Big, Ui.Text); Ui.Label(p, L.S("Chọn bên ngoài, bấm một nút là vào thẳng trận", "Set it up here, then one click drops you into the match"), 21, 46, 420, Ui.F, Ui.Dim);
+            lang = Ui.Button(p, L.En ? "Tiếng Việt" : "English", 470, 26, 100, 30, Ui.Field, (s, e) => { L.En = !L.En; keep = note.Text; Again = true; Close(); });        // luu lua chon roi dung lai cua so bang tieng kia
         }
         void Left_()
         {
-            var a = Ui.Box(this, "Chế độ", 14, 98, 300, 158); string[] n = { "Thao trường: đặt sẵn nhà, quân, bia", "Skirmish: đánh AI trên map phẳng", "Map có sẵn (.map, .yrm, .mpr)" };
+            var a = Ui.Box(this, L.S("Chế độ", "Mode"), 14, 98, 300, 158); string[] n = { L.S("Thao trường: đặt sẵn nhà, quân, bia", "Test range: base, army, targets"), L.S("Skirmish: đánh AI trên map phẳng", "Skirmish: AI on a flat map"), L.S("Map có sẵn (.map, .yrm, .mpr)", "Existing map (.map, .yrm, .mpr)") };
             for (int i = 0; i < 3; i++) { var r = new RadioButton { Text = n[i], Left = 16, Top = 40 + i * 26, Width = 274, Height = 24, Checked = i == 0, Font = Ui.F, ForeColor = Ui.Text }; r.CheckedChanged += (s, e) => Sync(); a.Controls.Add(r); modes[i] = r; }
             mapPath = new TextBox { Left = 16, Top = 122, Width = 190, BackColor = Ui.Field, ForeColor = Ui.Text, BorderStyle = BorderStyle.FixedSingle, ReadOnly = true, Font = Ui.F }; a.Controls.Add(mapPath);
-            Ui.Button(a, "Chọn...", 212, 120, 74, 26, Ui.Field, (s, e) => { using (var d = new OpenFileDialog { Filter = "Bản đồ RA2/YR|*.map;*.yrm;*.mpr", InitialDirectory = game.Dir }) if (d.ShowDialog() == DialogResult.OK) { mapPath.Text = d.FileName; modes[2].Checked = true; } });
-            var b = Ui.Box(this, "Cài đặt trận", 14, 268, 300, 320); int y = 42; Func<string, string[], int, ComboBox> row = (t, v, d) => { var l = Ui.Label(b, t, 16, y + 3, 100, Ui.F, Ui.Dim); var c = Ui.Combo(b, 118, y, 168, v, d); y += 30; if (t == "Cấp quân mình" || t == "Máu") rangeOnly.AddRange(new Control[] { l, c }); return c; };
-            side = row("Phe mình", Sides, 0); color = row("Màu", Colors, 2); money = row("Tiền", new[] { "10.000", "30.000", "100.000", "500.000" }, 2); speed = row("Tốc độ", new[] { "Nhanh nhất", "Nhanh hơn", "Nhanh", "Vừa", "Chậm", "Chậm hơn", "Chậm nhất" }, 2);
-            enemy = row("Địch", new[] { "Đứng yên", "AI dễ", "AI vừa", "AI khó" }, 0); enemySide = row("Phe địch", Sides, 8); rank = row("Cấp quân mình", new[] { "Lính mới", "Veteran", "Elite" }, 0); health = row("Máu", new[] { "Đầy", "Hư hại (vàng)", "Nguy kịch (đỏ)" }, 0);
-            fast = Ui.Check(b, "Xây nhanh", 16, y + 4, 110, true); fight = Ui.Check(b, "Bia bắn trả", 140, y + 4, 140, false); rangeOnly.Add(fight);
+            Ui.Button(a, L.S("Chọn...", "Browse..."), 212, 120, 74, 26, Ui.Field, (s, e) => { using (var d = new OpenFileDialog { Filter = L.S("Bản đồ RA2/YR", "RA2/YR maps") + "|*.map;*.yrm;*.mpr", InitialDirectory = game.Dir }) if (d.ShowDialog() == DialogResult.OK) { mapPath.Text = d.FileName; modes[2].Checked = true; } });
+            var b = Ui.Box(this, L.S("Cài đặt trận", "Match settings"), 14, 268, 300, 320); int y = 42; Func<string, string[], int, ComboBox> row = (t, v, d) => { var l = Ui.Label(b, t, 16, y + 3, 100, Ui.F, Ui.Dim); var c = Ui.Combo(b, 118, y, 168, v, Math.Max(0, d)); y += 30; if (d < 0) rangeOnly.AddRange(new Control[] { l, c }); return c; };
+            side = row(L.S("Phe mình", "Country"), Sides, 0); color = row(L.S("Màu", "Colour"), Colors, 2); money = row(L.S("Tiền", "Credits"), new[] { "10 000", "30 000", "100 000", "500 000" }, 2); speed = row(L.S("Tốc độ", "Speed"), new[] { L.S("Nhanh nhất", "Fastest"), L.S("Nhanh hơn", "Faster"), L.S("Nhanh", "Fast"), L.S("Vừa", "Medium"), L.S("Chậm", "Slow"), L.S("Chậm hơn", "Slower"), L.S("Chậm nhất", "Slowest") }, 2);
+            enemy = row(L.S("Địch", "Enemy"), new[] { L.S("Đứng yên", "Idle"), L.S("AI dễ", "Easy AI"), L.S("AI vừa", "Medium AI"), L.S("AI khó", "Hard AI") }, 0); enemySide = row(L.S("Phe địch", "Enemy country"), Sides, 8); rank = row(L.S("Cấp quân mình", "My veterancy"), new[] { L.S("Lính mới", "Rookie"), "Veteran", "Elite" }, -1); health = row(L.S("Máu", "Health"), new[] { L.S("Đầy", "Full"), L.S("Hư hại (vàng)", "Damaged (yellow)"), L.S("Nguy kịch (đỏ)", "Critical (red)") }, -1);
+            fast = Ui.Check(b, L.S("Xây nhanh", "Fast build"), 16, y + 4, 110, true); fight = Ui.Check(b, L.S("Bia bắn trả", "Targets fire back"), 140, y + 4, 140, false); rangeOnly.Add(fight);
         }
         void Group(Panel p, string g, string title, int x, int y, int w, bool tick)
         {
-            Ui.Label(p, title, x, y, w - 124, Ui.B, Ui.Amber); var all = new Label { Text = "chọn hết / bỏ", Left = x + w - 122, Top = y + 1, Width = 120, Height = 20, ForeColor = Ui.Dim, Cursor = Cursors.Hand, Font = Ui.F, TextAlign = ContentAlignment.TopRight }; p.Controls.Add(all); y += 26; var mine = new List<Control>();
+            Ui.Label(p, title, x, y, w - 124, Ui.B, Ui.Amber); var all = new Label { Text = L.S("chọn hết / bỏ", "all / none"), Left = x + w - 122, Top = y + 1, Width = 120, Height = 20, ForeColor = Ui.Dim, Cursor = Cursors.Hand, Font = Ui.F, TextAlign = ContentAlignment.TopRight }; p.Controls.Add(all); y += 26; var mine = new List<Control>();
             foreach (Item i in units.G[g])
             {
                 Control c; if (tick) c = Ui.Check(p, i.Name, x, y, w - 4, i.Count > 0);
@@ -428,41 +433,43 @@ namespace RA2TestClient
         }
         void Range()
         {
-            own = Ui.Box(this, "Quân mình", 326, 98, 500, 490); Group(own, "Buildings", "CÔNG TRÌNH", 16, 42, 215, true); Group(own, "Infantry", "BỘ BINH", 258, 42, 226, false); Group(own, "Vehicles", "XE", 258, 216, 226, false);
-            foe = Ui.Box(this, "Bia tập bắn", 838, 98, 248, 490); Group(foe, "TargetInfantry", "BỘ BINH", 16, 42, 218, false); Group(foe, "TargetVehicles", "XE, MÁY BAY", 16, 188, 218, false); Group(foe, "TargetBuildings", "CÔNG TRÌNH", 16, 360, 218, true);
+            own = Ui.Box(this, L.S("Quân mình", "My forces"), 326, 98, 500, 490); Group(own, "Buildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 42, 215, true); Group(own, "Infantry", L.S("BỘ BINH", "INFANTRY"), 258, 42, 226, false); Group(own, "Vehicles", L.S("XE", "VEHICLES"), 258, 216, 226, false);
+            foe = Ui.Box(this, L.S("Bia tập bắn", "Targets"), 838, 98, 248, 490); Group(foe, "TargetInfantry", L.S("BỘ BINH", "INFANTRY"), 16, 42, 218, false); Group(foe, "TargetVehicles", L.S("XE, MÁY BAY", "VEHICLES, AIR"), 16, 188, 218, false); Group(foe, "TargetBuildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 360, 218, true);
             info = Ui.Box(this, "", 326, 98, 760, 490); infoText = Ui.Label(info, "", 30, 60, 700, Ui.F, Ui.Text); infoText.Height = 380; rangeOnly.Add(own); rangeOnly.Add(foe);
-            int y = 348; Ui.Label(own, "TRONG TRẬN", 16, y, 200, Ui.B, Ui.Amber);
-            foreach (string t in new[] { "F-22: xây tại Air Force Command.", "Thêm quân: nút US Base, US Army,", "Target Dummies ở thanh bên." }) Ui.Label(own, t, 16, y += 24, 236, Ui.F, Ui.Dim);
+            int y = 348; Ui.Label(own, L.S("TRONG TRẬN", "IN THE MATCH"), 16, y, 200, Ui.B, Ui.Amber);
+            foreach (string t in new[] { L.S("F-22: xây tại Air Force Command.", "F-22: build it at Air Force Command."), L.S("Thêm quân: nút US Base, US Army,", "More units: US Base, US Army and"), L.S("Target Dummies ở thanh bên.", "Target Dummies on the sidebar.") }) Ui.Label(own, t, 16, y += 24, 236, Ui.F, Ui.Dim);
         }
         void Footer()
         {
-            play = Ui.Button(this, "VÀO TRẬN", 14, 600, 300, 58, Ui.Blue, (s, e) => Play()); play.Font = Ui.Big;
-            Ui.Button(this, "Đóng game", 326, 600, 116, 58, Ui.Field, (s, e) => { if (Game.Running().Length == 0) Say("Game không chạy.", Ui.Dim); else if (!Game.StopGame()) Say("Windows không cho đóng game. Hãy đóng bằng tay, hoặc mở client bằng quyền quản trị.", Ui.Amber); });
-            Ui.Button(this, "Mở menu game", 450, 600, 124, 58, Ui.Field, (s, e) => Try(() => { game.Start(false); Say("Đang mở game theo cách thường.", Ui.Dim); }));
-            update = Ui.Button(this, "Cập nhật mod", 582, 600, 122, 58, Ui.Field, (s, e) => Work(() => game.Update(SayAsync)));
-            spawner = Ui.Button(this, "Cài Spawner", 712, 600, 114, 58, Ui.Field, (s, e) => Work(() => { try { return game.InstallSpawner(SayAsync); } catch (Exception x) { throw new Exception(x.Message + " Có thể tải tay ở github.com/CnCNet/yrpp-spawner/releases."); } }));
-            note = new TextBox { Left = 838, Top = 600, Width = 248, Height = 27, BackColor = Ui.Field, ForeColor = Ui.Text, BorderStyle = BorderStyle.FixedSingle, Font = Ui.F }; Controls.Add(note); Ui.Button(this, "Gói báo lỗi (ghi mô tả ở trên)", 838, 629, 248, 29, Ui.Field, (s, e) => MakeReport());
-            status = Ui.Label(this, "Sẵn sàng.", 14, 666, 810, Ui.B, Ui.Text); checks = Ui.Label(this, "", 14, 688, 1070, Ui.F, Ui.Dim);
+            play = Ui.Button(this, L.S("VÀO TRẬN", "PLAY"), 14, 600, 300, 58, Ui.Blue, (s, e) => Play()); play.Font = Ui.Big;
+            Ui.Button(this, L.S("Đóng game", "Close game"), 326, 600, 116, 58, Ui.Field, (s, e) => { if (Game.Running().Length == 0) Say(L.S("Game không chạy.", "The game is not running."), Ui.Dim); else if (!Game.StopGame()) Say(L.S("Windows không cho đóng game. Hãy đóng bằng tay, hoặc mở client bằng quyền quản trị.", "Windows refused to close the game. Close it by hand, or run the client as administrator."), Ui.Amber); });
+            Ui.Button(this, L.S("Mở menu game", "Game menu"), 450, 600, 124, 58, Ui.Field, (s, e) => Try(() => { game.Start(false); Say(L.S("Đang mở game theo cách thường.", "Starting the game the normal way."), Ui.Dim); }));
+            update = Ui.Button(this, L.S("Cập nhật mod", "Update mod"), 582, 600, 122, 58, Ui.Field, (s, e) => Work(() => game.Update(SayAsync)));
+            spawner = Ui.Button(this, L.S("Cài Spawner", "Install Spawner"), 712, 600, 114, 58, Ui.Field, (s, e) => Work(() => { try { return game.InstallSpawner(SayAsync); } catch (Exception x) { throw new Exception(x.Message + L.S(" Có thể tải tay ở {0}", " You can download it by hand from {0}", "github).com/CnCNet/yrpp-spawner/releases.")); } }));
+            note = new TextBox { Left = 838, Top = 600, Width = 248, Height = 27, BackColor = Ui.Field, ForeColor = Ui.Text, BorderStyle = BorderStyle.FixedSingle, Font = Ui.F, Text = keep }; Controls.Add(note); Ui.Button(this, L.S("Gói báo lỗi (ghi mô tả ở trên)", "Bug report (describe it above)"), 838, 629, 248, 29, Ui.Field, (s, e) => MakeReport());
+            status = Ui.Label(this, L.S("Sẵn sàng.", "Ready."), 14, 666, 810, Ui.B, Ui.Text); checks = Ui.Label(this, "", 14, 688, 1070, Ui.F, Ui.Dim);
         }
         void Say(string t, Color c) { status.ForeColor = c; status.Text = t; }
         void SayAsync(string t) { BeginInvoke((Action)(() => Say(t, Ui.Amber))); }
-        void Try(Action a) { try { a(); } catch (Exception e) { Say("Lỗi: " + e.Message, Ui.Amber); } }
+        void Try(Action a) { try { a(); } catch (Exception e) { Say(L.S("Lỗi: ", "Error: ") + e.Message, Ui.Amber); } }
         void Work(Func<string> f)
         {
-            if (Game.Running().Length > 0) { Say("Hãy đóng game trước rồi làm lại.", Ui.Amber); return; }
-            update.Enabled = spawner.Enabled = play.Enabled = false; new Thread(() => { string r; Color c = Ui.Green; try { r = f(); } catch (Exception e) { r = "Lỗi: " + e.Message; c = Ui.Amber; } try { BeginInvoke((Action)(() => { Say(r, c); update.Enabled = spawner.Enabled = play.Enabled = true; Checks(); })); } catch (InvalidOperationException) { } }) { IsBackground = true }.Start();
+            if (Game.Running().Length > 0) { Say(L.S("Hãy đóng game trước rồi làm lại.", "Close the game first, then try again."), Ui.Amber); return; }
+            lang.Enabled = update.Enabled = spawner.Enabled = play.Enabled = false; new Thread(() => { string r; Color c = Ui.Green; try { r = f(); } catch (Exception e) { r = L.S("Lỗi: ", "Error: ") + e.Message; c = Ui.Amber; } try { BeginInvoke((Action)(() => { Say(r, c); lang.Enabled = update.Enabled = spawner.Enabled = play.Enabled = true; Checks(); })); } catch (InvalidOperationException) { } }) { IsBackground = true }.Start();
         }
         void Checks()
         {
-            var sb = new StringBuilder(); foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", Game.SpawnerDll }) sb.Append((game.Has(f) ? "✓ " : "✗ THIẾU ") + f + "     ");
-            string v = game.Commit; sb.Append(v.Length > 7 ? "Mod: " + v.Substring(0, 7) : "Mod: chưa cập nhật qua client"); checks.Text = sb.ToString(); spawner.BackColor = game.Has(Game.SpawnerDll) ? Ui.Field : Color.FromArgb(150, 96, 20);
-            if (!game.Has(Game.SpawnerDll)) Say("Lần đầu dùng: bấm Cài Spawner để vào trận không cần menu.", Ui.Amber);
+            var sb = new StringBuilder(); foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", Game.SpawnerDll }) sb.Append((game.Has(f) ? "✓ " : L.S("✗ THIẾU ", "✗ MISSING ")) + f + "     ");
+            string v = game.Commit; sb.Append(v.Length > 7 ? "Mod: " + v.Substring(0, 7) : L.S("Mod: chưa cập nhật qua client", "Mod: not updated through the client yet")); checks.Text = sb.ToString(); spawner.BackColor = game.Has(Game.SpawnerDll) ? Ui.Field : Color.FromArgb(150, 96, 20);
+            if (!game.Has(Game.SpawnerDll)) Say(L.S("Lần đầu dùng: bấm Cài Spawner để vào trận không cần menu.", "First run: press Install Spawner to skip the game menu."), Ui.Amber);
         }
         void Sync()
         {
             if (info == null) return; bool r = modes[0].Checked; foreach (Control c in rangeOnly) c.Visible = r; info.Visible = !r;
-            string tail = "\n\nPhe, màu, tiền, tốc độ, mức AI lấy ở cột bên trái." + "\nĐịch để \"Đứng yên\" thì AI không xây, không tấn công." + "\nXây nhanh có tác dụng cho cả hai bên." + "\n\nTrong trận, thanh bên có sẵn các nút Cheat, US Base, US Army, Target Dummies.";
-            infoText.Text = (modes[1].Checked ? "SKIRMISH TRÊN MAP PHẲNG\n\nHai bên bắt đầu từ MCV, map 110 x 110, có 6 bãi quặng.\nDùng để thử thứ tự xây, tốc độ kiếm tiền và cân bằng với AI." : "MAP CÓ SẴN\n\nChọn file .map, .yrm hoặc .mpr ở ô bên trái. File gốc không bị sửa, client chỉ dùng bản sao.\nTrận có 1 người chơi và 1 AI.") + tail;
+            infoText.Text = (modes[1].Checked
+                ? L.S("SKIRMISH TRÊN MAP PHẲNG\n\nHai bên bắt đầu từ MCV, map 110 x 110, có 6 bãi quặng.\nDùng để thử thứ tự xây, tốc độ kiếm tiền và cân bằng với AI.", "SKIRMISH ON A FLAT MAP\n\nBoth sides start with an MCV on a 110 x 110 map with 6 ore fields.\nUse it to test build order, income and balance against the AI.")
+                : L.S("MAP CÓ SẴN\n\nChọn file .map, .yrm hoặc .mpr ở ô bên trái. File gốc không bị sửa, client chỉ dùng bản sao.\nTrận có 1 người chơi và 1 AI.", "EXISTING MAP\n\nPick a .map, .yrm or .mpr file on the left. The original is not changed, the client uses a copy.\nThe match has 1 player and 1 AI."))
+                + L.S("\n\nPhe, màu, tiền, tốc độ, mức AI lấy ở cột bên trái.\nĐịch để \"Đứng yên\" thì AI không xây, không tấn công.\nXây nhanh có tác dụng cho cả hai bên.\n\nTrong trận, thanh bên có sẵn các nút Cheat, US Base, US Army, Target Dummies.", "\n\nCountry, colour, credits, speed and AI level come from the left column.\nWith Enemy set to \"Idle\" the AI does not build or attack.\nFast build applies to both sides.\n\nIn the match, the sidebar has the Cheat, US Base, US Army and Target Dummies buttons.");
         }
         public Setup Read()
         {
@@ -472,17 +479,17 @@ namespace RA2TestClient
         }
         void Play()
         {
-            foreach (string f in new[] { "gamemd.exe", "Syringe.exe", Game.SpawnerDll }) if (!game.Has(f)) { Say("Thiếu " + f + "." + (f == Game.SpawnerDll ? " Bấm Cài Spawner trước." : ""), Ui.Amber); return; }
-            Setup s = Read(); if (s.Mode == Mode.MapFile && !File.Exists(s.MapFile)) { Say("Chưa chọn file bản đồ.", Ui.Amber); return; }
-            if (!Game.StopGame()) { Say("Không đóng được trận cũ. Hãy đóng bằng tay rồi bấm lại.", Ui.Amber); return; }
-            Try(() => { Save_(); game.Prepare(s); crashes = game.Snapshots().Length; started = DateTime.Now; waiting = true; game.Start(true); Say("Đang vào trận. Muốn thoát nhanh: Alt+F4, cửa sổ này vẫn giữ nguyên lựa chọn.", Ui.Green); });
+            foreach (string f in new[] { "gamemd.exe", "Syringe.exe", Game.SpawnerDll }) if (!game.Has(f)) { Say(L.S("Thiếu {0}.", "{0} is missing.", f) + (f == Game.SpawnerDll ? L.S(" Bấm Cài Spawner trước.", " Press Install Spawner first.") : ""), Ui.Amber); return; }
+            Setup s = Read(); if (s.Mode == Mode.MapFile && !File.Exists(s.MapFile)) { Say(L.S("Chưa chọn file bản đồ.", "No map file selected."), Ui.Amber); return; }
+            if (!Game.StopGame()) { Say(L.S("Không đóng được trận cũ. Hãy đóng bằng tay rồi bấm lại.", "Could not close the previous match. Close it by hand and try again."), Ui.Amber); return; }
+            Try(() => { Save_(); game.Prepare(s); crashes = game.Snapshots().Length; started = DateTime.Now; waiting = true; game.Start(true); Say(L.S("Đang vào trận. Muốn thoát nhanh: Alt+F4, cửa sổ này vẫn giữ nguyên lựa chọn.", "Starting the match. Quick exit: Alt+F4. This window keeps your choices."), Ui.Green); });
         }
-        void MakeReport() { Try(() => { string f = game.Report(note.Text); Say("Đã tạo " + Path.GetFileName(f) + ". Gửi file này kèm một câu mô tả.", Ui.Green); if ((int)Environment.OSVersion.Platform != 4) Process.Start("explorer.exe", "/select,\"" + f + "\""); }); }
+        void MakeReport() { Try(() => { string f = game.Report(note.Text); Say(L.S("Đã tạo {0}. Gửi file này kèm một câu mô tả.", "Created {0}. Send this file with a short description.", Path.GetFileName(f)), Ui.Green); if ((int)Environment.OSVersion.Platform != 4) Process.Start("explorer.exe", "/select,\"" + f + "\""); }); }
         void Watch()
         {
-            bool on = Game.Running().Length > 0; play.Text = on ? "VÀO TRẬN MỚI" : "VÀO TRẬN";
-            if (was && !on) { int n = game.Snapshots().Length; if (n > crashes) Say("Game vừa văng và có log. Ghi mô tả rồi bấm Gói báo lỗi.", Ui.Amber); else Say("Đã thoát trận sau " + (int)(DateTime.Now - started).TotalSeconds + " giây. Sẵn sàng cho trận tiếp.", Ui.Text); crashes = n; }
-            if (waiting && on) waiting = false; if (waiting && (DateTime.Now - started).TotalSeconds > 25) { waiting = false; Say("Game chưa lên sau 25 giây. Bấm Gói báo lỗi để gửi syringe.log.", Ui.Amber); }
+            bool on = Game.Running().Length > 0; play.Text = on ? L.S("VÀO TRẬN MỚI", "NEW MATCH") : L.S("VÀO TRẬN", "PLAY");
+            if (was && !on) { int n = game.Snapshots().Length; if (n > crashes) Say(L.S("Game vừa văng và có log. Ghi mô tả rồi bấm Gói báo lỗi.", "The game crashed and left a log. Describe it, then press Bug report."), Ui.Amber); else Say(L.S("Đã thoát trận sau {0} giây. Sẵn sàng cho trận tiếp.", "Match ended after {0} seconds. Ready for the next one.", (int)(DateTime.Now - started).TotalSeconds), Ui.Text); crashes = n; }
+            if (waiting && on) waiting = false; if (waiting && (DateTime.Now - started).TotalSeconds > 25) { waiting = false; Say(L.S("Game chưa lên sau 25 giây. Bấm Gói báo lỗi để gửi syringe.log.", "The game did not start within 25 seconds. Press Bug report to pack syringe.log."), Ui.Amber); }
             was = on;
         }
         string Cfg { get { return game.P(Game.Home, "settings.ini"); } }
@@ -491,7 +498,7 @@ namespace RA2TestClient
         {
             try
             {
-                var i = new Ini(""); foreach (var c in Combos()) i.Set("Match", c.Key, c.Value.SelectedIndex.ToString()); i.Set("Match", "fast", fast.Checked ? "1" : "0"); i.Set("Match", "fight", fight.Checked ? "1" : "0"); i.Set("Match", "mode", modes[0].Checked ? "0" : modes[1].Checked ? "1" : "2");
+                var i = new Ini(""); foreach (var c in Combos()) i.Set("Match", c.Key, c.Value.SelectedIndex.ToString()); i.Set("Match", "fast", fast.Checked ? "1" : "0"); i.Set("Match", "fight", fight.Checked ? "1" : "0"); i.Set("Match", "lang", L.En ? "en" : "vi"); i.Set("Match", "mode", modes[0].Checked ? "0" : modes[1].Checked ? "1" : "2");
                 foreach (var c in inputs) i.Set("Pick", c.Key, c.Value is CheckBox ? (((CheckBox)c.Value).Checked ? "1" : "0") : ((NumericUpDown)c.Value).Value.ToString()); File.WriteAllText(Cfg, i.ToString()); File.WriteAllText(game.P(Game.Home, "last_map.txt"), mapPath.Text, Encoding.UTF8);
             }
             catch (IOException) { } catch (UnauthorizedAccessException) { }
@@ -510,7 +517,7 @@ namespace RA2TestClient
         [STAThread]
         static int Main(string[] a)
         {
-            string dir = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(System.Reflection.Assembly.GetExecutingAssembly().Location))); var g = new Game(dir);
+            string dir = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(System.Reflection.Assembly.GetExecutingAssembly().Location))); var g = new Game(dir); L.En = Ini.Load(g.P(Game.Home, "settings.ini")).Get("Match", "lang", "vi") == "en";
             if (a.Length > 0)                                                                                                         // dung cho kiem thu tu dong
             {
                 try
@@ -522,7 +529,10 @@ namespace RA2TestClient
                 catch (Exception e) { Console.Error.WriteLine(e); return 1; }
             }
             Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
-            try { Application.Run(new MainForm(g)); return 0; } catch (Exception e) { MessageBox.Show(e.ToString(), "US Mod Test Client"); return 1; }
+            try
+            {
+                Point? at = null; while (true) { var f = new MainForm(g); if (at != null) { f.StartPosition = FormStartPosition.Manual; f.Location = at.Value; } Application.Run(f); if (!f.Again) return 0; at = f.Location; }
+            } catch (Exception e) { MessageBox.Show(e.ToString(), "US Mod Test Client"); return 1; }
         }
     }
 }

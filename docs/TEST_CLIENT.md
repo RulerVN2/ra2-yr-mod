@@ -7,6 +7,9 @@ Client nhỏ để chọn cấu hình bên ngoài rồi vào thẳng trận, kh�
 2. Mở `TestClient.bat`. Lần đầu nó biên dịch `TestClient.cs` bằng bộ biên dịch C# có sẵn trong Windows (.NET Framework 4), nên không cần tải file `.exe` nào.
 3. Bấm **Cài Spawner** một lần. Client tải `CnCNet-Spawner.dll` (GPL-3) từ trang phát hành chính thức `CnCNet/yrpp-spawner` và đối chiếu mã SHA-256. Nếu tải lỗi: tự tải bản `CnCNet-Spawner-<phiên bản>.zip` (không phải bản CnCNetYR hay Hardened), chép DLL cạnh `gamemd.exe`.
 
+## Ngôn ngữ
+Nút **English / Tiếng Việt** ở đầu cửa sổ đổi cả giao diện, giữ nguyên lựa chọn và được nhớ cho lần sau. Trong mã, mỗi câu viết `L.S("tiếng Việt", "English")`; `tests/test_client.py` báo lỗi nếu sót bản tiếng Anh.
+
 ## Các nút
 | Nút | Việc |
 |---|---|
