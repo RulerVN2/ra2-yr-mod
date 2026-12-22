@@ -107,6 +107,16 @@ def lheavy(k): return laser(k, 2100, 210, .5, .05, .13, .65, .35)
 def lair(k): return laser(k, 2900, 330, .4, .042, .095, .4, .35)
 def lraptor(k): return laser(k, 4200, 520, .28, .03, .055, .3, .3)
 
+def scan(k):                                                             # nap nang luong tu quy dao roi xung "ping" quet ra
+    t = t_(1.5); up = np.sin(2 * np.pi * (180 * t + 420 * t**2)) * np.clip(t / .35, 0, 1) * np.exp(-np.maximum(0, t - .35) / .03) * .5
+    ping = add(*[(tone(1.1, f, f * .985, .3, .28, np.sin, .002), 0, g) for f, g in ((1180, 1), (1774, .4), (2362, .22))])
+    blip = add(*[(tone(.05, k.j(f), f, .1, .02), i * .07, .35) for i, f in enumerate((2100, 2650, 2100, 3150, 2650))])
+    return k.reverb(np.tanh(1.3 * add((up, 0, .8), (ping, .37, .8), (tone(.5, 260, 90, .06, .12), .37, .6), (blip, .55, .5))), .9, .35, 4000)
+def mark(k):                                                             # ba tieng khoa muc tieu, roi tia chieu xuong
+    beep = lambda f, T: tone(T, f, f, .1, T * .7, saw, .001) * np.minimum(1, (T - t_(T)) / .006)
+    lock = add((beep(1050, .055), 0, .6), (beep(1050, .055), .11, .6), (beep(1400, .055), .22, .6), (beep(2100, .22), .33, .7))
+    return k.reverb(np.tanh(1.3 * add((lock, 0, 1), (laser(k, 3200, 260, .5, .06, .12, .7, .5), .36, .7))), .6, .2, 3500)
+
 #        ten trong INI           ham       file   so bien the, am luong INI, so tieng cung luc, lech cao do %
 SOUNDS = {
     'USBulldogAttack':     (bulldog,  'ubdga', 3, 72, 4, 6),
@@ -124,6 +134,8 @@ SOUNDS = {
     'USPeaceAttack':       (shotgun,  'uptra', 3, 74, 3, 5),
     'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 6),
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 72, 5, 5),
+    'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
+    'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
 }
 names = lambda n: [f'{SOUNDS[n][1]}{i + 1}' for i in range(SOUNDS[n][2])]
 

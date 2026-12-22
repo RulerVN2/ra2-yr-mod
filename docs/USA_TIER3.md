@@ -4,7 +4,7 @@
 | Mục | Giá trị |
 |---|---|
 | Nơi sản xuất | Allied War Factory |
-| Mở khóa | War Factory + Allied Battle Lab |
+| Mở khóa | War Factory + Allied Battle Lab + Orbital Uplink |
 | Giá / máu / giáp / tốc độ | 1.600 / 650 / heavy / 6 |
 | Vũ khí 1 | Pháo 120 mm: 120 sát thương, ROF 60, tầm 7, bắn xe và công trình |
 | Vũ khí 2 | Hai súng máy trên nóc: 4 viên x 15, tầm 6, chỉ bắn bộ binh |
@@ -25,7 +25,7 @@
 - HVA, cameo và thông số giữ nguyên. File gốc của gói nằm ở commit `c4d211a`, bản 1 ở `5e45f56`.
 
 ## Laser Tech Center (ID `USLRLAB`)
-- Cần Allied Construction Yard và Allied Battle Lab. Giá 2.000, tốn 150 điện, 850 máu, 3 x 3 ô, mỗi người chơi một trạm.
+- Cần Allied Construction Yard, Allied Battle Lab và Orbital Uplink. Giá 2.000, tốn 150 điện, 850 máu, 3 x 3 ô, mỗi người chơi một trạm.
 - Cấp `M1LaserUpgrade`, tự chạy theo chu kỳ, đổi xe của chủ trạm (đang có và mới sản xuất):
   - M1 Abrams thành `USM1L`: súng máy thành hai tia đỏ.
   - Apache thành `USAPCHL`: súng máy mũi thành laser 2 x 42 (Elite 2 x 50), chỉ bắn bộ binh. Tên lửa giữ nguyên.
@@ -35,7 +35,7 @@
 - Chưa thử trong game.
 
 ## PeaceTrooper (ID `USPTRO`)
-Bộ binh Tier 3 đầu tiên: giáp nặng, shotgun chống bộ binh. Cần Allied Barracks và Allied Battle Lab.
+Bộ binh Tier 3 đầu tiên: giáp nặng, shotgun chống bộ binh. Cần Allied Barracks, Allied Battle Lab và Orbital Uplink.
 
 | | Gói gốc (Tier 2) | Đang dùng (Tier 3) |
 |---|---|---|

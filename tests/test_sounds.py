@@ -15,7 +15,7 @@ class SoundTest(unittest.TestCase):
 
     def test_ini(self):                          # INI khop bang am thanh, moi tieng deu duoc dung
         self.assertEqual(open(os.path.join(ROOT, "mod", "soundmod.ini")).read(), M.ini())
-        used = set(re.findall(r"^Report=(\w+)", open(os.path.join(ROOT, "mod", "rulesmod.ini")).read(), re.M))
+        used = set(re.findall(r"^(?:Report|SW\.Sound)=(\w+)", open(os.path.join(ROOT, "mod", "rulesmod.ini")).read(), re.M))
         self.assertEqual(set(M.SOUNDS) - used, set())
 
 

@@ -8,3 +8,5 @@
 - INI âm thanh nền không có `[#include]`, nên `pack_mod.py` luôn xuất `soundmd.ini` đã trộn, kể cả bản dev.
 - Bradley: tên lửa mặc định tách thành `USHover` (chỉ số y hệt `HoverMissile`) để có tiếng riêng. Vũ khí khi chở lính dùng chung với IFV nên giữ tiếng gốc.
 - Chưa nghe thử trong game.
+
+Support power của Orbital Uplink: `USOrbitalScan` (`uoscn1`) và `USTargetMark` (`uomrk1`), gọi bằng `SW.Sound`.

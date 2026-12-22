@@ -4,14 +4,14 @@
 | Mục | Giá trị |
 |---|---|
 | Nơi sản xuất | Allied War Factory |
-| Mở khóa | War Factory + Air Force Command của America (ID `AMRADR`) |
+| Mở khóa | War Factory + Orbital Uplink (ID `USORBT`) |
 | Giá / máu / giáp | 1.350 / 310 / light |
 | Vũ khí 1 | Súng máy, 4 viên một loạt, chỉ bắn bộ binh |
 | Vũ khí 2 | 2 tên lửa từ hai cánh, bắn xe và công trình |
 | Phòng không | Không có |
 
 - Nguồn: gói `USA_Apache_V3`. Chỉ hai giá trị khác gói gốc:
-  - `Prerequisite=GAWEAP` thành `GAWEAP,AMRADR`.
+  - `Prerequisite=GAWEAP` thành `GAWEAP,USORBT`.
   - `JumpjetClimb=22` thành `6`, bằng Kirov, để bay lên từ từ.
 - War Factory mở mái là cơ chế có sẵn cho xe dùng locomotor jumpjet (Kirov, Nighthawk). Apache dùng cùng locomotor nên không cần sửa công trình.
 - Chiếm Air Force Command của phe Đồng Minh khác (ID `GAAIRC`) không mở khóa Apache.
