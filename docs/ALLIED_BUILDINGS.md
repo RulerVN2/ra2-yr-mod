@@ -39,3 +39,29 @@ Nâng cấp gắn lên Air Force Command của America (`PowersUpBuilding=AMRADR
 - Hình nâng cấp dựng trong `tools/airforce_hq/drop.js`, vẽ chung khung với tòa nhà nên khớp vị trí; 24 khung thường, 24 khung hư hại.
 - Cameo nâng cấp có thêm ô mũi tên trắng ở góc phải; dùng quy ước này cho mọi nâng cấp công trình về sau.
 - `AIBuildThis=yes` để AI Mỹ vẫn có thả lính.
+
+## Mở đầu trận (cả ba phe)
+- Có nhà chính là xây được ngay **Barracks** và **Lò quặng**, không cần nhà điện trước.
+- Nhà chính cấp sẵn 60 điện (gốc là 0), vừa đủ cho Lò quặng (-50) và Barracks (-10).
+- War Factory, Air Force Command / Radar Tower / Psychic Sensor, Patriot, Flak Cannon, Gattling Cannon nay ghi thẳng `POWER`. Trước đây chúng cần nhà điện gián tiếp qua Barracks và Lò quặng; không thêm thì có thể bỏ qua hẳn nhà điện.
+- Pill Box, Sentry Gun và tường không dùng điện nên chỉ cần Barracks: phòng thủ sớm hơn game gốc.
+
+## Armory (ID `USARMY`, hình `GAARMY`)
+Công trình đầu trận của riêng America. Vai trò theo Arsenal Depot của Mental Omega (mở lính hỗ trợ sớm và một chiêu nhỏ có hai cấp); tên, hình, hiệu ứng và chiêu tự làm.
+
+| | |
+|---|---|
+| Cần | Barracks + Power Plant |
+| Giá, điện, máu | 1.000, -50, 800; 2 x 2 ô, mỗi người chơi một cái |
+| Mở khóa | Combat Medic, Mortarman (trước đây cần Air Force Command) |
+| Xây xong lần đầu | Tặng 2 Combat Medic (`USMedicArrivalSW`, `SW.Shots=1`) |
+
+| Support power | Giá mỗi lần | Hồi | Tác dụng trong 2,5 ô, cho lính và xe phe mình, đồng minh |
+|---|---|---|---|
+| Field Resupply | 500 | 4 phút | Hồi 60 máu; 450 khung hình bắn nhanh hơn khoảng 25%, chạy nhanh hơn 15% |
+| Field Resupply II (có Allied Battle Lab) | 800 | 5 phút | Hồi 120 máu; 600 khung hình bắn nhanh hơn khoảng 43%, chạy nhanh hơn 15%, chịu đòn tốt hơn 25% |
+
+- Hai cấp loại trừ nhau bằng `SW.NegBuildings` / `SW.AuxBuildings=GATECH`. Không sửa công trình. Cả hai ngừng khi thiếu điện.
+- Hình: `node tools/orbital_uplink/build.js <thư mục tạm> armory` (cảnh ở `armory.js`), rồi lọc bằng `tools/vanilla_grade.py`. Hiệu ứng và ba cameo: `tools/make_armory_art.py`. Âm thanh `USResupply`: `tools/make_sounds.py`.
+- Ý nghĩa hình: nhà vòm có sao trắng, giá tên lửa ở cửa kho, cầu trục vàng chạy qua lại nâng thùng đạn, container chữ thập đỏ báo có quân y.
+- AI chưa biết xây. Chưa thử trong game.

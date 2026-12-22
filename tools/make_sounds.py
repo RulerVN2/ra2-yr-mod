@@ -112,6 +112,12 @@ def lair(k): return laser(k, 2900, 330, .4, .042, .095, .4, .35)
 def lrobot(k): return laser(k, 1700, 260, .5, .06, .12, .55, .3)
 def lraptor(k): return laser(k, 4200, 520, .28, .03, .055, .3, .3)
 
+def supply(k):                                                           # tieng du bung gio, ba thung cham dat, chot kim loai bat mo
+    gust = k.sweep(.85, lambda t, f: np.exp(-.5 * (np.log(np.maximum(f, 1) / (520 - 220 * min(1, t / .8))) / .55)**2) * (.35 + .65 * abs(np.sin(9 * t))) * min(1, t / .12) * max(0, 1 - t / .85)); gust /= np.abs(gust).max()
+    drop = lambda: add((tone(.3, k.j(150), k.j(58), .03, .075), 0, 1.), (k.burst(.16, 180, 2600, lambda f: (300 / f)**.5, lambda f: .03), 0, .28), (metal(k, (1850, 2700, 4100), .03), .012, .22))
+    latch = add((metal(k, (2300, 3400, 5200), .05, .2), 0, .5), (metal(k, (2900, 4300), .045, .2), .085, .42))
+    return k.reverb(add((gust, 0, .5), (drop(), .62, .9), (drop(), .74, .75), (drop(), .87, .85), (latch, 1.04, .8)), .5, .16)
+
 def scan(k):                                                             # nap nang luong tu quy dao roi xung "ping" quet ra
     t = t_(1.5); up = np.sin(2 * np.pi * (180 * t + 420 * t**2)) * np.clip(t / .35, 0, 1) * np.exp(-np.maximum(0, t - .35) / .03) * .5
     ping = add(*[(tone(1.1, f, f * .985, .3, .28, np.sin, .002), 0, g) for f, g in ((1180, 1), (1774, .4), (2362, .22))])
@@ -148,6 +154,7 @@ SOUNDS = {
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 72, 5, 5),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
+    'USResupply':          (supply,   'uarsd', 2, 74, 1, 2),
     'USLinebackerGun':    (aagun,    'ulbga', 4, 60, 4, 6),
     'USLinebackerRocket': (aarocket, 'ulbma', 3, 52, 4, 8),
     'USLinebackerLaser':  (laa,      'ulbla', 3, 70, 4, 5),

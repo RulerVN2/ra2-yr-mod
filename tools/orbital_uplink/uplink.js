@@ -220,4 +220,5 @@ function match(r,g,b){
  }
  return lut[key]=i0
 }
-module.exports={render,W,T,pal,sz}
+// scene(fn): thay canh dung bang canh khac (xem armory.js), dung lai bo hinh khoi va do bong
+module.exports={render,W,T,pal,sz,scene(f){build=ph=>f({phase:ph,step,df,cutZ},g=>group=g)},kit:{face,loft,tile,box,bevel,circ,cyl,ring,rod,pipe,fan,slab,concrete,clamp,TAU}}

@@ -1,3 +1,6 @@
+// node build.js <thu_muc_ra> [armory]
+const scene=process.argv[3],NAME=scene==='armory'?'ggarmy':'ggorbt',LOOP=24
+if(scene)require('./'+scene)
 const {W,T,render,sz}=require('./uplink'),fs=require('fs'),assert=require('assert')
 function frame(data){
  let x0=W,x1=0,y0=T,y1=0
@@ -32,8 +35,8 @@ const empty=Buffer.alloc(sz),still=[],live=[]
 for(let bad of [false,true]){
  let [,shade]=render(1,bad,0)
  let cover=render(1,bad,-1)[0];still.push([cover,shade])                       // than khong co phan dong, bong do gom ca chao
- for(let k=0;k<24;k++)live.push([render(1,bad,k,'live')[0],empty])
+ for(let k=0;k<LOOP;k++)live.push([render(1,bad,k,'live')[0],empty])
 }
-save('ggorbt',[...still,still[1]])
-save('ggorbt_a',live)
-save('ggorbtmk',Array.from({length:30},(_,i)=>render((i+1)/30,false,0)))
+save(NAME,[...still,still[1]])
+save(NAME+'_a',live)
+save(NAME+'mk',Array.from({length:30},(_,i)=>render((i+1)/30,false,0)))

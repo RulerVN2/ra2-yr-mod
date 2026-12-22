@@ -57,7 +57,7 @@ Quân y đi cùng bộ binh. Ý tưởng, chỉ số và tranh cameo từ gói `
 
 | Mục | Giá trị |
 |---|---|
-| Mở khóa | Barracks + radar (như Mortarman), chỉ nước Mỹ |
+| Mở khóa | Barracks + Armory (như Mortarman), chỉ nước Mỹ; xây Armory lần đầu được tặng 2 lính |
 | Giá / máu / giáp / tốc độ | 450 / 130 / flak / 5 |
 | Hồi máu | 12 máu mỗi 30 khung hình cho mọi bộ binh phe mình và đồng minh trong 2,5 ô; không tự hồi cho mình |
 | Súng lục | 9 sát thương (Elite 12), tầm 3, chỉ bắn bộ binh |

@@ -32,7 +32,7 @@ Phobos: `AttachEffectTypes`, `DisableWeapons`, `OpenTopped.*`, `CanTarget`, `Air
 
 ## Cập nhật: bộ binh V3 và Tier 2 – US Mortarman
 - Sprite **Ranger** và **Tank Hunter** đã được thay bằng bản **V3** (cùng chỉ số, vũ khí, cameo, kích thước và số khung 304).
-- Thêm **US Mortarman** (`USMTR`), Tier 2: giá 500, 135 HP, tốc độ 4, `TechLevel=4`, cần Barracks (`GAPILE`) và Airforce Command HQ (`RADAR`). Một người vận hành cối, không cần triển khai.
+- Thêm **US Mortarman** (`USMTR`), Tier 2: giá 500, 135 HP, tốc độ 4, `TechLevel=3`, cần Barracks (`GAPILE`) và Armory (`USARMY`, xem `ALLIED_BUILDINGS.md`). Một người vận hành cối, không cần triển khai.
   - Đạn nổ bay vòng cung: 85 sát thương, tầm 2,5–7,5 ô (Elite 105, tầm 8), bán kính 1,25 ô, chỉ bắn mặt đất, không có súng phụ.
   - Hiệu ứng riêng: `USMPUF` (chớp đầu nòng, 10 khung), `USMBST` (nổ, 18 khung).
 - Thêm 5 file SHP: `usmtr`, `umtric`, `umtrel`, `usmpuf`, `usmbst`.
