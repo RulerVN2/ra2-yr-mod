@@ -15,7 +15,7 @@ def rz(a): c, s = np.cos(a), np.sin(a); return np.array([[c, -s, 0], [s, c, 0], 
 
 MAT = dict(skin=(222, 164, 126), black=(38, 38, 44), gun=(66, 66, 74), steel=(150, 150, 158), boot=(74, 58, 42), glove=(46, 46, 50),
            coyote=(176, 146, 98), coyote2=(134, 108, 70), pouch=(120, 112, 74), lens=(120, 210, 235), white=(235, 235, 235), red=(205, 40, 36),
-           yellow=(250, 200, 60), flash=(255, 235, 120), smoke=(170, 168, 160), brass=(205, 165, 75),
+           yellow=(250, 200, 60), orange=(238, 128, 36), dusk=(112, 106, 98), flash=(255, 235, 120), smoke=(170, 168, 160), brass=(205, 165, 75),
            slate=(92, 98, 116), slate2=(66, 70, 88), slate3=(120, 126, 144), olive=(96, 104, 62), team=(255, 0, 255), team2=(150, 0, 150))
 CAMO = dict(mc=[(142, 140, 92), (74, 90, 46), (98, 70, 42), (206, 192, 146)], ds=[(200, 172, 116), (158, 126, 78), (222, 200, 150), (124, 104, 68)])
 
@@ -200,6 +200,54 @@ def die(u, k, mk, low=False):
     f = mk(min(1, k / 3)); a = np.clip((k - 2) / 6, 0, 1) ** 1.6 * 1.45; R = rx(a); lift = 3.0 * np.sin(a) ** 2; sh = V(0, 13 * np.sin(a) * (.5 if low else 1), lift)
     f.c = [(R @ p + sh, R @ q + sh, r, r2, m) for p, q, r, r2, m in f.c]; f.b = [(R @ c + sh, h, R @ Q, rd, m) for c, h, Q, rd, m in f.b]; return f
 
+# ---------- chet: 20 khung trung dan + 20 khung bi no hat vang, noi sau cac khung cu ----------
+ND = 20
+def move(f, R, piv, pos):
+    """quay ca nguoi quanh piv, dat piv vao pos, nang len neu lun dat"""
+    g = lambda p: R @ (p - piv) + pos
+    f.c = [(g(a), g(b), r, q, m) for a, b, r, q, m in f.c]; f.b = [(g(c), h, R @ Q, rd, m) for c, h, Q, rd, m in f.b]
+    low = min([min(a[2] - r, b[2] - q) for a, b, r, q, m in f.c] + [c[2] - np.abs(Q[2]) @ h for c, h, Q, rd, m in f.b]); up = V(0, 0, max(0, -low))
+    f.c = [(a + up, b + up, r, q, m) for a, b, r, q, m in f.c]; f.b = [(c + up, h, Q, rd, m) for c, h, Q, rd, m in f.b]; return f
+
+def gun_at(u, f, p, d):
+    if u == 'usmtr': return
+    (carbine if u == 'usrngr' else launcher)(tuple(p), tuple(d))(f, dict(hip=0))
+
+def burst(f, c, k, s=1.):
+    """chop no 5 khung roi khoi"""
+    c = np.asarray(c, float)
+    if k < 5:
+        for j in range(6): a = j * 1.05 + k; q = c + V(np.cos(a), np.sin(a), .5 + .3 * j) * (1.2 + 1.0 * k) * s; f.cap(q, q + V(0, 0, 1), (3.5 - .25 * k) * s, 'flash' if (k + j % 2) < 3 else 'orange', raw=True)
+    elif k < 10:
+        for j in range(3): q = c + V(j * 3 - 3, 0, 5 + 1.7 * (k - 4) + j); f.cap(q, q + V(0, 0, 1), 3.2 - .45 * (k - 5), 'dusk', raw=True)
+
+def death(u, k, blast):
+    hold = lambda a, b: float(np.clip((k - a) / (b - a), 0, 1)); mort = u == 'usmtr'
+    if not blast and not mort:
+        jolt = [0, .3, .1, .36, .15][k] if k < 5 else .1; b = hold(4, 9); fwd = u == 'usthnt'; a = hold(6, 12) ** 1.7
+        W = (READY if u == 'usrngr' else SHOU) if k < 5 else None                 # ngua ra (Ranger) hoac guc toi (Tank Hunter)
+        hd = N2 if W else [V(2 + 2 * b, 5 + 3.5 * a, 20 - 3 * b + 4 * a), V(1.5, -5 - 3 * a, 19 - 4 * b + 5 * a)]
+        P = dict(hip=14.2 - (5.2 if fwd else 3.6) * b * (1 - .75 * a), feet=[(.9 + 1.2 * b, 2.2 + a, 0), (-1.1 - (2.6 if fwd else 0) * b, -2.2 - a, 0)], lean=(.35 * b if fwd else -jolt - .12 * b) * (1 - a), hands=hd, nod=(.5 if fwd else -.3) * b, look=.5 * a, wpn=W)
+        f = soldier(u, P); bounce = 1.1 * abs(np.sin(np.pi * hold(12, 15))) if 12 < k < 15 else 0
+        f = move(f, ry((1.5 if fwd else -1.5) * a), V(0, 0, 0), V(-3 * a if fwd else 4 * a, 0, bounce)) if a else f
+        if not W: g = hold(5, 10); gun_at(u, f, (4 + 2 * g, -4 - 9 * g, 18 * (1 - g * g) + 1.1), unit(V(1, .5 - 1.6 * g, -.4 * (1 - g))))
+        return f, 3 if fwd else 5
+    if not blast:                                                                 # Mortarman: guc xuong ben cot coi
+        b, a = hold(1, 6), hold(5, 11) ** 1.6
+        f = soldier(u, kneel(hip=8.6 - 2 * b, lean=.12 + .55 * b * (1 - a), nod=.5 * b, look=.4 * a, hands=[V(5.4, 2.2 + 3 * a, 8), V(3, -3 - 4 * a, 8 + 2 * a)]))
+        if a: f = move(f, rx(1.42 * a), V(0, 0, 0), V(-2 * a, 6 * a, 0))
+        mortar(f, tip=min(1.25, max(0, k - 7) * .3)); return f, 3
+    T = 11; s = min(k / T, 1); z = 7.5 * 4 * s * (1 - s); b2 = 2.6 * np.sin(np.pi * hold(T, T + 4)) if T < k < T + 4 else 0; fl = np.sin(k * 1.25) * (1 - s)
+    dirx = {'usrngr': -1, 'usthnt': 1, 'usmtr': -1}[u]; ang = dirx * (1.5 if u != 'usthnt' else 1.5) * s ** .8 + dirx * .5 * np.sin(np.pi * s)
+    P = dict(hip=13.4, feet=[(3.5 * (1 - s) + 1.5 + 2 * fl, 3 + 1.5 * s, 1.6 * (1 - s)), (-3 * (1 - s) - .8 - 2 * fl, -3 - 1.5 * s, 1.2 * (1 - s))], lean=-.2 * dirx * (1 - s), hands=[V(1 + 2 * fl, 8.2, 24 - 2 * s + 2 * fl), V(1 - 2 * fl, -8.2, 22 + 2 * s - 2 * fl)], look=.5 * s)
+    f = move(soldier(u, P), rz(.5 * s) @ ry(ang), V(0, 0, 13.4), V(9 * dirx * s, 0, 13.4 * (1 - s) + 2.6 * s + z + b2))
+    g = min(1, k / 14); gun_at(u, f, (7 * g + 2, 12 * g * (1 if u == 'usrngr' else -1), 18 * (1 - g) + 60 * g * (1 - g) * .5 + 1.2), unit(V(np.cos(k * .9 * (g < 1) + .6), np.sin(k * .9 * (g < 1) + .6), .7 * np.sin(k) * (g < 1))))
+    if mort: mortar(f, tip=min(1.25, .16 * k) if k else 0)
+    burst(f, (3 * -dirx if not mort else 5, 0, 3), k, 1.25 if mort else 1.); return f, 3 if u != 'usthnt' else 5
+
+def any_frame(u, i):
+    n = COUNT[u] - 2 * ND; return compose(u, i) if i < n else death(u, (i - n) % ND, i - n >= ND)
+
 # ---------- render ----------
 EL = np.radians(30); FW = V(0, np.cos(EL), -np.sin(EL)); UP = V(0, np.sin(EL), np.cos(EL)); RT = V(1, 0, 0)
 LIGHT = unit(V(-.55, -.5, 1.0))
@@ -218,7 +266,7 @@ def noise(p):
     q = p * .62; return np.sin(q[:, 0] * 1.7 + 1.3 * np.sin(q[:, 2] * 1.1 + 2)) + np.sin(q[:, 1] * 1.9 + q[:, 2] * 1.3 + 1) + np.sin(q[:, 2] * 2.1 - q[:, 0] * 1.1 + q[:, 1])
 
 def render(u, i, gy):
-    f, d = compose(u, i); Rz = rz(np.pi / 2 + d * np.pi / 4); inv = Rz.T
+    f, d = any_frame(u, i); Rz = rz(np.pi / 2 + d * np.pi / 4); inv = Rz.T
     P = ([(Rz @ a, Rz @ b, r, r2, m) for a, b, r, r2, m in f.c], [(Rz @ c, h, Rz @ R, rd, m) for c, h, R, rd, m in f.b])
     mats = [q[-1] for q in P[0]] + [q[-1] for q in P[1]]
     W, H = (X1 - X0) * SS, (Y1 - Y0) * SS; xs = (np.arange(W) + .5) / SS + X0 - 32; ys = gy - ((np.arange(H) + .5) / SS + Y0)
@@ -249,7 +297,9 @@ def render(u, i, gy):
     # bong
     sd = np.zeros((64 * 2, 64 * 2), bool); z = p[:, 2]; wx = p[:, 0] + z * .52; wy = p[:, 1] + z * .30
     px = ((wx + 32) * 2).astype(int); py = ((gy - wy * .5) * 2).astype(int); k = (px >= 0) & (px < 128) & (py >= 0) & (py < 128); sd[py[k], px[k]] = 1
-    sh = (sd.reshape(64, 2, 64, 2).sum((1, 3)) >= 1); q = np.pad(sh, 1); c = q[1:-1, :-2] & q[1:-1, 2:] | q[:-2, 1:-1] & q[2:, 1:-1]; return out, (sh | c).astype(np.uint8)
+    sh = (sd.reshape(64, 2, 64, 2).sum((1, 3)) >= 1); q = np.pad(sh, 1); c = q[1:-1, :-2] & q[1:-1, 2:] | q[:-2, 1:-1] & q[2:, 1:-1]; sh = (sh | c).astype(np.uint8); k = (i - COUNT[u] + 2 * ND) % ND if i >= COUNT[u] - 2 * ND else 0
+    if k > ND - 4: cut = B4[np.mgrid[:64, :64][0] % 4, np.mgrid[:64, :64][1] % 4] < (k - ND + 4) * 4; out[cut] = 0; sh[cut] = 0       # tan dan
+    return out, sh
 
 def write_shp(path, frames):
     n = len(frames); head = struct.pack('<4H', 0, 64, 64, n); off = 8 + 24 * n; tab = b''; data = b''
@@ -273,7 +323,8 @@ def job(a): return render(*a)
 def setup(pj):
     global PAL, OK
     PAL = np.array(json.load(open(pj))['pal'], float); OK = np.array([i for i in range(32, 200) if not 192 <= i < 200] + [6])
-COUNT = dict(usrngr=152, usthnt=152, usmtr=232); GROUND = dict(usrngr=32, usthnt=32, usmtr=33)
+B4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
+COUNT = dict(usrngr=192, usthnt=192, usmtr=272); GROUND = dict(usrngr=32, usthnt=32, usmtr=33)
 if __name__ == '__main__':
     setup(sys.argv[1])
     for u in sys.argv[3:] or COUNT:
