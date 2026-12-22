@@ -24,5 +24,8 @@ Mod cho **Command & Conquer: Red Alert 2 – Yuri's Revenge** (chạy trên Ares
    - art: `+=artmod.ini`
 6. Chép `assets/usa_t1/*`, `assets/usa_t2/*`, `assets/usa_t3/*`, `assets/soviet/*` và `assets/yuri/*` cạnh `gamemd.exe`, vào skirmish chọn America và xác nhận 4 đơn vị mới (xem `docs/USA_TIER1.md`).
 
+## Đóng gói phát hành
+`python3 tools/pack_mod.py --base base --out dist` tạo bản file rời và bản `.mix`. Chi tiết: `docs/PACKAGING.md`.
+
 ## Quy trình
 Mỗi lần sửa: chạy `ra2lint` -> thử trong game -> nếu lỗi, dán log + ảnh chụp cho Claude. Chi tiết: `docs/WORKFLOW.md`.
