@@ -118,6 +118,11 @@ def mark(k):                                                             # ba ti
     beep = lambda f, T: tone(T, f, f, .1, T * .7, saw, .001) * np.minimum(1, (T - t_(T)) / .006)
     lock = add((beep(1050, .055), 0, .6), (beep(1050, .055), .11, .6), (beep(1400, .055), .22, .6), (beep(2100, .22), .33, .7))
     return k.reverb(np.tanh(1.3 * add((lock, 0, 1), (laser(k, 3200, 260, .5, .06, .12, .7, .5), .36, .7))), .6, .2, 3500)
+def skylaunch(k):                                                       # ray dien tu nap roi phong, dong co drone vut di
+    t = t_(.42); hum = np.sin(2 * np.pi * (90 * t + 620 * t**2)) * np.clip(t / .3, 0, 1) * np.clip((.42 - t) / .02, 0, 1)
+    return k.reverb(np.tanh(1.3 * add((hum, 0, .5), (metal(k, (410, 690, 1230), .05, .2), .40, .35), (tone(.3, 240, 60, .05, .1), .40, .8), (rocket(k, 1.0, 3000, 1.2, .8), .41, .9))), .6, .18, 3800)
+def skybomb(k):                                                         # tia tu nap roi no tram
+    return k.reverb(np.tanh(1.3 * add((laser(k, 2600, 180, .5, .07, .14, .7, .5), 0, .8), (tone(.7, 120, 34, .08, .22), .10, 1), (k.burst(.6, 60, 1500, lambda f: (300 / f)**.5, lambda f: .16), .10, .8))), .7, .2, 3200)
 
 #        ten trong INI           ham       file   so bien the, am luong INI, so tieng cung luc, lech cao do %
 SOUNDS = {
@@ -140,6 +145,8 @@ SOUNDS = {
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 72, 5, 5),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
+    'USSkyLaunch':         (skylaunch,'uskla', 2, 68, 3, 4),
+    'USSkyBombAttack':     (skybomb,  'uskba', 3, 72, 3, 5),
 }
 names = lambda n: [f'{SOUNDS[n][1]}{i + 1}' for i in range(SOUNDS[n][2])]
 

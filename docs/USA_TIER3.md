@@ -50,3 +50,20 @@ Bộ binh Tier 3 đầu tiên: giáp nặng, shotgun chống bộ binh. Cần Al
 - Hình: mũ hạ từ trắng xuống xám sáng; giáp chia mảng rõ (yếm ngực hai mảnh, bụng khớp tối, tấm lưng có vạch màu phe, tấm che hông, bọc gối, ống chân); thêm kiểu chết bị nổ hất văng; xác tan dần. Dáng đứng, đi, bắn giữ như gốc, súng hạ thấp 0,7 đơn vị.
 - Mã dựng: `node tools/peacetrooper/build.js assets/usa_t3`.
 - Chưa thử trong game.
+
+## Skyhammer (ID `USSKYH`)
+Xe công thành phóng drone, dựng theo ý tưởng gói `Athena Drone Cannon V2`. Đổi tên vì Mental Omega đã có Athena Cannon.
+
+| Mục | Giá trị |
+|---|---|
+| Mở khóa | War Factory + Allied Battle Lab + Orbital Uplink |
+| Giá / máu / giáp / tốc độ | 1.600 / 340 / light / 5 |
+| Tầm phóng / Elite | 3 đến 13,5 / 14,5 |
+| Drone | 1 chiếc, 140 máu, mất thì 400 khung hình sau có chiếc mới |
+| Bom / Elite | 220 / 280, lan 1,6 ô; công trình 185 đến 200%, xe 55 đến 65%, bộ binh 25% |
+
+- Khác gói gốc: bỏ tháp xoay (cả thân xe quay như V3) để đổi hình được khi drone rời bệ, thêm `usskyhwo.vxl`; bỏ `Selectable=no` trên drone; đưa `LaserTrailTypes` sang art; dùng bảng màu chung của game thay cho bảng màu riêng.
+- Cân bằng: sát thương 260 xuống 220, nạp lại 60 lên 150 khung hình, bỏ EMP.
+- Số lần đánh trúng để phá: Battle Lab, Tesla Coil và nhà máy điện 2; War Factory, Construction Yard 3.
+- Mã dựng: `tools/make_skyhammer.py`, cameo `tools/make_skyhammer_cameo.py`, âm thanh `USSkyLaunch`, `USSkyBombAttack`.
+- AI chưa biết sản xuất. Chưa thử trong game.
