@@ -1,5 +1,5 @@
-"""Dung sprite bo binh My (Ranger, Tank Hunter, Mortarman) tu hinh khoi 3D don gian.
-Chay: python3 tools/make_infantry.py <palette.json> <thu_muc_ra> [usrngr|usthnt|usmtr ...]
+"""Dung sprite bo binh My (Ranger, Tank Hunter, Mortarman, Combat Medic) tu hinh khoi 3D don gian.
+Chay: python3 tools/make_infantry.py <palette.json> <thu_muc_ra> [usrngr|usthnt|usmtr|usmed ...]
 palette.json: {"pal": [[r,g,b] x 256]} (unittem.pal). Thu tu khung giu theo UST1Seq / USMortarSeq.
 """
 import json, struct, sys
@@ -32,11 +32,12 @@ def ik(a, b, l1, l2, pole):
     d = b - a; L = min(np.linalg.norm(d), l1 + l2 - .05); u = unit(d); x = (l1 * l1 - l2 * l2 + L * L) / (2 * L)
     p = unit(pole - u * (pole @ u)); return a + u * x + p * np.sqrt(max(l1 * l1 - x * x, 0)), a + u * L
 
-KIT = dict(usrngr=dict(cloth='mc', vest='coyote', vest2='coyote2'), usthnt=dict(cloth='slate', vest='slate2', vest2='black'), usmtr=dict(cloth='ds', vest='pouch', vest2='olive'))
+KIT = dict(usrngr=dict(cloth='mc', vest='coyote', vest2='coyote2'), usthnt=dict(cloth='slate', vest='slate2', vest2='black'), usmtr=dict(cloth='ds', vest='pouch', vest2='olive'),
+           usmed=dict(cloth='slate', vest='slate2', vest2='black'))
 
 def soldier(u, P):
     """P: hip, lean, feet[(x,y,z)x2], hands[2], look, wpn, ..."""
-    f = Fig(); k = KIT[u]; cl, vs, v2 = k['cloth'], k['vest'], k['vest2']
+    f = Fig(); f.reds = u == 'usmed'; k = KIT[u]; cl, vs, v2 = k['cloth'], k['vest'], k['vest2']
     hip = V(P.get('hx', 0), 0, P['hip'])
     for i, s in ((0, 1), (1, -1)):                                      # chan: 0 trai (+y), 1 phai
         h = hip + V(0, 1.9 * s, 0); ft = V(*P['feet'][i]); ank = ft + V(0, 0, 1.6)
@@ -51,7 +52,7 @@ def soldier(u, P):
     f.cap((0, 0, 3), (0, 0, 7.6), 2.7, cl, 3.1)
     f.box((.2, 0, 6.2), (2.75, 2.95, 3.0), vs, .8)                       # ao giap
     for y in (-1.95, 0, 1.95):                                          # tui dan
-        f.box((3.25, y, 4.6), (.75, .72, 1.35), 'black' if u == 'usrngr' else v2 if u == 'usthnt' else 'olive', .25)
+        f.box((3.25, y, 4.6), (.75, .72, 1.35), 'black' if u == 'usrngr' else v2 if u in ('usthnt', 'usmed') else 'olive', .25)
         if u == 'usrngr': f.box((3.45, y, 4.0), (.8, .8, .85), 'pouch', .25)
         if u == 'usmtr': f.box((3.6, y, 5.7), (.5, .5, .35), 'brass', .2)
     f.box((3.05, 1.1, 7.9), (.4, .95, .55), 'white', .1); f.box((3.15, .75, 7.9), (.42, .5, .55), 'red', .1)
@@ -62,6 +63,11 @@ def soldier(u, P):
         f.box((-3.5, 0, 5.4), (1.3, 2.4, 2.5), 'slate2', .5)
         for y in (-1.2, 1.2): f.cap((-3.9, y, 4.5), (-3.9, y, 9.4), .95, 'olive'); f.cap((-3.9, y, 9.4), (-3.9, y, 10.8), .95, 'yellow', .35)
         f.box((-4.9, 0, 5.2), (.3, 2.2, 1.5), 'team', .2)
+    elif u == 'usmed':                                                  # ba lo cuu thuong: tam trang dau thap do, cang cuon tren noc
+        f.box((-4.0, 0, 6.2), (1.7, 2.9, 3.3), 'slate2', .6); f.box((-5.85, 0, 6.2), (.4, 2.75, 2.75), 'white', .25)
+        f.box((-6.3, 0, 6.2), (.3, .8, 2.1), 'red', .1); f.box((-6.3, 0, 6.2), (.3, 2.1, .8), 'red', .1)
+        f.cap((-4.0, -3.0, 10.4), (-4.0, 3.0, 10.4), 1.1, 'slate3')
+        for y in (-2, 2): f.cap((-4.0, y - .2, 10.4), (-4.0, y + .2, 10.4), 1.3, 'team')
     else:
         f.box((-4.2, 0, 5.8), (1.9, 2.9, 3.5), 'coyote2', .7); f.box((-6.0, 0, 4.7), (.5, 2.1, 1.3), 'pouch', .3); f.box((-6.1, 0, 7.4), (.35, 2.6, 1.4), 'team', .2)
         f.cap((-4.2, -2.9, 9.8), (-4.2, 2.9, 9.8), 1.05, 'olive')
@@ -74,12 +80,15 @@ def soldier(u, P):
         f.box((2.1, 0, 3.1), (.45, 1.6, .5), 'black', .2)
     else:
         hm = 'coyote' if u == 'usrngr' else 'slate3'
+        if u == 'usmed':                                                # vong trang va dau thap do tren dinh mu: nhin tu tren xuong la thay
+            f.box((-.3, 0, 6.35), (2.3, 2.3, .5), 'white', .45); f.box((-.3, 0, 6.8), (.62, 1.9, .3), 'red', .08); f.box((-.3, 0, 6.8), (1.9, .62, .3), 'red', .08)
         f.cap((-.15, 0, 3.9), (-.25, 0, 4.5), 2.65, hm); f.box((1.7, 0, 4.3), (1.1, 2.2, .35), hm, .3)
         f.box((2.15, 0, 3.2), (.5, 1.75, .62), 'black' if u == 'usrngr' else 'lens', .25)
         if u == 'usrngr':
             f.box((2.3, 0, 5.3), (.5, .5, .6), 'gun', .2)                  # gia kinh nhin dem
             for y in (-.85, .85): f.cap((2.7, y, 4.9), (3.5, y, 4.8), .62, 'gun'); f.cap((3.7, y, 4.8), (3.9, y, 4.8), .5, 'lens')
             f.cap((-.15, 0, 3.55), (-.15, 0, 3.75), 2.85, 'team')
+        elif u == 'usmed': f.cap((-.15, 0, 3.55), (-.15, 0, 3.75), 2.85, 'team')
         else:
             f.cap((.35, 0, 2.0), (.35, 0, 2.3), 2.1, 'black'); f.box((-.4, 0, 6.9), (2.2, .8, .5), 'team', .2)
     for y in (-2.45, 2.45): f.cap((0, y, 3.0), (0, y * 1.13, 3.0), 1.05, 'black')
@@ -93,6 +102,8 @@ def soldier(u, P):
         el, h2 = ik(sh, hd, 4.9, 4.9, V(-.25, .55 * s, -1))
         f.cap(sh, el, 1.55, cl, 1.25, raw=True); mid = el * .55 + h2 * .45
         f.cap(el, mid, 1.2, cl if u != 'usmtr' else 'skin', 1.05, raw=True); f.cap(mid, h2, 1.0, 'skin', .9, raw=True); f.cap(h2, h2 + unit(h2 - el) * .5, 1.1, 'glove', raw=True)
+        if u == 'usmed':                                                # bang tay trang, cham do
+            w0, w1 = sh * .12 + el * .88, el * .82 + h2 * .18; f.cap(w0, w1, 1.95, 'white', 1.8, raw=True); m = (w0 + w1) / 2 + V(0, 1.75 * s, .1); f.cap(m - V(0, 0, .45), m + V(0, 0, .45), .62, 'red', raw=True)
         q = sh * .25 + el * .75; f.cap(sh + V(0, .3 * s, .3), q + V(0, .3 * s, 0), 2.15, 'team', 1.7, raw=True)
     return f
 
@@ -123,6 +134,31 @@ def launcher(p, d):
         return {1: h(1.0, 0, -2.3), 0: h(4.6, .3, -1.6)}
     return w
 
+def medkit(f, c, a=0., open_=0):
+    """tui cuu thuong do, dau thap trang; c la tam tui"""
+    R = rz(a); g = lambda *q: R @ V(*q) + np.asarray(c, float)
+    def bx(q, h, m, rd=.15): f.box(g(*q), h, m, rd, raw=True); f.b[-1] = (*f.b[-1][:2], R, *f.b[-1][3:])
+    bx((0, 0, 0), (2.7, 1.25, 1.75), 'red', .4)
+    for s in (1, -1): bx((0, 1.3 * s, 0), (.5, .2, 1.25), 'white'); bx((0, 1.3 * s, 0), (1.35, .2, .45), 'white')
+    if open_:                                                           # nap mo, bang gac va lo thuoc ben trong
+        bx((0, -1.9, 2.6), (2.6, .35, 1.5), 'red', .3); bx((0, -1.5, 2.6), (.9, .2, .35), 'white'); bx((-1.1, .1, 1.9), (.9, .8, .4), 'white'); bx((.9, .1, 1.9), (.7, .6, .5), 'lens')
+    else: f.cap(g(-.9, 0, 2.3), g(.9, 0, 2.3), .38, 'black', raw=True)
+
+PL = 1.15                                                                  # co sung luc: phong nhe cho khoi mat hinh
+def pistol(p, d, kit=None):
+    def w(f, P):
+        R = frame_of(V(*d)); o = V(*p) + V(P.get('hx', 0), 0, P['hip']); g = lambda *q: R @ (V(*q) * PL) + o
+        def bx(c, h, m): f.box(g(*c), np.array(h) * PL, m, .15, raw=True); f.b[-1] = (*f.b[-1][:2], R, *f.b[-1][3:])
+        bx((1.0, 0, .55), (1.75, .52, .6), 'gun'); bx((-.1, 0, -.7), (.6, .42, 1.1), 'black')
+        if P.get('flash'): f.cap(g(3.6, 0, .6), g(6.0, 0, .6), 1.25, 'flash', .3, raw=True)
+        h = {1: g(-.1, -.1, -.6), 0: g(.3, .7, -.8)}
+        if kit is not None:
+            c = V(*kit) + V(P.get('hx', 0), 0, 0); medkit(f, c, kit_turn(P))
+            if P.get('carry', 1): h[0] = c + V(0, 0, 2.5)
+        return h
+    return w
+def kit_turn(P): return .12 * P.get('swing', 0)
+
 def mortar(f, tip=0, smoke=0, flash=0):
     a, b = V(6, 0, 1), V(10.4, 0, 15.2)
     if tip: a, b = V(6, 0, 1), V(6 + 14 * np.sin(.3 + tip), 0, 1 + 14 * np.cos(.3 + tip))
@@ -150,7 +186,8 @@ def gait(k, L=1., w=1.7, lean=LEAN):
 
 READY = carbine((3.6, -.4, 5.0), (1, .42, -.42)); RUN = carbine((6.2, -.8, 5.2), (1, .30, -.22)); AIM = carbine((5.2, -1.7, 9.9), (1, .06, 0)); RECO = carbine((4.5, -1.7, 10.2), (1, .06, .1))
 SHOU = launcher((1.2, -3.6, 11.2), (1, 0, .07)); SHOF = launcher((1.4, -3.6, 11.3), (1, 0, 0)); SHOR = launcher((.5, -3.6, 11.6), (1, 0, .12))
-CARRY = lambda P: P
+KIT0 = (.4, 5.6, 10.6); PREST = pistol((3.0, -4.6, -1.0), (1, .15, -.75), KIT0); HIPK = (-.6, 4.3, 14.6)      # tui xach tay trai; khi ban thi treo ben hong
+PAIM = pistol((8.0, -.6, 8.6), (1, .02, 0), HIPK); PREC = pistol((7.2, -.6, 9.3), (1, .02, .22), HIPK); PLOW = pistol((6.4, -1.4, 5.4), (1, .1, -.35), HIPK)
 N2 = [None, None]
 
 def kneel(**k):
@@ -158,6 +195,7 @@ def kneel(**k):
 
 def compose(u, i):
     """tra ve (Fig, huong 0-7)"""
+    if u == 'usmed': return medic(i)
     gun = u == 'usrngr'; rest = READY if gun else SHOU
     if u != 'usmtr':
         if i < 8: return soldier(u, dict(hip=14.2, feet=STAND, hands=N2, wpn=rest)), i
@@ -203,6 +241,25 @@ def compose(u, i):
         k = i - 212; f = die(u, k, lambda a: soldier(u, kneel(lean=.12 + .3 * a, hip=8.6 - 1.5 * a)), low=True); mortar(f, tip=min(1.2, .2 * k) if k > 1 else 0); return f, 4
     k = i - 224; h = np.sin(np.pi * k / 7); return gunner(hands=[V(5.4, 2.2, 8), V(1 - h, -4.5, 12 + 13 * h)], hip=8.6 + .8 * h), 4
 
+def medic(i):
+    u = 'usmed'; st = lambda **k: soldier(u, dict(dict(hip=14.2, feet=STAND, hands=N2, wpn=PREST), **k))
+    if i < 8: return st(), i
+    if i < 56:                                                           # chay: tay trai xach tui, tay phai cam sung, danh tay nguoc chan
+        k = (i - 8) % 6; a = np.cos(np.pi * k / 3)
+        return soldier(u, dict(gait(k, lean=.34), hands=N2, swing=a, wpn=pistol((3.4 + 3.4 * a, -4.4, -.2 + 1.2 * abs(a)), (1, .2, -.35), (.8 - 2.6 * a, 5.5, 9.9 + BOB[k % 3])))), (i - 8) // 6
+    if i < 104:
+        k = (i - 56) % 6; W = [PLOW, PAIM, PAIM, PREC, PAIM, PLOW][k]
+        return soldier(u, dict(hip=13.3, feet=[(3.0, 2.4, 0), (-3.2, -2.4, 0)], lean=[.08, .14, .14, .04, .1, .1][k], hands=N2, wpn=W, carry=0, flash=k == 2)), (i - 56) // 6
+    if i < 128:                                                          # quy xuong, mo tui, lam viec, dung day
+        k = i - 104; a = np.clip(min(k, 23 - k) / 5, 0, 1); a = a * a * (3 - 2 * a); w = np.sin(k * 1.15) * (a > .95); q = lambda x, y: V(*x) * (1 - a) + V(*y) * a
+        def kit(f, P): medkit(f, q(KIT0, (8.6, .4, 1.9)), 1.2 * a, a > .95); return {}
+        P = dict(hip=14.2 - 6.0 * a, hx=-1.8 * a, feet=[tuple(q(STAND[0], (3.4, 2.8, 0))), tuple(q(STAND[1], (-6.4, -2.0, .4)))], toe=[(1, .1, 0), (1 - .5 * a, 0, -a)], lean=.55 * a, nod=.3 * a,
+                 hands=[q((.4, 5.6, 13.1), (7.4 + .8 * w, 1.8, 5.6 + 1.0 * w)), q((2.4, -4.8, 12.6), (7.4 - .8 * w, -1.2, 5.6 - 1.0 * w))], wpn=kit)
+        return soldier(u, P), 3
+    if i < 140:                                                          # nhin quanh, giu bo dam goi yeu cau tai thuong
+        k = i - 128; h = np.clip(min(k, 11 - k) / 3, 0, 1); f = st(look=.7 * np.sin(2 * np.pi * k / 12), hands=[None, V(3.0, -4.7, 12.9) * (1 - h) + V(3.4, 1.0, 22.6) * h] if h else N2, wpn=(lambda f, P: (medkit(f, KIT0), {0: V(*KIT0) + V(0, 0, 2.5)})[1]) if h else PREST); return f, 4
+    k = i - 140; h = np.sin(np.pi * k / 7); return st(hands=[None, V(3, -4.6, 13) * (1 - h) + V(1, -5, 31) * h], wpn=lambda f, P: (medkit(f, KIT0), {0: V(*KIT0) + V(0, 0, 2.5)})[1]), 4
+
 def die(u, k, mk, low=False):
     f = mk(min(1, k / 3)); a = np.clip((k - 2) / 6, 0, 1) ** 1.6 * 1.45; R = rx(a); lift = 3.0 * np.sin(a) ** 2; sh = V(0, 13 * np.sin(a) * (.5 if low else 1), lift)
     f.c = [(R @ p + sh, R @ q + sh, r, r2, m) for p, q, r, r2, m in f.c]; f.b = [(R @ c + sh, h, R @ Q, rd, m) for c, h, Q, rd, m in f.b]; return f
@@ -218,7 +275,8 @@ def move(f, R, piv, pos):
 
 def gun_at(u, f, p, d):
     if u == 'usmtr': return
-    (carbine if u == 'usrngr' else launcher)(tuple(p), tuple(d))(f, dict(hip=0))
+    if u == 'usmed': medkit(f, V(-p[0] * .8, -p[1] * .8, max(1.8, p[2] * .8 + .7)), 2.2 * p[1] / 9)
+    (carbine if u == 'usrngr' else pistol if u == 'usmed' else launcher)(tuple(p), tuple(d))(f, dict(hip=0))
 
 def burst(f, c, k, s=1.):
     """chop no 5 khung roi khoi"""
@@ -231,8 +289,8 @@ def burst(f, c, k, s=1.):
 def death(u, k, blast):
     hold = lambda a, b: float(np.clip((k - a) / (b - a), 0, 1)); mort = u == 'usmtr'
     if not blast and not mort:
-        jolt = [0, .3, .1, .36, .15][k] if k < 5 else .1; b = hold(4, 9); fwd = u == 'usthnt'; a = hold(6, 12) ** 1.7
-        W = (READY if u == 'usrngr' else SHOU) if k < 5 else None                 # ngua ra (Ranger) hoac guc toi (Tank Hunter)
+        jolt = [0, .3, .1, .36, .15][k] if k < 5 else .1; b = hold(4, 9); fwd = u in ('usthnt', 'usmed'); a = hold(6, 12) ** 1.7
+        W = (READY if u == 'usrngr' else PREST if u == 'usmed' else SHOU) if k < 5 else None                 # ngua ra (Ranger) hoac guc toi (Tank Hunter)
         hd = N2 if W else [V(2 + 2 * b, 5 + 3.5 * a, 20 - 3 * b + 4 * a), V(1.5, -5 - 3 * a, 19 - 4 * b + 5 * a)]
         P = dict(hip=14.2 - (5.2 if fwd else 3.6) * b * (1 - .75 * a), feet=[(.9 + 1.2 * b, 2.2 + a, 0), (-1.1 - (2.6 if fwd else 0) * b, -2.2 - a, 0)], lean=(.35 * b if fwd else -jolt - .12 * b) * (1 - a), hands=hd, nod=(.5 if fwd else -.3) * b, look=.5 * a, wpn=W)
         f = soldier(u, P); bounce = 1.1 * abs(np.sin(np.pi * hold(12, 15))) if 12 < k < 15 else 0
@@ -245,7 +303,7 @@ def death(u, k, blast):
         if a: f = move(f, rx(1.42 * a), V(0, 0, 0), V(-2 * a, 6 * a, 0))
         mortar(f, tip=min(1.25, max(0, k - 7) * .3)); return f, 3
     T = 11; s = min(k / T, 1); z = 7.5 * 4 * s * (1 - s); b2 = 2.6 * np.sin(np.pi * hold(T, T + 4)) if T < k < T + 4 else 0; fl = np.sin(k * 1.25) * (1 - s)
-    dirx = {'usrngr': -1, 'usthnt': 1, 'usmtr': -1}[u]; ang = dirx * (1.5 if u != 'usthnt' else 1.5) * s ** .8 + dirx * .5 * np.sin(np.pi * s)
+    dirx = {'usrngr': -1, 'usthnt': 1, 'usmtr': -1, 'usmed': -1}[u]; ang = dirx * (1.5 if u != 'usthnt' else 1.5) * s ** .8 + dirx * .5 * np.sin(np.pi * s)
     P = dict(hip=13.4, feet=[(3.5 * (1 - s) + 1.5 + 2 * fl, 3 + 1.5 * s, 1.6 * (1 - s)), (-3 * (1 - s) - .8 - 2 * fl, -3 - 1.5 * s, 1.2 * (1 - s))], lean=-.2 * dirx * (1 - s), hands=[V(1 + 2 * fl, 8.2, 24 - 2 * s + 2 * fl), V(1 - 2 * fl, -8.2, 22 + 2 * s - 2 * fl)], look=.5 * s)
     f = move(soldier(u, P), rz(.5 * s) @ ry(ang), V(0, 0, 13.4), V(9 * dirx * s, 0, 13.4 * (1 - s) + 2.6 * s + z + b2))
     g = min(1, k / 14); gun_at(u, f, (7 * g + 2, 12 * g * (1 if u == 'usrngr' else -1), 18 * (1 - g) + 60 * g * (1 - g) * .5 + 1.2), unit(V(np.cos(k * .9 * (g < 1) + .6), np.sin(k * .9 * (g < 1) + .6), .7 * np.sin(k) * (g < 1))))
@@ -276,6 +334,8 @@ def render(u, i, gy):
     n = COUNT[u] - 2 * ND; k = (i - n) % ND if i >= n else 0; return render_fig(*any_frame(u, i), gy, max(0, k - ND + 4) * 4)
 
 def render_fig(f, d, gy, fade=0):
+    if getattr(f, 'reds', 0): MAT['red'] = (235, 22, 20)
+    else: MAT['red'] = (205, 40, 36)
     Rz = rz(np.pi / 2 + d * np.pi / 4); inv = Rz.T
     P = ([(Rz @ a, Rz @ b, r, r2, m) for a, b, r, r2, m in f.c], [(Rz @ c, h, Rz @ R, rd, m) for c, h, R, rd, m in f.b])
     mats = [q[-1] for q in P[0]] + [q[-1] for q in P[1]]
@@ -303,7 +363,7 @@ def render_fig(f, d, gy, fade=0):
     # tang tuong phan
     rgb = 255 * (np.clip(rgb, 0, 255) / 255) ** 1.32 * np.where(edge < 1, .55, 1.)[..., None]; rgb = np.clip((rgb - 60) * 1.18 + 62, 0, 255)      # tong tram, toi sau nhu sprite goc
     out = np.zeros((64, 64), np.uint8); sub = np.zeros(mask.shape, np.uint8); y, x = np.nonzero(mask)
-    sub[y, x] = OK[((rgb[y, x][:, None] - PAL[OK][None])**2 @ V(.3, .5, .2)).argmin(1)]
+    ok = np.append(OK, (200, 201, 202)) if getattr(f, 'reds', 0) else OK; sub[y, x] = ok[((rgb[y, x][:, None] - PAL[ok][None])**2 @ V(.3, .5, .2)).argmin(1)]
     q = mask & (tf > .5); sub[q] = (16 + np.clip(np.round((1.22 - lit[q] * edge[q]) * 16), 0, 14)).astype(np.uint8); out[Y0:Y1, X0:X1] = sub
     # bong
     sd = np.zeros((64 * 2, 64 * 2), bool); z = p[:, 2]; wx = p[:, 0] + z * .17; wy = p[:, 1] + z * .17
@@ -335,7 +395,7 @@ def setup(pj):
     global PAL, OK
     PAL = np.array(json.load(open(pj))['pal'], float); OK = np.array([i for i in range(32, 200) if not 192 <= i < 200] + [6])
 B4 = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]])
-COUNT = dict(usrngr=176, usthnt=176, usmtr=256); GROUND = dict(usrngr=32, usthnt=32, usmtr=33)
+COUNT = dict(usrngr=176, usthnt=176, usmtr=256, usmed=188); GROUND = dict(usrngr=32, usthnt=32, usmtr=33, usmed=32)
 if __name__ == '__main__':
     setup(sys.argv[1])
     for u in sys.argv[3:] or COUNT:

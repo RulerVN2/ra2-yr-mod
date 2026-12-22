@@ -39,6 +39,7 @@ Quy tắc chống nhân chồng: vũ khí tinh nhuệ mạnh từ 1,6 lần tr�
 | US Ranger (`USRNGR`) | 225 | 1 / 2 | 7 / 14 | x1.49 | x2.34 |
 | Tank Hunter (`USTHNT`) | 400 | 2 / 3 | 12 / 24 | x1.49 | x2.33 |
 | PeaceTrooper (`USPTRO`) | 600 | 2 / 4 | 18 / 36 | x1.49 | x2.55 |
+| US Combat Medic (`USCMED`) | 450 | 2 / 3 | 14 / 27 | x1.49 | x2.70 |
 | US Mortarman (`USMTR`) | 500 | 2 / 4 | 15 / 30 | x1.49 | x2.57 |
 | Bulldog Battle Tank (`USBDG`) | 750 | 3 / 5 | 23 / 45 | x1.49 | x2.29 |
 | Bradley IFV (`USBRD`) | 600 | 2 / 4 | 18 / 36 | x1.30 | x3.12 |
@@ -50,6 +51,8 @@ Quy tắc chống nhân chồng: vũ khí tinh nhuệ mạnh từ 1,6 lần tr�
 | Robot Tank (`USROBO`) | 600 | 2 / 4 | 18 / 36 | x1.49 | x1.87 |
 | Robot Tank (Laser) (`USROBOL`) | 600 | 2 / 4 | 18 / 36 | x1.49 | x1.87 |
 | Skyhammer (`USSKYH`) | 1600 | 6 / 11 | 48 / 96 | x1.49 | x2.38 |
+| Linebacker (`USLBK`) | 1200 | 4 / 8 | 36 / 72 | x1.49 | x2.32 |
+| Linebacker (Laser) (`USLBKL`) | 1200 | 4 / 8 | 36 / 72 | x1.49 | x2.32 |
 | F-22 Raptor (`USF22`) | 1400 | 5 / 10 | 42 / 84 | x1.49 | x1.99 |
 | F-22 Raptor (Laser) (`USF22L`) | 1400 | 5 / 10 | 42 / 84 | x1.49 | x1.99 |
 

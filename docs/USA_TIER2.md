@@ -51,3 +51,22 @@ Máy bay chính của Mỹ, thay Harrier (ID `ORCA`). Các nước Đồng minh 
 - Cameo `urobic` (`tools/make_robot_cameo.py`), hai hoạt ảnh nổ `USROBDIE`, `USROBDI2`.
 - Có Laser Tech Center: pháo chính đổi thành laser, 60 sát thương, nhịp 50, tầm 6 (pháo cũ 65, nhịp 60, tầm 5), trúng tức thì, đánh được xe, lính và công trình.
 - AI Mỹ không còn ra Robot Tank vì `aimd.ini` gốc gọi ID cũ.
+
+## Combat Medic (ID `USCMED`)
+Quân y đi cùng bộ binh. Ý tưởng, chỉ số và tranh cameo từ gói `USA_Combat_Medic`; hình trong trận dựng lại bằng `tools/make_infantry.py` cho cùng tỉ lệ, bóng và dáng chạy với Ranger.
+
+| Mục | Giá trị |
+|---|---|
+| Mở khóa | Barracks + radar (như Mortarman), chỉ nước Mỹ |
+| Giá / máu / giáp / tốc độ | 450 / 130 / flak / 5 |
+| Hồi máu | 12 máu mỗi 30 khung hình cho mọi bộ binh phe mình và đồng minh trong 2,5 ô; không tự hồi cho mình |
+| Súng lục | 9 sát thương (Elite 12), tầm 3, chỉ bắn bộ binh |
+| Trong Bradley | Kiểu sửa chữa (`IFVMode=1`) như Engineer |
+
+- Hồi máu tự động, vừa đi vừa hồi, nhiều Medic thì cộng dồn. Không hồi cho xe và công trình.
+- Sửa so với gói gốc: gói gốc dùng `ExpireWeapon` trên hiệu ứng gắn sẵn với `Delays=0`. Theo mã nguồn Phobos 0.4.0.2 (`AttachEffectClass::HasExpired`), hiệu ứng loại này được làm mới chứ không hết hạn, nên không bao giờ hồi máu. Bản này dùng chuỗi: hoạt ảnh lặp `USCMFX` → `USCMTick` lên chính Medic → `USCMPulse` 1 khung hình → `USCMAid`.
+- `USCMFX` (`tools/make_medic_fx.py`): hai dấu cộng xanh bay lên cạnh lính. Nó hiện theo nhịp, kể cả khi không có ai bị thương.
+- Tư thế: xách túi cứu thương khi đứng và chạy, hai tay cầm súng khi bắn, quỳ mở túi (Idle1), gọi bộ đàm (Idle2), hai kiểu chết.
+- Dựng lại: `python3 tools/make_infantry.py <pal.json> <out> usmed`, đổi tên thành `uscmed.shp`.
+- Điểm bắn của Ranger và Tank Hunter nâng lên đúng đầu nòng (đo trên sprite).
+- Chưa thử trong game. AI chưa biết sản xuất.
