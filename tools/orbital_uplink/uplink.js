@@ -3,7 +3,7 @@
 const pal=require('../airforce_hq/unitt.json').slice()
 pal[98]=[214,142,52];pal[99]=[250,200,100];pal[100]=[126,240,255];pal[101]=[52,150,226];pal[102]=[24,70,140];pal[103]=[164,157,116];pal[104]=[84,80,54];pal[105]=[92,87,60]   // den am, xanh ba chieu: quy ve bang mau game luc xuat
 const {PI,round:R,ceil,floor:F,min,max,sin:S,cos:C,sqrt,abs,hypot:H}=Math,TAU=PI*2,Q=Math.SQRT1_2
-const W=176,T=200,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h,CY=30                   // tam nen 2x2 nam duoi tam anh 30 px; thap hon la game cat mat chan de
+const SC=global.SCENE||{},W=SC.W||176,T=SC.T||200,sz=W*T,ss=SC.ss||3,w=W*ss,h=T*ss,nn=w*h,CX=SC.CX||0,CY=SC.CY||30                   // tam nen 2x2 nam duoi tam anh 30 px; thap hon la game cat mat chan de
 let faces=[],df=false,step=0,group=0,cutZ=1e9
 const clamp=(x,a=0,b=1)=>min(max(x,a),b)
 const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{let m=H(...a);return a.map(x=>x/(m||1))},cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
@@ -144,11 +144,11 @@ function build(phase){
  if(step>=0||phase<1){dish(max(0,step));if(phase>=.9||phase===1){globe(max(0,step));if(step>=0)pulse(step)}}
  if(phase<1&&phase>.1&&phase<.9)scaffold(cutZ)
 }
-const B=Buffer.alloc,GLOW=new Set([98,99,100,101,102,200,6,9,193,194,195])
+const B=Buffer.alloc,GLOW=new Set([98,99,100,101,102,200,6,9,193,194,195].concat(SC.glow||[]))
 function render(stage=1,broken=false,k=0,part='all'){
- faces=[];df=broken;step=k;cutZ=stage<1?1+94*clamp((stage-.1)/.76):1e9;build(stage)
+ faces=[];df=broken;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/.76):1e9;build(stage)
  let color=new Uint8Array(nn),grp=new Uint8Array(nn),bright=new Float32Array(nn),depth=new Float32Array(nn).fill(-1e4),shad=new Float32Array(nn).fill(-1e4)
- const oy=T/2+CY,proj=([x,y,z])=>[(W/2+(x-y)*Q)*ss,(oy+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z],sun=([x,y,z])=>[ss*(W/2+(x-y)*Q+z*.59),ss*(oy+(x+y)*Q*.5-z*.165),z]
+ const oy=T/2+CY,proj=([x,y,z])=>[(W/2+CX+(x-y)*Q)*ss,(oy+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z],sun=([x,y,z])=>[ss*(W/2+CX+(x-y)*Q+z*.59),ss*(oy+(x+y)*Q*.5-z*.165),z]
  let polygons=[]
  for(let [c,b,p,g] of faces){
   if(stage<1&&g===0){let t=clamp(stage/.12);p=p.map(([x,y,z])=>[x,y,z-(1-t)*3])}
@@ -184,18 +184,19 @@ function render(stage=1,broken=false,k=0,part='all'){
    if(shy<h&&shx<w&&shad[shy*w+shx]>z+1.6)L*=.73
    let ao=0;for(let d of [5,-5,w*5,-w*5])if(depth[p+d]-depth[p]>3)ao++
    L*=1-.086*ao
+   if(SC.ao){let e=0;for(let [i,j] of [[9,0],[-9,0],[0,9],[0,-9],[6,6],[-6,6],[6,-6],[-6,-6]]){let q=p+R(i*ss/3)+R(j*ss/3)*w;if(depth[q]-depth[p]>2&&depth[q]-depth[p]<26)e++}L*=1-SC.ao*e}
    if(GLOW.has(c))L=c===101||c===102?.8+.3*min(1.1,bright[p]):1
    if(grp[p]>=LIVE&&grp[p]<8)live++
    if(c>=16&&c<=31){rm++;rt+=pal[c][0]*L}else{r+=pal[c][0]*L;g+=pal[c][1]*L;b+=pal[c][2]*L}
    nc++
   }
-  if(sm>=4)shadow[idx]=1
-  if(nc<4)continue
+  if(sm>=ss*ss*.44)shadow[idx]=1
+  if(nc<ss*ss*.44)continue
   if(part==='live'?live<nc*.5:part==='still'&&live>=nc*.5)continue
   let x=u-W/2,y=v-T/2+22,noise=((x*661+y*10331+x*y*17)&63)/63-.5,team=rm>=nc*.5,mm=max(1,nc-rm),burnt=0;r/=mm;g/=mm;b/=mm
   if(team){r=rt/rm;if(df)g=b=0}
   if(df){
-   for(let [X,Y,A,D] of [[-30,-4,8,9],[0,68,12,7],[27,30,9,8],[2,20,11,8],[-24,50,9,7],[36,-6,8,7]]){let a=H((x-X)/A,(y-Y)/D);if(a<1.3)burnt=max(burnt,clamp((1.15-a+noise*.46)*1.3))}
+   for(let [X,Y,A,D] of SC.burn||[[-30,-4,8,9],[0,68,12,7],[27,30,9,8],[2,20,11,8],[-24,50,9,7],[36,-6,8,7]]){let a=H((x-X)/A,(y-Y)/D);if(a<1.3)burnt=max(burnt,clamp((1.15-a+noise*.46)*1.3))}
    let m=.78-.67*burnt;r*=m;g*=m;b*=m
    if(burnt>.8&&noise>.32){r=195;g=86;b=16}
   }

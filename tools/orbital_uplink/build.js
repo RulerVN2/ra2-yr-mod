@@ -1,5 +1,6 @@
 // node build.js <thu_muc_ra> [armory]
 const scene=process.argv[3],NAME=scene==='armory'?'ggarmy':'ggorbt',LOOP=24
+if(scene==='armory')global.SCENE={W:240,T:220,CX:15,CY:37.5,top:64,ss:4,ao:.05,glow:[169,170],burn:[[-26,2,11,9],[24,14,10,9],[-2,44,11,8],[46,40,8,7],[-48,32,9,7]]}   // 3x2 o
 if(scene)require('./'+scene)
 const {W,T,render,sz}=require('./uplink'),fs=require('fs'),assert=require('assert')
 function frame(data){

@@ -51,9 +51,12 @@ class Armory(unittest.TestCase):
         for k, v in R.items():
             if v.get('SW.Warhead') and v.get('SW.ShowCameo', 'yes') == 'yes' and 'Cursor' in v: self.assertIn(v['Cursor'], known, k)
 
+    def test_team_colour_is_an_accent(self):
+        f = asset('ggarmy.shp')[0]; f = f[f > 0]; self.assertTrue(.03 < ((f >= 16) & (f < 32)).mean() < .1); self.assertEqual(A['GAARMY']['Foundation'], '3x2')
+
     def test_art(self):
         for f, n in (('ggarmy', 6), ('ggarmy_a', 96), ('ggarmymk', 60)):
-            self.assertEqual(asset(f + '.shp').shape, (n, 200, 176))
+            self.assertEqual(asset(f + '.shp').shape, (n, 220, 240))
         fx, ring = asset('ussupd.shp'), A['USSUPD']; self.assertEqual(int(ring['End']) + 1, len(fx))
         self.assertFalse(fx[:, 0].any() or fx[:, -1].any() or fx[:, :, 0].any() or fx[:, :, -1].any())
 

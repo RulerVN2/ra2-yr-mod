@@ -46,9 +46,10 @@ def icon(level):
     glow(a, np.array(im)[..., 3] / 255., tuple(v * .5 for v in g), .8); o = Image.fromarray(a.clip(0, 255).astype(np.uint8)); o.paste(im, (0, 0), im); return np.array(o, float)
 
 def building(P, shp):
-    f = load(shp)[0]; im = np.zeros((*f.shape, 4)); t = (f >= 16) & (f < 32); q = P[f]; q[t] = np.array((52, 104, 214)) * ((32 - f[t]) / 16.)[:, None]; m = (f > 0) & (f != 12); im[m, :3] = q[m]; im[m, 3] = 255
+    f = load(shp)[0]; live = load(shp.replace('.shp', '_a.shp'))[3]; f = np.where(live > 0, live, f)      # ghep mam ten lua
+    im = np.zeros((*f.shape, 4)); t = (f >= 16) & (f < 32); q = P[f]; q[t] = np.array((52, 104, 214)) * ((32 - f[t]) / 16.)[:, None]; m = (f > 0) & (f != 12); im[m, :3] = q[m]; im[m, 3] = 255
     a = cloudy((44, 84, 150), (176, 200, 222), 3, 60); g = yy > 26; a[g] = (np.array((126, 116, 78)) * (1.05 - .5 * ((yy - 26) / 22))[..., None])[g]; a[g] += np.random.default_rng(2).normal(0, 5, (int(g.sum()), 1))
-    b = Image.fromarray(im.clip(0, 255).astype(np.uint8), 'RGBA'); return paste(a, b.crop((26, 88, 172, 190)), -1, -1, 62) * 1.06
+    b = Image.fromarray(im.clip(0, 255).astype(np.uint8), 'RGBA'); return paste(a, b.crop((68, 78, 198, 176)), 0, 0, 60) * 1.06
 
 if __name__ == '__main__':
     dj, shp, h, o = sys.argv[1:5]; J = json.load(open(dj)); P = np.array(J['pal'], float); cam = {int(k): c for k, c in J['cam'].items() if int(k) > 0}; ks = np.array(list(cam)); cs = np.array([cam[k] for k in ks], float)

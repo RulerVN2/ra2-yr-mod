@@ -54,7 +54,7 @@ Công trình đầu trận của riêng America. Vai trò theo Arsenal Depot c�
 | | |
 |---|---|
 | Cần | Barracks + Power Plant |
-| Giá, điện, máu | 1.000, -50, 800; 2 x 2 ô, mỗi người chơi một cái |
+| Giá, điện, máu | 1.000, -50, 800; 3 x 2 ô, mỗi người chơi một cái |
 | Mở khóa | Combat Medic, Mortarman (trước đây cần Air Force Command) |
 | Xây xong lần đầu | Tặng 2 Combat Medic (`USMedicArrivalSW`, `SW.Shots=1`) |
 
@@ -66,5 +66,6 @@ Công trình đầu trận của riêng America. Vai trò theo Arsenal Depot c�
 - Hiệu ứng: một thùng dù rơi rồi biến mất; lính và xe được tiếp tế có một mũi tên xanh tĩnh (`USBUFF`).
 - Hai cấp loại trừ nhau bằng `SW.NegBuildings` / `SW.AuxBuildings=GATECH`. Không sửa công trình. Cả hai ngừng khi thiếu điện.
 - Hình: `node tools/orbital_uplink/build.js <thư mục tạm> armory` (cảnh ở `armory.js`), rồi lọc bằng `tools/vanilla_grade.py`. Hiệu ứng và ba cameo: `tools/make_armory_art.py`. Âm thanh `USResupply`: `tools/make_sounds.py`.
-- Ý nghĩa hình: nhà vòm có sao trắng, giá tên lửa ở cửa kho, cầu trục vàng chạy qua lại nâng thùng đạn, container chữ thập đỏ báo có quân y.
+- Hình bản 2 (3x2 ô), soi theo tiêu chuẩn công trình của Mental Omega, dáng tự thiết kế: một khối boongke liền bằng bê tông xám trung tính thay cho nhiều món rời. Cửa chống nổ có dốc và sọc vàng; mâm 6 tên lửa xoay chậm trên nóc; vòm bọc thép đầu hồi kính sáng; khối quân y chữ thập đỏ. Màu phe chỉ khoảng 4% diện tích.
+- Bài học áp dụng cho công trình sau: một dáng chính đọc được từ xa, tường vát, xám trung tính (không ngả tím), màu phe là điểm nhấn dưới 10%, góc khuất tối rõ, một chi tiết chuyển động.
 - AI chưa biết xây. Chưa thử trong game.
