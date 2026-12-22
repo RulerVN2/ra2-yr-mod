@@ -108,3 +108,8 @@ Xe nhẹ Tier 1: nhanh nhất trong các xe Mỹ mới, tầm nhìn 9 ô, dùng 
 - Trạm súng .50 điều khiển từ trong xe (không có xạ thủ trên nóc): 26 sát thương, nhịp 20, tầm 5,5; Elite 32, nhịp 16, tầm 6. Đầu đạn `USHMGWH` mạnh với bộ binh và xe nhẹ, còn 20 đến 30% với giáp nặng.
 - Đủ bộ: VXL thân và tháp, cameo thường và Elite, tiếng súng `USHumveeAttack`, hai hoạt ảnh nổ `USHMVDIE`, `USHMVDI2`.
 - Dựng lại: `python3 tools/make_humvee.py`, cameo bằng `tools/make_drop_cameos.py`.
+
+## Bản sửa theo lần thử trong game (dáng chạy, màu, súng)
+- Ba lính Mỹ và PeaceTrooper đổi sang nhịp chạy 6 khung của lính gốc; các Sequence dời số khung theo (`FireUp=56`...). Vì vậy SHP và `artmod.ini` phải cập nhật cùng lúc.
+- Bóng vẽ liền thân, màu phe ở vai, tay, gối. Khung cuối trong nửa đầu SHP là dáng nhảy dù không bóng (`Paradrop=`).
+- Tank Hunter: ống phóng to hơn 1,35 lần (`GL` trong `tools/make_infantry.py`), FLH mới 76,20,114.

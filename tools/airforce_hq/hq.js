@@ -1,6 +1,6 @@
 // Allied Air Force Command HQ — native 3D scene to indexed RA2 building sprites
 const fs=require('fs'),pal=require('./unitt.json').slice()
-pal[98]=[214,142,52];pal[99]=[250,200,100]                    // den trong nha chua: chi dung khi dung, luc xuat quy ve bang mau game
+pal[98]=[214,142,52];pal[99]=[250,200,100];pal[103]=[164,157,116];pal[104]=[84,80,54];pal[105]=[92,87,60]                    // den trong nha chua: chi dung khi dung, luc xuat quy ve bang mau game
 const {PI,round:R,ceil,floor:F,min,max,sin:S,cos:C,sqrt,abs,hypot:H}=Math,TAU=PI*2,Q=Math.SQRT1_2
 const W=244,T=236,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h
 let faces=[],df=false,step=0,group=0,stage=1,rot=0,damage=0
@@ -49,30 +49,33 @@ function fan(x,y,z,r){
 // Three by two, positive X to the SE, Y to the SW. 256 leptons = 30sqrt(2).
 const cell=30*Math.SQRT2,home=-cell
 const deckZ=2.2
+// Nen be tong o-liu kieu cong trinh goc: vien lom chom, vet nut, khong vien mau
+function concrete(pts,z,cracks){
+ const at=h=>pts.map(([x,y])=>[x,y,h])
+ loft(at(0),at(z),105,103)
+ for(let l of cracks)for(let i=1;i<l.length;i++)rod([...l[i-1],z-.25],[...l[i],z-.25],.42,104,4)
+}
 function apron(){
  group=0
  let z=deckZ
- box(0,0,0,126,84,1.35,56,3.5)
- box(0,0,1.35,125,83,.48,16,3.2)
- box(0,0,1.83,124,82,.37,51,3.2)
- for(let i=-3;i<6;i++)for(let j=-4;j<4;j++){
-  let x=(i+.5)*cell/4,y=(j+.5)*cell/4
-  if(x< -23)continue
-  box(x,y,z,cell/4-.55,cell/4-.55,.08,[52,52,53,52,53][(i*3+j+30)%5])
- }
- for(let d of [-1,1])box(21.2,d*39,z+.11,78,1.3,.16,37)
- box(21.2,0,z+.12,1.9,77,.15,182)
- for(let x of [-18.7,61])box(x,0,z+.11,1.45,72,.16,20)
+ // nua duoi thap: be tong; nua do may bay: nhua duong toi, vien be tong sut me
+ concrete([[62.5,33],[62.5,12],[60.5,9],[60.5,-6],[62.5,-10],[62.5,-36],[57,-41.5],[30,-41.5],[25,-40],[8,-40],[3,-41.5],[-40,-41.5],[-52,-39],[-62.5,-30],[-62.5,-9],[-60,-5],[-60,14],[-62.5,19],[-62.5,34],[-54,41.5],[-20,41.5],[-14,39.5],[6,39.5],[12,41.5],[36,41.5],[41,40],[55,41.5]],z,
+  [[[-19,41],[-22,30],[-20,10],[-23,-8],[-19,-24],[-21,-41]],[[-62,24],[-50,27],[-44,41]],[[-22,30],[-34,33],[-40,28]],[[-61,-20],[-52,-24],[-46,-41]]])
+ box(21.5,0,z-.3,70.5,70,.34,52,3)
+ for(let l of [[[-8,-30],[2,-22],[4,-6],[-4,4]],[[60,8],[48,4],[41,-3],[30,-1]],[[20,38],[24,26],[34,20],[36,10]],[[52,-36],[44,-27],[46,-18]]])for(let i=1;i<l.length;i++)rod([...l[i-1],z-.1],[...l[i],z-.1],.36,57,4)
+ for(let d of [-1,1])box(21.2,d*33.6,z+.11,67,1.1,.16,45)
+ for(let q=-3;q<=3;q++)box(21.2,q*10,z+.12,1.5,6,.15,134)
+ for(let x of [-12.6,55.6])box(x,0,z+.11,1.2,65,.16,45)
  // Dock indices in the same order as DockingOffset0..3
  const digits=['010110010010111','111001111100111','111001111001111','101101111001001']
  for(let l=0;l<4;l++){
   let x=(l>>1)*cell,y=(l%2-.5)*cell
   for(let d of [-1,1])for(let k of [-1,1]){
-   box(x+15*d,y+12*k,z+.16,1.9,6,.15,37)
-   box(x+12.9*d,y+15*k,z+.16,6,1.9,.15,37)
+   box(x+15*d,y+12*k,z+.16,1.5,6,.15,43)
+   box(x+12.9*d,y+15*k,z+.16,6,1.5,.15,43)
   }
   // Stencilled number and docking centre
-  for(let i=0;i<15;i++)if(digits[l][i]==1)box(x+(F(i/3)-2)*3.5,y+(1-i%3)*3.6,z+.21,3.6,3.7,.21,34)
+  for(let i=0;i<15;i++)if(digits[l][i]==1)box(x+(F(i/3)-2)*3.5,y+(1-i%3)*3.6,z+.21,3.4,3.5,.21,46)
  }
  // flush service drains and inset light wells
  for(let y=-31;y<=31;y+=4)box(-20,y,z+.2,1.5,2.85,.3,57)
@@ -106,7 +109,7 @@ function service(d){
   }
   pipe([[x+10,y-4,21],[x+10,y-4,25],[x+10,y+4,25],[x+10,y+4,21]],1.28,46)
  }
- box(x+17.23,y,16.45,2.4,15,1.65,19)
+ box(x+17.23,y,16.45,2.4,15,1.65,54)
  for(let t of [-5,0,5])box(x+18.22,y+t,15.4,1.1,1.65,1.2,179)
  for(let t of [-10,10])box(x+t,y+11.8*d,10,3.4,1.8,7,20)
  // ground crew protection bars
@@ -131,7 +134,7 @@ function shaft(){
  let x=home
  bevel(x,0,2.4,40,39,6.6,55,4)
  bevel(x,0,9,36,34,10,90,4)
- box(x,0,17,36.5,34.5,3.2,20,4)
+ box(x,0,17,36.5,34.5,3.2,55,4)
  bevel(x,0,20,35,34,4,81,5)
  // center service shutter and caution rails
  box(x+19.4,0,2.4,3,29,16,56)
@@ -164,7 +167,7 @@ function cab(){
  function ledge(z,w,d,t,color,curve=5){box(...local(0,0,z),w,d,t,color,curve,angle)}
  ledge(55,41,31,3,52)
  ledge(58,45,33,2.2,81)
- ledge(60,44,32,1.7,21)
+ ledge(60,44,32,1.7,54)
  // angled wraparound glazing
  let A=tile(...local(0,0,61.7),20.8,14,5,angle),B=tile(...local(0,0,73.7),25,17.7,6,angle)
  let mix=(p,q,t)=>p.map((x,i)=>x+(q[i]-x)*t)
@@ -365,8 +368,7 @@ function match(r,g,b){
  if(lut[key])return lut[key];r=(key>>12)*4;g=((key>>6)&63)*4;b=(key&63)*4
  let i0=0,d0=1e8
  for(let i=32;i<=203;i++){
-  if(i===64)i=80
-  if(i===98)i=176
+  if(i>97&&i<112||i>167&&i<176)continue
   let a=pal[i],d=(a[0]-r)**2*.34+(a[1]-g)**2*.45+(a[2]-b)**2*.21
   if(d<d0){i0=i;d0=d}
  }

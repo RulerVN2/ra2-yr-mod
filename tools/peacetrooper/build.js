@@ -34,8 +34,9 @@ function fade(pair,cut){                            // 4 khung cuoi tan dan bang
  return pair
 }
 let all=[]
-for(let [action,n,dirs] of [['ready',1,8],['walk',8,8],['fire',10,8],['idle',12,1],['scan',12,1],['die',20,1],['blast',20,1],['cheer',10,1]]){
+for(let [action,n,dirs] of [['ready',1,8],['walk',6,8],['fire',10,8],['idle',12,1],['scan',12,1],['die',20,1],['blast',20,1],['cheer',10,1]]){
  for(let d=0;d<dirs;d++)for(let j=0;j<n;j++)all.push(fade(soldier(action,dirs===8?d:action==='die'?5:action==='blast'?3:4,j),action==='die'||action==='blast'?Math.max(0,j-15)*4:0))
  console.log(action,all.length)
 }
+{let j=[Buffer.from(all[4][0]),all[4][1]];for(let i=0;i<sz;i++)if(j[0][i]===12)j[0][i]=0;all.push(j)}   // khung cuoi: dang nhay du, khong bong
 encode('usptro',all.map(a=>a[0]).concat(all.map(a=>a[1])))

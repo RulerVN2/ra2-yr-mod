@@ -1,9 +1,9 @@
 // Orbital Uplink: canh 3D dung bang code, xuat thanh sprite cong trinh RA2 (2x2 o).
 // Cong cu hinh khoi va do bong dung chung cach voi tools/airforce_hq/hq.js.
 const pal=require('../airforce_hq/unitt.json').slice()
-pal[98]=[214,142,52];pal[99]=[250,200,100];pal[100]=[126,240,255];pal[101]=[52,150,226];pal[102]=[24,70,140]   // den am, xanh ba chieu: quy ve bang mau game luc xuat
+pal[98]=[214,142,52];pal[99]=[250,200,100];pal[100]=[126,240,255];pal[101]=[52,150,226];pal[102]=[24,70,140];pal[103]=[164,157,116];pal[104]=[84,80,54];pal[105]=[92,87,60]   // den am, xanh ba chieu: quy ve bang mau game luc xuat
 const {PI,round:R,ceil,floor:F,min,max,sin:S,cos:C,sqrt,abs,hypot:H}=Math,TAU=PI*2,Q=Math.SQRT1_2
-const W=176,T=200,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h,CY=30+22                // tam o 2x2 nam duoi tam anh 30 px; anh day them 22 px phia tren
+const W=176,T=200,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h,CY=30                   // tam nen 2x2 nam duoi tam anh 30 px; thap hon la game cat mat chan de
 let faces=[],df=false,step=0,group=0,cutZ=1e9
 const clamp=(x,a=0,b=1)=>min(max(x,a),b)
 const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{let m=H(...a);return a.map(x=>x/(m||1))},cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
@@ -48,17 +48,23 @@ function fan(x,y,z,r){
  cyl(x,y,z+1.5,r*.24,1.8,46)
 }
 
+// Nen be tong o-liu kieu cong trinh goc: vien lom chom, vet nut, khong vien mau
+function concrete(pts,z,cracks){
+ const at=h=>pts.map(([x,y])=>[x,y,h])
+ loft(at(0),at(z),105,103)
+ for(let l of cracks)for(let i=1;i<l.length;i++)rod([...l[i-1],z-.25],[...l[i],z-.25],.42,104,4)
+}
 const LIVE=5                                         // nhom tu day tro len la phan chuyen dong
 function base(){
  group=0
- box(0,0,0,83,83,1.6,56,8);box(0,0,1.6,81,81,.5,18,8);box(0,0,2.1,79.5,79.5,.7,51,8)
- for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++)if(abs(i)+abs(j)<6)box(i*11,j*11,2.8,10.3,10.3,.1,[52,53,52,51][(i*3+j*5+40)%4])
- for(let [x,y] of [[36,0],[0,36],[36,22],[22,36]]){box(x,y,2.8,3,3,1,58,.8);box(x,y,3.8,1.8,1.8,.3,df?55:100)}
+ concrete([[41,33],[34,41],[14,41],[9,38],[-6,38],[-12,41],[-31,41],[-40,33],[-41,-28],[-30,-40],[28,-41],[39,-33],[39,-12],[41,-6],[41,14],[38,19]],2.6,
+  [[[41,8],[33,10],[30,2],[20,0],[8,3],[0,-2]],[[6,38],[4,30],[8,24],[2,14],[3,4]],[[33,10],[36,20],[31,30]],[[4,30],[-6,29],[-9,38]],[[20,0],[22,-6],[30,-10],[40,-9]],[[8,24],[20,33],[22,41]]])
+ for(let [x,y] of [[36,0],[0,36],[36,22],[22,36]]){box(x,y,2.8,3,3,1,58,.8);box(x,y,3.8,1.8,1.8,.3,df?55:182)}
  for(let i=-1;i<=1;i++)for(let [x,y,a,b] of [[37.6,i*9-14,1.5,6],[i*9-14,37.6,6,1.5]])box(x,y,2.9,a,b,.2,182)
 }
 function hall(){                                     // nha may phia sau, noi hai cum
  group=1
- bevel(-20,-20,2.8,38,38,5,54,4);bevel(-20,-20,7.8,35,35,11,88,4);box(-20,-20,17,35.6,35.6,2.4,20,4);bevel(-20,-20,19.4,35,35,3,83,4)
+ bevel(-20,-20,2.8,38,38,5,54,4);bevel(-20,-20,7.8,35,35,11,88,4);box(-20,-20,17,35.4,35.4,2.4,54,4);for(let i of [-1,1]){box(-20+i*9,-2.6,16.6,7,1.4,3,19);box(-2.6,-20+i*9,16.6,1.4,7,3,19)};bevel(-20,-20,19.4,35,35,3,83,4)
  for(let i=-1;i<=1;i++){box(-20+i*9,-2.2,9,6.4,1,6,58);box(-2.2,-20+i*9,9,1,6.4,6,58);for(let z=10;z<15;z+=1.7){box(-20+i*9,-1.6,z,6,.8,.7,48);box(-1.6,-20+i*9,z,.8,6,.7,48)}}
  fan(-28,-28,22.4,6);box(-12,-30,22.4,9,7,4,86,1);box(-30,-12,22.4,7,9,4,86,1)
  for(let i=0;i<4;i++){box(-15+i*2.4,-30,26.4,1.3,6,.5,57)}
@@ -80,7 +86,7 @@ function tower(){
 const GX=21,GY=21
 function bunker(){                                   // phong dieu khien, dia chieu qua dia cau
  group=3
- bevel(GX,GY,2.8,31,31,4,54,6);bevel(GX,GY,6.8,28,28,7.5,87,6);box(GX,GY,13.6,28.6,28.6,1.9,19,6);bevel(GX,GY,15.5,27,27,2.4,83,6)
+ bevel(GX,GY,2.8,31,31,4,54,6);bevel(GX,GY,6.8,28,28,7.5,87,6);box(GX,GY,13.6,28.3,28.3,1.9,54,6);bevel(GX,GY,15.5,27,27,2.4,83,6)
  for(let i=-1;i<=1;i++){box(GX+14,GY+i*6.4,8.6,.8,4.6,3.4,df?60:(i?195:194));box(GX+i*6.4,GY+14,8.6,4.6,.8,3.4,df?60:(i?195:194))}
  cyl(GX,GY,17.9,9.6,1.6,57,24,50);ring(GX,GY,19.5,9,6.4,1,df?55:100,df?55:100,57,28);cyl(GX,GY,19.4,5,.7,df?59:101,20)
  for(let i=0;i<4;i++){let a=i*PI/2;let x=GX+10.8*C(a),y=GY+10.8*S(a);rod([x,y,18],[x-1.4*C(a),y-1.4*S(a),23],.9,84);}
@@ -186,7 +192,7 @@ function render(stage=1,broken=false,k=0,part='all'){
   if(sm>=4)shadow[idx]=1
   if(nc<4)continue
   if(part==='live'?live<nc*.5:part==='still'&&live>=nc*.5)continue
-  let x=u-W/2,y=v-T/2,noise=((x*661+y*10331+x*y*17)&63)/63-.5,team=rm>=nc*.5,mm=max(1,nc-rm),burnt=0;r/=mm;g/=mm;b/=mm
+  let x=u-W/2,y=v-T/2+22,noise=((x*661+y*10331+x*y*17)&63)/63-.5,team=rm>=nc*.5,mm=max(1,nc-rm),burnt=0;r/=mm;g/=mm;b/=mm
   if(team){r=rt/rm;if(df)g=b=0}
   if(df){
    for(let [X,Y,A,D] of [[-30,-4,8,9],[0,68,12,7],[27,30,9,8],[2,20,11,8],[-24,50,9,7],[36,-6,8,7]]){let a=H((x-X)/A,(y-Y)/D);if(a<1.3)burnt=max(burnt,clamp((1.15-a+noise*.46)*1.3))}
@@ -204,8 +210,7 @@ function match(r,g,b){
  if(lut[key])return lut[key];r=(key>>12)*4;g=((key>>6)&63)*4;b=(key&63)*4
  let i0=0,d0=1e8
  for(let i=32;i<=203;i++){
-  if(i===64)i=80
-  if(i===98)i=176
+  if(i>97&&i<112||i>167&&i<176)continue
   let a=pal[i],d=(a[0]-r)**2*.34+(a[1]-g)**2*.45+(a[2]-b)**2*.21
   if(d<d0){i0=i;d0=d}
  }

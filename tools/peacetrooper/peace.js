@@ -29,7 +29,7 @@ function ball(x,y,z,rx,ry,rz,k){
   let lam=(-.47*(dx*c-dy*s)+.31*(dx*s+dy*c)+.81*dz)/H(dx,dy,dz)
   depth[idx]=d+e;col[idx]=k;val[idx]=cl(.77+.44*lam+.16*max(0,lam)**10,.36,1.22)
  }
- let su=u+Q*Z*.38,sv=Q*(W/2+.5*Y+.15*Z)
+ let su=u+Q*Z*.15,sv=Q*(W/2+.5*Y-.09*Z)
  let rr=Q*max(rx,ry)
  for(let j=max(0,ceil(sv-rr*.58));j<=min(N-1,F(sv+rr*.58));j++)for(let i=max(0,ceil(su-rr));i<=min(N-1,F(su+rr));i++){
   if((i-su)**2+3*(j-sv)**2<=rr*rr)sh[j*N+i]=1
@@ -69,35 +69,43 @@ function result(){
   let l=y*W+x
   if(h>=7)shade[l]=1
   if(n+team<9)continue
-  if(team>=n*.8)sprite[l]=cl(R(32-t/(16*team)),16,30)
+  if(team>=n*.8)sprite[l]=cl(R(33-t/(16*team)),16,31)
   else if(gold>=7)sprite[l]=gold>=16?cl(R(181-(g/n-175)*.04),176,185):185
   else if(hot>=5)sprite[l]=hot>=11?200:202
-  else{let f=cl((n+team)/20,.66,1)/n;sprite[l]=nearest(r*f,g*f,b*f)}
+  else{let f=cl((n+team)/20,.5,1)/n,q=v=>cl((255*(v*f/255)**1.45-60)*1.22+56,0,255);sprite[l]=nearest(q(r),q(g),q(b))}   // tong tram, toi sau nhu sprite goc
  }
+ for(let i=0;i<W*W;i++){if(shade[i]&&!sprite[i])sprite[i]=12;shade[i]=0}      // bong den ve lien than nhu bo binh goc
  return [sprite,shade]
+}
+// Dang chay do theo linh goc: 6 khung moi huong, chan tru lui deu nen khong truot tren dat (xem tools/make_infantry.py)
+const FOOT=[[6.4,0],[2,0],[-2.4,0],[-6.8,.5],[-9,2.5],[-1.5,2.9]],BOB=[0,-.6,-1.6]
+function knee(A,B,l1,l2){                            // khop goi gap ve truoc
+ let d=B.map((v,i)=>v-A[i]),L=min(H(...d),l1+l2-.05),x=(l1*l1-l2*l2+L*L)/(2*L),h=sqrt(max(0,l1*l1-x*x)),m=H(d[0],d[2]),u=[d[0]/m,d[2]/m]
+ return [A[0]+u[0]*x-u[1]*h,A[1]+d[1]*x/L,A[2]+u[1]*x+u[0]*h]
 }
 function soldier(action,dir,j){
  depth.fill(-100);col.fill(0);sh.fill(0)
  a=-PI/2-dir*PI/4;c=C(a);s=S(a)
  let walk=action==='walk',fire=action==='fire',cheer=action==='cheer',idle=action==='idle'||action==='scan',blast=action==='blast',down=action==='die'||action==='fall'||blast
- let ph=j*PI/4,beat=S(j*PI/6),stride=walk?S(ph):0
+ let ph=j*PI/3,beat=S(j*PI/6),stride=walk?S(ph):0
  let r=fire?[0,0,.18,1,.7,.23,.05,0,0,0][j]:0
  let pump=fire?[0,0,0,0,.15,.8,1,.65,.12,0][j]:0
  let f=blast?cl((j+1)/9):down?cl((j-1)/9):0
  fall=down?(action==='die'?1:-1)*min(1,f*f*1.55)*1.54:0
  fallSide=action==='die'?1:-1
  fallHeight=abs(S(fall))*(3.4+1.5*S(f*PI))+(blast?9*S(PI*f)+(j>8&&j<12?1.1*S(PI*(j-8)/4):0):0)
- let bob=(walk?-.8*abs(stride):idle?.48*beat:0)-.65*r-(down&&!blast?2.3*S(PI*f):0)
- let lean=(walk?1.2:.5)-1.5*r+(idle?.4*beat:0),hip=12.3+bob,shoulder=20.3+bob
+ let bob=(walk?-1+BOB[j%3]:idle?.48*beat:0)-.65*r-(down&&!blast?2.3*S(PI*f):0)
+ let lean=(walk?3.6:.5)-1.5*r+(idle?.4*beat:0),hip=12.3+bob,shoulder=20.3+bob
  for(let d of [-1,1]){
   let u=walk?d*stride*5.5:1.6*-d
   let lift=walk?max(0,d*C(ph))*2.9:0
   let A=[0,2*d,hip],K=[u*.57+1.2,2.48*d,6.5+lift*.52+bob*.5],B=[u-.5,2.8*d,1.8+lift]
+  if(walk){let q=FOOT[(j+(d>0?0:3))%6];B=[q[0]-.4,2.6*d,1.8+q[1]];K=knee(A,B,6.3,5.7)}
   line(A,K,2.1,95,1.8)
   line(K,B,1.72,95,1.37)
   line(mix(A,K,.30).map((v,i)=>v+[1.15,.35*d,0][i]),mix(A,K,.62).map((v,i)=>v+[1.15,.35*d,0][i]),1.6,90,1.4)   // tam dui
-  ball(mix(A,K,.45)[0]-.3,A[1]+1.75*d,mix(A,K,.45)[2],1.35,.75,1.7,87)                                    // manh hong ngoai
-  ball(K[0]+1.3,K[1],K[2]+.1,1.35,1.7,1.3,85)                                                              // goi
+  ball(mix(A,K,.45)[0]-.2,A[1]+1.6*d,mix(A,K,.45)[2],1.7,1.0,2.0,20)                                    // manh hong ngoai
+  ball(K[0]+1.2,K[1],K[2]+.1,1.75,1.95,1.75,19)                                                             // goi
   line(mix(K,B,.42).map((v,i)=>v+[.95,.1*d,0][i]),mix(K,B,.80).map((v,i)=>v+[.95,.1*d,0][i]),1.35,90,1.15)     // ong chan
   ball(B[0]+.7,B[1],B[2]-.95,2.95,1.54,.8,61)
   ball(B[0]+.72,B[1],B[2]-.45,2.78,1.55,1.05,57)

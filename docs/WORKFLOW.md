@@ -25,6 +25,22 @@
 6. Giữ dáng, chỉ số và cameo gốc; muốn đổi thì hỏi trước.
 7. Tự chấm điểm và nói rõ điểm yếu còn lại. Chỉ chấm 10/10 sau khi đã xem trong game.
 
+## Hợp với hình gốc của game
+Đo trên sprite gốc (GGI, Robot Control Center) sau khi thử trong game thấy đồ tự dựng bị lạc quẻ.
+
+| | Lính | Công trình |
+|---|---|---|
+| Màu phe | 15–30% diện tích: vai, tay, gối | 5–8%, từng mảng nhỏ |
+| Độ sáng trung bình (0–255) | 30–65 | 70–105 |
+| Bóng | đen đặc (màu 12), ngắn, vẽ liền trong khung thân | khung bóng riêng |
+| Nền | | bê tông ô-liu khoảng (112,110,82), viền lởm chởm, có vết nứt; không viền sáng, không viền màu phe |
+| Bề mặt | mảng tối rõ | vệt bẩn, mép tối, ít trắng ánh tím |
+
+- **Dáng chạy của lính** (đo từ GGI, Boris, Virus): `Walk=8,6,6`, tức 6 khung mỗi hướng. Khung 0 và 3 chân sải rộng nhất (15–19 px), người cao nhất; khung 1 và 4 chân sau hất gót lên; khung 2 và 5 hai chân chụm, người thấp nhất. Người chúi về trước, đầu thấp hơn lúc đứng 2–4 px. Chân trụ lùi đều 4,5 px mỗi khung. Dùng 8 khung hoặc sải ngắn thì chân bị trượt trên đất ("moonwalk").
+- Chân đế không được thấp hơn góc dưới của nền móng, nếu không game cắt mất. Tính từ tâm ảnh: 2x2 là +60 px, 3x2 là +75 px, 3x3 là +90 px.
+- Công trình dựng xong phải qua `tools/vanilla_grade.py` (chỉ chạy một lần trên bản chưa lọc). Thêm `--pad` cho hình có sẵn nền vuông sạch.
+- Trước khi giao: ghép sprite vào ảnh chụp trong game, đặt cạnh nhà và lính gốc.
+
 ## Cameo kiểu ảnh chụp
 Phong cách chung cho đơn vị của Mỹ: góc máy thấp và sát, xe choán gần hết khung, nắng thật, trời xanh, dải chữ trong suốt. Ảnh PCX 256 màu, 60x48.
 

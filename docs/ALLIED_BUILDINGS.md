@@ -5,7 +5,7 @@
 - Lớp hình: công trình `ggafhq`, sân đỗ `ggafhqbb`, radar quay `ggafhq_a`, đèn `ggafhq_b`, dựng `ggafhqmk`, cameo `afhqicon`.
 - So với gói gốc: hết lỗi màu phe loang thành nâu đỏ; sân đỗ bỏ vạch vụn, số ô lớn hơn, một vạch vàng ở giữa; cửa nhà chứa sáng đèn dưới mái che màu phe (tắt khi công trình hư hại). Dáng, kích thước, vị trí đáp và cameo giữ nguyên.
 - Hoạt cảnh xây: tháp mọc dần theo độ cao trong giàn giáo, có cần cẩu; lắp ăng-ten và radar sau cùng. Có xe kéo máy bay trước cửa nhà chứa, đèn đỏ chớp ở đầu hai cánh.
-- Dựng lại: `node tools/airforce_hq/build.js assets/allied`.
+- Dựng lại: `node tools/airforce_hq/build.js <thư mục tạm>`, rồi lọc từng file bằng `python3 tools/vanilla_grade.py <palette.json> <vào.shp> <ra.shp>` vào `assets/allied`.
 - Chưa thử trong game.
 
 ## Orbital Uplink (ID `USORBT`, hình `GAORBT`)
@@ -23,7 +23,7 @@ Thay Spy Satellite Uplink của riêng America; các nước Đồng Minh khác 
 - Phút ở đây là phút chuẩn của game (900 frame); chơi tốc độ nhanh thì ngắn hơn. Cả hai chiêu ngừng hồi khi thiếu điện.
 - Orbital Scan gồm hai superweapon nối nhau bằng `SW.Next` của Phobos: `USOrbitalScanSW` gắn hiệu ứng, `USOrbitalRevealSW` hé bản đồ.
 - Allied Battle Lab dùng chung cho mọi nước nên không đổi điều kiện; khóa Tier 3 đặt trên từng đơn vị của America. AI chưa biết xây trạm này.
-- Hình công trình dựng bằng `node tools/orbital_uplink/build.js <thư mục>`, hiệu ứng bằng `tools/make_orbital_fx.py`, cameo bằng `tools/make_orbital_cameos.py`. Không lấy hình của game gốc.
+- Hình công trình dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm>` rồi `tools/vanilla_grade.py`, hiệu ứng bằng `tools/make_orbital_fx.py`, cameo bằng `tools/make_orbital_cameos.py`. Không lấy hình của game gốc.
 - Quy ước cameo support power: PCX 256 màu, 60 x 48, một biểu tượng lớn, hai tông màu, viền kính. Cameo đơn vị và công trình giữ kiểu tranh SHP để hai loại nút không lẫn nhau.
 
 ## Drop Control (ID `USDROP`, hình `GAAFDC`)
