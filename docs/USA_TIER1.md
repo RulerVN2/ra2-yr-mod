@@ -7,11 +7,11 @@ Thay 4 lựa chọn cũ của nước **Americans** bằng 4 đơn vị mới. C
 | US Ranger (`USRNGR`) | G.I. (`E1`) | 225 | 140 | 5 | Barracks (`GAPILE`) |
 | Tank Hunter (`USTHNT`) | Guardian GI (`GGI`) | 400 | 150 | 4 | Barracks (`GAPILE`) |
 | Bulldog Battle Tank (`USBDG`) | Grizzly (`MTNK`) | 750 | 350 | 7 | War Factory (`GAWEAP`) |
-| Bradley IFV (`USBRD`) | IFV (`FV`) | 600 | 210 | 11 | War Factory (`GAWEAP`) |
+| Bradley IFV (`USBRD`) | IFV (`FV`) | 600 | 200 | 10 | War Factory (`GAWEAP`) |
 
 ## Điểm đặc biệt
 - **Bulldog**: pháo chính 105 mm (67 sát thương) đánh xe và công trình. Đạn phụ 34 sát thương chỉ đánh bộ binh địch và gây hiệu ứng **choáng** 24 khung (đứng yên, khóa vũ khí; không cộng dồn, có thể làm mới).
-- **Bradley**: phòng không mặc định (2 tên lửa mỗi loạt, kể cả khi xe trống), pháo 25 mm bắn loạt 2 viên. Chở 1 lính và lính tự bắn bên cạnh pháo (`OpenTopped`, `Gunner=no`).
+- **Bradley**: dùng đúng hệ IFV gốc, xem mục "Bradley theo hệ IFV" ở cuối.
 - **Ranger**: M4 tầm 4,5, không triển khai. Dùng làm lính thả dù của Mỹ.
 - **Tank Hunter**: rocket 54 sát thương, tầm 7, đánh được cả máy bay; đầu đạn mạnh với xe, yếu với bộ binh.
 
@@ -85,3 +85,19 @@ Thay 13 file SHP trong `assets/usa_t1/`: sprite `usrngr`, `usthnt`, `usmtr` và 
 ### Làm dịu màu (`tools/calm_units.py`)
 - Bulldog, Bradley: bớt lốm đốm, tông xám xanh trầm hơn, bánh và xích tối lại.
 - Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.
+
+## Bradley theo hệ IFV
+Mọi chỉ số, 17 kiểu vũ khí và cách đổi tháp chép theo `[FV]` của game gốc (`Gunner=yes`, tháp chọn theo `IFVMode` của lính). Thay hoàn toàn pháo 25 mm, tên lửa phòng không riêng và kiểu `OpenTopped` trước đây. Các ghi chú cũ ở trên về hai vũ khí và lính tự bắn không còn áp dụng.
+
+| Tháp | File | Lính |
+|---|---|---|
+| 0 tên lửa | `usbrdtur` (mẫu cũ, không đổi) | Xe trống |
+| 1 súng | `usbrdtur1` | Ranger, Mortarman, G.I., Conscript, SEAL, Tanya, Sniper, Flak Trooper |
+| 2 cần sửa chữa | `usbrdtur2` | Engineer |
+| 3 công nghệ cao | `usbrdtur3` | Tesla Trooper, Crazy Ivan, Yuri, Desolator, Chrono Legionnaire, Terrorist, Initiate, Virus |
+| 4 bệ tên lửa nặng | `usbrdtur4` | Tank Hunter, Guardian GI |
+
+- Khác IFV gốc: thêm tháp 4 (`TurretCount=5`, `GuardianTurretIndex=4`); IFV gốc dùng tháp 3 cho Guardian GI. Vũ khí vẫn là `CRMissileLauncher`.
+- Tháp 1 đến 4 dựng bằng `tools/make_bradley_turrets.py`; script in ra điểm bắn cho `artmod.ini`.
+- Xác xe lúc nổ luôn hiện tháp 0.
+- Chưa thử trong game.
