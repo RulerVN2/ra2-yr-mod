@@ -229,21 +229,52 @@ function lights(k){
    if(i===F(k/3)%7||i===F(k/3-1)%7)box(x,y,deckZ+.71,2.1,1.92,.51,9)
   }
   if(k%8<4&&!df)cyl(...local(d*20,13,83.1),1.29,1.27,6,8)
+   if(k%12<5&&!df)cyl(...local(42*d,-5,63.5),1.3,1.4,200,8)
   if(k%6<3&&!df)cyl(...local(21*d,-6,d>0?105:98),1.33,.9,6,8)
  }
 }
+function extras(){
+ // duong ghep tam tren than thap
+ for(let z of [36,43])for(let d of [-1,1])box(...local(d*12.6,0,z),1.3,21,.7,58,0,angle)
+ // cum may lanh va ong gio tren noc
+ box(...local(-14,-9,82),9,6,3.6,86,1,angle);box(...local(-14,-9,85.6),6.5,4,.5,57,0,angle)
+ // thang leo ben hong nha phu
+ for(let z=9;z<21;z+=2)box(home+15,39.8,z,3.4,.7,.7,42)
+ for(let d of [-1.7,1.7])box(home+15+d,39.9,8,.7,.8,14,46)
+}
+function tug(x,y){                                  // xe keo may bay truoc cua nha chua
+ let z=deckZ+.2
+ for(let i of [-3.4,3.4])for(let j of [-3,3])box(x+i,y+j,z,3,1.6,2.6,61)
+ box(x,y,z+1.4,12,6.4,2.4,182,1);box(x+3,y,z+3.8,5,5.4,.5,181)
+ box(x-2.8,y,z+3.8,4.6,5.6,2.6,58,.5);box(x-2.8,y,z+6.4,5,6,.9,34)
+}
+function scaffold(cut){                             // gian giao vang va can cau, chi co luc xay
+ let top=min(cut+9,92),P=[[29,22],[-29,22],[-29,-22],[29,-22]]
+ for(let i=0;i<4;i++){
+  let [u,v]=P[i],[a,b]=P[(i+1)%4];rod(local(u,v,3),local(u,v,top),.85,182,6)
+  for(let z=16;z<top;z+=13){rod(local(u,v,z),local(a,b,z),.65,183,4);if(z-13>=3)rod(local(u,v,z-13),local(a,b,z),.45,184,4)}
+ }
+ let m=[home+4,-46,0],h=min(cut+22,104)
+ for(let d of [-1.6,1.6])rod([m[0]+d,m[1],2],[m[0]+d,m[1],h],.7,182,4)
+ for(let z=6;z<h-3;z+=6)rod([m[0]-1.6,m[1],z],[m[0]+1.6,m[1],z+5],.45,184,4)
+ let sw=cut*.035,tip=[m[0]+44*S(sw)*.35,m[1]+46*C(sw),h+3];rod([m[0],m[1],h],tip,1.05,181,5);rod([m[0],m[1],h+7],tip,.4,57,4);rod([m[0],m[1],h],[m[0],m[1],h+7],.7,182,4)
+ rod(tip,[tip[0],tip[1],cut+6],.62,57,4);box(tip[0],tip[1],cut+3,6,4,3,85)
+}
+let cutZ=1e9
 function build(phase){
- apron()
+ apron();tug(-9,0)
  group=1;service(1)
  group=2;service(-1)
  group=3;shaft()
  group=4;cab()
+ extras()
  group=5;aerials()
+ if(phase<1&&phase>.1&&phase<.93){group=8;scaffold(cutZ)}
  if(step>=0){group=6;radar(step);group=7;lights(step)}
 }
 const B=Buffer.alloc
 function render(stage=1,broken=false,k=0,part="all"){
- faces=[];df=broken;step=k;build(stage)
+ faces=[];df=broken;step=k;let grow=clamp((stage-.12)/.74);cutZ=stage<1?1+94*grow:1e9;build(stage)
  let color=new Uint8Array(nn),bright=new Float32Array(nn),depth=new Float32Array(nn).fill(-1e4),shad=new Float32Array(nn).fill(-1e4)
  const proj=([x,y,z])=>[(W/2+15+(x-y)*Q)*ss,(T/2+37.5+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z]
  const sun=([x,y,z])=>[ss*(W/2+15+(x-y)*Q+z*.59),ss*(T/2+37.5+(x+y)*Q*.5-z*.165),z]
@@ -251,15 +282,17 @@ function render(stage=1,broken=false,k=0,part="all"){
  for(let [c,b,p,g] of faces){
   if(part==='deck'&&g!==0||part==='main'&&(g===0||g>5)||part==='scope'&&g!==6||part==='lights'&&g!==7)continue
   if(stage<1){
-   let time=clamp((stage-[0,.12,.18,.22,.43,.65,.76,.95][g])/[.17,.29,.33,.48,.44,.31,.24,.05][g])
+   let time=clamp((stage-[0,0,0,0,0,.86,.9,.95,0][g])/[.12,1,1,1,1,.12,.1,.05,1][g])
    if(!time)continue
-   p=p.map(([x,y,z])=>[x,y,z-(1-time)*[2.45,24,32,61,85,108,113,6][g]])
+   if(g===0||g===5||g===6)p=p.map(([x,y,z])=>[x,y,z-(1-time)*[2.45,0,0,0,0,24,22][g]])
   }
-  polygons.push([c,b,p])
+  polygons.push([c,b,p,stage<1&&g>0&&g<5?cutZ:1e9,g])
  }
  function scan(sh){
   let D=sh?shad:depth
-  for(let [col,br,pts] of polygons){
+  for(let [col,br,pts,top,g] of polygons){
+   if(pts.every(q=>q[2]>top))continue
+   let zs=pts.map(q=>q[2]),steep=max(...zs)-min(...zs)>1
    let a=pts.map(sh?sun:proj)
    for(let q=1;q+1<a.length;q++){
     let [x0,y0,d0]=a[0],[x1,y1,d1]=a[q],[x2,y2,d2]=a[q+1]
@@ -267,11 +300,12 @@ function render(stage=1,broken=false,k=0,part="all"){
     let dx=x1-x0,dy=y1-y0,X=x2-x0,Y=y2-y0,det=dx*Y-X*dy
     if(abs(det)<1e-6)continue
     for(let y=t;y<=u;y++)for(let x=l;x<=r;x++){
-     let f=((x-x0)*Y-(y-y0)*X)/det,g=((y-y0)*dx-(x-x0)*dy)/det
-     if(f<-.00001||g<-.00001||f+g>1.00001)continue
-     let d=d0+(d1-d0)*f+(d2-d0)*g,i=y*w+x
+     let f=((x-x0)*Y-(y-y0)*X)/det,g2=((y-y0)*dx-(x-x0)*dy)/det
+     if(f<-.00001||g2<-.00001||f+g2>1.00001)continue
+     let d=d0+(d1-d0)*f+(d2-d0)*g2,i=y*w+x,zz=pts[0][2]+(pts[q][2]-pts[0][2])*f+(pts[q+1][2]-pts[0][2])*g2
+     if(zz>top)continue
      if(sh?d<0:(d*.5-(y/ss-T/2-37.5))<-.002)continue
-     if(d>=D[i]-.0001){D[i]=d;if(!sh){color[i]=col;bright[i]=br}}
+     if(d>=D[i]-.0001){D[i]=d;if(!sh){let fresh=top<1e8&&zz>top-2.2&&steep;color[i]=fresh?179:col;bright[i]=br*(g>0&&g<5?.80+.20*min(1,max(0,zz-2)/15):1)}}
     }
    }
   }
