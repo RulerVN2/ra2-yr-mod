@@ -5,7 +5,9 @@ Client nhỏ để chọn cấu hình bên ngoài rồi vào thẳng trận, kh�
 ## Cài
 1. Đặt `TestClient.bat` cạnh `gamemd.exe`, các file còn lại trong `client/` vào thư mục `_mod_client`. ZIP dev đã xếp sẵn như vậy.
 2. Mở `TestClient.bat`. Lần đầu nó biên dịch `TestClient.cs` bằng bộ biên dịch C# có sẵn trong Windows (.NET Framework 4), nên không cần tải file `.exe` nào.
-3. Bấm **Cài Spawner** một lần. Client tải `CnCNet-Spawner.dll` (GPL-3) từ trang phát hành chính thức `CnCNet/yrpp-spawner` và đối chiếu mã SHA-256. Nếu tải lỗi: tự tải bản `CnCNet-Spawner-<phiên bản>.zip` (không phải bản CnCNetYR hay Hardened), chép DLL cạnh `gamemd.exe`.
+3. Bấm **Cài Spawner** một lần. Client tải `CnCNet-Spawner.dll` 0.0.0.17 (GPL-3) từ trang phát hành chính thức `CnCNet/yrpp-spawner` và đối chiếu mã SHA-256. Nếu tải lỗi: tự tải bản `CnCNet-Spawner-v0.0.0.17.zip` (không phải bản CnCNetYR hay Hardened), chép DLL cạnh `gamemd.exe`.
+
+**Không dùng Spawner 0.0.0.18 với Syringe 0.7.3**: bấm Esc trong trận là văng. Bản này móc vào `004F11DC`, đúng một lệnh `CALL 00622B50` của hộp thoại Options. Syringe 0.7.3 chép nguyên lệnh sang vùng nhớ khác mà không sửa địa chỉ tương đối, nên game nhảy vào vùng trống (`EIP 06201995` = `060D0026` + `00622B50` - `004F11E1`). Client thấy cặp này thì tự đổi về 0.0.0.17. SyringeEx có sửa địa chỉ nên không cần đổi.
 
 ## Ngôn ngữ
 Nút **English / Tiếng Việt** ở đầu cửa sổ đổi cả giao diện, giữ nguyên lựa chọn và được nhớ cho lần sau. Trong mã, mỗi câu viết `L.S("tiếng Việt", "English")`; `tests/test_client.py` báo lỗi nếu sót bản tiếng Anh.

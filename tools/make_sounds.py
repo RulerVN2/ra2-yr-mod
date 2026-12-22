@@ -97,8 +97,12 @@ def aarocket(k): return rocket(k, .75, 2600, .9, .95)
 def laa(k): return add(*[(laser(k, 3600 - 150 * i, 400, .3, .035, .07, .35, .3), i * .05, 1 - .1 * i) for i in range(4)])
 def coax(k): return add((shot(k, 640, .55, .13, 2.2, .1), 0, 1), (shot(k, 700, .5, .13, 2.2, .1), .045, .75))               # hai nong lech nhau
 def shotgun(k):
-    b = add((shot(k, 330, .55, .36, 3, .22), 0, 1), (cannon(k, .5, .3, 2), 0, .5)); c = k.burst(.05, 700, 9000, lambda f: 1, lambda f: .009)
-    return add((b, 0, 1), (c, .30, .17), (metal(k, (1250, 2130, 3400), .016), .30, .22), (c[::1] * .9, .405, .2), (metal(k, (930, 1710, 2900), .02), .405, .27))
+    """shotgun 12: tieng no day va day hoi (khong phai tieng "bup" nghen), cu dam tram 60-110 Hz, roi moi len dan"""
+    T = .5; boom = k.burst(T, 60, 9500, lambda f: 1 / (1 + (np.log2(f / 420) / 1.75)**2) + .10 * (f > 2200), lambda f: .05 * (220 / f)**.55 + .008)
+    kick = tone(T, k.j(215), k.j(68), .022, .10); air = k.burst(.3, 1400, 9000, lambda f: 1, lambda f: .035)
+    b = add((np.tanh(3.2 * add((crack(.0016), 0, 1.6), (boom, .0004, 2.6), (kick, .0008, .55), (air, .001, .5))), 0, 1), (tone(T, 125, 62, .04, .09), 0, .12))
+    b = k.reverb(b, .62, .24, 2100); c = k.burst(.05, 700, 9000, lambda f: 1, lambda f: .009)
+    return add((b, 0, 1), (c, .33, .13), (metal(k, (1250, 2130, 3400), .016), .33, .16), (c * .9, .435, .15), (metal(k, (930, 1710, 2900), .02), .435, .2))
 def mortar(k):                                                          # "thump" rong cua ong coi
     hollow = sum(tone(.5, f * 1.25, f, .03, .11 / i**.7) / i / (1.8 if i == 1 else 1) for i, f in ((1, k.j(128)), (2, k.j(265)), (3, k.j(430))))
     return k.reverb(np.tanh(1.8 * add((hollow, 0, 1), (k.burst(.4, 90, 5000, lambda f: (180 / f)**.6, lambda f: .06 * (180 / f)**.5), 0, .5), (crack(.0018), 0, .5))), .6, .2, 1500)
@@ -149,7 +153,7 @@ SOUNDS = {
     'USAbramsGunAttack':   (coax,     'um1ga', 4, 54, 4, 6),
     'USAbramsLaserAttack': (lheavy,   'um1la', 3, 74, 4, 4),
     'USRobotLaserAttack':  (lrobot,   'urbla', 3, 70, 4, 5),
-    'USPeaceAttack':       (shotgun,  'uptra', 3, 74, 3, 5),
+    'USPeaceAttack':       (shotgun,  'uptra', 4, 90, 4, 5),
     'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 6),
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 72, 5, 5),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),

@@ -33,10 +33,11 @@ class CombatMedic(unittest.TestCase):
         self.assertEqual((wh['ApplyModifiersOnNegativeDamage'], wh['AffectsEnemies']), ('yes', 'no'))
         self.assertEqual(wh['Verses'].split(','), ['100%'] * 3 + ['0%'] * 8)               # chi giap bo binh
 
-    def test_pistol_is_weak_and_infantry_only(self):
+    def test_pistol_is_weak_and_defensive(self):
         w, m4 = R['USCM9'], R['USM4']
         self.assertLess(int(w['Damage']) / int(w['ROF']), .5 * int(m4['Damage']) / int(m4['ROF']))
-        self.assertEqual(set(R[w['Warhead']]['Verses'].split(',')[3:]), {'0%'})
+        wh = R[w['Warhead']]; self.assertLessEqual(max(int(v[:-1]) for v in wh['Verses'].split(',')[3:9]), 30)
+        for a in ('light', 'medium', 'heavy', 'wood', 'steel', 'concrete'): self.assertEqual(wh[f'Versus.{a}.PassiveAcquire'], 'no')   # chi ban xe, nha khi duoc ra lenh
 
 
 if __name__ == '__main__':

@@ -7,7 +7,7 @@ Chay:  python3 tools/pack_mod.py --base <thu_muc_INI_nen> --out dist [--extra <t
 Xem:   python3 tools/pack_mod.py --list file.mix
 INI trong ban release da tron het include thanh mot file, khong phu thuoc viec Ares doc include trong MIX.
 """
-import argparse, glob, os, re, shutil, struct, sys, zlib
+import argparse, glob, os, re, shutil, struct, subprocess, sys, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LMD = 'local mix database.dat'
@@ -165,6 +165,8 @@ def main(argv=None):
     for p in glob.glob(os.path.join(ROOT, 'mod', 'dev', '*')): shutil.copy(p, dev)
     os.makedirs(os.path.join(dev, '_mod_client'), exist_ok=True)                                        # client thu mod, xem docs/TEST_CLIENT.md
     for p in glob.glob(os.path.join(ROOT, 'client', '*')): shutil.copy(p, dev if p.endswith('.bat') else os.path.join(dev, '_mod_client'))
+    sha = subprocess.run(['git', '-C', ROOT, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    if sha: open(os.path.join(dev, '_mod_client', 'version.txt'), 'w').write(sha)                       # de goi bao loi ghi dung ban mod
     if 'soundmd.ini' in ini: open(os.path.join(dev, 'soundmd.ini'), 'wb').write(ini['soundmd.ini'])      # ban nen khong co [#include], nen dua ban da tron
     for name, files in (('expandmd50.mix', {n: open(p, 'rb').read() for n, p in A.items()}), ('expandmd51.mix', ini)):
         b = build_mix(files); back = read_mix(b); back.pop(LMD)

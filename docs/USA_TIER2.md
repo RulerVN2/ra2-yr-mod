@@ -42,7 +42,7 @@ Máy bay chính của Mỹ, thay Harrier (ID `ORCA`). Các nước Đồng minh 
 - Có Laser Tech Center: máy bay tự đổi sang `USF22L`, thêm 2 phao laze trên vai. Bộ binh thì dùng laze (5 phát mỗi lượt, 45 sát thương, lan 1 ô), xe và công trình vẫn dùng tên lửa. Mỗi lượt tốn 1 đạn.
 - Ở bản laze, tên lửa để 0% với bộ binh để game tự chọn laze; vì vậy tên lửa không còn gây sát thương lan cho lính.
 - Cần Phobos: `Strafing.*`, `FireFLH.BurstN`, `ConvertN`.
-- Model: `python3 tools/make_f22.py <normals.json> assets/usa_t2`. Dài 50 đơn vị, sải khoảng 36, vừa ô đỗ. Giọng nói và tiếng động cơ mượn của Harrier.
+- Model: `python3 tools/make_f22.py <normals.json> assets/usa_t2`. Màu thân hạ từ độ sáng 111 xuống 75 (bảng `DARK`) cho ngang các xe khác (50 đến 85). Dài 50 đơn vị, sải khoảng 36, vừa ô đỗ. Giọng nói và tiếng động cơ mượn của Harrier.
 - Chưa thử trong game. AI chưa biết sản xuất F-22 (`aimd.ini` chưa sửa).
 
 ## Robot Tank của America (ID `USROBO`, laser `USROBOL`)
@@ -60,7 +60,7 @@ Quân y đi cùng bộ binh. Ý tưởng, chỉ số và tranh cameo từ gói `
 | Mở khóa | Barracks + Armory (như Mortarman), chỉ nước Mỹ; xây Armory lần đầu được tặng 2 lính |
 | Giá / máu / giáp / tốc độ | 450 / 130 / flak / 5 |
 | Hồi máu | 12 máu mỗi 30 khung hình cho mọi bộ binh phe mình và đồng minh trong 2,5 ô; không tự hồi cho mình |
-| Súng lục | 9 sát thương (Elite 12), tầm 3, chỉ bắn bộ binh |
+| Súng lục | 9 sát thương (Elite 12), tầm 3. Tự bắn bộ binh; xe và công trình chỉ bắn khi được ra lệnh, sát thương 10 đến 30% |
 | Trong Bradley | Kiểu sửa chữa (`IFVMode=1`) như Engineer |
 
 - Hồi máu tự động, vừa đi vừa hồi, nhiều Medic thì cộng dồn. Không hồi cho xe và công trình.

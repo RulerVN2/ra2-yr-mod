@@ -48,7 +48,7 @@ Bộ binh Tier 3 đầu tiên: giáp nặng, shotgun chống bộ binh. Cần Al
 | Tầm / Elite | 3,75 / 4 | 4,5 / 5 |
 | Trong Bradley | súng máy G.I. | súng của SEAL (`IFVMode=4`) |
 
-- Đạn ghém lan 0,65 ô, không gây hại phe mình, không bắn được xe và công trình.
+- Đạn ghém lan 0,65 ô. Mạnh với bộ binh (110 / 100 / 85%), yếu với xe (25 / 20 / 15%) và công trình (25 / 20 / 15%). Đạn lạc vẫn trúng quân mình.
 - Hình: mũ hạ từ trắng xuống xám sáng; giáp chia mảng rõ (yếm ngực hai mảnh, bụng khớp tối, tấm lưng có vạch màu phe, tấm che hông, bọc gối, ống chân); thêm kiểu chết bị nổ hất văng; xác tan dần. Dáng đứng, đi, bắn giữ như gốc, súng hạ thấp 0,7 đơn vị.
 - Mã dựng: `node tools/peacetrooper/build.js assets/usa_t3`.
 - Chưa thử trong game.

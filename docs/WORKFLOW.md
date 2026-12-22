@@ -85,5 +85,17 @@ Học cách làm của Mental Omega (chỉ học cách dựng, hình tự vẽ):
 - Biểu tượng trên mục tiêu: đúng 1 khung, dưới 160 điểm ảnh. Không dùng `Tint`.
 - `tests/test_armory.py` canh các giới hạn này.
 
+## Vũ khí đánh được gì
+Đếm trong rules của Mental Omega: 151 trên 205 đơn vị có vũ khí đánh được cả bộ binh, xe và công trình. Quy tắc rút ra:
+
+- **Mặc định mọi đơn vị đánh được mọi mục tiêu mặt đất.** Sai mục tiêu thì yếu, không phải không bắn được: khoảng 10 đến 30% trong `Verses`. Từ 2% trở xuống máy không tự bắn, 0% là cấm.
+- Xe có hai súng được chia việc: pháo 0% với bộ binh để máy tự đổi sang súng máy. Cả hai cùng khác 0% thì súng phụ không bao giờ bắn.
+- Không dùng `CanTargetHouses=enemies` và `AffectsAllies=no` cho súng: nhà dân và phe trung lập tính là đồng minh, nên bắn vào không được hoặc không mất máu.
+- Súng bắn mặt đất cần `empty` trong `CanTarget` để giữ Ctrl bắn được xuống đất và vào tường.
+- **Ngoại lệ:** phòng không (Linebacker), hồi máu và sửa chữa, đánh dấu mục tiêu, bắn tỉa và điều khiển trí não. Súng mặt đất không bắn máy bay trừ khi đạn có `AA=yes`.
+- Lính hỗ trợ (Combat Medic) thêm `Versus.<giáp>.PassiveAcquire=no` để không tự lao vào bắn xe.
+
+`tests/test_targets.py` canh các quy tắc này.
+
 ## Vòng thử nhanh
 Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi mô tả, bấm Gói báo lỗi rồi gửi ZIP. Có bản mới thì bấm Cập nhật mod. Chi tiết: `docs/TEST_CLIENT.md`.

@@ -19,6 +19,9 @@ def poly(px, py, P):
         r ^= ((y0 > py) != (y1 > py)) & (px < (x1 - x0) * (py - y0) / (y1 - y0) + x0)
     return r
 
+# Ha dai xam: do sang trung binh ngang cac xe khac (truoc la 111, xe trong doi 50-85). Giu thu tu dam nhat nen mang son va khe canh van ro.
+DARK = {83: 88, 85: 89, 86: 91, 87: 91, 88: 92, 89: 92, 90: 93, 91: 93, 92: 94, 93: 95, 94: 95, 177: 182}
+
 def build(laser):
     C = np.zeros(x.shape, np.uint8)
     def put(m, c): C[m] = c if np.isscalar(c) else c[m]
@@ -73,7 +76,9 @@ def build(laser):
         put((r < R) & (x > 5.6) & (x < 10.4), 93); put((r < R) & (x > 5.6) & (x < 9.6) & (abs(a - 2.3) < .11) & (z > .4), 200)
         put((r < .21) & (x > 4.7) & (x <= 5.7), 57); put((r < .24) & (x > 4.7) & (x < 5.1), 200)
         put((r < .33) & (abs(x - 6.3) < .1), 57)
-    return C
+    lut = np.arange(256, dtype=np.uint8)
+    for a_, b_ in DARK.items(): lut[a_] = b_
+    return lut[C]
 
 def shell(C, nn):
     S = (C > 0).astype(float); P = np.pad(S, 3); s = P.copy()

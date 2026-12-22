@@ -240,13 +240,16 @@ namespace RA2TestClient
         public const string Home = "_mod_client", SpawnerDll = "CnCNet-Spawner.dll";
         static string Env(string k, string d) { string v = Environment.GetEnvironmentVariable(k); return string.IsNullOrEmpty(v) ? d : v; }
         static readonly string ModZip = Env("RA2TC_MOD", "https://codeload.github.com/RulerVN2/ra2-yr-mod/zip/refs/heads/main");
-        static readonly string SpawnerApi = Env("RA2TC_SPAWNER", "https://api.github.com/repos/CnCNet/yrpp-spawner/releases?per_page=5");      // moi ban deu la pre-release nen /releases/latest tra ve 404
-        // ban da biet chac, dung khi GitHub API khong tra loi: dia chi|ma SHA-256
-        static readonly string SpawnerPin = Env("RA2TC_SPAWNER_PIN", "https://github.com/CnCNet/yrpp-spawner/releases/download/v0.0.0.18/CnCNet-Spawner-v0.0.0.18.zip|2320dd1708b09702b803ce7e6d31a976900e61371b335e6d73eb22498efdd8ec");
+        // Ghim ban 0.0.0.17. Ban 0.0.0.18 moc vao lenh CALL o 004F11DC (hop thoai Options); Syringe 0.7.3 chep lenh do sang cho khac ma khong sua dia chi, nen bam Esc la vang.
+        static readonly string SpawnerPin = Env("RA2TC_SPAWNER_PIN", "https://github.com/CnCNet/yrpp-spawner/releases/download/v0.0.0.17/CnCNet-Spawner-v0.0.0.17.zip|41b61d590fc48c28924f0d3b8a5655f78fb7ee9efa4a02b0061f2b99acc99f1c");
+        static readonly string[] SpawnerBad = { "0.0.0.18" };
         public readonly string Dir;
         public Game(string dir) { Dir = dir; }
         public string P(params string[] a) { return a.Aggregate(Dir, Path.Combine); }
         public bool Has(string f) { return File.Exists(P(f)); }
+        string VersionOf(string f) { return Has(f) ? (FileVersionInfo.GetVersionInfo(P(f)).FileVersion ?? "").Replace(" ", "").Replace(',', '.') : ""; }
+        // SyringeEx (0.1.x) sua duoc dia chi lenh CALL nen khong can doi
+        public bool SpawnerCrashes { get { return SpawnerBad.Contains(VersionOf(SpawnerDll)) && VersionOf("Syringe.exe").StartsWith("0.7."); } }
         public string Commit { get { return File.Exists(P(Home, "version.txt")) ? File.ReadAllText(P(Home, "version.txt")).Trim() : ""; } }
 
         public string SpawnIni(Setup s)
@@ -325,23 +328,12 @@ namespace RA2TestClient
         bool SameClient() { string a = P(Home, "TestClient.cs"), b = P(Home, "built.txt"); return !File.Exists(b) || File.Exists(a) && File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b)); }
         static void Keep(string back, string name, string file) { string t = Path.Combine(back, name); Directory.CreateDirectory(Path.GetDirectoryName(t)); File.Copy(file, t, true); }
 
-        // Lay CnCNet Spawner tu trang phat hanh chinh thuc, doi chieu ma SHA-256 neu GitHub cung cap
+        // Lay CnCNet Spawner da ghim tu trang phat hanh chinh thuc, doi chieu ma SHA-256
         public string InstallSpawner(Action<string> say)
         {
-            say(L.S("Đang tìm bản CnCNet Spawner mới nhất...", "Looking for the latest CnCNet Spawner..."));
-            string url = null, digest = "";
-            try
-            {
-                string j = Encoding.UTF8.GetString(Get(SpawnerApi, null)); Match m = Regex.Match(j, "\"browser_download_url\"\\s*:\\s*\"([^\"]+/CnCNet-Spawner-v?[0-9][0-9.]*\\.zip)\"");       // ban moi nhat dung dau
-                if (m.Success)
-                {
-                    url = m.Groups[1].Value; int from = Math.Max(0, j.LastIndexOf("\"name\"", m.Index, StringComparison.Ordinal)); Match dg = Regex.Match(j.Substring(from, m.Index - from), "\"digest\"\\s*:\\s*\"sha256:([0-9a-f]{64})\""); if (dg.Success) digest = dg.Groups[1].Value;
-                }
-            }
-            catch (WebException) { }
-            if (url == null) { url = SpawnerPin.Split('|')[0]; digest = SpawnerPin.Split('|')[1]; }
+            string url = SpawnerPin.Split('|')[0], digest = SpawnerPin.Split('|')[1];
             say(L.S("Đang tải {0}", "Downloading {0}", url.Substring(url.LastIndexOf('/') + 1))); byte[] z = Get(url, null);
-            if (digest.Length > 0) { string got = string.Concat(SHA256.Create().ComputeHash(z).Select(x => x.ToString("x2")).ToArray()); if (got != digest) throw new Exception(L.S("File tải về sai mã SHA-256, đã bỏ.", "The download has a wrong SHA-256 and was discarded.")); }
+            string got = string.Concat(SHA256.Create().ComputeHash(z).Select(x => x.ToString("x2")).ToArray()); if (got != digest) throw new Exception(L.S("File tải về sai mã SHA-256, đã bỏ.", "The download has a wrong SHA-256 and was discarded."));
             using (var a = new ZipArchive(new MemoryStream(z), ZipArchiveMode.Read))
             {
                 var dll = a.Entries.FirstOrDefault(e => e.Name.Equals(SpawnerDll, StringComparison.OrdinalIgnoreCase)); if (dll == null) throw new Exception(L.S("Trong gói không có {0}.", "The package has no {0}.", SpawnerDll));
@@ -359,7 +351,7 @@ namespace RA2TestClient
                 Action<string, byte[]> put = (n, b) => { using (var o = z.CreateEntry(n).Open()) o.Write(b, 0, b.Length); };
                 Action<string, string> text = (n, p) => { try { using (var r = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) { var m = new MemoryStream(); r.CopyTo(m); string t = Ini.Raw.GetString(m.ToArray()); if (user.Length > 2) t = Regex.Replace(t, Regex.Escape(user), "USER", RegexOptions.IgnoreCase); put(n, Ini.Raw.GetBytes(t)); } } catch (IOException) { } };
                 var info = new StringBuilder(L.S("Mô tả: ", "Note: ") + note + "\r\nMod: " + (Commit.Length > 0 ? Commit : "?") + "\r\n");
-                foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", SpawnerDll }) info.Append(f + ": " + (Has(f) ? new FileInfo(P(f)).Length + L.S(" byte, bản ", " bytes, version ") + FileVersionInfo.GetVersionInfo(P(f)).FileVersion : L.S("KHÔNG CÓ", "MISSING")) + "\r\n");
+                foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", SpawnerDll }) info.Append(f + ": " + (Has(f) ? new FileInfo(P(f)).Length + L.S(" byte, bản ", " bytes, version ") + VersionOf(f) : L.S("KHÔNG CÓ", "MISSING")) + "\r\n");
                 put("thong_tin.txt", new UTF8Encoding(true).GetPreamble().Concat(Encoding.UTF8.GetBytes(info.ToString())).ToArray());
                 string dbg = P("debug"); if (Directory.Exists(dbg)) foreach (string f in Directory.GetFiles(dbg, "*.log").OrderByDescending(File.GetLastWriteTime).Take(2)) text("log/" + Path.GetFileName(f), f);
                 foreach (string f in new[] { "syringe.log", "spawn.ini", "debug.log", "except.txt" }) if (Has(f)) text(f, P(f));
@@ -467,11 +459,11 @@ namespace RA2TestClient
             if (Game.Running().Length > 0) { Say(L.S("Hãy đóng game trước rồi làm lại.", "Close the game first, then try again."), Ui.Amber); return; }
             lang.Enabled = update.Enabled = spawner.Enabled = play.Enabled = false; new Thread(() => { string r; Color c = Ui.Green; try { r = f(); } catch (Exception e) { r = L.S("Lỗi: ", "Error: ") + e.Message; c = Ui.Amber; } try { BeginInvoke((Action)(() => { Say(r, c); lang.Enabled = update.Enabled = spawner.Enabled = play.Enabled = true; Checks(); })); } catch (InvalidOperationException) { } }) { IsBackground = true }.Start();
         }
-        void Hint() { if (!game.Has(Game.SpawnerDll)) Say(L.S("Lần đầu dùng: bấm Cài Spawner để vào trận không cần menu.", "First run: press Install Spawner to skip the game menu."), Ui.Amber); }
+        void Hint() { if (!game.Has(Game.SpawnerDll)) Say(L.S("Lần đầu dùng: bấm Cài Spawner để vào trận không cần menu.", "First run: press Install Spawner to skip the game menu."), Ui.Amber); else if (game.SpawnerCrashes) Say(L.S("Spawner 0.0.0.18 làm văng game khi bấm Esc. Bấm Cài Spawner để đổi sang 0.0.0.17.", "Spawner 0.0.0.18 crashes the game on Esc. Press Install Spawner to switch to 0.0.0.17."), Ui.Amber); }
         void Checks()
         {
             var sb = new StringBuilder(); foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", Game.SpawnerDll }) sb.Append((game.Has(f) ? "✓ " : L.S("✗ THIẾU ", "✗ MISSING ")) + f + "     ");
-            string v = game.Commit; sb.Append(v.Length > 7 ? "Mod: " + v.Substring(0, 7) : L.S("Mod: chưa cập nhật qua client", "Mod: not updated through the client yet")); checks.Text = sb.ToString(); spawner.BackColor = game.Has(Game.SpawnerDll) ? Ui.Field : Color.FromArgb(150, 96, 20);
+            string v = game.Commit; sb.Append(v.Length > 7 ? "Mod: " + v.Substring(0, 7) : L.S("Mod: chưa cập nhật qua client", "Mod: not updated through the client yet")); checks.Text = sb.ToString(); spawner.BackColor = game.Has(Game.SpawnerDll) && !game.SpawnerCrashes ? Ui.Field : Color.FromArgb(150, 96, 20);
         }
         void Sync()
         {
@@ -490,6 +482,7 @@ namespace RA2TestClient
         void Play()
         {
             foreach (string f in new[] { "gamemd.exe", "Syringe.exe", Game.SpawnerDll }) if (!game.Has(f)) { Say(L.S("Thiếu {0}.", "{0} is missing.", f) + (f == Game.SpawnerDll ? L.S(" Bấm Cài Spawner trước.", " Press Install Spawner first.") : ""), Ui.Amber); return; }
+            if (game.SpawnerCrashes) { Work(() => game.InstallSpawner(SayAsync) + L.S(" Bản cũ làm văng game khi bấm Esc. Bấm Vào trận lần nữa.", " The old version crashed the game on Esc. Press Play again.")); return; }
             Setup s = Read(); if (s.Mode == Mode.MapFile && !File.Exists(s.MapFile)) { Say(L.S("Chưa chọn file bản đồ.", "No map file selected."), Ui.Amber); return; }
             if (!Game.StopGame()) { Say(L.S("Không đóng được trận cũ. Hãy đóng bằng tay rồi bấm lại.", "Could not close the previous match. Close it by hand and try again."), Ui.Amber); return; }
             Try(() => { Save_(); game.Prepare(s); crashes = game.Snapshots().Length; started = DateTime.Now; waiting = true; game.Start(true); Say(L.S("Đang vào trận. Muốn thoát nhanh: Alt+F4, cửa sổ này vẫn giữ nguyên lựa chọn.", "Starting the match. Quick exit: Alt+F4. This window keeps your choices."), Ui.Green); });
@@ -532,7 +525,7 @@ namespace RA2TestClient
             {
                 try
                 {
-                    if (a[0] == "--update") Console.WriteLine(g.Update(x => { })); else if (a[0] == "--spawner") Console.WriteLine(g.InstallSpawner(x => { })); else if (a[0] == "--report") Console.WriteLine(g.Report(a.Length > 1 ? a[1] : ""));
+                    if (a[0] == "--update") Console.WriteLine(g.Update(x => { })); else if (a[0] == "--spawner") Console.WriteLine(g.InstallSpawner(x => { })); else if (a[0] == "--check") Console.WriteLine(g.SpawnerCrashes ? "BAD" : "OK"); else if (a[0] == "--report") Console.WriteLine(g.Report(a.Length > 1 ? a[1] : ""));
                     else if (a[0] == "--prepare") { var s = new Setup { Seed = 1, Pick = new Units(g.P(Game.Home, "units.ini")).G }; if (a.Length > 1) s.Mode = (Mode)Enum.Parse(typeof(Mode), a[1]); if (a.Length > 2) s.MapFile = a[2]; if (a.Length > 3) foreach (var p in s.Pick.Values) foreach (Item i in p) i.Count = i.H > 1 || i.W > 1 || p == s.Pick["TargetBuildings"] ? 1 : int.Parse(a[3]); g.Prepare(s); }
                     return 0;
                 }
