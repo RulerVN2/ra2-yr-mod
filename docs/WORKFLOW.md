@@ -14,6 +14,26 @@
 - Vũ khí/đạn/đầu đạn chỉ cần có section, không bắt buộc nằm trong danh sách tương ứng (game chấp nhận).
 - Bản YR gốc có vài mục "ma" (vd `CATIME`, `CALA02`); script sẽ báo, đó là đặc điểm của bản gốc, không phải lỗi của bạn.
 
+## Tiêu chuẩn chung: bám theo Mental Omega
+Áp dụng cho mọi thứ làm mới hoặc nâng cấp: công trình, đơn vị, cameo, hiệu ứng, cân bằng.
+
+1. Trước khi làm: mở món tương đương của Mental Omega ra soi và đo.
+2. Làm xong: đặt cạnh món đó để so, còn thua thì sửa tiếp rồi mới giao.
+3. Chỉ học cách làm. Hình, tên, chữ, âm thanh đều tự làm; không đưa file của Mental Omega vào repo.
+
+Mốc cho công trình, đo trên `GADEPO` (Arsenal Depot), `GAPOWR`, `NAPRIS`, `YAVULT`:
+
+| Tiêu chí | Mental Omega | Của mình |
+|---|---|---|
+| Dáng | Một khối chính, nhìn xa là nhận ra | Như vậy, không xếp nhiều món rời |
+| Cỡ công trình hỗ trợ | 2x2 đến 2x3 ô | 2x2 đến 3x2 ô |
+| Màu phe | 5–12% diện tích | 4–10%, chỉ ở điểm nhấn |
+| Độ sáng trung bình / độ lệch | 77–96 / 50–62 | 75–100 / từ 50 trở lên |
+| Tông nền phe Mỹ | Xám trung tính | Xám trung tính, không ngả tím |
+| Chi tiết | Tường vát, đinh tán, dốc cửa, góc khuất tối | Như vậy, thêm một chi tiết chuyển động |
+
+Hiệu ứng: xem mục "Hiệu ứng support power phải nhẹ". Cân bằng: so giá, điều kiện và cách mở khóa với món tương đương, rồi chỉnh theo bản sắc của mod.
+
 ## Chuẩn chất lượng hình: 9/10 trở lên
 Áp dụng ngay từ lần giao đầu cho mọi đơn vị và công trình mới, không đợi nhắc.
 
