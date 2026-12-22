@@ -55,10 +55,25 @@ class Armory(unittest.TestCase):
         for f, n in (('ggarmy', 6), ('ggarmy_a', 96), ('ggarmymk', 60)):
             self.assertEqual(asset(f + '.shp').shape, (n, 200, 176))
         fx, ring = asset('ussupd.shp'), A['USSUPD']; self.assertEqual(int(ring['End']) + 1, len(fx))
-        xs = (fx == 33).any(axis=(0, 1)).nonzero()[0]
-        self.assertAlmostEqual((xs[-1] - xs[0]) / 2, 2.5 * 30 * 2**.5, delta=6)                # vong sang khop ban kinh that
         self.assertFalse(fx[:, 0].any() or fx[:, -1].any() or fx[:, :, 0].any() or fx[:, :, -1].any())
-        self.assertEqual(len(asset('ussupb.shp')), int(A['USSUPB']['LoopEnd']))
+
+
+class LightEffects(unittest.TestCase):
+    """Hieu ung support power phai nhe va khong che cong trinh."""
+    def powers(self): return [v for v in R.values() if v.get('SW.Warhead') and 'SW.Animation' in v]
+
+    def test_pixel_budget(self):
+        for v in self.powers():
+            a = A[v['SW.Animation']]; f = next(os.path.join(d, v['SW.Animation'].lower() + '.shp') for d, _, fs in os.walk(os.path.join(ROOT, 'assets')) if v['SW.Animation'].lower() + '.shp' in fs)
+            n = (G.load(f) > 0).sum((1, 2)); self.assertEqual(len(n), int(a['End']) + 1)
+            self.assertLessEqual(len(n), 30); self.assertLess(n.max(), 2000); self.assertEqual(a['Layer'], 'ground')
+
+    def test_buildings_stay_clean(self):
+        for v in self.powers():
+            wh = R[v['SW.Warhead']]; ae = R[wh['AttachEffect.AttachTypes']]
+            on_buildings = set(wh['Verses'].split(';')[0].strip().split(',')[6:9]) != {'0%'}
+            if on_buildings: self.assertNotIn('Tint.Color', ae)                      # chi Target Designator: mot mui ten nho
+            else: self.assertNotIn('Animation', ae)                                  # chi doi sac nhe tren linh va xe
 
 
 def registered(name):

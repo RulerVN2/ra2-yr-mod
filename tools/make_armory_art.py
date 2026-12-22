@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from vanilla_grade import load, save
 from make_orbital_cameos import Z, W, H, G, xx, yy, cloudy, glow, paste, power, finish
 
-FW, FH, N, LAND, END = 232, 300, 60, 20, 36; CX, CY = FW // 2, FH // 2; RX, RY = 106, 53       # ban kinh 2,5 o
+FW, FH, N, LAND = 48, 220, 28, 12; CX, CY = FW // 2, FH // 2
 
 def crate(d, x, y, k, chute, sway):
     """thung tiep te do nghieng, du trang; k la ti le"""
@@ -22,39 +22,14 @@ def crate(d, x, y, k, chute, sway):
     P([(-5.5, -.6), (-2.5, .9), (-2.5, 4.4), (-5.5, 2.9)], (236, 236, 236, 255)); P([(2, 2.6), (6, .6), (6, 2.2), (2, 4.2)], (232, 176, 60, 255)); P([(-1.3, -7.3), (1.3, -7.3), (1.3, -.7), (-1.3, -.7)], (70, 66, 50, 255))
 
 def fx(P):
-    ok = np.array([i for i in range(32, 200) if not 96 <= i < 112 and not 192 <= i] + [9]); out = np.zeros((N, FH, FW), np.uint8)
-    y, x = np.mgrid[0:FH, 0:FW]; r = np.hypot((x - CX) / RX, (y - CY) / RY)
+    """mot thung tiep te roi du roi mo dan; khong vong sang, khong hoat anh gan len don vi"""
+    ok = np.array([i for i in range(32, 200) if not 96 <= i < 112 and not 192 <= i]); out = np.zeros((N, FH, FW), np.uint8); y, x = np.mgrid[0:FH, 0:FW]
     for f in range(N):
-        im = Image.new('RGBA', (FW * 4, FH * 4)); d = ImageDraw.Draw(im); t = f / LAND
-        for i, (a, b, lag) in enumerate(((-34, 4, 0), (30, -8, 2), (4, 22, 4))):
-            q = (f - lag) / (LAND - 4)
-            if q < 0 or f > 55: continue
-            if q < 1: crate(d, CX + a + 6 * np.sin(q * 5 + i) * (1 - q), CY + b - 86 * (1 - q) - 2, 1, True, 3 * np.sin(q * 6 + i))
-            else: crate(d, CX + a, CY + b - (2 if q < 1.12 else 0), 1, False, 0)
+        im = Image.new('RGBA', (FW * 4, FH * 4)); q = f / LAND
+        crate(ImageDraw.Draw(im), CX, CY - 62 * max(0, 1 - q) - 2, 1, q < 1, 2 * np.sin(q * 6))
         a = np.array(im.resize((FW, FH), Image.BOX), float); m = a[..., 3] > 128; c = a[..., :3][m] / (a[..., 3][m, None] / 255); o = out[f]
         o[m] = ok[((c[:, None] - P[ok][None])**2 @ np.array([.3, .5, .2])).argmin(1)]
-        if f > 46: o[(x * 7 + y * 13 + x * y) % 10 < f - 46] = 0                  # thung mo dan
-        if LAND - 2 <= f < END:                                                    # vong sang loang ra bao dung ban kinh
-            u = (f - LAND + 2) / (END - LAND + 1); R = 1 - (1 - u)**2; band = np.abs(r - R); w = .026 * (1 - .45 * u); z = (o == 0); dith = (x + y + f) % 2 == 0
-            o[z & (band < w)] = 33; o[z & (band >= w) & (band < w * 2.2) & (dith | (u < .4))] = 9; o[z & (r < R) & ((x % 4 == 0) & (y % 4 == 0)) & (u < .75)] = 9
-        for i, (a, b, s) in enumerate(((-60, 10, 0), (52, 14, 2), (-12, -20, 1), (20, 36, 3), (-30, 34, 4), (66, -12, 4))):      # mui ten len: tang hoa luc
-            k = f - LAND - s
-            if 0 <= k < 9:
-                X, Y = CX + a, CY + b - 2 * k
-                for j in range(4):
-                    for sx in (-j, j): o[Y + j, X + sx] = 5 if k < 7 else 182; o[Y + j + 1, X + sx] = 182
-    return out
-
-def buff():
-    """hai mui ten vang truot len canh don vi dang duoc tiep te; 24 khung lap"""
-    out = np.zeros((24, 92, 48), np.uint8)
-    for f in range(24):
-        for n in range(2):
-            k = (f + n * 12) % 24; y = 14 - k // 2       # tam khung (y=46) la mat dat
-            if k > 19: continue
-            for j in range(4):
-                for x in (24 - j, 24 + j): out[f, y + j, x] = 5 if k < 14 else 182; out[f, y + j + 1, x] = 182 if k < 14 else 184
-                if j == 3: out[f, y + j, [24 - j - 1, 24 + j + 1]] = 58
+        if f > N - 7: o[(x * 7 + y * 13 + x * y) % 7 < f - N + 7] = 0
     return out
 
 def icon(level):
@@ -77,5 +52,5 @@ def building(P, shp):
 
 if __name__ == '__main__':
     dj, shp, h, o = sys.argv[1:5]; J = json.load(open(dj)); P = np.array(J['pal'], float); cam = {int(k): c for k, c in J['cam'].items() if int(k) > 0}; ks = np.array(list(cam)); cs = np.array([cam[k] for k in ks], float)
-    save(f'{o}/ussupd.shp', fx(P)); save(f'{o}/ussupb.shp', buff()); finish(building(P, shp), ['ARMORY'], ks, cs, open(h, 'rb').read()[:32], f'{o}/usarmic.shp')
+    save(f'{o}/ussupd.shp', fx(P)); finish(building(P, shp), ['ARMORY'], ks, cs, open(h, 'rb').read()[:32], f'{o}/usarmic.shp')
     power(icon(0), 'RESUPPLY', f'{o}/usrs1ic.pcx'); power(icon(1), 'RESUPPLY II', f'{o}/usrs2ic.pcx')
