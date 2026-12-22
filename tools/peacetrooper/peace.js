@@ -93,10 +93,12 @@ function soldier(action,dir,j){
   let u=walk?d*stride*5.5:1.6*-d
   let lift=walk?max(0,d*C(ph))*2.9:0
   let A=[0,2*d,hip],K=[u*.57+1.2,2.48*d,6.5+lift*.52+bob*.5],B=[u-.5,2.8*d,1.8+lift]
-  line(A,K,2.17,94,1.86)
+  line(A,K,2.1,95,1.8)
   line(K,B,1.72,95,1.37)
-  ball(K[0]+1.15,K[1],K[2],1.26,1.75,1.96,87)
-  ball(K[0]+1.96,K[1],K[2]+.45,.66,1.38,.88,83)
+  line(mix(A,K,.30).map((v,i)=>v+[1.15,.35*d,0][i]),mix(A,K,.62).map((v,i)=>v+[1.15,.35*d,0][i]),1.6,90,1.4)   // tam dui
+  ball(mix(A,K,.45)[0]-.3,A[1]+1.75*d,mix(A,K,.45)[2],1.35,.75,1.7,87)                                    // manh hong ngoai
+  ball(K[0]+1.3,K[1],K[2]+.1,1.35,1.7,1.3,85)                                                              // goi
+  line(mix(K,B,.42).map((v,i)=>v+[.95,.1*d,0][i]),mix(K,B,.80).map((v,i)=>v+[.95,.1*d,0][i]),1.35,90,1.15)     // ong chan
   ball(B[0]+.7,B[1],B[2]-.95,2.95,1.54,.8,61)
   ball(B[0]+.72,B[1],B[2]-.45,2.78,1.55,1.05,57)
   line(B,mix(B,K,.43),1.62,55)
@@ -106,25 +108,27 @@ function soldier(action,dir,j){
  }
  // padded waist, field radio, segmented front plates
  ball(0,0,hip,3.18,4.2,2.86,56)
- line([0,0,hip+1],[lean,0,shoulder-.2],3.36,93,4.02)
+ line([0,0,hip+1],[lean,0,shoulder-.2],3.3,95,3.9)
  ball(lean-3.3,0,shoulder-1.7,2.1,3.81,4.75,53)
- ball(lean-4.6,0,shoulder-1.2,1.12,3.49,3.26,91)
- for(let i=-1;i<=1;i++)ball(lean-5.56,i*1.72,shoulder-1.3,.39,.43,2.45,i?87:21)
+ for(let d of [-1,1])ball(lean-4.3,1.95*d,shoulder-.6,1.5,1.75,2.5,84)
+ line([lean-5.0,0,shoulder+1.2],[lean-5.1,0,shoulder-3.2],.85,20)
+ ball(lean-4.4,0,shoulder-4.4,1.5,2.7,1.25,57);ball(lean-5.6,1.4,shoulder-4.3,.5,.6,.5,182)
  line([lean-4.6,-2.7,shoulder+1],[lean-4.9,-2.8,shoulder+5],.37,57)
- for(let k=0;k<3;k++){
-  ball(lean+2.25,0,hip+3+k*1.84,1.65,3.85+k*.32,1.8,92-k*2)
-  ball(lean+3.48,0,hip+3.7+k*1.84,.66,3.3,.54,83)
+ for(let k=0;k<2;k++)ball(lean*.6+2.1,0,hip+2.2+k*1.7,1.6,3.5,.95,k?61:58)                     // bung: khop toi
+ for(let d of [-1,1]){
+  ball(lean+2.8,1.8*d,shoulder-2,2.2,2.35,2.7,82)                                              // hai manh yem nguc
+  ball(lean+3.6,1.8*d,shoulder-.5,1.2,1.85,.9,80)                                                  // go sang phia tren
+  ball(.9,2.7*d,hip-1.5,1.9,1.45,2.0,89)                                                            // vat che hong
  }
+ line([lean+4.8,0,shoulder-4],[lean+4.7,0,shoulder-.2],.55,60)                                     // ranh giua
+ line([lean+.4,-2.9,shoulder+1.6],[lean+.4,2.9,shoulder+1.6],1.25,59)                                // co giap
+ for(let i=-1;i<=1;i++)ball(2.9,2.1*i,hip+.7,.85,.8,1.0,i?52:48)                                    // that lung, khoa vang
  for(let d of [-1,1]){
   ball(lean+1.26,d*3.51,hip+1.9,1.58,1.4,1.69,53)
-  line([lean+2.1,d*2.7,shoulder+1],[lean+3.52,d*2.56,hip+3],.62,55)
-  line([lean+4.03,0,shoulder-1.25],[lean+3.91,2.1*d,shoulder-.18],.49,35)
  }
- ball(lean+4.09,0,shoulder-1.11,.53,.51,.78,35)
- ball(lean+3.02,0,hip+.81,1.05,1.45,.85,45)
  // two-hand shotgun geometry. Pivot against the right shoulder.
  let tilt=down?-fall*.96:fire?.21*r:cheer?.5+.75*S(j*PI/9):walk?-.24+.052*C(ph):action==='scan'?-.25+.22*beat:-.115
- let x0=lean-.3-1.32*r,z0=shoulder-1.2+(fire?.82:0)+(idle?.32*beat:0),y0=2.2
+ let x0=lean-.3-1.32*r,z0=shoulder-1.9+(fire?.82:0)+(idle?.32*beat:0),y0=2.2
  function G(x,y=0,z=0){return [x0+x*C(tilt)-z*S(tilt),y0+y-.047*x,z0+x*S(tilt)+z*C(tilt)]}
  function gun(a,b,rad,mat,r2){line(G(...a),G(...b),rad,mat,r2)}
  gun([0],[5],1.38,55,.92);gun([3,0,-.1],[6,0,-1.83],.81,59)
@@ -153,10 +157,11 @@ function soldier(action,dir,j){
   ball(...E,1.59,1.74,1.8,90)
   line(mix(E,B,.32),mix(E,B,.71),1.66,87,1.53)
   ball(...B,1.56,1.76,1.67,51);if(d<0)ball(B[0]+.28,B[1]+1.13,B[2],1.23,.75,1.24,43)
-  ball(A[0],d*4.73,A[2],2.77,2.46,2.53,23)
+  ball(A[0],d*4.85,A[2]-1.15,2.85,2.5,1.7,60)
+  ball(A[0],d*4.73,A[2]+.1,2.77,2.46,2.3,23)
   ball(A[0],d*4.73,A[2]+.85,2.7,2.4,2.16,18)
   for(let h of [0,1.36])for(let v of [-1,1]){
-   line([A[0],d*7.04,A[2]+h-.58],[A[0]+1.59*v,d*6.68,A[2]+h+.09],.52,34)
+   line([A[0],d*7.04,A[2]+h-.58],[A[0]+1.59*v,d*6.68,A[2]+h+.09],.46,38)
   }
  }
  // visor, air filters and ballistic shell
