@@ -11,15 +11,16 @@
 | Phòng không | Không có |
 
 - Nguồn: gói `USA_M1_Abrams_V2`, giữ nguyên thông số. Không dùng `USA_Full` của gói vì trong đó còn sprite bộ binh cũ.
-- Model gốc 16.668 voxel (bản laser 16.888); bản đang dùng 16.871 và 17.091. Điểm bắn trong gói lệch voxel đo được không quá 10 đơn vị (dưới 2 voxel).
+- Model gốc 16.668 voxel (bản laser 16.888); bản đang dùng 16.828 và 17.048. Điểm bắn trong gói lệch voxel đo được không quá 10 đơn vị (dưới 2 voxel).
 - **Bản laser (ID `USM1L`):** thay súng máy bằng hai tia đỏ, 2 x 45 sát thương, tầm 6,5. Không mua được trực tiếp; đang ngủ cho tới khi có trạm nghiên cứu.
 - Khi dựng trạm nghiên cứu (ID gợi ý `USLRLAB`): thêm `SuperWeapon=M1LaserUpgrade` vào mục của trạm. Mất trạm thì xe đã nâng cấp vẫn giữ laser, xe mới chỉ có súng máy.
 - Cần Ares và Phobos (`CanTarget`, `Convert.From/To` trên superweapon).
 - Cân bằng cần để ý: tầm 7 và tốc độ 6 hơn Apocalypse (5,75 và 4), nên Abrams có thể vừa lùi vừa bắn.
 - Chưa thử trong game. AI chưa biết sản xuất (`aimd.ini` chưa sửa).
 
-### Nâng màu và chi tiết (`tools/polish_abrams.py`)
-- Màu phe trên thân từ khoảng 1,5% lên 6%, trên tháp từ 4% lên 6%: nền phù hiệu đại bàng, chắn bùn, sườn và nóc tháp, cờ đuôi nheo trên ăng-ten.
-- Tương phản: mép giáp sáng, khe và phần dưới tối; đồ đạc sau tháp màu cát và xanh lính.
-- Chi tiết mới: gạch giáp ở má tháp, ống phóng khói, dây cáp kéo hai bên thân, đèn hậu.
-- Hình khối cũ, HVA, cameo, điểm bắn và thông số giữ nguyên. File gốc của gói nằm ở commit `c4d211a`.
+### Nâng màu và chi tiết (`tools/polish_abrams.py`, bản 2)
+- Màu phe trên thân từ khoảng 1,5% lên 6%, trên tháp từ 4% lên 7%: nền phù hiệu đại bàng, chắn bùn, sườn và nóc tháp, cờ đuôi nheo trên ăng-ten.
+- Tông xám xanh trầm; điểm màu lẻ được gộp vào mảng giáp xung quanh và hướng sáng được làm đều.
+- Nòng dựng lại thon hơn (thân nòng dày 3 voxel thay vì 5), giữ nguyên tâm và chiều dài nên điểm bắn không đổi.
+- Chi tiết mới: ống phóng khói, dây cáp kéo hai bên thân, đèn hậu; đồ đạc sau tháp màu cát và xanh lính. Bản 1 có gạch giáp ở má tháp, đã bỏ vì làm rối hình.
+- HVA, cameo và thông số giữ nguyên. File gốc của gói nằm ở commit `c4d211a`, bản 1 ở `5e45f56`.
