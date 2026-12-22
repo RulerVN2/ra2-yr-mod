@@ -141,8 +141,11 @@ class Run(unittest.TestCase):
         b = io.BytesIO()
         with zipfile.ZipFile(b, 'w') as z: z.writestr('Release/CnCNet-Spawner.dll', 'DLL'); z.writestr('LICENSE.md', 'GPL')
         d = os.path.join(s.web, 'download', 'v9'); os.makedirs(d, exist_ok=True); open(os.path.join(d, 'CnCNet-Spawner-v9.zip'), 'wb').write(b.getvalue()); a = lambda n, h: {'name': n, 'digest': 'sha256:' + h, 'browser_download_url': s.url + 'download/v9/' + n}
-        json.dump({'name': 'v9', 'assets': [a('CnCNet-Spawner-CnCNetYR-v9.zip', '0' * 64), a('CnCNet-Spawner-v9.zip', digest or hashlib.sha256(b.getvalue()).hexdigest()), a('CnCNet-Spawner-Hardened-v9.zip', '0' * 64)]}, open(os.path.join(s.web, 'api.json'), 'w')); return {'RA2TC_SPAWNER': s.url + 'api.json'}
+        json.dump([{'name': 'v9', 'prerelease': True, 'assets': [a('CnCNet-Spawner-CnCNetYR-v9.zip', '0' * 64), a('CnCNet-Spawner-v9.zip', digest or hashlib.sha256(b.getvalue()).hexdigest()), a('CnCNet-Spawner-Hardened-v9.zip', '0' * 64)]}, {'name': 'v8', 'assets': [{**a('CnCNet-Spawner-v8.zip', '0' * 64), 'browser_download_url': s.url + 'download/v8/CnCNet-Spawner-v8.zip'}]}], open(os.path.join(s.web, 'api.json'), 'w')); return {'RA2TC_SPAWNER': s.url + 'api.json'}
     def test_spawner(s): s.cli('--spawner', **s.spawner()); s.assertEqual(s.get('CnCNet-Spawner.dll'), b'DLL')
+    def test_spawner_without_api(s):
+        s.spawner(); z = s.url + 'download/v9/CnCNet-Spawner-v9.zip'; h = hashlib.sha256(open(os.path.join(s.web, 'download', 'v9', 'CnCNet-Spawner-v9.zip'), 'rb').read()).hexdigest(); e = {'RA2TC_SPAWNER': s.url + 'khong-co'}
+        s.cli('--spawner', RA2TC_SPAWNER_PIN=z + '|' + h, **e); s.assertEqual(s.get('CnCNet-Spawner.dll'), b'DLL'); s.cli('--spawner', ok=False, RA2TC_SPAWNER_PIN=z + '|' + '0' * 64, **e)
     def test_spawner_bad_hash(s): s.cli('--spawner', ok=False, **s.spawner('1' * 64)); s.assertFalse(os.path.exists(os.path.join(s.g, 'CnCNet-Spawner.dll')))
 
     def test_report(s):

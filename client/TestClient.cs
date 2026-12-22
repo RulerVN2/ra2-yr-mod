@@ -240,7 +240,9 @@ namespace RA2TestClient
         public const string Home = "_mod_client", SpawnerDll = "CnCNet-Spawner.dll";
         static string Env(string k, string d) { string v = Environment.GetEnvironmentVariable(k); return string.IsNullOrEmpty(v) ? d : v; }
         static readonly string ModZip = Env("RA2TC_MOD", "https://codeload.github.com/RulerVN2/ra2-yr-mod/zip/refs/heads/main");
-        static readonly string SpawnerApi = Env("RA2TC_SPAWNER", "https://api.github.com/repos/CnCNet/yrpp-spawner/releases/latest");
+        static readonly string SpawnerApi = Env("RA2TC_SPAWNER", "https://api.github.com/repos/CnCNet/yrpp-spawner/releases?per_page=5");      // moi ban deu la pre-release nen /releases/latest tra ve 404
+        // ban da biet chac, dung khi GitHub API khong tra loi: dia chi|ma SHA-256
+        static readonly string SpawnerPin = Env("RA2TC_SPAWNER_PIN", "https://github.com/CnCNet/yrpp-spawner/releases/download/v0.0.0.18/CnCNet-Spawner-v0.0.0.18.zip|2320dd1708b09702b803ce7e6d31a976900e61371b335e6d73eb22498efdd8ec");
         public readonly string Dir;
         public Game(string dir) { Dir = dir; }
         public string P(params string[] a) { return a.Aggregate(Dir, Path.Combine); }
@@ -326,10 +328,18 @@ namespace RA2TestClient
         // Lay CnCNet Spawner tu trang phat hanh chinh thuc, doi chieu ma SHA-256 neu GitHub cung cap
         public string InstallSpawner(Action<string> say)
         {
-            say(L.S("Đang tìm bản CnCNet Spawner mới nhất...", "Looking for the latest CnCNet Spawner...")); string j = Encoding.UTF8.GetString(Get(SpawnerApi, null)); string url = null, digest = "";
-            foreach (Match m in Regex.Matches(j, "\"browser_download_url\"\\s*:\\s*\"([^\"]+/CnCNet-Spawner-v?[0-9][0-9.]*\\.zip)\"")) url = m.Groups[1].Value;
-            if (url == null) throw new Exception(L.S("Không thấy file CnCNet-Spawner-<phiên bản>.zip trên trang phát hành.", "No CnCNet-Spawner-<version>.zip on the release page."));
-            int at = j.IndexOf(url, StringComparison.Ordinal), from = j.LastIndexOf("\"name\"", at, StringComparison.Ordinal); Match dg = Regex.Match(j.Substring(Math.Max(0, from), at - Math.Max(0, from)), "\"digest\"\\s*:\\s*\"sha256:([0-9a-f]{64})\""); if (dg.Success) digest = dg.Groups[1].Value;
+            say(L.S("Đang tìm bản CnCNet Spawner mới nhất...", "Looking for the latest CnCNet Spawner..."));
+            string url = null, digest = "";
+            try
+            {
+                string j = Encoding.UTF8.GetString(Get(SpawnerApi, null)); Match m = Regex.Match(j, "\"browser_download_url\"\\s*:\\s*\"([^\"]+/CnCNet-Spawner-v?[0-9][0-9.]*\\.zip)\"");       // ban moi nhat dung dau
+                if (m.Success)
+                {
+                    url = m.Groups[1].Value; int from = Math.Max(0, j.LastIndexOf("\"name\"", m.Index, StringComparison.Ordinal)); Match dg = Regex.Match(j.Substring(from, m.Index - from), "\"digest\"\\s*:\\s*\"sha256:([0-9a-f]{64})\""); if (dg.Success) digest = dg.Groups[1].Value;
+                }
+            }
+            catch (WebException) { }
+            if (url == null) { url = SpawnerPin.Split('|')[0]; digest = SpawnerPin.Split('|')[1]; }
             say(L.S("Đang tải {0}", "Downloading {0}", url.Substring(url.LastIndexOf('/') + 1))); byte[] z = Get(url, null);
             if (digest.Length > 0) { string got = string.Concat(SHA256.Create().ComputeHash(z).Select(x => x.ToString("x2")).ToArray()); if (got != digest) throw new Exception(L.S("File tải về sai mã SHA-256, đã bỏ.", "The download has a wrong SHA-256 and was discarded.")); }
             using (var a = new ZipArchive(new MemoryStream(z), ZipArchiveMode.Read))
@@ -395,7 +405,7 @@ namespace RA2TestClient
         public MainForm(Game g)
         {
             game = g; units = new Units(g.P(Game.Home, "units.ini")); Text = "US Mod Test Client"; ClientSize = new Size(1100, 712); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; BackColor = Ui.Bg; ForeColor = Ui.Text; Font = Ui.F; AutoScaleMode = AutoScaleMode.None; StartPosition = FormStartPosition.CenterScreen;
-            Header(); Left_(); Range(); Footer(); Load_(); Sync(); Checks(); crashes = game.Snapshots().Length; timer.Tick += (s, e) => Watch(); timer.Start(); FormClosing += (s, e) => { timer.Stop(); Save_(); };
+            Header(); Left_(); Range(); Footer(); Load_(); Sync(); Checks(); Hint(); crashes = game.Snapshots().Length; timer.Tick += (s, e) => Watch(); timer.Start(); FormClosing += (s, e) => { timer.Stop(); Save_(); };
         }
         void Header()
         {
@@ -445,9 +455,9 @@ namespace RA2TestClient
             Ui.Button(this, L.S("Đóng game", "Close game"), 326, 600, 116, 58, Ui.Field, (s, e) => { if (Game.Running().Length == 0) Say(L.S("Game không chạy.", "The game is not running."), Ui.Dim); else if (!Game.StopGame()) Say(L.S("Windows không cho đóng game. Hãy đóng bằng tay, hoặc mở client bằng quyền quản trị.", "Windows refused to close the game. Close it by hand, or run the client as administrator."), Ui.Amber); });
             Ui.Button(this, L.S("Mở menu game", "Game menu"), 450, 600, 124, 58, Ui.Field, (s, e) => Try(() => { game.Start(false); Say(L.S("Đang mở game theo cách thường.", "Starting the game the normal way."), Ui.Dim); }));
             update = Ui.Button(this, L.S("Cập nhật mod", "Update mod"), 582, 600, 122, 58, Ui.Field, (s, e) => Work(() => game.Update(SayAsync)));
-            spawner = Ui.Button(this, L.S("Cài Spawner", "Install Spawner"), 712, 600, 114, 58, Ui.Field, (s, e) => Work(() => { try { return game.InstallSpawner(SayAsync); } catch (Exception x) { throw new Exception(x.Message + L.S(" Có thể tải tay ở {0}", " You can download it by hand from {0}", "github).com/CnCNet/yrpp-spawner/releases.")); } }));
+            spawner = Ui.Button(this, L.S("Cài Spawner", "Install Spawner"), 712, 600, 114, 58, Ui.Field, (s, e) => Work(() => { try { return game.InstallSpawner(SayAsync); } catch (Exception x) { throw new Exception(x.Message + L.S(" Có thể tải tay ở {0}", " You can download it by hand from {0}", "github.com/CnCNet/yrpp-spawner/releases")); } }));
             note = new TextBox { Left = 838, Top = 600, Width = 248, Height = 27, BackColor = Ui.Field, ForeColor = Ui.Text, BorderStyle = BorderStyle.FixedSingle, Font = Ui.F, Text = keep }; Controls.Add(note); Ui.Button(this, L.S("Gói báo lỗi (ghi mô tả ở trên)", "Bug report (describe it above)"), 838, 629, 248, 29, Ui.Field, (s, e) => MakeReport());
-            status = Ui.Label(this, L.S("Sẵn sàng.", "Ready."), 14, 666, 810, Ui.B, Ui.Text); checks = Ui.Label(this, "", 14, 688, 1070, Ui.F, Ui.Dim);
+            status = Ui.Label(this, L.S("Sẵn sàng.", "Ready."), 14, 666, 1072, Ui.B, Ui.Text); checks = Ui.Label(this, "", 14, 688, 1070, Ui.F, Ui.Dim);
         }
         void Say(string t, Color c) { status.ForeColor = c; status.Text = t; }
         void SayAsync(string t) { BeginInvoke((Action)(() => Say(t, Ui.Amber))); }
@@ -457,11 +467,11 @@ namespace RA2TestClient
             if (Game.Running().Length > 0) { Say(L.S("Hãy đóng game trước rồi làm lại.", "Close the game first, then try again."), Ui.Amber); return; }
             lang.Enabled = update.Enabled = spawner.Enabled = play.Enabled = false; new Thread(() => { string r; Color c = Ui.Green; try { r = f(); } catch (Exception e) { r = L.S("Lỗi: ", "Error: ") + e.Message; c = Ui.Amber; } try { BeginInvoke((Action)(() => { Say(r, c); lang.Enabled = update.Enabled = spawner.Enabled = play.Enabled = true; Checks(); })); } catch (InvalidOperationException) { } }) { IsBackground = true }.Start();
         }
+        void Hint() { if (!game.Has(Game.SpawnerDll)) Say(L.S("Lần đầu dùng: bấm Cài Spawner để vào trận không cần menu.", "First run: press Install Spawner to skip the game menu."), Ui.Amber); }
         void Checks()
         {
             var sb = new StringBuilder(); foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", Game.SpawnerDll }) sb.Append((game.Has(f) ? "✓ " : L.S("✗ THIẾU ", "✗ MISSING ")) + f + "     ");
             string v = game.Commit; sb.Append(v.Length > 7 ? "Mod: " + v.Substring(0, 7) : L.S("Mod: chưa cập nhật qua client", "Mod: not updated through the client yet")); checks.Text = sb.ToString(); spawner.BackColor = game.Has(Game.SpawnerDll) ? Ui.Field : Color.FromArgb(150, 96, 20);
-            if (!game.Has(Game.SpawnerDll)) Say(L.S("Lần đầu dùng: bấm Cài Spawner để vào trận không cần menu.", "First run: press Install Spawner to skip the game menu."), Ui.Amber);
         }
         void Sync()
         {
