@@ -6,6 +6,8 @@
 - So với gói gốc: hết lỗi màu phe loang thành nâu đỏ; sân đỗ bỏ vạch vụn, số ô lớn hơn, một vạch vàng ở giữa; cửa nhà chứa sáng đèn dưới mái che màu phe (tắt khi công trình hư hại). Dáng, kích thước, vị trí đáp và cameo giữ nguyên.
 - Hoạt cảnh xây: tháp mọc dần theo độ cao trong giàn giáo, có cần cẩu; lắp ăng-ten và radar sau cùng. Có xe kéo máy bay trước cửa nhà chứa, đèn đỏ chớp ở đầu hai cánh.
 - Dựng lại: `node tools/airforce_hq/build.js <thư mục tạm>`, rồi lọc từng file bằng `python3 tools/vanilla_grade.py <palette.json> <vào.shp> <ra.shp>` vào `assets/allied`.
+- **Bản sân bay 4x4** (cách bố trí tham khảo Mental Omega, hình tự dựng): chiếm 4x4 ô thay cho 3x2. Cột sau là tháp và nhà chứa vòm; ba cột trước là hai đường băng, mỗi đường 2 chỗ đậu. `DockingOffset` trong art phải khớp `LANE` và `DOCK` trong `hq.js`. Áp dụng cho mọi nước Đồng minh vì chung hình.
+- F-22 dài 70 đơn vị (trước là 50), hai tên lửa dưới mỗi cánh, FLH tính lại. Harrier và Black Eagle vẫn cỡ gốc.
 - Chưa thử trong game.
 
 ## Orbital Uplink (ID `USORBT`, hình `GAORBT`)

@@ -113,3 +113,8 @@ Xe nhẹ Tier 1: nhanh nhất trong các xe Mỹ mới, tầm nhìn 9 ô, dùng 
 - Ba lính Mỹ và PeaceTrooper đổi sang nhịp chạy 6 khung của lính gốc; các Sequence dời số khung theo (`FireUp=56`...). Vì vậy SHP và `artmod.ini` phải cập nhật cùng lúc.
 - Bóng vẽ liền thân, màu phe ở vai, tay, gối. Khung cuối trong nửa đầu SHP là dáng nhảy dù không bóng (`Paradrop=`).
 - Tank Hunter: ống phóng to hơn 1,35 lần (`GL` trong `tools/make_infantry.py`), FLH mới 76,20,114.
+
+## Đơn vị Mỹ không còn dùng, và bỏ nằm bò
+- America không xây được Mirage Tank (`MGTK`), Battle Fortress (`BFRT`), Prism Tank (`SREF`): `ForbiddenHouses=Americans`. Các nước Đồng minh khác giữ nguyên.
+- AI: các đội hình dùng ba xe này trong `aimd.ini` là chung cho cả phe, nên AI Mỹ mất thêm lựa chọn cho tới khi có đội hình riêng.
+- Mọi bộ binh chiến đấu có `Fearless=yes`: trúng đạn vẫn đứng, không nằm bò. Hệ quả: không còn được giảm sát thương khi nằm (`ProneDamage`). Dân thường giữ như gốc.

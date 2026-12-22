@@ -5,9 +5,9 @@ import json, struct, sys
 import numpy as np
 from polish_abrams import load, save
 
-LEN, UNIT, VOX = 18.92, 50 / 18.92, 2.4                # dai 50 don vi game de vua o do; 2.4 voxel moi don vi
+LEN, UNIT, VOX = 18.92, 70 / 18.92, 2.0                # dai 70 don vi game (1,65 o) cho duong bang 4x4; 2 voxel moi don vi
 K = UNIT * VOX                                         # voxel moi met
-X = np.arange(0, LEN + .1, 1 / K); Y = np.arange(-7.2, 7.21, 1 / K); Y -= Y.mean(); Z = np.arange(-1.3, 4.6, 1 / K)
+X = np.arange(0, LEN + .1, 1 / K); Y = np.arange(-7.2, 7.21, 1 / K); Y -= Y.mean(); Z = np.arange(-1.9, 4.6, 1 / K)
 x, y, z = np.meshgrid(X, Y, Z, indexing='ij'); a = abs(y)
 I = lambda q, xs, ys: np.interp(q, xs, ys)
 
@@ -22,18 +22,17 @@ def poly(px, py, P):
 def build(laser):
     C = np.zeros(x.shape, np.uint8)
     def put(m, c): C[m] = c if np.isscalar(c) else c[m]
-    patch = np.sin(x * 1.1 + 1.2) + np.sin(a * 1.7 + x * .45) + .5 * np.sin(a * 2.9 - x * .8) > .75      # mang son toi mem, doi xung
+    patch = np.sin(x * 1.1 + 1.2) + np.sin(a * 1.7 + x * .45) + .5 * np.sin(a * 2.9 - x * .8) > 1.15     # mang son toi mem, doi xung
     # canh chinh
     wing = poly(x, a, [(6.9, 1.8), (11.7, 6.7), (12.9, 6.95), (13.6, 6.5), (14.9, 1.8)])
     th = .3; w = wing & (abs(z) < th)
     le = 6.9 + (a - 1.8) * .98; te = 14.9 - (a - 1.8) * .277
-    put(w, 89); put(w & patch, 91); put(w & (x < le + .55), 86); put(w & (x > te - .75), 92)
+    put(w, 89); put(w & patch, 90); put(w & (x < le + .5), 87); put(w & (x > te - .75), 92)
     put(w & (abs(x - te + .8) < .09), 95)              # khe canh ta
-    put(w & (x > le + 1.1) & (x < le + 2.05) & (a > 3.2), 19)                         # vach mau phe song song mep truoc
-    put(w & (a > 6.35), 19)
+    put(w & (a > 5.15) & (a < 6.2) & (x > le + .5) & (x < te - .75), 19)               # mot dai mau phe o dau canh, ro o co game
     # canh duoi ngang
     st = poly(x, a, [(14.3, 1.7), (17.0, 4.5), (17.9, 4.55), (18.85, 3.2), (17.5, 1.5)]) & (abs(z + .05) < .22)
-    put(st, 90); put(st & (x < 14.95 + (a - 1.7) * .964), 87); put(st & (a > 3.7), 19)
+    put(st, 90); put(st & (x < 14.95 + (a - 1.7) * .964), 87); put(st & (a > 4.1), 92)
     # than: hai mat vat gap nhau o go canh ben
     W = I(x, [0, .5, 1.5, 3, 4.6, 5.7, 5.8, 6.8, 9, 13, 15.5, 17.2], [.06, .27, .56, .84, 1.02, 1.12, 1.95, 2.2, 2.35, 2.3, 1.95, 1.75])
     T = I(x, [0, .5, 1.5, 3, 4.6, 6.5, 9, 12, 15, 17.2], [.06, .24, .46, .7, .86, 1.02, 1.08, 1.0, .72, .42])
@@ -44,7 +43,7 @@ def build(laser):
     put(body & (z < -.1), 93)
     put(body & (x > 6.6) & (abs(a - 1.42) < .5) & (z > 0) & (x < 10.6), 90)            # mang toi tren vai
     put(body & (x > 7.5) & (x < 16) & (a < .33), 86)    # song lung sang
-    put(body & (x > 7.6) & (x < 9.6) & (a < .42) & (z > 0), 19)                       # nap tiep dau mau phe
+    put(body & (x > 7.6) & (x < 9.4) & (a < .42) & (z > 0), 91)                       # nap tiep dau
     put(body & (abs(x - 11.1) < .09) & (z > 0) & (a < 2), 94)
     put(body & (abs(a - .5) < .1) & (z > 0) & (x > 7.2) & (x < 15.6), 93)             # ranh doc hai ben song lung
     put(body & (x > 12.2) & (x < 13.6) & (abs(a - 1.0) < .3) & (z > 0), 94)           # cua thoat khi
@@ -54,11 +53,17 @@ def build(laser):
     put(body & (abs(x - 1.8) < .1), 94)
     # hai ong xa dep
     noz = (x > 15.9) & (x < 18.0 - .35 * abs(a - .95)) & (abs(a - .95) < .66) & (abs(z - .02) < .46 - (x - 15.9) * .06)
-    put(noz, 57); put(noz & (abs(x - 16.5) < .1), 50); put(noz & (x > 17.45) & (abs(z - .02) < .24) & (abs(a - .95) < .5), 182)
+    put(noz, 57); put(noz & (abs(x - 16.5) < .1), 50); put(noz & (x > 17.2) & (abs(z - .02) < .3) & (abs(a - .95) < .56), 182); put(noz & (x > 17.2) & (abs(z - .02) < .16) & (abs(a - .95) < .36), 177)
     # duoi dung nghieng 28 do, choai ra ngoai
     h = (z - .45) / np.cos(np.radians(28)); d = (a - 1.75 - (z - .45) * np.tan(np.radians(28))) * np.cos(np.radians(28))
-    fin = (abs(d) < .2) & poly(x, h, [(11.7, -.2), (14.6, 3.15), (15.9, 3.35), (16.6, 1.5), (16.0, -.2)])
-    put(fin, 88); put(fin & (h > .95), 19); put(fin & (h > 2.95), 86); put(fin & (x < 11.95 + h * .866) & (h < 2.95), 86)
+    fin = (abs(d) < .2) & poly(x, h, [(11.5, -.2), (14.5, 3.6), (16.0, 3.8), (16.7, 1.6), (16.1, -.2)])
+    put(fin, 88); put(fin & (h > 1.1) & (h < 3.0), 19); put(fin & (x < 11.75 + h * .79), 87)
+    for q in (3.15, 4.55):                              # hai ten lua moi ben, treo duoi canh
+        rr = np.hypot(a - q, z + .95); x0 = 8.2 + (q - 3.15) * .9
+        put((abs(a - q) < .16) & (z <= -.2) & (z > -.8) & (x > x0 + 1.4) & (x < x0 + 3.2), 92)
+        put((rr < .27) & (x > x0) & (x < x0 + 4.6), 83); put((rr < .27) & (x > x0 + .55) & (x < x0 + 1.0), 57)
+        put((rr < I(x, [x0 - .7, x0], [.05, .27])) & (x > x0 - .7) & (x <= x0), 57)
+        put(((abs(a - q) < .12) & (abs(z + .95) < .6) | (abs(z + .95) < .12) & (abs(a - q) < .6)) & (x > x0 + 3.8) & (x < x0 + 4.6), 85)
     # buong lai: kinh phu vang
     q = ((x - 4.55) / 1.75)**2 + (a / .6)**2 + ((z - .55) / 1.0)**2; can = (q < 1) & (z > .45)
     put(can, 187); put(can & (z > 1.12), 184); put(can & (x > 5.3), 91); put(can & (z < .72), 190)
@@ -94,5 +99,5 @@ if __name__ == '__main__':
         save(f'{out}/{name}.vxl', head, [(t, V)])
         h = open('assets/usa_t1/usbdgtur.hva', 'rb').read(); fr, n = struct.unpack('<2I', h[16:24]); assert n == 1
         open(f'{out}/{name}.hva', 'wb').write(h[:16] + struct.pack('<2I', 1, 1) + h[24:40] + struct.pack('<12f', 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0))
-        at = lambda X_, Y_, Z_: [round(6.034 * v) for v in (hx[0] - X_ * K / VOX, Y_ * UNIT, (Z_ + 1.3) * UNIT + .6)]
-        print(name, len(V), list(d), 'ten lua', at(8, 1.2, -.7), 'laser', at(4.7, 2.3, .36))
+        at = lambda X_, Y_, Z_: [round(6.034 * v) for v in (hx[0] - X_ * K / VOX, Y_ * UNIT, (Z_ + 1.9) * UNIT + .6)]
+        print(name, len(V), list(d), 'ten lua', at(8.2, 3.85, -.95), 'laser', at(4.7, 2.3, .36))

@@ -37,7 +37,7 @@
 | Bề mặt | mảng tối rõ | vệt bẩn, mép tối, ít trắng ánh tím |
 
 - **Dáng chạy của lính** (đo từ GGI, Boris, Virus): `Walk=8,6,6`, tức 6 khung mỗi hướng. Khung 0 và 3 chân sải rộng nhất (15–19 px), người cao nhất; khung 1 và 4 chân sau hất gót lên; khung 2 và 5 hai chân chụm, người thấp nhất. Người chúi về trước, đầu thấp hơn lúc đứng 2–4 px. Chân trụ lùi đều 4,5 px mỗi khung. Dùng 8 khung hoặc sải ngắn thì chân bị trượt trên đất ("moonwalk").
-- Chân đế không được thấp hơn góc dưới của nền móng, nếu không game cắt mất. Tính từ tâm ảnh: 2x2 là +60 px, 3x2 là +75 px, 3x3 là +90 px.
+- Chân đế không được thấp hơn góc dưới của nền móng, nếu không game cắt mất. Tính từ tâm ảnh: 2x2 là +60 px, 3x2 là +75 px, 3x3 là +90 px, 4x4 là +120 px.
 - Công trình dựng xong phải qua `tools/vanilla_grade.py` (chỉ chạy một lần trên bản chưa lọc). Thêm `--pad` cho hình có sẵn nền vuông sạch.
 - Trước khi giao: ghép sprite vào ảnh chụp trong game, đặt cạnh nhà và lính gốc.
 

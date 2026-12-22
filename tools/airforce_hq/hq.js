@@ -2,12 +2,13 @@
 const fs=require('fs'),pal=require('./unitt.json').slice()
 pal[98]=[214,142,52];pal[99]=[250,200,100];pal[103]=[164,157,116];pal[104]=[84,80,54];pal[105]=[92,87,60]                    // den trong nha chua: chi dung khi dung, luc xuat quy ve bang mau game
 const {PI,round:R,ceil,floor:F,min,max,sin:S,cos:C,sqrt,abs,hypot:H}=Math,TAU=PI*2,Q=Math.SQRT1_2
-const W=244,T=236,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h
-let faces=[],df=false,step=0,group=0,stage=1,rot=0,damage=0
+const W=290,T=262,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h
+let shift=[0,0],faces=[],df=false,step=0,group=0,stage=1,rot=0,damage=0
 const clamp=(x,a=0,b=1)=>min(max(x,a),b)
 const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],unit=a=>{let m=H(...a);return a.map(x=>x/(m||1))},cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
 const eye=unit([Q,Q,.5]),light=unit([-.29,.91,1.38]),halfway=unit(eye.map((v,i)=>v+light[i]))
 function face(col,...pts){
+ if(shift[0]||shift[1])pts=pts.map(([x,y,z])=>[x+shift[0],y+shift[1],z])
  let n=unit(cross(sub(pts[1],pts[0]),sub(pts[2],pts[0])))
  if(H(...n)<.01)return
  if(dot(n,eye)<0)n=n.map(x=>-x)
@@ -46,7 +47,7 @@ function fan(x,y,z,r){
  for(let i=0;i<8;i++){let a=i*PI/4;box(x+.46*r*C(a),y+.46*r*S(a),z+1.4,r*.7,r*.24,.7,48,0,a+.45)}
  cyl(x,y,z+1.5,r*.24,1.8,46)
 }
-// Three by two, positive X to the SE, Y to the SW. 256 leptons = 30sqrt(2).
+// Bon x bon o, X duong ve SE, Y to the SW. 256 leptons = 30sqrt(2).
 const cell=30*Math.SQRT2,home=-cell
 const deckZ=2.2
 // Nen be tong o-liu kieu cong trinh goc: vien lom chom, vet nut, khong vien mau
@@ -55,34 +56,54 @@ function concrete(pts,z,cracks){
  loft(at(0),at(z),105,103)
  for(let l of cracks)for(let i=1;i<l.length;i++)rod([...l[i-1],z-.25],[...l[i],z-.25],.42,104,4)
 }
+// San 4 x 4 o: cot sau la thap va nha chua, ba cot truoc la hai duong bang chay ve phia NE (huong mui may bay dau).
+const LANE=[-.25*cell,1.25*cell],HALF=22.5,DOCK=45                    // tam lan, nua be rong, diem dau: trung DockingOffset trong artmod.ini
 function apron(){
  group=0
- let z=deckZ
- // nua duoi thap: be tong; nua do may bay: nhua duong toi, vien be tong sut me
- concrete([[62.5,33],[62.5,12],[60.5,9],[60.5,-6],[62.5,-10],[62.5,-36],[57,-41.5],[30,-41.5],[25,-40],[8,-40],[3,-41.5],[-40,-41.5],[-52,-39],[-62.5,-30],[-62.5,-9],[-60,-5],[-60,14],[-62.5,19],[-62.5,34],[-54,41.5],[-20,41.5],[-14,39.5],[6,39.5],[12,41.5],[36,41.5],[41,40],[55,41.5]],z,
-  [[[-19,41],[-22,30],[-20,10],[-23,-8],[-19,-24],[-21,-41]],[[-62,24],[-50,27],[-44,41]],[[-22,30],[-34,33],[-40,28]],[[-61,-20],[-52,-24],[-46,-41]]])
- box(21.5,0,z-.3,70.5,70,.34,52,3)
- for(let l of [[[-8,-30],[2,-22],[4,-6],[-4,4]],[[60,8],[48,4],[41,-3],[30,-1]],[[20,38],[24,26],[34,20],[36,10]],[[52,-36],[44,-27],[46,-18]]])for(let i=1;i<l.length;i++)rod([...l[i-1],z-.1],[...l[i],z-.1],.36,57,4)
- for(let d of [-1,1])box(21.2,d*33.6,z+.11,67,1.1,.16,45)
- for(let q=-3;q<=3;q++)box(21.2,q*10,z+.12,1.5,6,.15,134)
- for(let x of [-12.6,55.6])box(x,0,z+.11,1.2,65,.16,45)
- // Dock indices in the same order as DockingOffset0..3
- const digits=['010110010010111','111001111100111','111001111001111','101101111001001']
- for(let l=0;l<4;l++){
-  let x=(l>>1)*cell,y=(l%2-.5)*cell
-  for(let d of [-1,1])for(let k of [-1,1]){
-   box(x+15*d,y+12*k,z+.16,1.5,6,.15,43)
-   box(x+12.9*d,y+15*k,z+.16,6,1.5,.15,43)
+ let z=deckZ,m=z+.12
+ concrete([[82.5,70],[82.5,30],[80.5,24],[80.5,-8],[82.5,-14],[82.5,-74],[74,-82.5],[30,-82.5],[22,-80],[-6,-80],[-14,-82.5],[-70,-82.5],[-82.5,-72],[-82.5,-20],[-80,-14],[-80,12],[-82.5,20],[-82.5,72],[-74,82.5],[-30,82.5],[-22,80],[4,80],[12,82.5],[72,82.5]],z,
+  [[[-42,82],[-38,60],[-43,40],[-39,18],[-43,-4],[-39,-30]],[[21,80],[24,58],[18,36],[23,12],[19,-14],[24,-40],[20,-79]],[[-39,18],[-60,2],[-80,6]],[[24,58],[29,50]],[[18,36],[13,30]],[[82,-30],[77,-34]],[[82,40],[77,46]]])
+ LANE.forEach((x,l)=>{
+  box(x,0,z-.3,HALF*2,157,.34,52)
+  for(let y=-65;y<79;y+=26)box(x,y,z+.05,HALF*2,.6,.05,56)                                        // moi noi mat duong
+  for(let d of [-1,1]){
+   box(x+d*(HALF-2.2),0,m,1.3,150,.12,40)                                                        // vach mep
+   for(let i=-3;i<=3;i++)if(i)box(x+i*5.1,d*70,m,2.7,12,.12,39)                                    // phim dan dau duong bang
+   let y=d*DOCK
+   box(x,y,m,1.7,38,.12,181);box(x,y-21,m,17,2,.12,181)                                           // vach dan va vach dung cua cho dau
+   for(let e of [-1,1])for(let f of [-1,1])box(x+e*14,y+f*13,m,1.4,7,.12,181)
   }
-  // Stencilled number and docking centre
-  for(let i=0;i<15;i++)if(digits[l][i]==1)box(x+(F(i/3)-2)*3.5,y+(1-i%3)*3.6,z+.21,3.4,3.5,.21,46)
+  for(let i=0;i<3;i++)box(x,-9+i*9,m,1.8,5,.12,40)
+  const digit=['010110010010111','111001111100111'][l]
+  for(let i=0;i<15;i++)if(digit[i]==1)box(x+9+(i%3-1)*2.5,(F(i/3)-2)*3,m,2.6,3.1,.12,39)
+  for(let y=-72;y<=72;y+=12)for(let d of [-1,1])box(x+d*(HALF+.9),y,z,1.9,1.9,.8,58)               // chan den
+ })
+ for(let [y,c] of [[-52,38],[31,38]]){                                                         // xe cho ten lua giua hai duong bang
+  let x=20.8
+  for(let e of [-3,3])for(let f of [-4,4])box(x+e,y+f,z,1.4,2.4,1.6,61)
+  box(x,y,z+1.2,7,13,1.3,182,1)
+  for(let e of [-2,2]){rod([x+e,y+6,z+3.5],[x+e,y-7,z+3.5],1.15,c,8);rod([x+e,y-7,z+3.5],[x+e,y-9,z+3.5],1.1,200,8)}
  }
- // flush service drains and inset light wells
- for(let y=-31;y<=31;y+=4)box(-20,y,z+.2,1.5,2.85,.3,57)
- for(let x of [-14,56])for(let y of [-38,0,38]){
-  box(x,y,z+.24,3.6,3.3,1,58,1);box(x,y,z+1.24,2.05,2.05,.26,df?54:178)
+}
+function hangar(){                                     // nha chua vom, cua mo ra duong bang
+ group=1
+ const X0=-81,X1=-46,Y=42,A=37,N=18,at=(x,t,k=1,q=0)=>[x+q,Y+A*k*C(t),9+27*k*S(t)]
+ box((X0+X1)/2,Y,deckZ,X1-X0,A*2,7,55,2)
+ for(let y of [Y-A,Y+A])for(let i=0;i<4;i++)box(X0+5+i*8.4,y+(y>Y?.4:-.4),deckZ+1.4,4.6,1,3.6,i%2?48:58)
+ const ribs=[[X0,3.4,54],[X0+3.4,11.6,83],[X0+15,3.6,20],[X0+18.6,11.6,84],[X0+30.2,4.8,53]]
+ for(let [x,w,c] of ribs){let k=c===83||c===84?.955:1
+  for(let i=0;i<N;i++){let a=i*PI/N,b=(i+1)*PI/N,cc=k<1&&i%3===2?87:c;face(cc,at(x,a,k),at(x+w,a,k),at(x+w,b,k),at(x,b,k))
+   if(k===1){face(56,at(x+w,a,1),at(x+w,b,1),at(x+w,b,.95),at(x+w,a,.95));}}
  }
- for(let y=-30;y<=30;y+=10)for(let x of [18.4,24])box(x,y,z+.25,2,1.8,.45,58)
+ let arc=(x,k)=>Array.from({length:N+1},(_,i)=>at(x,i*PI/N,k))
+ face(86,...arc(X1-.6,.97));for(let e of [-1,1])box(X1-.4,Y+e*(A-3.6),deckZ,1.6,7,8,86)
+ // long cua sang den, hai canh cua truot, mui che
+ box(X1,Y,deckZ,.8,45,21,df?60:57);if(!df)for(let i=-2;i<=2;i++)box(X1+.5,Y+i*9,deckZ+1,.4,5.6,18,i%2?98:99)
+ for(let e of [-1,1]){box(X1+.8,Y+e*23,deckZ,1.6,14,21,84);for(let i=0;i<4;i++)box(X1+1.8,Y+e*23,deckZ+3+i*5,.5,12.4,1,57);box(X1+1.9,Y+e*17,deckZ,.5,2,21,182)}
+ box(X1+2.6,Y,deckZ+21,6,64,2.6,54);box(X1+2.6,Y,deckZ+23.6,5.4,62,.9,83)
+ box(X1+5.4,Y,deckZ+21.4,.6,26,1.9,19)
+ for(let e of [-1,1])box(X1+5.4,Y+e*24,deckZ+21.4,.6,4,1.6,df?57:179)
+ for(let i=0;i<3;i++){let x=X0+7+i*11;cyl(x,Y,33+(i==1?1:-1),2.6,4,55,12,85);cyl(x,Y,37+(i==1?1:-1),3.3,1.2,86,12)}     // chup thong gio tren noc
 }
 function service(d){
  let y=28*d,x=home
@@ -224,15 +245,17 @@ function radar(k){
   rect(d*15.8,0,109.3,2.4,2.4,1.8,(k%6<3&&!df)?200:203)
  }
 }
+function deckLights(k){                               // den chay doc duong bang theo huong cat canh
+ LANE.forEach((x,l)=>{for(let i=0;i<13;i++){
+  let y=72-i*12,q=(i-F(k/2)+24)%6
+  if(df&&(i*5+l)%3)continue
+  if(q<2)for(let d of [-1,1])box(x+d*(HALF+.9),y,deckZ+.8,1.7,1.7,.7,i===12?200:q?181:177)
+ }})
+}
 function lights(k){
  for(let d of [-1,1]){
-  for(let x of [18.4,24])for(let i=0;i<7;i++){
-   let y=i*10-30
-   if(df&&y>0)continue
-   if(i===F(k/3)%7||i===F(k/3-1)%7)box(x,y,deckZ+.71,2.1,1.92,.51,9)
-  }
   if(k%8<4&&!df)cyl(...local(d*20,13,83.1),1.29,1.27,6,8)
-   if(k%12<5&&!df)cyl(...local(42*d,-5,63.5),1.3,1.4,200,8)
+  if(k%12<5&&!df)cyl(...local(42*d,-5,63.5),1.3,1.4,200,8)
   if(k%6<3&&!df)cyl(...local(21*d,-6,d>0?105:98),1.33,.9,6,8)
  }
 }
@@ -267,8 +290,10 @@ let cutZ=1e9
 const dropControl=require('./drop')({bevel,box,cyl,ring,rod,pipe,face,circ,loft,PI,S,C,TAU,home})
 let withDrop=false
 function build(phase){
- if(withDrop){group=9;dropControl(step,df)}
- apron();tug(-9,0)
+ const back=[-.5*cell,-cell]                                                          // thap cu dung o cot sau, nua tren
+ shift=back;if(withDrop){group=9;dropControl(step,df)}
+ shift=[0,0];apron();tug(-30,30);hangar()
+ shift=back
  group=1;service(1)
  group=2;service(-1)
  group=3;shaft()
@@ -276,15 +301,16 @@ function build(phase){
  extras()
  group=5;aerials()
  if(phase<1&&phase>.1&&phase<.93){group=8;scaffold(cutZ)}
- if(step>=0){group=6;radar(step);group=7;lights(step)}
+ if(step>=0){group=6;radar(step);group=7;lights(step);shift=[0,0];deckLights(step)}
+ shift=[0,0]
 }
 const B=Buffer.alloc
 function render(stage=1,broken=false,k=0,part="all"){
  withDrop=part==='drop'                               // nang cap: dung ca toa nha de che khuat dung, chi xuat phan nang cap
  faces=[];df=broken;step=k;let grow=clamp((stage-.12)/.74);cutZ=stage<1?1+94*grow:1e9;build(stage)
  let color=new Uint8Array(nn),grp=new Uint8Array(nn),bright=new Float32Array(nn),depth=new Float32Array(nn).fill(-1e4),shad=new Float32Array(nn).fill(-1e4)
- const proj=([x,y,z])=>[(W/2+15+(x-y)*Q)*ss,(T/2+37.5+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z]
- const sun=([x,y,z])=>[ss*(W/2+15+(x-y)*Q+z*.59),ss*(T/2+37.5+(x+y)*Q*.5-z*.165),z]
+ const proj=([x,y,z])=>[(W/2+(x-y)*Q)*ss,(T/2+60+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z]
+ const sun=([x,y,z])=>[ss*(W/2+(x-y)*Q+z*.59),ss*(T/2+60+(x+y)*Q*.5-z*.165),z]
  let polygons=[]
  for(let [c,b,p,g] of faces){
   if(part==='deck'&&g!==0||part==='main'&&(g===0||g>5)||part==='scope'&&g!==6||part==='lights'&&g!==7)continue
@@ -311,14 +337,14 @@ function render(stage=1,broken=false,k=0,part="all"){
      if(f<-.00001||g2<-.00001||f+g2>1.00001)continue
      let d=d0+(d1-d0)*f+(d2-d0)*g2,i=y*w+x,zz=pts[0][2]+(pts[q][2]-pts[0][2])*f+(pts[q+1][2]-pts[0][2])*g2
      if(zz>top)continue
-     if(sh?d<0:(d*.5-(y/ss-T/2-37.5))<-.002)continue
+     if(sh?d<0:(d*.5-(y/ss-T/2-60))<-.002)continue
      if(d>=D[i]-.0001){D[i]=d;if(!sh){let fresh=top<1e8&&zz>top-2.2&&steep;color[i]=fresh?179:col;grp[i]=g;bright[i]=br*(g>0&&g<5?.80+.20*min(1,max(0,zz-2)/15):1)}}
     }
    }
   }
  }
  scan(true);scan(false)
- let out=B(sz),shadow=B(sz),T0=T/2+37.5
+ let out=B(sz),shadow=B(sz),T0=T/2+60
  for(let v=0;v<T;v++)for(let u=0;u<W;u++){
   let nc=0,sm=0,rm=0,rt=0,r=0,g=0,b=0,idx=v*W+u,hot=0,mine=0
   for(let j=0;j<ss;j++)for(let i=0;i<ss;i++){
@@ -346,7 +372,7 @@ function render(stage=1,broken=false,k=0,part="all"){
   let isTeam=rm>=nc*.5,mm=max(1,nc-rm);r/=mm;g/=mm;b/=mm;if(isTeam){r=rt/rm;if(df)g=b=0}
   let burnt=0
   if(df){
-   for(let [X,Y,A,D] of [[-41,10,11,9],[30,42,10,6],[66,38,12,7],[-28,-37,9,12],[-8,-76,8,6],[3,-5,10,9],[-23,21,5,7]]){
+   for(let [X,Y,A,D] of [[-41,10,11,9],[38,52,12,7],[-6,88,11,6],[-66,42,10,10],[-28,-37,9,12],[-8,-76,8,6],[3,-5,10,9],[-23,21,5,7]]){
     let a=H((x-X)/A,(y-Y)/D)
     if(a<1.3)burnt=max(burnt,clamp((1.15-a+noise*.46)*1.3))
    }
