@@ -16,10 +16,10 @@ Support power của Orbital Uplink: `USOrbitalScan` (`uoscn1`) và `USTargetMark
 
 | | MO | Bản cũ của mình | Bản này |
 |---|---|---|---|
-| Năng lượng dưới 150 Hz, súng máy / rocket / laser | 47 đến 51% | 0 đến 14% | 21 đến 42% |
+| Năng lượng dưới 150 Hz, vũ khí nhẹ (súng máy, rocket, laser) | 47 đến 51% | 0 đến 14% | 21 đến 42% |
 | Năng lượng dưới 150 Hz, pháo | 58 đến 62% | 32 đến 54% | 46 đến 58% |
 | Thời gian vang tới -20 dB | 0,6 đến 0,9 giây | 0,14 đến 0,5 (pháo lớn 0,85) | 0,2 đến 0,7 (pháo lớn 1,0) |
-| Chênh độ to, súng trường và pháo lớn nhất | khoảng 4 đến 8 dB | 2 dB | 6 dB |
+| Chênh độ to, súng trường và pháo lớn nhất | khoảng 4 dB giữa nhóm nhẹ và nhóm nặng, từng cặp có thể hơn 8 dB | 2 dB | 6 dB |
 | Tiếng động cơ | 125 tiếng cho 153 xe | Bulldog, Abrams, Linebacker dùng chung | mỗi xe chính một tiếng |
 | Tiếng khi trúng đạn nặng (`DamageSound`) | có, 7 biến thể | không | có, 4 biến thể |
 
