@@ -1,10 +1,11 @@
 # Yuri
 
 ## Lasher Tank (ID `LTNK`): nâng cấp hình, tông tối
-- Sửa trên model gốc của game: thép tối ánh tím, cạnh sáng, đường nối giáp, tấm chắn xích, loa nòng, đèn trước. Khung xe, chỉ số và điểm bắn giữ nguyên.
+- Sửa trên model gốc của game: thép tối ánh tím, cạnh sáng, đường nối giáp, tấm chắn xích, loa nòng, đèn trước. Chỉ số giữ nguyên.
+- Bản 2: phóng to 20%, thêm đinh tán, hộp dụng cụ, ống xả, lưới tản nhiệt phát sáng, ống phóng khói, súng máy trên nóc (chỉ trang trí), ăng-ten. Điểm bắn mới `236,0,164`.
 - Tạo bằng `tools/darken_lasher.py` từ `ltnk.vxl`, `ltnktur.vxl` lấy trong `ra2md.mix` của chính người chơi.
 - **Không đưa 4 file `ltnk*` vào repo** vì repo công khai và đó là file gốc của game đã sửa.
-- Cài: đặt 4 file `ltnk*` cạnh `gamemd.exe`. Bỏ: xóa 4 file đó.
+- Cài: đặt 4 file `ltnk*` cạnh `gamemd.exe`. Bỏ: xóa 4 file đó và mục `[LTNK]` trong `mod/artmod.ini`.
 
 ## Stingray Tank, Tier 1 (đang dự trữ, chưa bật)
 - Thiết kế gốc của mod, lấy ý từ cá đuối: thân dẹt xòe cánh, hai thùy trước mũi, tháp giọt nước, đuôi ăng-ten. Không dùng lại hình của Lasher.
