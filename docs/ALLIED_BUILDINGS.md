@@ -23,7 +23,7 @@ Thay Spy Satellite Uplink của riêng America; các nước Đồng Minh khác 
 | Target Designator | Hồi 4 phút. Bán kính 1,5 ô, 450 frame, địch nhận khoảng 154% sát thương (`ArmorMultiplier=0.65`) |
 
 - Phút ở đây là phút chuẩn của game (900 frame); chơi tốc độ nhanh thì ngắn hơn. Cả hai chiêu ngừng hồi khi thiếu điện.
-- Hiệu ứng tối giản để nhẹ máy: vòng quét là một nét mỏng nằm sát đất (`Flat=yes`), nhà và xe vẽ đè lên trên; mục tiêu bị quét chỉ ngả xanh nhẹ; mục tiêu bị đánh dấu có một mũi tên đỏ nhỏ. Quy tắc chung ở `WORKFLOW.md`, có test canh ngân sách điểm ảnh.
+- Hiệu ứng theo khuôn của Mental Omega, hình tự vẽ: radar nhỏ quét giữa vùng cùng một vòng mỏng, nằm sát đất (`Flat=yes`) nên nhà và xe vẽ đè lên trên; mục tiêu bị quét không gắn gì; mục tiêu bị đánh dấu có một thoi ngắm đỏ tĩnh. Quy tắc chung ở `WORKFLOW.md`.
 - Orbital Scan gồm hai superweapon nối nhau bằng `SW.Next` của Phobos: `USOrbitalScanSW` gắn hiệu ứng, `USOrbitalRevealSW` hé bản đồ.
 - Allied Battle Lab dùng chung cho mọi nước nên không đổi điều kiện; khóa Tier 3 đặt trên từng đơn vị của America. AI chưa biết xây trạm này.
 - Hình công trình dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm>` rồi `tools/vanilla_grade.py`, hiệu ứng bằng `tools/make_orbital_fx.py`, cameo bằng `tools/make_orbital_cameos.py`. Không lấy hình của game gốc.
@@ -37,6 +37,7 @@ Nâng cấp gắn lên Air Force Command của America (`PowersUpBuilding=AMRADR
 | Airborne (`AmericanParaDropSpecial`) | 5 Ranger, 2 Tank Hunter | 4 phút |
 | Vehicle Drop (`USVehicleDropSW`) | 1 Bradley, 2 Humvee | 6 phút, ngừng khi thiếu điện |
 
+- Điểm thả có pháo khói xanh (`USFLAR`), như pháo khói của Mental Omega.
 - Hình nâng cấp dựng trong `tools/airforce_hq/drop.js`, vẽ chung khung với tòa nhà nên khớp vị trí; 24 khung thường, 24 khung hư hại.
 - Cameo nâng cấp có thêm ô mũi tên trắng ở góc phải; dùng quy ước này cho mọi nâng cấp công trình về sau.
 - `AIBuildThis=yes` để AI Mỹ vẫn có thả lính.
@@ -62,7 +63,7 @@ Công trình đầu trận của riêng America. Vai trò theo Arsenal Depot c�
 | Field Resupply | 500 | 4 phút | Hồi 60 máu; 450 khung hình bắn nhanh hơn khoảng 25%, chạy nhanh hơn 15% |
 | Field Resupply II (có Allied Battle Lab) | 800 | 5 phút | Hồi 120 máu; 600 khung hình bắn nhanh hơn khoảng 43%, chạy nhanh hơn 15%, chịu đòn tốt hơn 25% |
 
-- Hiệu ứng: một thùng dù rơi rồi biến mất; đơn vị được tiếp tế ngả vàng nhẹ, không gắn hoạt ảnh lên từng đơn vị.
+- Hiệu ứng: một thùng dù rơi rồi biến mất; lính và xe được tiếp tế có một mũi tên xanh tĩnh (`USBUFF`).
 - Hai cấp loại trừ nhau bằng `SW.NegBuildings` / `SW.AuxBuildings=GATECH`. Không sửa công trình. Cả hai ngừng khi thiếu điện.
 - Hình: `node tools/orbital_uplink/build.js <thư mục tạm> armory` (cảnh ở `armory.js`), rồi lọc bằng `tools/vanilla_grade.py`. Hiệu ứng và ba cameo: `tools/make_armory_art.py`. Âm thanh `USResupply`: `tools/make_sounds.py`.
 - Ý nghĩa hình: nhà vòm có sao trắng, giá tên lửa ở cửa kho, cầu trục vàng chạy qua lại nâng thùng đạn, container chữ thập đỏ báo có quân y.

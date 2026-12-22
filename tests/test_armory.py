@@ -60,20 +60,26 @@ class Armory(unittest.TestCase):
 
 class LightEffects(unittest.TestCase):
     """Hieu ung support power phai nhe va khong che cong trinh."""
-    def powers(self): return [v for v in R.values() if v.get('SW.Warhead') and 'SW.Animation' in v]
+    def frames(self, anim):
+        f = anim.lower() + '.shp'; p = next(os.path.join(d, f) for d, _, fs in os.walk(os.path.join(ROOT, 'assets')) if f in fs)
+        a = G.load(p); self.assertEqual(len(a), int(A[anim]['End']) + 1, anim); return (a > 0).sum((1, 2))
 
-    def test_pixel_budget(self):
-        for v in self.powers():
-            a = A[v['SW.Animation']]; f = next(os.path.join(d, v['SW.Animation'].lower() + '.shp') for d, _, fs in os.walk(os.path.join(ROOT, 'assets')) if v['SW.Animation'].lower() + '.shp' in fs)
-            n = (G.load(f) > 0).sum((1, 2)); self.assertEqual(len(n), int(a['End']) + 1)
-            self.assertLessEqual(len(n), 30); self.assertLess(n.max(), 2000); self.assertEqual(a['Layer'], 'ground')
+    def test_main_animation_budget(self):
+        for v in R.values():
+            an = v.get('SW.Animation')
+            if not an: continue
+            n = self.frames(an); self.assertLess(n.max(), 3500, an); self.assertLess(n.sum(), 60000, an); self.assertEqual(A[an]['Layer'], 'ground')
 
-    def test_buildings_stay_clean(self):
-        for v in self.powers():
-            wh = R[v['SW.Warhead']]; ae = R[wh['AttachEffect.AttachTypes']]
-            on_buildings = set(wh['Verses'].split(';')[0].strip().split(',')[6:9]) != {'0%'}
-            if on_buildings: self.assertNotIn('Tint.Color', ae)                      # chi Target Designator: mot mui ten nho
-            else: self.assertNotIn('Animation', ae)                                  # chi doi sac nhe tren linh va xe
+    def test_target_icons_are_static_and_tiny(self):
+        for v in R.values():
+            wh = R.get(v.get('SW.Warhead'), {}).get('AttachEffect.AttachTypes')
+            if not wh: continue
+            self.assertNotIn('Tint.Color', R[wh]); an = R[wh].get('Animation')
+            if an: self.assertEqual(len(self.frames(an)), 1); self.assertLess(self.frames(an).max(), 160)
+
+    def test_scan_and_resupply_skip_buildings(self):
+        for w in ('USScanWH', 'USResupplyWH', 'USResupply2WH'):
+            self.assertEqual(R[w]['Verses'].split(';')[0].strip().split(',')[6:9], ['0%'] * 3)
 
 
 def registered(name):

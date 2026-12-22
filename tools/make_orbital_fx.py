@@ -35,34 +35,65 @@ def shp(p, frames):
 def grid(W, H):
     y, x = np.mgrid[0:H, 0:W]; return x - W / 2 + .5, y - H / 2 + .5
 # Nguyen tac: mot net mong, it khung, khong phu nen, khong gan hoat anh len tung muc tieu (tranh giam khung hinh va che cong trinh)
-def dot(x, y, on, v): return (on * v).astype(np.uint8)
-
-def scan(R=7, N=14):
-    """mot vong mong loang ra dung ban kinh 7 o roi tat"""
-    W, H = 600, 304; x, y = grid(W, H); r = np.hypot(x / 42.43, y / 21.21); g = np.hypot(x / 42.43**2, y / 21.21**2) / np.maximum(r, .01); out = []
+# Bon khuon (hoc cach lam cua Mental Omega, hinh tu ve): radar nho giua vung quet; vong ngam chum lai roi tat;
+# moi muc tieu chi mot bieu tuong tinh 1 khung; phao khoi mau o diem tha quan.
+def scan(R=7, N=24):
+    """vong mong loang ra dung ban kinh 7 o, o giua mot man radar nho quet hai vong"""
+    W, H = 600, 304; x, y = grid(W, H); r = np.hypot(x / 42.43, y / 21.21); g = np.hypot(x / 42.43**2, y / 21.21**2) / np.maximum(r, .01); th = np.arctan2(y * 2, x); q0 = 2.3; out = []
     for k in range(N):
-        q = R * ease((k + 2) / (N - 2)); on = abs(r - q) < .62 * g
-        if k >= N - 4: on &= (np.floor((np.arctan2(y * 2, x) / TAU + 1) * 144) % 4) < N - k - 1                 # dut net dan
-        out.append(dot(x, y, on, 58 - 2 * max(0, k - 6)))
+        f = np.zeros((H, W), int); q = R * ease((k + 2) / 12); on = abs(r - q) < .62 * g
+        if k >= 11: on &= (np.floor((th / TAU + 1) * 144) % 4) < 15 - k                                          # dut net dan
+        a = (k / 12 * TAU - th) % TAU; gone = k > N - 6; chk = (x.astype(int) + 2 * y.astype(int)) % 4 == 0; ins = r < q0
+        f[ins & (a < 1.) & chk & (not gone)] = 34; f[ins & (a < .45) & (x.astype(int) % 2 == 0) & (y.astype(int) % 2 == 0)] = 46
+        for c in (q0, q0 / 2): f[abs(r - c) < .6 * g] = 44 if c == q0 else 30
+        f[ins & (np.minimum(a, TAU - a) * r < .035) & (not gone)] = 60; f[r < .12] = 62
+        if gone: f[(x.astype(int) + y.astype(int) + k) % (k - N + 7) != 0] = 0
+        f[on] = 58; out.append(f.astype(np.uint8))
     return out
 
-def strike(N=10):
-    """bon goc ngam nam sat dat, khep lai quanh vung danh dau"""
-    W, H = 200, 104; x, y = grid(W, H); X, Y = (x / 30 + y / 15) / 2, (y / 15 - x / 30) / 2; out = []
+def strike(N=16):
+    """vong ngam: bon cung tron va bon vach, vua xoay vua chum lai quanh vung 1,5 o"""
+    W, H = 220, 112; x, y = grid(W, H); r = np.hypot(x / 42.43, y / 21.21); g = np.hypot(x / 42.43**2, y / 21.21**2) / np.maximum(r, .01); out = []
     for k in range(N):
-        a = 2.3 - .8 * ease(k / 6); u, v = abs(X), abs(Y); th = .055
-        on = ((abs(u - a) < th) & (v < a + th) & (v > a - .5)) | ((abs(v - a) < th) & (u < a + th) & (u > a - .5))
-        out.append(dot(x, y, on & ((k < 8) | ((x.astype(int) + y.astype(int)) % 2 == 0)), 112))
+        t = ease(k / 9); q = 2.4 - .9 * t; a = (np.arctan2(y * 2, x) - .9 * (1 - t)) % (TAU / 4) - TAU / 8; f = np.zeros((H, W), int)
+        f[(abs(r - q) < .8 * g) & (abs(a) < .52)] = 118; b = np.minimum(a + TAU / 8, TAU / 8 - a)
+        f[(b * r < .045) & (abs(r - q) < .3)] = 92
+        if k > N - 5: f[(x.astype(int) + y.astype(int)) % (k - N + 6) != 0] = 0
+        out.append(f.astype(np.uint8))
     return out
 
-def marked(N=8):
-    """mot mui ten do nho chi xuong muc tieu"""
-    x, y = grid(24, 96); out = []
+def stamp(rows, W, H, x0, y0, lut):
+    f = np.zeros((H, W), np.uint8)
+    for j, l in enumerate(rows):
+        for i, c in enumerate(l):
+            if c in lut: f[y0 + j, x0 + i] = lut[c]
+    return f
+
+def marked():
+    """1 khung: thoi ngam nho giua than muc tieu"""
+    n = 7; rows = [''.join('#' if abs(abs(i) + abs(j) - n) < 1 and min(abs(i), abs(j)) > 1 else '+' if (i == 0 or j == 0) and 2 < abs(i) + abs(j) < 9 else ' ' for i in range(-9, 10)) for j in range(-9, 10)]
+    back = [''.join('o' if any(0 <= j + b < 19 and 0 <= i + a < 19 and rows[j + b][i + a] != ' ' for a, b in ((-1, -1), (0, -1), (-1, 0))) and c == ' ' else c for i, c in enumerate(l)) for j, l in enumerate(rows)]
+    return [stamp(back, 24, 64, 3, 11, {'#': 90, '+': 122, 'o': 65})]
+
+def boosted():
+    """1 khung: hai mui ten len o goc tren ben trai don vi"""
+    A = ['    #    ', '   ###   ', '  ## ##  ', ' ##o o## ', ' #o   o# ', '  o # o  ', '   ###   ', '  ## ##  ', ' ##o o## ', ' #o   o# ', '  o   o  ']
+    return [stamp(A, 48, 96, 9, 16, {'#': 58, 'o': 6})]
+
+def flare(N=72):
+    """phao khoi xanh danh dau diem tha: loi sang nho, khoi bay len va lech sang phai"""
+    W, H = 90, 160; x, y = grid(W, H); rng = np.random.default_rng(7); born = np.arange(0, N, 1.); jit = rng.uniform(-1, 1, (len(born), 3)); D = np.random.default_rng(3).uniform(0, 6, (H, W)); out = []
     for k in range(N):
-        t = y + 38 - (k if k < 5 else 8 - k) * .75; e = lambda d: (abs(x) * .8 < 5 - t - d) & (t > -2 + d) & (abs(x) < 6.5 - d) & (t < 5 - d)
-        f = dot(x, y, e(0), 76); f[e(1.2)] = 108; out.append(f)
+        f = np.zeros((H, W), int)
+        for b, (u, v, w) in zip(born, jit):
+            t = (k - b) / 20
+            if not 0 < t < 1 or b > N - 22: continue
+            cx, cy, s = 3 * u * t + 16 * t**1.6, -2 - 46 * t + 3 * v * t, 1.6 + 5.2 * t + w * t; m = np.hypot(x - cx, y - cy) < s
+            f[m & (D < 6 * (1 - t) + .6)] = int(46 - 34 * t)
+        if 1 < k < N - 12: f[np.hypot(x, (y + 2)) < 2.6 + (k % 3) * .3] = 60; f[(abs(x) < 6) & (abs(y - 1) < 1)] = 40
+        out.append(f.astype(np.uint8))
     return out
 
 if __name__ == '__main__':
     o = sys.argv[1]; open(f'{o}/usorb.pal', 'wb').write((palette() / 255 * 63).round().astype(np.uint8).tobytes())
-    for n, f in (('usscan', scan), ('usmrki', strike), ('usmark', marked)): shp(f'{o}/{n}.shp', f())
+    for n, f in (('usscan', scan), ('usmrki', strike), ('usmark', marked), ('usbuff', boosted), ('usflar', flare)): shp(f'{o}/{n}.shp', f())

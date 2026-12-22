@@ -52,6 +52,15 @@ Phong cách chung cho đơn vị của Mỹ: góc máy thấp và sát, xe choá
 - Bộ binh, bản tự dựng bằng khối 3D (dự trữ, chưa dùng): `python3 tools/make_sculpt_cameo.py <thu_muc_ra> <ranger|hunter|mortar|peace>`, kết quả ở `mod/reserve/cameo_tu_dung`. Cùng tên file với bản đang dùng, chép đè vào `assets` là đổi.
 
 ## Hiệu ứng support power phải nhẹ
-- Hoạt ảnh kích hoạt: tối đa 30 khung, dưới 2.000 điểm ảnh mỗi khung, `Layer=ground`; vòng tròn lớn thêm `Flat=yes` để nhà che lên trên.
-- Không gắn hoạt ảnh lặp lên từng mục tiêu trong vùng rộng. Báo trạng thái bằng `Tint` nhẹ.
-- Không đổi màu công trình. Nếu chiêu không cần tác dụng lên công trình thì để `Verses` của wood, steel, concrete bằng 0%.
+Học cách làm của Mental Omega (chỉ học cách dựng, hình tự vẽ):
+
+| Loại chiêu | Khuôn | Của mình |
+|---|---|---|
+| Quét, hé bản đồ | Một radar nhỏ giữa vùng, không gắn gì lên mục tiêu | `USSCAN` |
+| Đánh dấu | Vòng ngắm xoay chụm lại rồi tắt; mỗi mục tiêu một biểu tượng tĩnh | `USMRKI`, `USMARK` |
+| Tăng sức | Mỗi đơn vị một mũi tên tĩnh, công trình bị loại bằng `Verses` 0% | `USBUFF` |
+| Thả quân | Pháo khói màu ở điểm thả | `USFLAR` |
+
+- Hoạt ảnh chính: dưới 3.500 điểm ảnh mỗi khung, tổng dưới 60.000, `Layer=ground`; hình phẳng thêm `Flat=yes` để nhà che lên trên.
+- Biểu tượng trên mục tiêu: đúng 1 khung, dưới 160 điểm ảnh. Không dùng `Tint`.
+- `tests/test_armory.py` canh các giới hạn này.
