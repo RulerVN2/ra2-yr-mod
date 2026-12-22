@@ -69,7 +69,7 @@ def shot(k, body, bright, T=.22, drive=2, wet=.16):
 def rocket(k, T, f0, size=1, pop=1):
     """bat lua roi vut di: dai tan truot xuong, nho dan"""
     def mag(t, f):
-        c = f0 * (.38 + .62 * np.exp(-t / (.3 * size))); a = min(1, t / .03) * np.exp(-max(0, t - .07) / (.27 * size))
+        c = f0 * (.38 + .62 * np.exp(-t / (.3 * size))); a = (.35 + .65 * min(1, t / .10)) * min(1, t / .01) * np.exp(-max(0, t - .13) / (.34 * size))
         return a * (np.exp(-.5 * (np.log2(np.maximum(f, 20) / c) / .95)**2) + .2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 / size)) / .8)**2) + .12 * (f > c) * (c / np.maximum(f, 20))**.8)
     w = k.sweep(T, mag); t = t_(T)[:len(w)]; w *= np.clip(1 - t / T, 0, 1)**.7; r = np.convolve(k.r.standard_normal(len(w)), np.ones(900) / 30, 'same'); w = w / np.abs(w).max() * (1 + .3 * r / (np.abs(r).max() + 1e-9))
     ig = k.burst(.3, 80, 7000, lambda f: 1 / (1 + (np.log2(f / 480) / 1.8)**2), lambda f: .03 * size * (250 / f)**.45 + .005)
@@ -84,37 +84,71 @@ def laser(k, hi, lo, T, tf, tau, weight=.4, sizzle=.35):
     F = np.fft.rfft(x); f = np.fft.rfftfreq(len(x), 1 / SR); x = np.fft.irfft(F / (1 + (f / 6500)**4)**.5, len(x))
     return k.reverb(np.tanh(1.5 * x), .45, .17, 3200)
 
-def bulldog(k): return cannon(k, .88, .75)
-def abrams(k): return add((cannon(k, 1.32, 1.15, 2.7), 0, 1), (metal(k, (410, 655, 1130, 1720), .05, .3), .30, .10))      # khoa nong lui ve
+def lowshare(x, fc=150):
+    X = np.abs(np.fft.rfft(x))**2; f = np.fft.rfftfreq(len(x), 1 / SR); return X[(f > 30) & (f < fc)].sum() / X[f > 30].sum()
+
+def weigh(k, x, low, tail, hits=(0,), size=1, room=.2, drive=1.35):
+    """Them suc nang kieu tieng sung ngoai chien truong (do tu so lieu, xem docs/SOUND.md):
+    low  = phan nang luong duoi 150 Hz can dat; tail = so giay den khi con -20 dB; hits = thoi diem tung phat (giay)"""
+    n = max(len(x), int((tail * 1.7 + max(hits)) * SR)); o = np.zeros(n); o[:len(x)] = x / np.abs(x).max(); L = n / SR
+    # 1. cu dam: on tram + sin truot xuong, moi phat mot cu
+    tau = .1 * size if len(hits) == 1 else .055
+    boom = add(*[(add((k.burst(.6 * size, 34, 150, lambda f: 1, lambda f: tau * (70 / f)**.4, 12, .003), 0, .55), (tone(.6 * size, k.j(135) / size**.5, k.j(50) / size**.4, .035 * size, tau * 1.15, att=.002), 0, 1)), h, k.j(1, .1)) for h in hits]); boom = np.concatenate([boom, np.zeros(max(0, n - len(boom)))])[:n]
+    # 2. khong gian: vong lai tu xa, toi dan, lan song khong deu
+    wob = np.interp(np.arange(n) / SR, np.arange(0, L + .2, .07), k.r.uniform(.55, 1.25, len(np.arange(0, L + .2, .07))))
+    rate = .85 * np.log(10) / tail; h0 = max(hits)
+    air = k.sweep(L, lambda t, f: min(1, t / .03) * np.exp(-rate * max(0, t - h0)) * (np.maximum(f, 40) / 200)**-.55 / (1 + (f / (420 + 3200 * np.exp(-max(0, t - h0) / (.28 * tail))))**4)**.5 * (f > 45)); air = np.pad(air, (0, max(0, n - len(air))))[:n]; air = air / np.abs(air).max() * wob
+    F = np.fft.rfft(o); f = np.fft.rfftfreq(n, 1 / SR); far = np.fft.irfft(F / (1 + (f / 900)**4)**.5, n)
+    for d, g in ((.085, .20), (.15, .13), (.235, .08)): i = int(k.j(d, .12) * SR * size**.5); o[i:] += far[:n - i] * g * room / .2
+    o += air * room * 2.0
+    for _ in range(4):                                                  # can dung ti le tram, tinh ca phan tram co san
+        q = lowshare(o)
+        if q >= low - .01: break
+        lo = np.sum(boom**2); e = np.sum(o**2); o += boom * np.sqrt(max(0, (low - q) / (1 - low)) * e / lo)
+    return np.tanh(drive * o / np.abs(o).max() * 1.15)
+
+def bulldog(k): return weigh(k, cannon(k, .88, .75), .45, .62)
+def abrams(k): return add((weigh(k, cannon(k, 1.32, 1.15, 2.7), .56, .85, size=1.35, room=.24, drive=1.7), 0, 1), (metal(k, (410, 655, 1130, 1720), .05, .3), .42, .12))      # khoa nong lui ve
 def shock(k):                                                           # dan chan dong: no tram + vong xung ngan
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
-    return add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45))
-def rifle(k): return add(*[(shot(k, 820, .5, .16, 2.1, .13), i * k.j(.082, .03), 1 - .08 * i) for i in range(3)])          # moi lan ban la mot loat 3 vien
-def hmg(k): return add(*[(shot(k, 520, .5, .2, 2.5, .16), i * k.j(.098, .03), 1 - .06 * i) for i in range(3)], (metal(k, (1900, 3100), .012), .32, .07))   # .50: cham va day hon sung truong
-def apgun(k): return shot(k, 430, .4, .2, 2.6, .14)
-def aagun(k): return add(*[(shot(k, 560, .42, .15, 2.3, .11), i * k.j(.052, .04), 1 - .07 * i) for i in range(4)], (metal(k, (1700, 2900), .012), .24, .06))       # bon nong lien thanh, mot tieng moi loat
-def aarocket(k): return rocket(k, .75, 2600, .9, .95)
-def laa(k): return add(*[(laser(k, 3600 - 150 * i, 400, .3, .035, .07, .35, .3), i * .05, 1 - .1 * i) for i in range(4)])
-def coax(k): return add((shot(k, 640, .55, .13, 2.2, .1), 0, 1), (shot(k, 700, .5, .13, 2.2, .1), .045, .75))               # hai nong lech nhau
+    return weigh(k, add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45)), .46, .6)
+def rifle(k):                                                           # moi lan ban la mot loat 3 vien
+    h = [i * k.j(.082, .03) for i in range(3)]
+    return weigh(k, add(*[(shot(k, 700, .45, .16, 2.1, .13), q, 1 - .08 * i) for i, q in enumerate(h)]), 0.26, 0.42, h)
+def hmg(k):                                                             # .50: cham va day hon sung truong
+    h = [i * k.j(.098, .03) for i in range(4)]
+    return weigh(k, add(*[(shot(k, 430, .42, .2, 2.7, .16), q, 1 - .05 * i) for i, q in enumerate(h)], (metal(k, (1900, 3100), .012), .44, .06)), 0.36, 0.5, h)
+def apgun(k): return weigh(k, shot(k, 400, .36, .2, 2.6, .14), .34, .36)
+def aagun(k):                                                           # bon nong lien thanh, mot tieng moi loat
+    h = [i * k.j(.052, .04) for i in range(4)]
+    return weigh(k, add(*[(shot(k, 480, .38, .15, 2.4, .11), q, 1 - .07 * i) for i, q in enumerate(h)], (metal(k, (1700, 2900), .012), .24, .05)), 0.38, 0.6, h)
+def aarocket(k): return weigh(k, rocket(k, .95, 2300, .95, 1.1), .32, .62)
+def laa(k): return lbody(k, add(*[(laser(k, 3200 - 150 * i, 360, .3, .035, .07, .4, .28), i * .05, 1 - .1 * i) for i in range(4)]), .22, .5)
+def coax(k): return weigh(k, add((shot(k, 560, .48, .13, 2.2, .1), 0, 1), (shot(k, 620, .45, .13, 2.2, .1), .045, .75)), .26, .34, (0, .045))               # hai nong lech nhau
 def shotgun(k):
     """shotgun 12: tieng no day va day hoi (khong phai tieng "bup" nghen), cu dam tram 60-110 Hz, roi moi len dan"""
     T = .5; boom = k.burst(T, 60, 9500, lambda f: 1 / (1 + (np.log2(f / 420) / 1.75)**2) + .10 * (f > 2200), lambda f: .05 * (220 / f)**.55 + .008)
     kick = tone(T, k.j(215), k.j(68), .022, .10); air = k.burst(.3, 1400, 9000, lambda f: 1, lambda f: .035)
     b = add((np.tanh(3.2 * add((crack(.0016), 0, 1.6), (boom, .0004, 2.6), (kick, .0008, .55), (air, .001, .5))), 0, 1), (tone(T, 125, 62, .04, .09), 0, .12))
-    b = k.reverb(b, .62, .24, 2100); c = k.burst(.05, 700, 9000, lambda f: 1, lambda f: .009)
-    return add((b, 0, 1), (c, .33, .13), (metal(k, (1250, 2130, 3400), .016), .33, .16), (c * .9, .435, .15), (metal(k, (930, 1710, 2900), .02), .435, .2))
+    b = weigh(k, k.reverb(b, .5, .2, 2100), .42, .62, room=.22, drive=1.6); c = k.burst(.05, 700, 9000, lambda f: 1, lambda f: .009)
+    return add((b, 0, 1), (c, .56, .15), (c * .8, .585, .10), (metal(k, (620, 1250, 2130, 3400), .02), .56, .22), (c * .9, .70, .17), (metal(k, (480, 930, 1710, 2900), .026), .70, .28), (k.burst(.08, 200, 1200, lambda f: 1, lambda f: .014), .70, .10))
 def mortar(k):                                                          # "thump" rong cua ong coi
     hollow = sum(tone(.5, f * 1.25, f, .03, .11 / i**.7) / i / (1.8 if i == 1 else 1) for i, f in ((1, k.j(128)), (2, k.j(265)), (3, k.j(430))))
-    return k.reverb(np.tanh(1.8 * add((hollow, 0, 1), (k.burst(.4, 90, 5000, lambda f: (180 / f)**.6, lambda f: .06 * (180 / f)**.5), 0, .5), (crack(.0018), 0, .5))), .6, .2, 1500)
-def hunter(k): return rocket(k, .85, 1500, 1.05, 1.25)
-def bradley(k): return rocket(k, .6, 2300, .75, .8)
-def aprocket(k): return rocket(k, .7, 1900, .85, .9)
+    return weigh(k, k.reverb(np.tanh(1.8 * add((hollow, 0, 1), (k.burst(.4, 90, 5000, lambda f: (180 / f)**.6, lambda f: .06 * (180 / f)**.5), 0, .5), (crack(.0018), 0, .5))), .6, .2, 1500), .5, .55)
+def hunter(k): return weigh(k, rocket(k, 1.05, 1350, 1.1, 1.5), .42, .72, size=1.1)
+def bradley(k): return weigh(k, rocket(k, .85, 1900, .85, 1.1), .33, .58)
+def aprocket(k): return weigh(k, rocket(k, .9, 1650, .92, 1.1), .33, .6)
 def raptor(k):                                                          # tha khoi khoang bung, 0.05 giay sau moi no may
-    return add((metal(k, (520, 870, 1490), .03, .15), 0, .16), (k.burst(.08, 150, 3000, lambda f: (300 / f)**.4, lambda f: .012), 0, .3), (rocket(k, 1.0, 2700, 1.25, .9), .05, 1))
-def lheavy(k): return laser(k, 2100, 210, .5, .05, .13, .65, .35)
-def lair(k): return laser(k, 2900, 330, .4, .042, .095, .4, .35)
-def lrobot(k): return laser(k, 1700, 260, .5, .06, .12, .55, .3)
-def lraptor(k): return laser(k, 4200, 520, .28, .03, .055, .3, .3)
+    return weigh(k, add((metal(k, (520, 870, 1490), .03, .15), 0, .16), (k.burst(.08, 150, 3000, lambda f: (300 / f)**.4, lambda f: .012), 0, .3), (rocket(k, 1.15, 2300, 1.25, 1.1), .05, 1)), .34, .85, (.05,), 1.1)
+def lbody(k, x, low, tail, hits=(0,), body=.5):
+    """tia laser co suc nong: luong on trung tram chay kem tieng truot"""
+    T = tail; z = k.sweep(T, lambda t, f: min(1, t / .006) * np.exp(-t / (tail * .42)) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (330 + 900 * np.exp(-t / .05))) / 1.15)**2)); z /= np.abs(z).max()
+    return weigh(k, add((x / np.abs(x).max(), 0, 1), (z, .002, body)), low, tail, hits, room=.17)
+
+def lheavy(k): return lbody(k, laser(k, 1900, 190, .6, .055, .16, .75, .33), .38, .62, body=.7)
+def lair(k): return lbody(k, laser(k, 2700, 300, .45, .045, .11, .45, .33), .24, .46)
+def lrobot(k): return lbody(k, laser(k, 1550, 230, .55, .065, .14, .6, .28), .34, .52, body=.6)
+def lraptor(k): return lbody(k, laser(k, 3700, 460, .32, .035, .07, .35, .28), .2, .4)
 
 def supply(k):                                                           # tieng du bung gio, thung cham dat, chot kim loai bat mo
     gust = k.sweep(.85, lambda t, f: np.exp(-.5 * (np.log(np.maximum(f, 1) / (520 - 220 * min(1, t / .8))) / .55)**2) * (.35 + .65 * abs(np.sin(9 * t))) * min(1, t / .12) * max(0, 1 - t / .85)); gust /= np.abs(gust).max()
@@ -133,42 +167,80 @@ def mark(k):                                                             # ba ti
     return k.reverb(np.tanh(1.3 * add((lock, 0, 1), (laser(k, 3200, 260, .5, .06, .12, .7, .5), .36, .7))), .6, .2, 3500)
 def skylaunch(k):                                                       # ray dien tu nap roi phong, dong co drone vut di
     t = t_(.42); hum = np.sin(2 * np.pi * (90 * t + 620 * t**2)) * np.clip(t / .3, 0, 1) * np.clip((.42 - t) / .02, 0, 1)
-    return k.reverb(np.tanh(1.3 * add((hum, 0, .5), (metal(k, (410, 690, 1230), .05, .2), .40, .35), (tone(.3, 240, 60, .05, .1), .40, .8), (rocket(k, 1.0, 3000, 1.2, .8), .41, .9))), .6, .18, 3800)
+    return weigh(k, k.reverb(np.tanh(1.3 * add((hum, 0, .5), (metal(k, (410, 690, 1230), .05, .2), .40, .35), (tone(.3, 240, 60, .05, .1), .40, .8), (rocket(k, 1.0, 3000, 1.2, .8), .41, .9))), .6, .18, 3800), .32, .6, (.41,), 1.2)
 def skybomb(k):                                                         # tia tu nap roi no tram
-    return k.reverb(np.tanh(1.3 * add((laser(k, 2600, 180, .5, .07, .14, .7, .5), 0, .8), (tone(.7, 120, 34, .08, .22), .10, 1), (k.burst(.6, 60, 1500, lambda f: (300 / f)**.5, lambda f: .16), .10, .8))), .7, .2, 3200)
+    return weigh(k, k.reverb(np.tanh(1.3 * add((laser(k, 2600, 180, .5, .07, .14, .7, .5), 0, .8), (tone(.7, 120, 34, .08, .22), .10, 1), (k.burst(.6, 60, 1500, lambda f: (300 / f)**.5, lambda f: .16), .10, .8))), .7, .2, 3200), .55, .95, size=1.4, room=.24, drive=1.7)
 
-#        ten trong INI           ham       file   so bien the, am luong INI, so tieng cung luc, lech cao do %
+def engine(k, idle, rev, T=2.6, whine=None, tracks=0, rough=.35, dark=700):
+    """xe khoi dong chay: vong may len ga roi troi ra xa. idle, rev = nhip no (Hz); whine = tua bin hoac mo to dien (Hz dau, Hz dinh, do lon)"""
+    t = t_(T); n = len(t); idle, rev = k.j(idle, .05), k.j(rev, .05); up = np.clip(t / .55, 0, 1)**1.4; g = up * (1 - .25 * np.clip((t - .9) / 1.2, 0, 1))
+    f0 = idle + (rev - idle) * g; r = np.convolve(k.r.standard_normal(n + 2000), np.ones(2001) / 2001**.5, 'valid')[:n]; ph = 2 * np.pi * np.cumsum(f0 * (1 + .012 * r)) / SR
+    x = sum(np.sin(i * ph + k.r.uniform(0, 6)) * (1 / i**.75) * (1 + .35 * np.sin(ph / 2 * (i % 3 + 1) / 2)) for i in range(1, 15))
+    x += rough * 5 * np.convolve(k.r.standard_normal(n + 60), np.hanning(61) / 5, 'valid')[:n] * np.clip(np.sin(ph), 0, 1)**2          # hoi xa phut theo nhip no
+    F = np.fft.rfft(x); f = np.fft.rfftfreq(n, 1 / SR); x = np.fft.irfft(F / (1 + (f / dark)**2.6)**.5 * hipass(f, 38), n); x /= np.abs(x).max()
+    bed = k.sweep(T, lambda q, f: (np.maximum(f, 100) / 600)**-.8 * (f > 250)); bed = np.pad(bed, (0, max(0, n - len(bed))))[:n]; x += .22 * bed / np.abs(bed).max()                    # hoi gio va tieng lop, xich tren dat
+    if whine:
+        a, b, v = whine; w = 2 * np.pi * np.cumsum(k.j(a, .03) + (b - a) * np.clip(t / 1.1, 0, 1)**.7) / SR; air = k.sweep(T, lambda q, f: np.exp(-.5 * (np.log2(np.maximum(f, 20) / (500 + 900 * min(1, q))) / 1.1)**2)); air /= np.abs(air).max()
+        x += v * (np.sin(w) + .5 * np.sin(1.507 * w) + .3 * np.sin(2.02 * w)) * .3 + v * 1.6 * air
+    if tracks:                                                          # xich: tieng leng keng deu, nhanh dan theo xe
+        q, u = .12, []
+        while q < T - .3: z = k.r.uniform(.72, 1.35); u.append((metal(k, [z * k.j(h, .15) for h in (240, 410, 730, 1350, 2400)], .022, .1) + .5 * k.burst(.1, 350, 5000, lambda f: 1, lambda f: .012), q, k.j(1, .45))); q += k.j(.135 - .055 * min(1, q / .9), .12)
+        c = add(*u)[:n]; x[:len(c)] += tracks * c / np.abs(c).max()
+    env = np.clip(t / .5, 0, 1)**1.2 * np.where(t < 1.0, 1, np.exp(-(t - 1.0) / .62)) * np.clip((T - t) / .25, 0, 1)
+    return np.tanh(1.3 * x * env / np.abs(x * env).max())
+
+def m_bulldog(k): return engine(k, 26, 52, tracks=.6)
+def m_abrams(k): return engine(k, 22, 40, 3.0, (780, 1750, .24), .55, .5, 620)          # tua bin khi: gio va tieng rit, khong phai tieng no phut
+def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
+def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
+def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
+def m_skyhammer(k): return engine(k, 20, 36, 3.1, (260, 520, .22), .42, .4, 520)        # xe nang, mo to dien nap may phong
+def hurt(k):                                                                             # xe trung dan nang: no duc, vo thep rung, manh vo roi
+    x = add((np.tanh(2 * k.burst(.5, 70, 6000, lambda f: 1 / (1 + (np.log2(f / 260) / 1.6)**2), lambda f: .05 * (200 / f)**.5)), 0, 1), (metal(k, (180, 310, 545, 890, 1490), .09, .5), .01, .8), *[(metal(k, (900, 1700, 2900), .02), q, k.r.uniform(.08, .22)) for q in np.sort(k.r.uniform(.15, .7, 6))])
+    return weigh(k, x, .42, .5)
+
+MOVE = 'Control=random predelay\nDelay=0 400\nPriority=low'
+#        ten trong INI           ham       file   so bien the, am luong INI, so tieng cung luc, lech cao do %, dong INI them
 SOUNDS = {
-    'USBulldogAttack':     (bulldog,  'ubdga', 3, 72, 4, 6),
-    'USShockAttack':       (shock,    'ushka', 3, 70, 3, 5),
-    'USBradleyAttack':     (bradley,  'ubrda', 3, 55, 4, 8),
-    'USRangerAttack':      (rifle,    'urnga', 4, 60, 4, 6),
-    'USTankHunterAttack':  (hunter,   'uthna', 3, 62, 4, 7),
-    'USMortarAttack':      (mortar,   'umtra', 3, 72, 4, 7),
-    'USHumveeAttack':      (hmg,      'uhmga', 4, 60, 4, 6),
-    'USApacheGunAttack':   (apgun,    'uapga', 4, 58, 5, 6),
+    # am luong chia bac theo suc manh: sung ca nhan < rocket < phao < phao lon
+    'USBulldogAttack':     (bulldog,  'ubdga', 3, 78, 4, 10),
+    'USShockAttack':       (shock,    'ushka', 3, 70, 3, 8),
+    'USBradleyAttack':     (bradley,  'ubrda', 3, 56, 4, 8),
+    'USRangerAttack':      (rifle,    'urnga', 4, 52, 4, 6),
+    'USTankHunterAttack':  (hunter,   'uthna', 3, 60, 4, 8),
+    'USMortarAttack':      (mortar,   'umtra', 3, 72, 4, 8),
+    'USHumveeAttack':      (hmg,      'uhmga', 4, 56, 4, 6),
+    'USApacheGunAttack':   (apgun,    'uapga', 4, 54, 5, 6),
     'USApacheRocketAttack':(aprocket, 'uapra', 3, 58, 4, 8),
-    'USApacheLaserAttack': (lair,     'uapla', 3, 72, 4, 5),
-    'USAbramsAttack':      (abrams,   'um1aa', 4, 80, 3, 5),
-    'USAbramsGunAttack':   (coax,     'um1ga', 4, 54, 4, 6),
-    'USAbramsLaserAttack': (lheavy,   'um1la', 3, 74, 4, 4),
-    'USRobotLaserAttack':  (lrobot,   'urbla', 3, 70, 4, 5),
-    'USPeaceAttack':       (shotgun,  'uptra', 4, 90, 4, 5),
-    'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 6),
-    'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 72, 5, 5),
+    'USApacheLaserAttack': (lair,     'uapla', 3, 62, 4, 5),
+    'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
+    'USAbramsGunAttack':   (coax,     'um1ga', 4, 48, 4, 6),
+    'USAbramsLaserAttack': (lheavy,   'um1la', 3, 68, 4, 5),
+    'USRobotLaserAttack':  (lrobot,   'urbla', 3, 68, 4, 5),
+    'USPeaceAttack':       (shotgun,  'uptra', 4, 84, 4, 8),
+    'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 8),
+    'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 60, 5, 5),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
     'USResupply':          (supply,   'uarsd', 2, 74, 1, 2),
-    'USLinebackerGun':    (aagun,    'ulbga', 4, 60, 4, 6),
-    'USLinebackerRocket': (aarocket, 'ulbma', 3, 52, 4, 8),
-    'USLinebackerLaser':  (laa,      'ulbla', 3, 70, 4, 5),
+    'USLinebackerGun':    (aagun,    'ulbga', 4, 58, 4, 6),
+    'USLinebackerRocket': (aarocket, 'ulbma', 3, 56, 4, 8),
+    'USLinebackerLaser':  (laa,      'ulbla', 3, 60, 4, 5),
     'USSkyLaunch':         (skylaunch,'uskla', 2, 68, 3, 4),
-    'USSkyBombAttack':     (skybomb,  'uskba', 3, 72, 3, 5),
+    'USSkyBombAttack':     (skybomb,  'uskba', 3, 90, 3, 8, 'Range=15'),
+    'USVehicleHit':        (hurt,     'uvhit', 4, 42, 3, 12),
+    # dong co: phat mot lan khi xe bat dau chay, tre ngau nhien de ca doan khong keu cung luc
+    'USBulldogMove':       (m_bulldog,   'ubdgm', 2, 46, 2, 8, MOVE),
+    'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
+    'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),
+    'USHumveeMove':        (m_humvee,    'uhmvm', 2, 42, 2, 8, MOVE),
+    'USLinebackerMove':    (m_linebacker,'ulbkm', 2, 46, 2, 8, MOVE),
+    'USSkyhammerMove':     (m_skyhammer, 'uskym', 2, 46, 2, 8, MOVE),
 }
 names = lambda n: [f'{SOUNDS[n][1]}{i + 1}' for i in range(SOUNDS[n][2])]
 
 def finish(x):
-    x = np.concatenate([x, np.zeros(SR // 4)]); N = len(x); X = np.fft.rfft(x); f = np.fft.rfftfreq(N, 1 / SR); X = X * hipass(f, 62) / (1 + (f / 9800)**12); x = np.fft.irfft(X, N)[:N // 2 * 2][::2]
+    x = np.concatenate([x, np.zeros(SR // 4)]); N = len(x); X = np.fft.rfft(x); f = np.fft.rfftfreq(N, 1 / SR); X = X * hipass(f, 36) / (1 + (f / 9800)**12); x = np.fft.irfft(X, N)[:N // 2 * 2][::2]
     x = x / np.abs(x).max(); e = np.nonzero(np.convolve(x * x, np.ones(440) / 440, 'same') > db(-50)**2)[0][-1] + 1; x = x[:e].copy(); n = min(len(x), 1500); x[-n:] *= np.linspace(1, 0, n)**1.5
     return x * db(-1)
 
@@ -180,7 +252,8 @@ def write(p, x):
 
 def ini():
     o = ['; Am thanh vu khi cua mod. Sinh tu tools/make_sounds.py, khong sua tay.', '', '[SoundList]'] + [f'+={n}' for n in SOUNDS]
-    for n, (_, _, _, v, lim, sh) in SOUNDS.items(): o += ['', f'[{n}]', 'Sounds=' + ' '.join(names(n)), 'Control=random', f'Volume={v}', 'VShift=8', f'FShift=-{sh} {sh}', f'Limit={lim}']
+    for n, (_, _, _, v, lim, sh, *more) in SOUNDS.items():
+        more = ''.join(more).split('\n') if more else []; o += ['', f'[{n}]', 'Sounds=' + ' '.join(names(n))] + ([] if any(m.startswith('Control=') for m in more) else ['Control=random']) + [f'Volume={v}', 'VShift=8', f'FShift=-{sh} {sh}', f'Limit={lim}'] + more
     return '\n'.join(o) + '\n'
 
 if __name__ == '__main__':
