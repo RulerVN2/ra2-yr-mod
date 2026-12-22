@@ -19,4 +19,9 @@
 - Ranger, Tank Hunter, Mortarman: `Die1` trúng đạn, `Die2` bị nổ hất văng, mỗi kiểu 20 khung, nối sau các khung cũ.
 - Game chọn theo `InfDeath` của đầu đạn: 1 là `Die1`, 2 là `Die2`. Các giá trị khác (nổ lớn, điện, lửa, phóng xạ...) dùng hoạt ảnh chung của game.
 
+## Nạn nhân của Virus (`tools/make_virus_death.py`)
+- `[General] InfantryVirus=USVIRDIE`: trúng đạn, vết xanh lan ra, co giật, phồng lên, nổ thành khí độc, mũ rơi lại.
+- 44 khung + 44 khung bóng. Dùng cho mọi bộ binh chết vì Virus hoặc khí độc của nó, nên hình là lính trung tính, không màu phe.
+- Khí độc lan ra (`VirusCloud1`) giữ như game gốc. Sát thương của Virus không đổi.
+
 Chưa thử trong game.

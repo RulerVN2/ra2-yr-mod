@@ -12,8 +12,7 @@
 
 - Nguồn: gói `USA_M1_Abrams_V2`, giữ nguyên thông số. Không dùng `USA_Full` của gói vì trong đó còn sprite bộ binh cũ.
 - Model gốc 16.668 voxel (bản laser 16.888); bản đang dùng 16.828 và 17.048. Điểm bắn trong gói lệch voxel đo được không quá 10 đơn vị (dưới 2 voxel).
-- **Bản laser (ID `USM1L`):** thay súng máy bằng hai tia đỏ, 2 x 45 sát thương, tầm 6,5. Không mua được trực tiếp; đang ngủ cho tới khi có trạm nghiên cứu.
-- Khi dựng trạm nghiên cứu (ID gợi ý `USLRLAB`): thêm `SuperWeapon=M1LaserUpgrade` vào mục của trạm. Mất trạm thì xe đã nâng cấp vẫn giữ laser, xe mới chỉ có súng máy.
+- **Bản laser (ID `USM1L`):** thay súng máy bằng hai tia đỏ, 2 x 45 sát thương, tầm 6,5. Không mua được trực tiếp; mở khi có Laser Tech Center; trước đây chờ trạm nghiên cứu.
 - Cần Ares và Phobos (`CanTarget`, `Convert.From/To` trên superweapon).
 - Cân bằng cần để ý: tầm 7 và tốc độ 6 hơn Apocalypse (5,75 và 4), nên Abrams có thể vừa lùi vừa bắn.
 - Chưa thử trong game. AI chưa biết sản xuất (`aimd.ini` chưa sửa).
@@ -24,3 +23,13 @@
 - Nòng dựng lại thon hơn (thân nòng dày 3 voxel thay vì 5), giữ nguyên tâm và chiều dài nên điểm bắn không đổi.
 - Chi tiết mới: ống phóng khói, dây cáp kéo hai bên thân, đèn hậu; đồ đạc sau tháp màu cát và xanh lính. Bản 1 có gạch giáp ở má tháp, đã bỏ vì làm rối hình.
 - HVA, cameo và thông số giữ nguyên. File gốc của gói nằm ở commit `c4d211a`, bản 1 ở `5e45f56`.
+
+## Laser Tech Center (ID `USLRLAB`)
+- Cần Allied Construction Yard và Allied Battle Lab. Giá 2.000, tốn 150 điện, 850 máu, 3 x 3 ô, mỗi người chơi một trạm.
+- Cấp `M1LaserUpgrade`, tự chạy theo chu kỳ, đổi xe của chủ trạm (đang có và mới sản xuất):
+  - M1 Abrams thành `USM1L`: súng máy thành hai tia đỏ.
+  - Apache thành `USAPCHL`: súng máy mũi thành laser 2 x 42 (Elite 2 x 50), chỉ bắn bộ binh. Tên lửa giữ nguyên.
+- Mất trạm: xe đã nâng cấp giữ laser, xe mới chờ xây lại. Thiếu điện không ảnh hưởng.
+- `AIBuildThis=no` vì AI chưa dùng Abrams và Apache.
+- Nòng laser Apache dựng bằng `tools/make_apache_laser.py`.
+- Chưa thử trong game.

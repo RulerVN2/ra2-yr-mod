@@ -266,7 +266,10 @@ def noise(p):
     q = p * .62; return np.sin(q[:, 0] * 1.7 + 1.3 * np.sin(q[:, 2] * 1.1 + 2)) + np.sin(q[:, 1] * 1.9 + q[:, 2] * 1.3 + 1) + np.sin(q[:, 2] * 2.1 - q[:, 0] * 1.1 + q[:, 1])
 
 def render(u, i, gy):
-    f, d = any_frame(u, i); Rz = rz(np.pi / 2 + d * np.pi / 4); inv = Rz.T
+    n = COUNT[u] - 2 * ND; k = (i - n) % ND if i >= n else 0; return render_fig(*any_frame(u, i), gy, max(0, k - ND + 4) * 4)
+
+def render_fig(f, d, gy, fade=0):
+    Rz = rz(np.pi / 2 + d * np.pi / 4); inv = Rz.T
     P = ([(Rz @ a, Rz @ b, r, r2, m) for a, b, r, r2, m in f.c], [(Rz @ c, h, Rz @ R, rd, m) for c, h, R, rd, m in f.b])
     mats = [q[-1] for q in P[0]] + [q[-1] for q in P[1]]
     W, H = (X1 - X0) * SS, (Y1 - Y0) * SS; xs = (np.arange(W) + .5) / SS + X0 - 32; ys = gy - ((np.arange(H) + .5) / SS + Y0)
@@ -284,6 +287,7 @@ def render(u, i, gy):
             c = np.array(CAMO[m], float); k = np.where(nz[s] > 1.05, 1, np.where(nz[s] < -1.15, 2, np.where(np.abs(nz[s] - .1) < .16, 3, 0))); base[s] = c[k]
         else: base[s] = MAT[m]
         if m in ('flash', 'smoke', 'lens'): L[s] = 1.05
+    if hasattr(f, 'tint'): base = f.tint(p @ Rz, base)
     team = np.array([mats[j].startswith('team') for j in hit[h]]); col[h] = base * np.minimum(L, 1.25)[:, None]; tm[h] = team; Ls = np.zeros(n); Ls[h] = L
     A = lambda v: v.reshape(H // SS, SS, W // SS, SS, *v.shape[1:]).swapaxes(1, 2).reshape(H // SS, W // SS, SS * SS, *v.shape[1:])
     cov = A((hit >= 0).astype(float)); C = A(col); T = A(tm); D = A(np.where(hit >= 0, t, 0.)); LL = A(Ls)
@@ -297,8 +301,8 @@ def render(u, i, gy):
     # bong
     sd = np.zeros((64 * 2, 64 * 2), bool); z = p[:, 2]; wx = p[:, 0] + z * .52; wy = p[:, 1] + z * .30
     px = ((wx + 32) * 2).astype(int); py = ((gy - wy * .5) * 2).astype(int); k = (px >= 0) & (px < 128) & (py >= 0) & (py < 128); sd[py[k], px[k]] = 1
-    sh = (sd.reshape(64, 2, 64, 2).sum((1, 3)) >= 1); q = np.pad(sh, 1); c = q[1:-1, :-2] & q[1:-1, 2:] | q[:-2, 1:-1] & q[2:, 1:-1]; sh = (sh | c).astype(np.uint8); k = (i - COUNT[u] + 2 * ND) % ND if i >= COUNT[u] - 2 * ND else 0
-    if k > ND - 4: cut = B4[np.mgrid[:64, :64][0] % 4, np.mgrid[:64, :64][1] % 4] < (k - ND + 4) * 4; out[cut] = 0; sh[cut] = 0       # tan dan
+    sh = (sd.reshape(64, 2, 64, 2).sum((1, 3)) >= 1); q = np.pad(sh, 1); c = q[1:-1, :-2] & q[1:-1, 2:] | q[:-2, 1:-1] & q[2:, 1:-1]; sh = (sh | c).astype(np.uint8)
+    if fade: cut = B4[np.mgrid[:64, :64][0] % 4, np.mgrid[:64, :64][1] % 4] < fade; out[cut] = 0; sh[cut] = 0       # tan dan
     return out, sh
 
 def write_shp(path, frames):
