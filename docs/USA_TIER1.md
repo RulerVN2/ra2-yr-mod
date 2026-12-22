@@ -92,7 +92,7 @@ Mọi chỉ số, 17 kiểu vũ khí và cách đổi tháp chép theo `[FV]` c�
 | Tháp | File | Lính |
 |---|---|---|
 | 0 tên lửa | `usbrdtur` (mẫu cũ, không đổi) | Xe trống |
-| 1 súng | `usbrdtur1` | Ranger, Mortarman, G.I., Conscript, SEAL, Tanya, Sniper, Flak Trooper |
+| 1 súng | `usbrdtur1` | Ranger, PeaceTrooper, Mortarman, G.I., Conscript, SEAL, Tanya, Sniper, Flak Trooper |
 | 2 cần sửa chữa | `usbrdtur2` | Engineer |
 | 3 công nghệ cao | `usbrdtur3` | Tesla Trooper, Crazy Ivan, Yuri, Desolator, Chrono Legionnaire, Terrorist, Initiate, Virus |
 | 4 bệ tên lửa nặng | `usbrdtur4` | Tank Hunter, Guardian GI |

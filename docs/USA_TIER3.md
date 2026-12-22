@@ -33,3 +33,19 @@
 - `AIBuildThis=no` vì AI chưa dùng Abrams và Apache.
 - Nòng laser Apache dựng bằng `tools/make_apache_laser.py`.
 - Chưa thử trong game.
+
+## PeaceTrooper (ID `USPTRO`)
+Bộ binh Tier 3 đầu tiên: giáp nặng, shotgun chống bộ binh. Cần Allied Barracks và Allied Battle Lab.
+
+| | Gói gốc (Tier 2) | Đang dùng (Tier 3) |
+|---|---|---|
+| Giá | 400 | 600 |
+| Máu | 190 | 240 (giáp `plate`) |
+| Sát thương / Elite | 90 / 110 | 100 / 125 |
+| Tầm / Elite | 3,75 / 4 | 4,5 / 5 |
+| Trong Bradley | súng máy G.I. | súng của SEAL (`IFVMode=4`) |
+
+- Đạn ghém lan 0,65 ô, không gây hại phe mình, không bắn được xe và công trình.
+- Hình: mũ hạ từ trắng xuống xám sáng; thêm kiểu chết bị nổ hất văng; xác tan dần. Các khung đứng, đi, bắn giữ dáng gốc.
+- Mã dựng: `node tools/peacetrooper/build.js assets/usa_t3`.
+- Chưa thử trong game.
