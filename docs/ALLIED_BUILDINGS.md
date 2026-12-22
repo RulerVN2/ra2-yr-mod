@@ -7,6 +7,7 @@
 - Hoạt cảnh xây: tháp mọc dần theo độ cao trong giàn giáo, có cần cẩu; lắp ăng-ten và radar sau cùng. Có xe kéo máy bay trước cửa nhà chứa, đèn đỏ chớp ở đầu hai cánh.
 - Dựng lại: `node tools/airforce_hq/build.js <thư mục tạm>`, rồi lọc từng file bằng `python3 tools/vanilla_grade.py <palette.json> <vào.shp> <ra.shp>` vào `assets/allied`.
 - **Bản sân bay 4x4** (cách bố trí tham khảo Mental Omega, hình tự dựng): chiếm 4x4 ô thay cho 3x2. Cột sau là tháp và nhà chứa vòm; ba cột trước là hai đường băng, mỗi đường 2 chỗ đậu. `DockingOffset` trong art phải khớp `LANE` và `DOCK` trong `hq.js`. Áp dụng cho mọi nước Đồng minh vì chung hình.
+- **Hình bản 3 (chuẩn chung):** nhà điều hành là một khối bê tông tường vát chạy suốt cột sau, trụ chống và mái hắt liền; tháp mọc lên từ giữa khối, cửa chính sáng đèn dưới mái sọc vàng. Nhà chứa bỏ mảng ca-rô, thành vòm thép có gân. Kính tối, xám trung tính. Đường băng, chỗ đáp, cánh hai bên và phù hiệu giữ nguyên.
 - F-22 dài 70 đơn vị (trước là 50), hai tên lửa dưới mỗi cánh, FLH tính lại. Harrier và Black Eagle vẫn cỡ gốc.
 - Chưa thử trong game.
 
@@ -26,7 +27,8 @@ Thay Spy Satellite Uplink của riêng America; các nước Đồng Minh khác 
 - Hiệu ứng theo khuôn của Mental Omega, hình tự vẽ: radar nhỏ quét giữa vùng cùng một vòng mỏng, nằm sát đất (`Flat=yes`) nên nhà và xe vẽ đè lên trên; mục tiêu bị quét không gắn gì; mục tiêu bị đánh dấu có một thoi ngắm đỏ tĩnh. Quy tắc chung ở `WORKFLOW.md`.
 - Orbital Scan gồm hai superweapon nối nhau bằng `SW.Next` của Phobos: `USOrbitalScanSW` gắn hiệu ứng, `USOrbitalRevealSW` hé bản đồ.
 - Allied Battle Lab dùng chung cho mọi nước nên không đổi điều kiện; khóa Tier 3 đặt trên từng đơn vị của America. AI chưa biết xây trạm này.
-- Hình công trình dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm>` rồi `tools/vanilla_grade.py`, hiệu ứng bằng `tools/make_orbital_fx.py`, cameo bằng `tools/make_orbital_cameos.py`. Không lấy hình của game gốc.
+- **Hình bản 2 (chuẩn chung):** một pháo đài 2x2 liền khối. Chảo lớn trên bệ xoay là dáng chính, lòng chảo có độ lõm thật; tháp phát vát cạnh liền thân; buồng điều khiển tròn ở góc trước chiếu địa cầu xanh.
+- Hình công trình dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> orbital` rồi `tools/vanilla_grade.py`, hiệu ứng bằng `tools/make_orbital_fx.py`, cameo bằng `tools/make_orbital_cameos.py`. Không lấy hình của game gốc.
 - Quy ước cameo support power: PCX 256 màu, 60 x 48, một biểu tượng lớn, hai tông màu, viền kính. Cameo đơn vị và công trình giữ kiểu tranh SHP để hai loại nút không lẫn nhau.
 
 ## Drop Control (ID `USDROP`, hình `GAAFDC`)
@@ -68,4 +70,5 @@ Công trình đầu trận của riêng America. Vai trò theo Arsenal Depot c�
 - Hình: `node tools/orbital_uplink/build.js <thư mục tạm> armory` (cảnh ở `armory.js`), rồi lọc bằng `tools/vanilla_grade.py`. Hiệu ứng và ba cameo: `tools/make_armory_art.py`. Âm thanh `USResupply`: `tools/make_sounds.py`.
 - Hình bản 2 (3x2 ô), soi theo tiêu chuẩn công trình của Mental Omega, dáng tự thiết kế: một khối boongke liền bằng bê tông xám trung tính thay cho nhiều món rời. Cửa chống nổ có dốc và sọc vàng; mâm 6 tên lửa xoay chậm trên nóc; vòm bọc thép đầu hồi kính sáng; khối quân y chữ thập đỏ. Màu phe chỉ khoảng 4% diện tích.
 - Bài học áp dụng cho công trình sau: một dáng chính đọc được từ xa, tường vát, xám trung tính (không ngả tím), màu phe là điểm nhấn dưới 10%, góc khuất tối rõ, một chi tiết chuyển động.
+- Vật liệu và chi tiết dùng chung của phe Mỹ (tường vát, trụ chống, cửa chống nổ, lam gió, bảng màu xám) nằm ở `tools/orbital_uplink/mat.js`. `tests/test_us_buildings.py` canh bốn nhà theo cùng chuẩn.
 - AI chưa biết xây. Chưa thử trong game.

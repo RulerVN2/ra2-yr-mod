@@ -1,6 +1,12 @@
 // Allied Air Force Command HQ — native 3D scene to indexed RA2 building sprites
 const fs=require('fs'),pal=require('./unitt.json').slice()
 pal[98]=[214,142,52];pal[99]=[250,200,100];pal[103]=[164,157,116];pal[104]=[84,80,54];pal[105]=[92,87,60]                    // den trong nha chua: chi dung khi dung, luc xuat quy ve bang mau game
+// src: mau dung de to bong; pal: bang mau game de quy ve luc xuat. Xam tim cua bang mau doi sang xam trung tinh, kinh sang xanh thep toi.
+const src=pal.slice()
+for(let i=32;i<98;i++){let [r,g,b]=pal[i],l=.3*r+.59*g+.11*b;if(Math.max(r,g,b)-Math.min(r,g,b)<34){l=l>150?l*1.04:l*.94;src[i]=[l*1.012,l,l*.965]}}
+Object.assign(src,{192:[190,240,250],193:[130,236,248],194:[64,72,92],195:[46,52,68],196:[34,40,54],197:[30,34,46],198:[26,30,40],199:[24,27,34]})
+const [CL,CM,CD,SM,SD,INK,AMB,HAZ,BONE,CYA,CYD]=[204,205,206,207,208,209,210,211,212,213,214]
+;[[196,194,186],[158,156,149],[112,110,104],[126,130,134],[78,81,85],[26,27,30],[246,176,70],[226,172,40],[224,222,212],[130,236,248],[46,52,68]].forEach((c,i)=>src[204+i]=c)
 const {PI,round:R,ceil,floor:F,min,max,sin:S,cos:C,sqrt,abs,hypot:H}=Math,TAU=PI*2,Q=Math.SQRT1_2
 const W=290,T=262,sz=W*T,ss=3,w=W*ss,h=T*ss,nn=w*h
 let shift=[0,0],faces=[],df=false,step=0,group=0,stage=1,rot=0,damage=0
@@ -88,11 +94,11 @@ function apron(){
 function hangar(){                                     // nha chua vom, cua mo ra duong bang
  group=1
  const X0=-81,X1=-46,Y=42,A=37,N=18,at=(x,t,k=1,q=0)=>[x+q,Y+A*k*C(t),9+27*k*S(t)]
- box((X0+X1)/2,Y,deckZ,X1-X0,A*2,7,55,2)
+ loft(tile((X0+X1)/2,Y,deckZ,(X1-X0)/2+1.4,A+2,2),tile((X0+X1)/2,Y,9.4,(X1-X0)/2,A+.6,2),CD,CM)
  for(let y of [Y-A,Y+A])for(let i=0;i<4;i++)box(X0+5+i*8.4,y+(y>Y?.4:-.4),deckZ+1.4,4.6,1,3.6,i%2?48:58)
- const ribs=[[X0,3.4,54],[X0+3.4,11.6,83],[X0+15,3.6,20],[X0+18.6,11.6,84],[X0+30.2,4.8,53]]
+ const ribs=[[X0,3,SD],[X0+3,8,83],[X0+11,2.6,SD],[X0+13.6,8,83],[X0+21.6,2.6,SD],[X0+24.2,6.4,84],[X0+30.6,2.2,20],[X0+32.8,2.2,BONE]]
  for(let [x,w,c] of ribs){let k=c===83||c===84?.955:1
-  for(let i=0;i<N;i++){let a=i*PI/N,b=(i+1)*PI/N,cc=k<1&&i%3===2?87:c;face(cc,at(x,a,k),at(x+w,a,k),at(x+w,b,k),at(x,b,k))
+  for(let i=0;i<N;i++){let a=i*PI/N,b=(i+1)*PI/N,cc=k<1?(c===83&&(i===12||i===13)?20:i%3===2?SM:CM):c;face(cc,at(x,a,k),at(x+w,a,k),at(x+w,b,k),at(x,b,k))
    if(k===1){face(56,at(x+w,a,1),at(x+w,b,1),at(x+w,b,.95),at(x+w,a,.95));}}
  }
  let arc=(x,k)=>Array.from({length:N+1},(_,i)=>at(x,i*PI/N,k))
@@ -105,84 +111,66 @@ function hangar(){                                     // nha chua vom, cua mo r
  for(let e of [-1,1])box(X1+5.4,Y+e*24,deckZ+21.4,.6,4,1.6,df?57:179)
  for(let i=0;i<3;i++){let x=X0+7+i*11;cyl(x,Y,33+(i==1?1:-1),2.6,4,55,12,85);cyl(x,Y,37+(i==1?1:-1),3.3,1.2,86,12)}     // chup thong gio tren noc
 }
+// Than nha chinh: mot khoi be tong tuong vat chay suot cot sau, mai hat lien, thap moc len tu giua.
+// Noc phai giu o do cao 21: Drop Control (drop.js) gan len nua trai.
+const BX=home+1,BA=19.5,BB=41.5,bw=z=>BX+BA-3.4*(z-3)/15
 function service(d){
- let y=28*d,x=home
- bevel(x,y,3,38,23,5,53,3)
- bevel(x-1,y,8,33,21,10,88,3)
- box(x+16,y,9,2,16,7,59)
- for(let i=0;i<3;i++)box(x+17.1,y,10+2*i,1,14,1,47)
- for(let side of [-1,1]){
-  box(x+17,y+side*8,8,3,2,10,85)
-  box(x+18.6,y+side*8,14,1,2,1.4,182)
- }
- bevel(x-2,y,18,33,22,3,83,2)
  if(d>0){
-  fan(x+4,y+1,21,7.3);fan(x-10,y+1,21,5.8)
-  box(x-2,y+10.3,9,26,1.2,6,55)
-  for(let i=-11;i<=9;i+=3)box(x+i,y+11,9,1.4,1.2,6,i<2?48:blue)
-  for(let j=0;j<3;j++)box(x-12+j*3,y+11.4,6,1.4,1.1,2,183)
- }else{
-  for(let i of [-9,3]){
-   cyl(x+i,y,21,5.8,7,86,14)
-   cyl(x+i,y,23,6,2,21,14)
-   cyl(x+i,y,28,5.4,1,40,14)
-   cyl(x+i,y,29,3.1,1.8,54,12)
+  loft(tile(BX,0,2.4,BA+2.4,BB+1.6,3),tile(BX,0,6,BA+2,BB+1.4,3),CD,CM)
+  loft(tile(BX,0,6,BA-.6,BB-.6,3),tile(BX,0,17.6,BA-3.2,BB-2,3),CM)
+  loft(tile(BX,0,17.6,BA-1,BB+.2,3.4),tile(BX,0,20,BA-1,BB+.2,3.4),CL,CL)
+  loft(tile(BX,0,20,BA-1,BB+.2,3.4),tile(BX,0,21,BA-2.6,BB-1.2,3),BONE,CD)
+  for(let y of [-38,-25,25,38])buttress(y)
+  for(let y of [-31.5,31.5]){                              // cum lam gio va cua so giua hai tru
+   let P=(o,z,q)=>[bw(z)+q,y+o,z];face(INK,P(-4.6,7,.4),P(4.6,7,.4),P(4.6,16.4,.4),P(-4.6,16.4,.4))
+   for(let z=7.6;z<12;z+=1.7)box(bw(z)+.8,y,z,1,8.6,.8,SM)
+   for(let i=0;i<3;i++)face(df?CYD:i===1?AMB:CYD,P(-4+i*2.8,13,.8),P(-1.6+i*2.8,13,.8),P(-1.6+i*2.8,15.8,.8),P(-4+i*2.8,15.8,.8))
+   box(BX+BA-.9,y,18.1,.6,9,1.6,20)
   }
-  pipe([[x+10,y-4,21],[x+10,y-4,25],[x+10,y+4,25],[x+10,y+4,21]],1.28,46)
- }
- box(x+17.23,y,16.45,2.4,15,1.65,54)
- for(let t of [-5,0,5])box(x+18.22,y+t,15.4,1.1,1.65,1.2,179)
- for(let t of [-10,10])box(x+t,y+11.8*d,10,3.4,1.8,7,20)
- // ground crew protection bars
- for(let off of [-6,0,6]){
-  box(x+19,y+off,3,2,2,4.2,55)
-  box(x+19,y+off,5,2.1,2.1,1.5,182)
+  for(let i=0;i<8;i++){let y=-40+i*2.6;if(y<-20)rod([BX+BA+1.8,y,4.3],[BX+BA+3,y,4.3],.8,BONE,6);rod([BX+BA+1.8,-y,4.3],[BX+BA+3,-y,4.3],.8,BONE,6)}
+  for(let x of [-13,-3,7]){let y=BB-.8;box(BX+x,y+.3,8,6,1.2,7.4,INK);for(let z=8.6;z<15;z+=1.8)box(BX+x,y+.9,z,5.6,.9,.8,SM)}      // mat hoi quay ra trai
+  fan(home+5,29,21,6.6);fan(home-9,29,21,5.2)
+ }else{                                                      // nua phai: bon nhien lieu ngan nam trong hoc, ong noi vao thap
+  for(let i of [-10,2]){let x=home+i,y=-30;cyl(x,y,21,6,6.4,CM,22);cyl(x,y,23,6.25,1.8,21,22);cyl(x,y,27.4,6,1.8,CL,22,BONE,3.6)}
+  pipe([[home+11,-34,21],[home+11,-34,24.6],[home+11,-22,24.6],[home+6,-18,24.6]],1.3,SM);box(home+11,-37,21,5,4,4,SD,.6)
  }
 }
+function buttress(y){
+ let q=(z,o,e)=>[[bw(z)+o,y+e,z],[bw(z)+o,y-e,z],[bw(z)-2,y-e,z],[bw(z)-2,y+e,z]]
+ loft(q(2.8,5.2,2.6),q(8,4.4,2.3),CD,CM);loft(q(8,3.6,2),q(17.6,2,1.7),CL,CL);box(bw(10)+3.7,y,9.6,.9,2.2,1.3,SD)
+}
 const local=(u,v,z)=>[home+Q*(u+v),Q*(v-u),z],angle=-PI/4
-function wing(d){
- // swept silver stabilizers next to the operations cabin
+function wing(d){                                      // canh duoi may bay om hai ben thap: day o goc, nhon o dau
  let last
- for(let [x,y,z,a,b,c] of [[12,1,26,7,15,90],[19,-1,40,10,14,83],[25,-2,46,13,12,81],[33,-3,51,12,10,83],[37,-4,56,7.6,8,18],[42,-5,63,1.2,3,18]]){
-  let p=tile(...local(d*x,y,z),a/2,b/2,.42,angle)
-  if(last)loft(last,p,c,c)
-  last=p
+ for(let [x,y,z,a,b,c] of [[11,1,25,9,17,CM],[18,-1,38,9.6,15,CL],[24,-2,45,10.6,13,CL],[31,-3,51,10,10.4,CL],[35,-4,56,6.6,8,18],[40,-5,64,1.2,3,18]]){
+  let p=tile(...local(d*x,y,z),a/2,b/2,.42,angle);if(last)loft(last,p,c,c);last=p
  }
- rod(local(14*d,8,34),local(26*d,4,47),.77,38)
- rod(local(26*d,4,47),local(42*d,-3,63),.64,45)
+ rod(local(14*d,9,34),local(25*d,4.4,47),.8,SD);rod(local(25*d,4.4,47),local(40*d,-3,63),.64,SD)
 }
 function shaft(){
  let x=home
- bevel(x,0,2.4,40,39,6.6,55,4)
- bevel(x,0,9,36,34,10,90,4)
- box(x,0,17,36.5,34.5,3.2,55,4)
- bevel(x,0,20,35,34,4,81,5)
- // center service shutter and caution rails
- box(x+19.4,0,2.4,3,29,16,56)
- box(x+21,0,2.6,.6,22,14,df?60:98)
- box(x+21.3,0,2.6,.5,22,3,df?61:99)
- box(x+21.5,0,12.6,.6,22,4,50)
- box(x+21.5,0,2.6,.8,1.5,10,57)
- for(let d of [-1,1]){box(x+21.5,d*5.5,2.6,.8,1.1,10,58);box(x+21.8,12.6*d,2.6,2,3.2,14,84)}
- box(x+22.4,0,16.6,4.4,31,2.4,19)
- box(x+22.4,0,19,4.2,30.6,.8,82)
- for(let h of [10,13,16])box(x,17.45,h,25,1,1.35,57)
+ // cua chinh duoi chan thap: long cua sang den, mai che soc canh bao
+ for(let d of [-1,1]){loft(tile(x+20,13.4*d,2.4,4.6,3.4,1),tile(x+18.4,13.4*d,19,3.4,2.8,1),CL,CL);box(x+24.4,13.4*d,4.4,.8,4.4,3.4,SD);face(20,[x+24.2,13.4*d-1.8,10],[x+24.2,13.4*d+1.8,10],[x+23,13.4*d+1.7,16],[x+23,13.4*d-1.7,16])}
+ box(x+18.4,0,2.4,3,22,16,INK);if(!df)box(x+20,0,2.6,.6,18,12.4,AMB)
+ for(let y of [-6,0,6])box(x+20.6,y,2.6,.8,1.1,13,SD);box(x+20.7,0,8,.6,19,1,SD)
+ loft(tile(x+20,0,17,5.4,18,1.2),tile(x+19,0,22.4,4.2,17,1.2),CM,BONE)
+ for(let i=-5;i<=5;i++)face(i%2?HAZ:INK,[x+25.6,i*2.7-1.35,17.6],[x+25.6,i*2.7+1.35,17.6],[x+25,i*2.7+2,20],[x+25,i*2.7-.7,20])
+ // than thap: moc tu be vat canh, thot lai roi loe ra do buong kinh
  let prev
- for(let [z,a,b,col] of [[24,17,16,88],[28,15,14,88],[31,15,14,19],[47,11,11,84],[52,13,12,88],[55,17,15,54],[60,19,16,85]]){
-  let p=tile(...local(0,0,z),a,b,4,angle)
-  if(prev)loft(prev,p,col)
-  prev=p
+ for(let [z,a,b,r,col] of [[21,22,20,6,CM],[27,18.4,16.6,5,CM],[29,17,15.4,4.6,CL],[31,14.4,13,4,SD],[46,11,10.4,3.4,CL],[51,12,11.4,3.6,CL],[56,18,15.4,5,CD],[60,20,16.6,5,CM]]){
+  let p=tile(...local(0,0,z),a,b,r,angle);if(prev)loft(prev,p,col,CM);prev=p
  }
  for(let d of [-1,1]){
-  for(let x of [7,10.6])rod(local(d*x,13.6,28),local(d*x*.75,10.9,50),1.3,x==7?51:43)
-  pipe([local(14*d,10,21),local(16*d,10,28),local(12*d,6,44),local(14*d,7,54)],1.15,55)
+  let q=(z,o,e)=>tile(...local(o*d,0,z),e,7.4-(z-27)*.05,1,angle)                      // go doc hai ben than
+  loft(q(27,17,2.6),q(44,11.6,2),BONE,BONE);loft(q(44,11.6,2),q(56,16,2.4),BONE,BONE)
+  pipe([local(9*d,14,28),local(8.4*d,11.8,44),local(9.6*d,13,54)],1.1,SD)
   wing(d)
  }
- // silver aviation insignia on enamel
+ // phu hieu bac tren nen mau phe
  const mark=['WW.......WW.......WW','SWWWW...WWW....WWWWS','.SSWWWWW.WWS.WWWWSS.','.WSSSSWWaWWaWWSSSSW.','..aWWSSSWaWSSSWWa...','....aaS..WW..Saa....','.......S.WW.S.......','.......W.WW.W.......','........S..S........','........aWWa........','.........WW.........']
- box(...local(0,14.8,34),25,3.2,17.5,53,1,angle)
- box(...local(0,16.55,35),23.6,.48,15.6,19,0,angle)
- mark.forEach((row,j)=>[...row].forEach((k,i)=>{if(k!='.')box(...local((i-9.5)*1.08,17,48-j*1.04),1.1,.53,1.09,k==='W'?32:k==='S'?82:39,0,angle)}))
+ box(...local(0,14.6,33.4),24,3,16.6,CL,1.4,angle)
+ box(...local(0,16.2,34.8),21.6,.5,13.8,20,0,angle)
+ mark.forEach((row,j)=>[...row].forEach((k,i)=>{if(k!='.')box(...local((i-9.5)*1.02,16.6,47-j*1.02),1.04,.5,1.07,k==='W'?BONE:k==='S'?CL:SD,0,angle)}))
 }
 function cab(){
  function ledge(z,w,d,t,color,curve=5){box(...local(0,0,z),w,d,t,color,curve,angle)}
@@ -197,7 +185,7 @@ function cab(){
   for(let u=0;u<n;u++){
    let p=mix(A[i],A[j],u/n),q=mix(A[i],A[j],(u+1)/n),r=mix(B[i],B[j],u/n),s=mix(B[i],B[j],(u+1)/n)
    let damaged=df&&i===0&&(u==1||u==2||u==3)
-   for(let [a,b,c] of [[0,.16,95],[.16,.58,u%3?196:195],[.58,.79,u%2?194:193],[.79,.9,193],[.9,1,199]]){
+   for(let [a,b,c] of [[0,.16,95],[.16,.62,u%3?196:195],[.62,.84,df?195:u%3===1?AMB:194],[.84,1,199]]){
     face(damaged?59:c,mix(p,r,a),mix(q,s,a),mix(q,s,b),mix(p,r,b))
    }
    rod(p,r,.81,55);rod(mix(p,r,.12),mix(p,r,.92),.43,43)
@@ -260,13 +248,8 @@ function lights(k){
  }
 }
 function extras(){
- // duong ghep tam tren than thap
- for(let z of [36,43])for(let d of [-1,1])box(...local(d*12.6,0,z),1.3,21,.7,58,0,angle)
  // cum may lanh va ong gio tren noc
  box(...local(-14,-9,82),9,6,3.6,86,1,angle);box(...local(-14,-9,85.6),6.5,4,.5,57,0,angle)
- // thang leo ben hong nha phu
- for(let z=9;z<21;z+=2)box(home+15,39.8,z,3.4,.7,.7,42)
- for(let d of [-1.7,1.7])box(home+15+d,39.9,8,.7,.8,14,46)
 }
 function tug(x,y){                                  // xe keo may bay truoc cua nha chua
  let z=deckZ+.2
@@ -358,11 +341,12 @@ function render(stage=1,broken=false,k=0,part="all"){
    let ao=0
    for(let d of [5,-5,w*5,-w*5])if(depth[p+d]-depth[p]>3)ao++
    L*=1-.086*ao
-   if(c==98||c==99)L=1
+   if(grp[p]){let e=0;for(let [i,j] of [[9,0],[-9,0],[0,9],[0,-9],[6,6],[-6,6],[6,-6],[-6,-6]]){let q=p+i+j*w;if(depth[q]-depth[p]>2&&depth[q]-depth[p]<26)e++}L*=1-.05*e}
+   if(c==98||c==99||c===AMB||c===CYA)L=1
    if(c==200||c==6||c==9||c==179||c==201||c==193)L=1
    if(c>=200&&c<=203||c==6)hot++
    if(c>=16&&c<=31){rm++;rt+=pal[c][0]*L}
-   else {r+=pal[c][0]*L;g+=pal[c][1]*L;b+=pal[c][2]*L}
+   else {r+=src[c][0]*L;g+=src[c][1]*L;b+=src[c][2]*L}
    nc++
   }
   if(sm>=4)shadow[idx]=1

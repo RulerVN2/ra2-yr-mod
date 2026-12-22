@@ -1,10 +1,10 @@
 """Cameo cho Humvee (thuong, Elite), nang cap Drop Control va hai support power tha du.
-Chay: python3 tools/make_drop_cameos.py <data.json> <humvee.png> <nang_cap.png> <thu_muc_ra>
+Chay: python3 tools/make_drop_cameos.py <data.json> <humvee.png> <ggafdc.shp> <thu_muc_ra>
 """
 import json, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-from make_orbital_cameos import G, H, W, Z, cloudy, finish, glow, paste, power, xx, yy
+from make_orbital_cameos import G, H, W, Z, cloudy, finish, glow, paste, power, sprite, xx, yy
 
 def sky(top, bot, seed, cl=.55, tone=(214, 224, 234)):
     a = cloudy(top, bot, seed, 10); n = cloudy((0, 0, 0), (0, 0, 0), seed + 40, 2)[..., 0]; m = np.clip((n + .15) * 1.6, 0, 1)[..., None] * cl; return a * (1 - m) + np.array(tone) * m
@@ -52,4 +52,4 @@ if __name__ == '__main__':
     dj, c, u, o = sys.argv[1:5]; cam = {int(k): v for k, v in json.load(open(dj))['cam'].items() if int(k) > 0}; ks = np.array(list(cam)); cs = np.array([cam[k] for k in ks], float); R = lambda n: open(f'assets/usa_t2/{n}.shp', 'rb').read()
     car = Image.open(c); finish(humvee(car), ['HUMVEE'], ks, cs, R('uapcic')[:32], f'{o}/uhmvic.shp')
     a, e, n = (bytearray(q) for q in (R('uapcic')[32:], R('uapcel')[32:], open(f'{o}/uhmvic.shp', 'rb').read())); [n.__setitem__(32 + i, e[i]) for i in range(len(a)) if a[i] != e[i]]; open(f'{o}/uhmvel.shp', 'wb').write(n)       # phu hieu Elite giong cac xe khac
-    power(infantry(), 'AIRBORNE', f'{o}/usabic.pcx'); power(vehicle(car), 'VEHICLE DROP', f'{o}/usvdic.pcx'); power(upgrade(Image.open(u)), 'DROP CONTROL', f'{o}/gafdcic.pcx'); badge(f'{o}/gafdcic.pcx')
+    power(infantry(), 'AIRBORNE', f'{o}/usabic.pcx'); power(vehicle(car), 'VEHICLE DROP', f'{o}/usvdic.pcx'); power(upgrade(sprite(json.load(open(dj))['pal'], u, False)), 'DROP CONTROL', f'{o}/gafdcic.pcx'); badge(f'{o}/gafdcic.pcx')

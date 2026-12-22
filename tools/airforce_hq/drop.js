@@ -3,14 +3,14 @@ module.exports=q=>{
  const {bevel,box,cyl,ring,rod,pipe,face,circ,loft,PI,S,C,TAU,home}=q
  return (k,df)=>{
   let x=home-3,y=28,z=20.4
-  bevel(x,y,z,34,24,3.4,54,3);box(x,y,z+3.4,31,21,.9,19,2)
+  bevel(x,y,z,34,24,3.4,205,3);box(x,y,z+3.4,31,21,.9,206,2)
   // cot dieu phoi: hai dai mau phe, buong kinh, vom bac
   let a=x-7,b=y+1;z+=4
   cyl(a,b,z,9,3,86,24,83,8.2);cyl(a,b,z+3,7.4,6,88,24);cyl(a,b,z+4.6,8.1,2.6,19,24,17)
   cyl(a,b,z+9,8.2,1.6,54,24,85,9.4)
   let n=20,p=circ(a,b,z+10.6,8.4,n),r=circ(a,b,z+16.4,9.6,n)
   for(let i=0;i<n;i++){let j=(i+1)%n,m=(u,v)=>u.map((c,h)=>c+(v[h]-c)*.55),dead=df&&i%5===0;face(dead?59:196,p[i],p[j],m(p[j],r[j]),m(p[i],r[i]));face(dead?59:193,m(p[i],r[i]),m(p[j],r[j]),r[j],r[i]);if(i%2===0)rod(p[i],r[i],.5,56,5)}
-  cyl(a,b,z+16.4,10.6,2.4,19,28,17);cyl(a,b,z+18.8,9.6,1.4,85,28,83)
+  cyl(a,b,z+16.4,10.6,2.4,204,28,212);cyl(a,b,z+18.8,9.6,1.4,85,28,83)
   for(let [h,c,d] of [[0,8.6,7.6],[2.2,7.6,5.6],[4,5.6,2.6]])cyl(a,b,z+20.2+h,c,h===4?1.2:2.2-(h?.4:0),h?82:84,24,81,d)
   cyl(a,b,z+25,2,1.6,54,12)
   if(df)rod([a,b,z+26],[a+5,b+2,z+33],.7,42);else{rod([a,b,z+26],[a,b,z+42],.7,38);for(let h of [31,35])box(a,b,z+h,5.4,.8,.8,36,0,PI/4);if(k%12<6)cyl(a,b,z+42,1.3,2,200,8)}

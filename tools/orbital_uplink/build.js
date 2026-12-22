@@ -1,7 +1,11 @@
-// node build.js <thu_muc_ra> [armory]
-const scene=process.argv[3],NAME=scene==='armory'?'ggarmy':'ggorbt',LOOP=24
-if(scene==='armory')global.SCENE={W:240,T:220,CX:15,CY:37.5,top:64,ss:4,ao:.05,glow:[169,170],burn:[[-26,2,11,9],[24,14,10,9],[-2,44,11,8],[46,40,8,7],[-48,32,9,7]]}   // 3x2 o
-if(scene)require('./'+scene)
+// node build.js <thu_muc_ra> <orbital|armory|laser>
+const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
+const SCENES={
+ orbital:{name:'ggorbt',W:200,T:200,CY:30,top:70,ss:4,ao:.05,glow:G,burn:[[-26,8,10,9],[22,2,10,9],[2,36,10,7],[34,28,8,7],[-34,-14,6,8]]},
+ armory:{name:'ggarmy',W:240,T:220,CX:15,CY:37.5,top:64,ss:4,ao:.05,glow:[169,170],burn:[[-26,2,11,9],[24,14,10,9],[-2,44,11,8],[46,40,8,7],[-48,32,9,7]]},      // 3x2 o
+ laser:{name:'gglrtc',loop:12,W:268,T:292,CY:45,top:118,ss:3,ao:.05,glow:G,burn:[[-40,40,14,11],[38,34,12,10],[0,72,13,9],[-34,2,9,12],[30,-8,9,10],[62,58,9,8]]}}      // 3x3 o
+const scene=process.argv[3]||'orbital',SC=global.SCENE=SCENES[scene],NAME=SC.name,LOOP=SC.loop||24
+require('./'+scene)
 const {W,T,render,sz}=require('./uplink'),fs=require('fs'),assert=require('assert')
 function frame(data){
  let x0=W,x1=0,y0=T,y1=0

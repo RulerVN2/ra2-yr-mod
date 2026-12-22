@@ -33,6 +33,7 @@
   - Linebacker thành `USLBKL`: bốn nòng súng thành bốn tia laser phòng không.
 - Mất trạm: xe đã nâng cấp giữ laser, xe mới chờ xây lại. Thiếu điện không ảnh hưởng.
 - `AIBuildThis=no` vì AI chưa dùng Abrams và Apache.
+- **Hình bản 2 (chuẩn chung):** dựng lại từ mã nguồn của gói gốc. Giữ dấu nhận diện: tinh thể đỏ giữa hai vòng từ, vòm kính, phù hiệu đại bàng. Thân là pháo đài hai tầng, ba càng thép ôm vòng từ; giàn tản nhiệt và rãnh năng lượng đỏ. Cameo giữ nguyên. Dựng: `node tools/orbital_uplink/build.js <thư mục tạm> laser`, rồi `tools/vanilla_grade.py` (không dùng `--pad`).
 - Nòng laser Apache dựng bằng `tools/make_apache_laser.py`.
 - Chưa thử trong game.
 

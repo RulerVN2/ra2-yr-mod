@@ -27,8 +27,8 @@ Mốc cho công trình, đo trên `GADEPO` (Arsenal Depot), `GAPOWR`, `NAPRIS`, 
 |---|---|---|
 | Dáng | Một khối chính, nhìn xa là nhận ra | Như vậy, không xếp nhiều món rời |
 | Cỡ công trình hỗ trợ | 2x2 đến 2x3 ô | 2x2 đến 3x2 ô |
-| Màu phe | 5–12% diện tích | 4–10%, chỉ ở điểm nhấn |
-| Độ sáng trung bình / độ lệch | 77–96 / 50–62 | 75–100 / từ 50 trở lên |
+| Màu phe | 5–12% diện tích | 3–10%, chỉ ở điểm nhấn |
+| Độ sáng trung bình / độ lệch | 77–96 / 50–62 | 75–100 / khoảng 50 |
 | Tông nền phe Mỹ | Xám trung tính | Xám trung tính, không ngả tím |
 | Chi tiết | Tường vát, đinh tán, dốc cửa, góc khuất tối | Như vậy, thêm một chi tiết chuyển động |
 

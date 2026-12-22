@@ -1,5 +1,5 @@
-"""Cameo cho Orbital Uplink va hai support power. Can bang mau cameo va anh dung san (PNG trong suot).
-Chay: python3 tools/make_orbital_cameos.py <data.json> <cong_trinh.png> <mau_dau_file.shp> <thu_muc_ra>
+"""Cameo cho Orbital Uplink va hai support power. Can bang mau cameo va sprite cong trinh.
+Chay: python3 tools/make_orbital_cameos.py <data.json> <ggorbt.shp> <mau_dau_file.shp> <thu_muc_ra>
 """
 import json, sys
 import numpy as np
@@ -17,10 +17,18 @@ def glow(a, m, c, s): a += np.array(Image.fromarray((m * 255).clip(0, 255).astyp
 def paste(a, im, x, y, w):
     im = im.crop(im.getbbox()); h = im.height * w / im.width; im = im.resize((int(w * Z), int(h * Z)), Image.LANCZOS if w * Z < im.width else Image.NEAREST); o = Image.fromarray(a.clip(0, 255).astype(np.uint8)); o.paste(im, (int(x * Z), int(y * Z)), im); return np.array(o, float)
 
+def sprite(P, shp, live=True, k=3):
+    """khung nguyen ven cua cong trinh (ghep them hoat anh _a) thanh anh RGBA, mau phe xanh"""
+    from vanilla_grade import load
+    f = load(shp)[0 if live else k]
+    if live: a = load(shp.replace('.shp', '_a.shp'))[k]; f = np.where(a > 0, a, f)
+    P = np.array(P, float); im = np.zeros((*f.shape, 4)); t = (f >= 16) & (f < 32); q = P[f]; q[t] = np.array((52, 104, 214)) * ((32 - f[t]) / 16.)[:, None]; m = (f > 0) & (f != 12); im[m, :3] = q[m]; im[m, 3] = 255
+    return Image.fromarray(im.clip(0, 255).astype(np.uint8), 'RGBA')
+
 def building(im):
     a = cloudy((16, 26, 54), (70, 96, 140), 3, 40); r = np.random.default_rng(8)
     for _ in range(26): x, y = r.integers(0, W), r.integers(0, H // 2); a[y:y + 3, x:x + 3] += r.uniform(60, 170)
-    glow(a, np.exp(-.5 * ((xx - 17.6) / .5)**2) * (yy < 5), (40, 160, 255), .9); glow(a, np.exp(-.5 * (((xx - 34) / 13)**2 + ((yy - 22) / 9)**2)), (70, 120, 190), 1); return paste(a, im.crop((38, 77, 144, 160)), 0, 1.5, 60) * 1.05
+    glow(a, np.exp(-.5 * ((xx - 17.6) / .5)**2) * (yy < 5), (40, 160, 255), .9); glow(a, np.exp(-.5 * (((xx - 34) / 13)**2 + ((yy - 22) / 9)**2)), (70, 120, 190), 1); return paste(a, im.crop((46, 28, 154, 122)), 0, 1, 60) * 1.05
 def power_scan():
     """mat dat nhin tu quy dao, vong quet loang ra tu diem sang; mot tong xanh thep"""
     X, Y = (xx - 30) / 1.0, (yy - 20) / .52; r = np.hypot(X, Y); th = np.arctan2(Y, X)
@@ -80,5 +88,5 @@ def finish(a, lines, ks, cs, hdr, p):
 
 if __name__ == '__main__':
     dj, b, h, o = sys.argv[1:5]; cam = {int(k): c for k, c in json.load(open(dj))['cam'].items() if int(k) > 0}; ks = np.array(list(cam)); cs = np.array([cam[k] for k in ks], float); hdr = open(h, 'rb').read()[:32]
-    finish(building(Image.open(b)), ['UPLINK'], ks, cs, hdr, f'{o}/usorbic.shp')
+    finish(building(sprite(json.load(open(dj))['pal'], b)), ['UPLINK'], ks, cs, hdr, f'{o}/usorbic.shp')
     power(power_scan(), 'ORBITAL SCAN', f'{o}/usscic.pcx'); power(power_mark(), 'TARGET MARK', f'{o}/usmkic.pcx')

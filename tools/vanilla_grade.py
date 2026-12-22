@@ -1,6 +1,6 @@
 """Lam cu sprite cong trinh cho hop voi nha goc cua game: tong tram, vet ban, canh toi, bot anh tim.
 Chay: python3 tools/vanilla_grade.py <palette.json> <vao.shp> <ra.shp> [--pad]
---pad: doi tam nen vuong sach thanh be tong o-liu (dung cho Laser Tech Center, vi hinh goc khong co ma dung).
+--pad: doi tam nen vuong sach thanh be tong o-liu (truoc day dung cho hinh goc cua Laser Tech Center).
 Luon chay tren ban CHUA loc, khong chay chong hai lan.
 """
 import json, struct, sys
