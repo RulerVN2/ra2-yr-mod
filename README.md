@@ -9,6 +9,7 @@ Mod cho **Command & Conquer: Red Alert 2 – Yuri's Revenge** (chạy trên Ares
 |---|---|
 | `mod/` | Phần INI của mod, nạp thêm vào bộ INI nền bằng `[#include]` |
 | `assets/` | SHP, VXL, HVA của các đơn vị mod (`assets/usa_t1/`, `assets/usa_t2/`, `assets/usa_t3/`, `assets/soviet/`, `assets/yuri/`) |
+| `client/` | Client thử mod: chọn cấu hình rồi vào thẳng trận (xem `docs/TEST_CLIENT.md`) |
 | `tools/ra2lint.py` | Script kiểm tra tĩnh INI (không cần chạy game) |
 | `tests/` | Test cho script kiểm tra |
 | `docs/` | Quy trình làm việc, ghi chú |
@@ -23,6 +24,9 @@ Mod cho **Command & Conquer: Red Alert 2 – Yuri's Revenge** (chạy trên Ares
    - rules: `+=rulesmod.ini`
    - art: `+=artmod.ini`
 6. Chép mọi file trong các thư mục con của `assets/` cạnh `gamemd.exe`, vào skirmish chọn America và xác nhận 4 đơn vị mới (xem `docs/USA_TIER1.md`).
+
+## Thử nhanh bằng client
+Chép `client/TestClient.bat` ra cạnh `gamemd.exe`, các file còn lại của `client/` vào thư mục `_mod_client`, rồi mở `TestClient.bat`. Chi tiết: `docs/TEST_CLIENT.md`.
 
 ## Đóng gói phát hành
 `python3 tools/pack_mod.py --base base --out dist` tạo bản file rời và bản `.mix`. Chi tiết: `docs/PACKAGING.md`.

@@ -84,3 +84,6 @@ Học cách làm của Mental Omega (chỉ học cách dựng, hình tự vẽ):
 - Hoạt ảnh chính: dưới 3.500 điểm ảnh mỗi khung, tổng dưới 60.000, `Layer=ground`; hình phẳng thêm `Flat=yes` để nhà che lên trên.
 - Biểu tượng trên mục tiêu: đúng 1 khung, dưới 160 điểm ảnh. Không dùng `Tint`.
 - `tests/test_armory.py` canh các giới hạn này.
+
+## Vòng thử nhanh
+Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi mô tả, bấm Gói báo lỗi rồi gửi ZIP. Có bản mới thì bấm Cập nhật mod. Chi tiết: `docs/TEST_CLIENT.md`.

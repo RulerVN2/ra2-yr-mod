@@ -162,6 +162,9 @@ def main(argv=None):
         for x in sorted(set(m.notes)): print('   luu y:', x)
     for n, p in A.items(): shutil.copy(p, os.path.join(dev, n))
     for f in ('rulesmod.ini', 'artmod.ini'): shutil.copy(os.path.join(ROOT, 'mod', f), dev)
+    for p in glob.glob(os.path.join(ROOT, 'mod', 'dev', '*')): shutil.copy(p, dev)
+    os.makedirs(os.path.join(dev, '_mod_client'), exist_ok=True)                                        # client thu mod, xem docs/TEST_CLIENT.md
+    for p in glob.glob(os.path.join(ROOT, 'client', '*')): shutil.copy(p, dev if p.endswith('.bat') else os.path.join(dev, '_mod_client'))
     if 'soundmd.ini' in ini: open(os.path.join(dev, 'soundmd.ini'), 'wb').write(ini['soundmd.ini'])      # ban nen khong co [#include], nen dua ban da tron
     for name, files in (('expandmd50.mix', {n: open(p, 'rb').read() for n, p in A.items()}), ('expandmd51.mix', ini)):
         b = build_mix(files); back = read_mix(b); back.pop(LMD)

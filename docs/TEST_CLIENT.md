@@ -1,0 +1,32 @@
+# Client thử mod
+
+Client nhỏ để chọn cấu hình bên ngoài rồi vào thẳng trận, không qua menu của RA2. Chỉ dùng khi phát triển, không nằm trong bản phát hành.
+
+## Cài
+1. Đặt `TestClient.bat` cạnh `gamemd.exe`, các file còn lại trong `client/` vào thư mục `_mod_client`. ZIP dev đã xếp sẵn như vậy.
+2. Mở `TestClient.bat`. Lần đầu nó biên dịch `TestClient.cs` bằng bộ biên dịch C# có sẵn trong Windows (.NET Framework 4), nên không cần tải file `.exe` nào.
+3. Bấm **Cài Spawner** một lần. Client tải `CnCNet-Spawner.dll` (GPL-3) từ trang phát hành chính thức `CnCNet/yrpp-spawner` và đối chiếu mã SHA-256. Nếu tải lỗi: tự tải bản `CnCNet-Spawner-<phiên bản>.zip` (không phải bản CnCNetYR hay Hardened), chép DLL cạnh `gamemd.exe`.
+
+## Các nút
+| Nút | Việc |
+|---|---|
+| Vào trận | Đóng trận cũ nếu còn, ghi `spawn.ini` + `spawnmap.ini`, chạy `Syringe.exe "gamemd.exe" -SPAWN -win -LOG` |
+| Đóng game | Tắt `gamemd.exe` |
+| Mở menu game | Chạy game theo cách thường, có menu |
+| Cập nhật mod | Tải nhánh `main`, chỉ thay file đã đổi, cất bản cũ vào `_mod_client/backup`. Không đụng `ltnk*`. `soundmd.ini` và `test.ini` được trộn thêm phần của mod, giữ phần còn lại |
+| Gói báo lỗi | Gom log, `except.txt`, 4 ảnh chụp mới nhất, `spawn.ini`, phiên bản DLL vào `_mod_client/bao_loi`. Tên tài khoản Windows trong log được thay bằng `USER`; không kèm `.dmp` |
+
+## Ba chế độ
+- **Thao trường**: map phẳng tự sinh, đặt sẵn công trình, quân và bia đã chọn. Dùng chủ sở hữu `<Player @ A>` / `<Player @ B>` của Phobos.
+- **Skirmish**: map phẳng 110 x 110, hai bên từ MCV.
+- **Map có sẵn**: dùng bản sao của file `.map`, `.yrm`, `.mpr`.
+
+"Địch: Đứng yên" ghi `[IQ]` cao hơn mức AI và tắt AI trigger, chỉ trong trận đó. "Xây nhanh" ghi `BuildSpeed=.02`.
+
+## Trong trận
+`mod/dev/test.ini` có bốn nút trên thanh bên: Cheat, US Base, US Army, Target Dummies. Bia do nút thả ra thuộc nhà trung lập nên phải giữ Ctrl để bắn.
+
+## Ghi chú
+- Danh sách đơn vị: `client/units.ini`. Thêm đơn vị vào đây thì thêm cả vào `test.ini` (`tests/test_client.py` kiểm tra).
+- Client đặt `QuickExit=yes` trong `RA2MD.INI` để Alt+F4 thoát ngay; bản gốc cất ở `_mod_client/RA2MD.INI.goc`.
+- Đã kiểm bằng Mono trên Linux: giao diện, map (giải nén, chồng lấn), cập nhật, báo lỗi. **Chưa chạy với game thật.**
