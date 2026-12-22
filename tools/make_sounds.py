@@ -106,6 +106,7 @@ def raptor(k):                                                          # tha kh
     return add((metal(k, (520, 870, 1490), .03, .15), 0, .16), (k.burst(.08, 150, 3000, lambda f: (300 / f)**.4, lambda f: .012), 0, .3), (rocket(k, 1.0, 2700, 1.25, .9), .05, 1))
 def lheavy(k): return laser(k, 2100, 210, .5, .05, .13, .65, .35)
 def lair(k): return laser(k, 2900, 330, .4, .042, .095, .4, .35)
+def lrobot(k): return laser(k, 1700, 260, .5, .06, .12, .55, .3)
 def lraptor(k): return laser(k, 4200, 520, .28, .03, .055, .3, .3)
 
 def scan(k):                                                             # nap nang luong tu quy dao roi xung "ping" quet ra
@@ -133,6 +134,7 @@ SOUNDS = {
     'USAbramsAttack':      (abrams,   'um1aa', 4, 80, 3, 5),
     'USAbramsGunAttack':   (coax,     'um1ga', 4, 54, 4, 6),
     'USAbramsLaserAttack': (lheavy,   'um1la', 3, 74, 4, 4),
+    'USRobotLaserAttack':  (lrobot,   'urbla', 3, 70, 4, 5),
     'USPeaceAttack':       (shotgun,  'uptra', 3, 74, 3, 5),
     'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 6),
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 72, 5, 5),

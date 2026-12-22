@@ -44,3 +44,9 @@ Máy bay chính của Mỹ, thay Harrier (ID `ORCA`). Các nước Đồng minh 
 - Cần Phobos: `Strafing.*`, `FireFLH.BurstN`, `ConvertN`.
 - Model: `python3 tools/make_f22.py <normals.json> assets/usa_t2`. Dài 50 đơn vị, sải khoảng 36, vừa ô đỗ. Giọng nói và tiếng động cơ mượn của Harrier.
 - Chưa thử trong game. AI chưa biết sản xuất F-22 (`aimd.ini` chưa sửa).
+
+## Robot Tank của America (ID `USROBO`, laser `USROBOL`)
+- Cần War Factory và Air Force Command. Không cần Robot Control Center để mua hay vận hành; America cũng không còn xây trạm đó (ID `GAROBO`). Các nước Đồng Minh khác giữ hệ thống gốc.
+- Chỉ số thân xe và hình lấy từ Robot Tank gốc trong game, repo không chứa file hình đó.
+- Có Laser Tech Center: pháo chính đổi thành laser, 60 sát thương, nhịp 50, tầm 6 (pháo cũ 65, nhịp 60, tầm 5), trúng tức thì, đánh được xe, lính và công trình.
+- AI Mỹ không còn ra Robot Tank vì `aimd.ini` gốc gọi ID cũ.
