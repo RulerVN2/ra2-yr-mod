@@ -8,7 +8,7 @@ Mod cho **Command & Conquer: Red Alert 2 – Yuri's Revenge** (chạy trên Ares
 | Thư mục | Nội dung |
 |---|---|
 | `mod/` | Phần INI của mod, nạp thêm vào bộ INI nền bằng `[#include]` |
-| `assets/` | SHP, VXL, HVA của các đơn vị mod (`assets/usa_t1/`, `assets/soviet/`) |
+| `assets/` | SHP, VXL, HVA của các đơn vị mod (`assets/usa_t1/`, `assets/usa_t2/`, `assets/soviet/`) |
 | `tools/ra2lint.py` | Script kiểm tra tĩnh INI (không cần chạy game) |
 | `tests/` | Test cho script kiểm tra |
 | `docs/` | Quy trình làm việc, ghi chú |
@@ -22,7 +22,7 @@ Mod cho **Command & Conquer: Red Alert 2 – Yuri's Revenge** (chạy trên Ares
 5. Nạp mod vào game: thêm hai dòng này dưới `[#include]` trong `rulesmd.ini` / `artmd.ini` của thư mục dev rồi chép file `mod/` vào cạnh nó:
    - rules: `+=rulesmod.ini`
    - art: `+=artmod.ini`
-6. Chép `assets/usa_t1/*` và `assets/soviet/*` cạnh `gamemd.exe`, vào skirmish chọn America và xác nhận 4 đơn vị mới (xem `docs/USA_TIER1.md`).
+6. Chép `assets/usa_t1/*`, `assets/usa_t2/*` và `assets/soviet/*` cạnh `gamemd.exe`, vào skirmish chọn America và xác nhận 4 đơn vị mới (xem `docs/USA_TIER1.md`).
 
 ## Quy trình
 Mỗi lần sửa: chạy `ra2lint` -> thử trong game -> nếu lỗi, dán log + ảnh chụp cho Claude. Chi tiết: `docs/WORKFLOW.md`.
