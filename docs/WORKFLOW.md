@@ -13,3 +13,14 @@
 ## Ghi chú về ra2lint
 - Vũ khí/đạn/đầu đạn chỉ cần có section, không bắt buộc nằm trong danh sách tương ứng (game chấp nhận).
 - Bản YR gốc có vài mục "ma" (vd `CATIME`, `CALA02`); script sẽ báo, đó là đặc điểm của bản gốc, không phải lỗi của bạn.
+
+## Chuẩn chất lượng hình: 9/10 trở lên
+Áp dụng ngay từ lần giao đầu cho mọi đơn vị và công trình mới, không đợi nhắc.
+
+1. Dáng nhận ra được ở cỡ thật trong game; đặt cạnh đơn vị cùng phe để so.
+2. Mặt phẳng sạch, không vạch vụn hay chấm lạc màu; màu phe nằm ở chỗ dễ thấy.
+3. Có một điểm nhấn nói lên chức năng (ví dụ cửa nhà chứa sáng đèn).
+4. Đủ mọi trạng thái. Công trình: xây, hoạt động, hư hại. Xe: xác xe. Lính: di chuyển, bắn, chết.
+5. Chi tiết nào làm rối thì bỏ, dù đã làm xong.
+6. Giữ dáng, chỉ số và cameo gốc; muốn đổi thì hỏi trước.
+7. Tự chấm điểm và nói rõ điểm yếu còn lại. Chỉ chấm 10/10 sau khi đã xem trong game.
