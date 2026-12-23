@@ -13,6 +13,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 |---|---|---|
 | 1 | GI, Guardian GI, Grizzly Tank, IFV (dùng chung với Hàn Quốc) | như game gốc |
 | 2 | Sniper (ID `SNIPE`), Arbalest (tên cũ Tank Destroyer, ID `TNKD`) | Air Force Command |
+| 2 | Prism Trooper (ID `EUPRT`) | Barracks + Air Force Command |
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`) | Battle Lab |
 
@@ -27,6 +28,28 @@ Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu
 - Tiếng súng riêng `EUArbalestAttack`, lửa đầu nòng cỡ lớn (`TKFH`, xem `TANK_SHOTS.md`), xác xe `ACARBDIE`, `ACARBDI2`, cameo riêng. Vũ khí `SABOT`, `SABOTE` chỉ xe này dùng.
 - Chỉ số giữ nguyên: máu 400, sát thương 150, tầm 5, giá 900.
 - Dựng lại: `python3 tools/make_arbalest.py <normals.json> assets/allied <thu_muc_tam>`, `tools/make_wrecks.py <data.json> <thu_muc_tam> assets/die acarb`, `tools/make_cameos.py <pal.json> - arbalest`.
+
+## Prism Trooper
+Bộ binh công thành tầm xa, vai trò như Siege Cadre của Mental Omega: đứng ngoài tầm phòng thủ mà bắn phá, nhưng mỏng và dễ bị áp sát. Ý tưởng, tên và tranh cameo từ gói của tác giả mod; sprite dựng lại theo tranh.
+
+| | Gói gốc | Đang dùng |
+|---|---|---|
+| Mở khóa | Battle Lab (Tier 3) | Air Force Command (Tier 2) |
+| Giá / máu / giáp | 750 / 185 / flak | 600 / 150 / plate |
+| Sát thương / nhịp | 115 / 75 | 45 / 55 |
+| Tầm | 7,5 (tinh nhuệ 8,5) | 8 |
+| Bộ binh | 30% | 70 / 55 / 45% |
+| Xe nhẹ / vừa / nặng | 70 / 80 / 85% | 45 / 25 / 20% |
+| Công trình gỗ / thép / bê tông | 175 / 165 / 150% | 125 / 120 / 85% |
+| Tinh nhuệ | sát thương 145 | tia khúc xạ thêm 2 mảnh 25 sát thương sang mục tiêu gần |
+
+- Tầm 8 hơn Tesla Coil (7), Gattling Cannon (6), Pillbox và Sentry Gun (5,5); bằng Prism Tower.
+- Yếu với xe tăng, cùng hướng với `docs/BALANCE.md`. Bắn hạ xe tăng là việc của Arbalest và Guardian GI.
+- Không vào nhà dân. Trong IFV: bắn cùng loại tia, tầm 7 (ô vũ khí 18, `IFVMode=17`, tháp 3). Game gốc chỉ có 17 ô; Ares cho thêm bằng `WeaponCount` và `WeaponTurretIndex18`.
+- Hiệu ứng cố ý gọn: một tia mảnh tắt sau 12 khung hình, chớp nhỏ ở đầu nòng (6 khung) và ở chỗ trúng (9 khung). Không `Bright`, không `LaserThickness`, không vòng nổ.
+- Tiếng `EUPrismLanceAttack` tự tổng hợp. Giọng nói tạm dùng của GI.
+- Dựng lại: `python3 tools/make_prism_trooper.py <palette.json> assets/allied`, thêm `draft` để chỉ dựng các khung chính; cameo: `python3 tools/make_infantry_cameo.py assets/allied prism`.
+- Chưa thử trong game.
 
 ## Cách làm
 - `ListIndex` của Ares: nhỏ đứng trước, mặc định 100, âm là ẩn. `RandomSelectionWeight=0` để lượt ngẫu nhiên trong menu không ra hai nước ẩn.

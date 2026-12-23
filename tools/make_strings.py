@@ -4,8 +4,8 @@ Chay: python3 tools/make_strings.py assets/allied/stringtable50.csf
 import struct, sys
 
 TEXT = {
-    'LoadBrief:EUCoalition': 'One command for all of Europe. Mirage Tanks ambush from cover while Prism Tanks and Grand Cannons strike from long range. Weak in the air.',
-    'STT:EUCoalition': 'European Coalition: Mirage Tank, Prism Tank, Arbalest, Sniper, Grand Cannon.',
+    'LoadBrief:EUCoalition': 'One command for all of Europe. Mirage Tanks ambush from cover while Prism Troopers, Prism Tanks and Grand Cannons strike from long range. Weak in the air.',
+    'STT:EUCoalition': 'European Coalition: Prism Trooper, Mirage Tank, Prism Tank, Arbalest, Sniper, Grand Cannon.',
 }
 
 def csf(d):

@@ -153,6 +153,10 @@ def lair(k): return lbody(k, laser(k, 2700, 300, .45, .045, .11, .45, .33), .24,
 def lrobot(k): return lbody(k, laser(k, 1550, 230, .55, .065, .14, .6, .28), .34, .52, body=.6)
 def lraptor(k): return lbody(k, laser(k, 3700, 460, .32, .035, .07, .35, .28), .2, .4)
 
+def prismlance(k):                                                      # tinh the nap mot nhip roi phat tia manh; duoi la tieng ngan cua thuy tinh
+    t = t_(.10); up = np.sin(2 * np.pi * (520 * t + 5200 * t**2)) * (t / .10)**1.5
+    ring = add(*[(tone(.55, k.j(f, .01), k.j(f, .01), .3, .15 / (1 + i * .5), att=.001), 0, .5 / (1 + i)) for i, f in enumerate((1318, 1976, 2637, 3951))])
+    b = lbody(k, laser(k, 2100, 420, .5, .05, .12, .5, .26), .30, .5, body=.55); return add((up, 0, .16), (b / np.abs(b).max(), .085, 1), (ring, .095, .20))
 def supply(k):                                                           # tieng du bung gio, thung cham dat, chot kim loai bat mo
     gust = k.sweep(.85, lambda t, f: np.exp(-.5 * (np.log(np.maximum(f, 1) / (520 - 220 * min(1, t / .8))) / .55)**2) * (.35 + .65 * abs(np.sin(9 * t))) * min(1, t / .12) * max(0, 1 - t / .85)); gust /= np.abs(gust).max()
     drop = lambda: add((tone(.3, k.j(150), k.j(58), .03, .075), 0, 1.), (k.burst(.16, 180, 2600, lambda f: (300 / f)**.5, lambda f: .03), 0, .28), (metal(k, (1850, 2700, 4100), .03), .012, .22))
@@ -222,6 +226,7 @@ SOUNDS = {
     'USApacheLaserAttack': (lair,     'uapla', 3, 62, 4, 5),
     'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
+    'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
     'USAbramsGunAttack':   (coax,     'um1ga', 4, 48, 4, 6),
     'USAbramsLaserAttack': (lheavy,   'um1la', 3, 68, 4, 5),
     'USRobotLaserAttack':  (lrobot,   'urbla', 3, 68, 4, 5),
