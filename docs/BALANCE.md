@@ -3,7 +3,7 @@
 Trong game gốc, GI hạ súng (deploy) và lính trong nhà bắn hỏng xe tăng rất nhanh. Mod tách súng của lính sang đầu đạn riêng, giảm sát thương lên xe. Hướng cân bằng tham khảo Mental Omega, con số là của mình.
 
 ## Trước và sau
-Số giây để **10 lính** (chưa lên cấp, bắn liên tục, mọi phát đều trúng) hạ mục tiêu. Tính từ INI, chưa đo trong game. Lính trong nhà tính cả hệ số 1,2 sát thương và 1,2 tốc độ bắn.
+Số giây để **10 lính** (chưa lên cấp trừ khi ghi rõ, bắn liên tục, mọi phát đều trúng) hạ mục tiêu. Tính từ INI, chưa đo trong game. Lính trong nhà tính cả hệ số 1,2 sát thương và 1,2 tốc độ bắn.
 
 | Lính | Rhino (400 máu) trước → sau | War Miner (1000 máu) trước → sau | Humvee (170 máu) trước → sau |
 |---|---|---|---|
@@ -16,12 +16,14 @@ Số giây để **10 lính** (chưa lên cấp, bắn liên tục, mọi phát 
 | Initiate trong nhà | 1,8 → 7 | 4,4 → 14 | 0,4 → 0,7 |
 | US Ranger | 10 → 20 | 24 → 40 | 2,0 → 2,5 |
 | PeaceTrooper | 6 → 16 | 12 → 23 | 1,6 → 1,6 |
+| Rocketeer | 8 → 11 | 20 → 27 | 2,3 → 2,7 |
+| Rocketeer tinh nhuệ | 3,2 → 4,3 | 8 → 11 | 0,9 → 1,1 |
 
 Để so sánh: 10 Tank Hunter hạ Rhino trong 2 giây, 10 Guardian GI hạ súng trong 2,7 giây (không đổi).
 
 ## Không đổi
 - Sát thương lên bộ binh, công trình; tầm bắn, tốc độ bắn, giá, máu.
-- Lô cốt, Sentry Gun, Gatling, Rocketeer, trực thăng: vẫn dùng `SA`/`SSA` gốc.
+- Lô cốt, Sentry Gun, Gatling, trực thăng: vẫn dùng `SA`/`SSA` gốc.
 - Lính chống tăng: Tank Hunter, Guardian GI hạ súng, Tesla Trooper, Boris, Tanya, SEAL.
 
 ## Cách cài
@@ -32,6 +34,7 @@ Số giây để **10 lính** (chưa lên cấp, bắn liên tục, mọi phát 
 | `RifleBldWH` | GI, Conscript trong nhà | 30 / 12 / 10% |
 | `SAFlame` | Initiate, IFV chở Initiate | 40 / 12 / 10% |
 | `SSABFlame` | Initiate trong nhà | 25 / 8 / 6% |
+| `RocketeerWH` | Rocketeer (chỉ giảm nhẹ) | 50 / 30 / 30% |
 | `PTBuck` | PeaceTrooper | 25 / 10 / 6% |
 
 Lính súng trường mới: dùng `Warhead=RifleWH`, không dùng `SA`. Giữ mọi cột trên 2% để lính vẫn tự bắn trả xe. `tests/test_balance.py` kiểm tra.

@@ -27,6 +27,10 @@ class Balance(unittest.TestCase):
             v = verses(h); self.assertEqual(len(v), 11, h); self.assertTrue(all(x > 2 for x in v), h); self.assertGreaterEqual(v[0], 100, h)
             self.assertTrue(v[5] <= v[4] <= v[3] <= 40 and v[4] <= 15, h)
 
+    def test_rocketeer_only_slightly_weaker(self):
+        for w in ('20mm', '20mmE'): self.assertEqual(R[w]['Warhead'], 'RocketeerWH')
+        self.assertIn('RocketeerWH', R['Warheads'].values()); self.assertEqual(verses('RocketeerWH')[3:6], [50, 30, 30])
+
     def test_ten_riflemen_need_seconds_not_moments(self):
         for h, raw in RAW.items(): self.assertGreater(400 / (raw * verses(h)[5] / 100), 7, h)          # Rhino 400 mau
 
