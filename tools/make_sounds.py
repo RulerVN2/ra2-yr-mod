@@ -117,7 +117,7 @@ def rhino(k):                                                            # phao 
 def rhinotesla(k):                                                       # phat Tesla: van la phao nang, them tieng phong dien xe toac roi lach tach tat dan
     T = .62; t = t_(T); gate = np.repeat(k.r.random(int(T * 160) + 2) > .45, SR // 160)[:len(t)]; z = k.sweep(T, lambda q, f: np.exp(-q / .16) * (.5 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 3400) / .9)**2) + np.exp(-.5 * (np.log2(np.maximum(f, 20) / 1300) / .7)**2))); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.35 + .65 * gate[:n])
     hum = tone(T, 118, 96, .1, .17, saw) * (1 + .5 * np.sin(2 * np.pi * 50 * t))
-    return add((weigh(k, add((cannon(k, 1.12, .7, 2.8), 0, .9), (hum, .004, .35)), .48, .72, size=1.2, room=.22, drive=1.8), 0, 1), (z, .002, .62), (crack(.0008), 0, .5))
+    return add((weigh(k, add((cannon(k, 1.12, .7, 2.8), 0, .9), (hum, .004, .24)), .48, .72, size=1.2, room=.22, drive=1.8), 0, 1), (z, .002, .46), (crack(.0008), 0, .5))
 def shock(k):                                                           # dan chan dong: no tram + vong xung ngan
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
     return weigh(k, add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45)), .46, .6)

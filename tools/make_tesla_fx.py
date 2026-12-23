@@ -1,10 +1,12 @@
-"""Hieu ung dan Tesla cua Rhino Tank, ve rieng, gon nhe: svtmz chop dau nong, svtht cho trung no thanh tia dien, svtst dien chay quanh ke dang choang.
-Bang mau svtfx.pal 1..31: cham, xanh dien, trang; dam va tim hon mau thoi gian (euprfx.pal) cua Chau Au de khong lan hai phe.
+"""Hieu ung dan Tesla cua Rhino Tank. Hoc cach lam cua Mental Omega (hinh tu ve): KHONG co tia set noi hai xe. Lua nong va duong dan y het phat thuong,
+chi cho trung doi thanh chop dien xanh co vai tia ngan, roi khoi xam tan di nhu cu no dan phao binh thuong.
+svtht cho trung; svthte ban tinh nhue, to hon; svtst vai tia lua nho nhay tren ke dang choang.
+Bang mau svtfx.pal: 1..31 cham, xanh dien, trang; 33..63 khoi xam tu toi den sang.
 Chay: python3 tools/make_tesla_fx.py assets/soviet
 """
 import sys
 import numpy as np
-from make_chrono_tank_fx import Ink
+from make_chrono_tank_fx import Ink, K
 from make_orbital_fx import ease, shp
 
 def arc(k, g, a, b, w, v, bend=.22, n=7, fork=.5):
@@ -14,34 +16,53 @@ def arc(k, g, a, b, w, v, bend=.22, n=7, fork=.5):
         f = 1 - .35 * t[i]; k.line(P[i], P[i + 1], w * 2.6 * f, v * .42); k.line(P[i], P[i + 1], w * f, v)
         if 0 < i < n - 2 and g.random() < fork / 2: q = P[i] + d * .22 + m * g.uniform(-.3, .3); k.line(P[i], q, w * 1.6, v * .4); k.line(P[i], q, w * .6, v * .8, v * .4)
 
-def muzzle(N=7):
-    o = []
-    for t in range(N):
-        q = t / (N - 1); g = np.random.default_rng(40 + t); k = Ink(56, 56); k.blob((0, 0), 11 * (1 - q)**.7 + 1, 1.35 * (1 - q * .8))
-        for j in range(6 - t // 2): a = g.uniform(0, 6.283); r = g.uniform(9, 20) * (1 - .3 * q); arc(k, g, (0, 0), (r * np.cos(a), r * np.sin(a) * .8), 1.1, 1.1 * (1 - q * .7), .3, 5)
-        o.append(k.out())
-    return o
+def noise(k, seed, z, dy=0.):
+    """nhieu bon tang muot, 0..1, troi len theo dy"""
+    o = np.zeros_like(k.a); A = 0
+    for n, (c, a) in enumerate(((9., 1.), (4.6, .6), (2.4, .36), (1.3, .2))):
+        g = np.random.default_rng(seed + n).random((64, 64)); x, y = k.x / c / z + 32, (k.y + dy) / c / z + 32; i, j = np.floor(x).astype(int), np.floor(y).astype(int); u, v = x - i, y - j; u, v = u * u * (3 - 2 * u), v * v * (3 - 2 * v); G = lambda b, d: g[(j + d) % 64, (i + b) % 64]
+        o += a * ((G(0, 0) * (1 - u) + G(1, 0) * u) * (1 - v) + (G(0, 1) * (1 - u) + G(1, 1) * u) * v); A += a
+    return o / A
 
-def hit(N=10):
-    o = []
+def smoke(k, C, seed, z, dy, tear):
+    """khoi: truong mat do = cum cau + nhieu, xe dan theo tear; do bong theo do doc, sang tu tren trai. Tra ve lop mau 33..63"""
+    d = np.full_like(k.a, -9.)
+    for x, y, r in C: d = np.maximum(d, 1 - np.hypot(k.x - x, (k.y - y) * 1.1) / r)
+    n = noise(k, seed, z, dy); m = d + (n - .5) * 1.7 - tear; h = np.clip(m, 0, .8)**.5; gy, gx = np.gradient(h); lit = np.clip(.40 + (n - .45) * .9 + (gx * .55 + gy * .8) * 5.5 * z, .02, 1) * (.72 + .28 * np.clip(m * 2.2, 0, 1))
+    B = lambda a: a.reshape(k.H, K, k.W, K).mean((1, 3)); q = (m > .08).astype(float); f = B(q); g = B(lit * q) / np.maximum(f, 1e-6)
+    return np.where(f > .5, 33 + np.clip(np.round(g * 30), 0, 30), 0).astype(np.uint8)
+
+def hit(z=1., N=15, seed=7):
+    """khung 0..4 chop dien, tia ngan bat ra roi tat; tu khung 2 khoi bung, boc len, rach dan"""
+    W, H = int(76 * z) // 2 * 2, int(84 * z) // 2 * 2; o = []; g0 = np.random.default_rng(seed); P = [(g0.uniform(-1, 1), g0.uniform(-1, 1), g0.uniform(.65, 1.1), g0.uniform(.75, 1.1), g0.uniform(0, .5)) for _ in range(11)]
     for t in range(N):
-        q = t / (N - 1); g = np.random.default_rng(80 + t); k = Ink(76, 68); k.blob((0, 0), 15 * (1 - q)**.8 + .5, 1.4 * (1 - q)); k.ring((0, 5), 5 + 24 * ease(q), 2.5 + 12 * ease(q), 1.5, .8 * (1 - q)**1.3)
-        for j in range(max(2, 8 - t)): a = (j + g.uniform(-.3, .3)) * 6.283 / max(2, 8 - t); r = (10 + 18 * ease(min(1, q * 1.8))) * g.uniform(.7, 1.1); s = .25 + .5 * q; arc(k, g, (r * s * np.cos(a), r * s * np.sin(a) * .7), (r * np.cos(a), r * np.sin(a) * .7 + 2 * q), 1.2 * (1 - .4 * q), 1.15 * (1 - q * .75), .3, 6)
-        o.append(k.out())
+        k = Ink(W, H); q = t / (N - 1); C = []
+        for x, y, r, b, d in P:
+            a = np.clip((q - .1) / .9, 0, 1); e = ease(min(1, q * 2.4)); R = 10.5 * z * r * (.5 + .55 * e) * (1 - .35 * np.clip((a - .3 - d * .4) / .5, 0, 1))
+            if t >= 1 and R > 1: C.append(((x * (4 + 8 * e) + 2.5 * a) * z, (y * (3 + 4 * e) - 15 * a * (.7 + .5 * r)) * z, R))
+        f = smoke(k, C, seed, z, 9 * z * q, 1.15 * max(0, q - .22)**1.15) if C else np.zeros((H, W), np.uint8); g = np.random.default_rng(seed * 10 + t)
+        if t < 7:
+            u = t / 6; th = np.arctan2(k.y, k.x); w = sum(g.uniform(.4, 1) * np.cos(m * th + g.uniform(0, 6.283)) for m in (3, 5, 7, 11, 13)); rr = (16, 11, 9, 7, 5, 4, 3)[t] * z * (1 + .085 * w); k.a = np.maximum(k.a, (1.75, 1.6, 1.3, 1.1, .9, .7, .5)[t] * np.clip(1 - np.hypot(k.x, k.y / .9) / rr, 0, 1)**.8)
+            for j in range((9, 7, 6, 4, 3, 2, 1)[t]):
+                a = j * 2.4 + g.uniform(-.4, .4) + t; r = g.uniform(12, 19) * z * (1 - .2 * u); s = .15 + .45 * u; arc(k, g, (r * s * np.cos(a), r * s * np.sin(a) * .8), (r * np.cos(a), r * np.sin(a) * .8), .95, 1.25 - .5 * u, .34, 5, .3)
+        for j in range(5):                                               # manh lua dien vang ra, roi xuong
+            a = j * 1.257 + seed; e = ease(min(1, q * 2.2)); X, Y = 21 * z * e * np.cos(a), 12 * z * e * np.sin(a) + 26 * z * q * q - 5 * z * np.sin(min(1, q * 2.5) * np.pi)
+            if 1 <= t < 8: k.blob((X, Y), 1.5, 1.4 * (1 - q * 1.5))
+        E = k.out(.25); o.append(np.where(E > 0, E, f))
     return o
 
 def stun(N=8):
-    """dien bo quanh than xe: moi khung ba tia ngan om theo mat elip, doi cho lien tuc"""
+    """vai tia lua dien nho, moi khung hai ba cho, doi cho lien tuc quanh mui va than xe"""
     o = []
     for t in range(N):
-        g = np.random.default_rng(130 + t); k = Ink(72, 60)
-        for j in range(3):
-            a = 6.283 * (j / 3 + t * .19) + g.uniform(-.3, .3); L = g.uniform(.8, 1.4); P = lambda x: (24 * np.cos(x), 12.5 * np.sin(x) - 5); arc(k, g, P(a), P(a + L), 1.15, 1.15, .3, 7, .8); k.blob(P(a + L), 3.2, 1.2)
-        x = g.uniform(-14, 14); arc(k, g, (x, -16), (x + g.uniform(-9, 9), 2), 1., .95, .3, 6)
-        o.append(k.out())
+        g = np.random.default_rng(230 + t); k = Ink(56, 48)
+        for j in range(3 if t % 2 else 2):
+            a = 6.283 * (j / 3 + t * .37) + g.uniform(-.4, .4); c = np.array((17 * np.cos(a), 9 * np.sin(a) - 4)); b = g.uniform(0, 6.283); L = g.uniform(5, 9); d = np.array((np.cos(b), np.sin(b) * .8)) * L / 2; arc(k, g, c - d, c + d, .9, 1.25, .45, 5, .5)
+        o.append(k.out(.3))
     return o
 
 if __name__ == '__main__':
-    for n, f in (('svtmz', muzzle), ('svtht', hit), ('svtst', stun)): shp(f'{sys.argv[1]}/{n}.shp', f())
-    v = np.linspace(0, 1, 31)[:, None]; pal = np.zeros((256, 3)); lo, mid, hi = np.array([(26, 24, 120), (84, 112, 255), (240, 246, 255)], float)
-    pal[1:32] = np.where(v < .55, lo + (mid - lo) * v / .55, mid + (hi - mid) * (v - .55) / .45); open(sys.argv[1] + '/svtfx.pal', 'wb').write((pal / 4).astype(np.uint8).tobytes())
+    for n, F in (('svtht', hit()), ('svthte', hit(1.4, 17, 11)), ('svtst', stun())): shp(f'{sys.argv[1]}/{n}.shp', F)
+    v = np.linspace(0, 1, 31)[:, None]; pal = np.zeros((256, 3)); lo, mid, hi = np.array([(26, 34, 130), (84, 132, 255), (240, 248, 255)], float)
+    pal[1:32] = np.where(v < .55, lo + (mid - lo) * v / .55, mid + (hi - mid) * (v - .55) / .45); pal[33:64] = np.array((44, 44, 52.)) + (np.array((206, 206, 212.)) - (44, 44, 52)) * v
+    open(sys.argv[1] + '/svtfx.pal', 'wb').write((pal / 4).astype(np.uint8).tobytes())

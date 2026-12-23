@@ -39,6 +39,8 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - **Tinh nhuệ:** bắn 2 viên mỗi loạt nên đếm theo loạt; phát Tesla là một viên 180, bằng cả loạt.
 - **Cách làm:** `FeedbackWeapon` gắn `SVRhinoCountAE` lên chính xe; `AttachEffect.CheckOnFirer` khóa vũ khí chính khi đủ số và mở vũ khí phụ `SVRhinoTesla`; bắn xong `SVRhinoReset` xóa số đếm.
 - **Chỉnh thời gian choáng:** sửa `Duration` của `SVRhinoStunAE`.
+- **Hình thức theo cách Mental Omega làm:** không có tia sét nối hai xe. Lửa nòng và đường đạn y hệt phát thường; chỉ cú nổ ở đích đổi thành chớp điện xanh có vài tia ngắn rồi tan thành khói (`SVTHT`, tinh nhuệ `SVTHTE` to hơn), kẻ bị choáng nhảy vài tia lửa nhỏ. Bản đầu dùng `IsElectricBolt`, người dùng bảo không đúng.
+- Đầu đạn `SVRhinoTeslaWH`/`SVRhinoTeslaEWH` chép từ `AP`/`RHINAPE` gốc nên sát thương không đổi.
 - Hiệu ứng vẽ bằng `tools/make_tesla_fx.py`; tiếng `SVRhinoTeslaAttack` tổng hợp bằng `tools/make_sounds.py`.
 
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
