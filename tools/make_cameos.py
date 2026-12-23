@@ -240,6 +240,20 @@ def u_chrono(pal):
         p, d = dirn(pj, (47, 0, 21.4), (80, 0, 21.4)); beam(im, p, at(p, d, 44), (96, 214, 255), .8, 1.3); halo(im, p, 7, (80, 190, 240), 1.); halo(im, p, 2.4, (230, 250, 255), 1.)
     def un(im, pj): dust(im, (42 * S, 31 * S), 16, (150, 190, 214), 6)
     return render(pal, m_chrono(), scene(19, (18, 34, 66), (92, 150, 178), (74, 84, 100), 21, cloud=(.45, (150, 214, 230), .7), far=('hill', (62, 86, 118), 8, 9), near=('city', (44, 58, 86), 9, 5)), 40, 15, 53, 31, 24, key=(1.06, 1.08, 1.2), sky=(.5, .62, .84), under=un, over=fx, tone=.90)
+def m_warminer():
+    def f(M): import make_miners as N; C, (x, y), z = N.turret(); return [N.war(), (C, (x + N.OFF, y), z)]
+    return m_allied(f)
+def u_warminer(pal):
+    def fx(im, pj):
+        for s in (-1, 1): p, d = dirn(pj, (19.4, 2.1 * s, 32.2), (34, 2.1 * s, 32.2)); muzzle(im, p, d, 6, 4 + s, .2)
+    def un(im, pj): dust(im, (40 * S, 35 * S), 19, (196, 197, 200), 6)
+    return render(pal, m_warminer(), tundra(37, 16), 34, 17, 47, 31, 22.5, sunx=-.8, team=(206, 26, 22), key=KEY, under=un, over=fx, tone=.84)
+def u_chronominer(pal):
+    import make_miners as M
+    def fx(im, pj):
+        for s in (-1, 1): p = pj((-7.6, 8.4 * s, 33.6)); halo(im, p, 5, (80, 190, 240), .7); halo(im, p, 1.7, (230, 250, 255), .8)
+    def un(im, pj): dust(im, (40 * S, 34 * S), 18, (150, 190, 214), 6)
+    return render(pal, m_allied(lambda _: [M.chrono()]), scene(19, (18, 34, 66), (92, 150, 178), (74, 84, 100), 23, cloud=(.45, (150, 214, 230), .7), far=('hill', (62, 86, 118), 8, 9), near=('city', (44, 58, 86), 9, 5)), 38, 17, 49, 31, 22.5, key=(1.06, 1.08, 1.2), sky=(.5, .62, .84), under=un, over=fx, tone=.90)
 def u_rhino(pal):
     def fx(im, pj): p, d = dirn(pj, (52, 0, 21.2), (68, 0, 21.2)); muzzle(im, p, d, 14, 8, .35)
     def un(im, pj): dust(im, (40 * S, 33 * S), 17, (196, 197, 200), 6)
@@ -431,6 +445,7 @@ UNITS = {
     'apoc': ('APOCALYPSE', 'assets/soviet/', 'svapx', u_apoc),
     'demo': ('DEMO TRUCK', 'assets/soviet/', 'svdmt', u_demo), 'warhead': ('WARHEAD', 'assets/soviet/', 'svwhc', u_warhead), 'blastrun': ('BLAST RUNNER', 'assets/soviet/', 'svbrn', u_blastrun),
     'v3': ('V3 LAUNCHER', 'assets/soviet/', 'svv3', u_v3), 'sentry': ('SENTRY GUN', 'assets/soviet/', 'svsnt', b_sentry, False),
+    'warminer': ('WAR MINER', 'assets/soviet/', 'svhrv', u_warminer), 'chronominer': ('CHRONO MINER', 'assets/allied/', 'alcmn', u_chronominer),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),

@@ -10,7 +10,7 @@ Theo cách của Mental Omega: không thấy viên đạn bay, chỉ có chớp 
 ## Vũ khí đã đổi
 | Cỡ lửa | Xe |
 |---|---|
-| Nhỏ (`TS`) | Robot Tank, War Miner tinh nhuệ |
+| Nhỏ (`TS`) | Robot Tank, War Miner tinh nhuệ (`SVMinerGunE`) |
 | Vừa (`TM`) | Bulldog, Grizzly, Lasher |
 | Lớn (`TH`) | M1 Abrams, Arbalest, Rhino (dùng tên `KH`); các xe cỡ vừa khi lên tinh nhuệ |
 | Rất lớn (`TX`) | Abrams, Arbalest, Rhino (`KX`) khi lên tinh nhuệ |

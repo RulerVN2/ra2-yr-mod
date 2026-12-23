@@ -274,6 +274,16 @@ def m_abrams(k): return engine(k, 22, 40, 3.0, (780, 1750, .24), .55, .5, 620)  
 def m_rhino(k): return engine(k, 19, 37, 2.9, tracks=.75, rough=.6, dark=560)              # may dau V12 lon: no phut cham va nang
 def m_apoc(k): return engine(k, 15, 29, 3.2, tracks=1.0, rough=.7, dark=460)               # hai may dau ghep: cham, tram, bon cum xich nghien dat
 def m_miner(k): return engine(k, 16, 27, 2.9, tracks=.8, rough=.5, dark=480)             # xe dao quang: may to chay cham, thung rong rung
+def m_chronominer(k): return engine(k, 19, 30, 2.8, (210, 470, .30), .6, .3, 620)             # may dao Dong Minh: tu tru chrono u deu tren nen may lon, xich nhe
+def twin23(k):                                                           # hai nong 23 mm ban xen ke: nhip day, sau hon dai lien, vo dan roi leng keng
+    h = [i * k.j(.076, .03) for i in range(5)]
+    return weigh(k, add(*[(shot(k, 330 if i % 2 else 295, .42, .22, 3., .16), q, 1 - .05 * i) for i, q in enumerate(h)], (metal(k, (1350, 2250, 3100), .02), .46, .07)), .36, .5, h, size=1.05)
+def minerout(k):                                                         # xe dao tan vao thoi gian: tieng hut dang len, nghen lai
+    T = .55; t = t_(T); u = t / T; x = (np.sin(2 * np.pi * np.cumsum(150 + 620 * u**2) / SR) + .4 * np.sin(2 * np.pi * np.cumsum(226 + 930 * u**2) / SR)) * u**1.5; air = k.burst(T, 600, 5000, lambda f: 1, lambda f: .2)[::-1]
+    return weigh(k, k.reverb(np.tanh(add((x, 0, .7), (air / np.abs(air).max(), 0, .35), (tone(.3, 980, 640, .04, .08), T - .02, .5))), .5, .26, 4200), .22, .45, (T,))
+def minerin(k):                                                          # hien ra canh nha may loc: mot tieng "vum" thuy tinh roi than thep ha xuong xich
+    x = tone(.5, 760, 170, .07, .16) + .35 * tone(.5, 1520, 340, .07, .10); c = metal(k, (300, 520, 910, 1500), .05, .3)
+    return weigh(k, k.reverb(np.tanh(add((x, 0, 1), (tone(.4, 120, 52, .03, .1), .10, .8), (c, .12, .3), (k.burst(.3, 1800, 7000, lambda f: 1, lambda f: .07), .01, .16))), .45, .24, 4000), .32, .45, (.0, .1))
 def m_groza(k): return engine(k, 17, 34, whine=(260, 720, .34), tracks=.5, rough=.3, dark=620)                                                     # may dau keo may phat, mo to dien hu len
 def m_medved(k): return engine(k, 24, 50, 2.6, tracks=.4, rough=.6, dark=760)               # may dau xe tai quan su, xich nhe hon xe tang
 def m_morzh(k): return engine(k, 21, 44, 2.9, tracks=.55, rough=.55, dark=560)               # may lon, xich nang, tram hon Medved
@@ -390,6 +400,10 @@ SOUNDS = {
     'USHumveeMove':        (m_humvee,    'uhmvm', 2, 42, 2, 8, MOVE),
     'USLinebackerMove':    (m_linebacker,'ulbkm', 2, 46, 2, 8, MOVE),
     'ROMinerMove':         (m_miner,     'rminm', 2, 42, 2, 9, MOVE),
+    'SVMinerGun':          (twin23,      'smngn', 3, 62, 4, 6),
+    'ALMinerMove':         (m_chronominer, 'aminm', 2, 42, 2, 8, MOVE),
+    'ALMinerWarpOut':      (minerout,    'amnwo', 2, 58, 2, 3),
+    'ALMinerWarpIn':       (minerin,     'amnwi', 2, 62, 2, 3),
     'USSkyhammerMove':     (m_skyhammer, 'uskym', 2, 46, 2, 8, MOVE),
 }
 names = lambda n: [f'{SOUNDS[n][1]}{i + 1}' for i in range(SOUNDS[n][2])]

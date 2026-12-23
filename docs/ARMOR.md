@@ -68,7 +68,7 @@ Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lín
 | Robot Tank | 180 → 310 | như cũ |
 | Skyhammer / Linebacker | 340 / 380 → 360 / 400 | như cũ |
 | Battle Fortress / MCV | 600 / 1000 → 1150 / 2000 | như cũ |
-| War Miner / Chrono Miner | 1000 → 1150 / 1050 | như cũ |
+| War Miner / Chrono Miner | 1000 → 1200 / 1100 (bản 79) | như cũ |
 | Tesla Trooper / Brute / Desolator | 130 / 200 / 150 → 250 / 290 / 190 | như cũ |
 | Pillbox, Sentry Gun | 400 → 550 | như cũ |
 | Tesla Coil, Prism Tower | 600 → 900 | như cũ |

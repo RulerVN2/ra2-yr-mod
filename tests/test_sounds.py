@@ -16,7 +16,7 @@ class SoundTest(unittest.TestCase):
 
     def test_ini(self):                          # INI khop bang am thanh, moi tieng deu duoc dung
         self.assertEqual(open(os.path.join(ROOT, "mod", "soundmod.ini")).read(), M.ini())
-        used = set(re.findall(r"^(?:Report|AuxSound1|SW\.Sound|MoveSound|DamageSound)=(\w+)", open(os.path.join(ROOT, "mod", "rulesmod.ini")).read() + open(os.path.join(ROOT, "mod", "artmod.ini")).read(), re.M))
+        used = set(re.findall(r"^(?:Report|AuxSound1|SW\.Sound|MoveSound|DamageSound|ChronoInSound|ChronoOutSound)=(\w+)", open(os.path.join(ROOT, "mod", "rulesmod.ini")).read() + open(os.path.join(ROOT, "mod", "artmod.ini")).read(), re.M))
         self.assertEqual(set(M.SOUNDS) - used, set())
 
     def test_weight(self):
@@ -26,7 +26,7 @@ class SoundTest(unittest.TestCase):
                 with wave.open(os.path.join(ROOT, "assets", "sound", f + ".wav")) as w: yield M.np.frombuffer(w.readframes(w.getnframes()), "<i2") / 32768.
         def low(x): X = M.np.abs(M.np.fft.rfft(x))**2; f = M.np.fft.rfftfreq(len(x), 1 / 22050); return X[f < 150].sum() / X.sum()
         def loud(n): return M.np.mean([10 * M.np.log10(M.np.convolve(x * x, M.np.ones(2205) / 2205).max()) for x in load(n)]) + 20 * M.np.log10(M.SOUNDS[n][3] / 100)
-        guns = [n for n in M.SOUNDS if n.endswith("Attack") or n in ("USLinebackerGun", "USLinebackerRocket", "USLinebackerLaser")]; self.assertGreater(len(guns), 18)
+        guns = [n for n in M.SOUNDS if n.endswith("Attack") or n in ("SVMinerGun", "USLinebackerGun", "USLinebackerRocket", "USLinebackerLaser")]; self.assertGreater(len(guns), 18)
         for n in guns: self.assertGreater(min(map(low, load(n))), .15, n)
         self.assertLess(loud("USRangerAttack"), loud("USBulldogAttack") - 2); self.assertLess(loud("USBulldogAttack"), loud("USAbramsAttack") - 1); self.assertLess(loud("USBulldogAttack"), loud("EUArbalestAttack")); self.assertLess(loud("USHumveeAttack"), loud("USPeaceAttack") - 3)
         for n in M.SOUNDS:

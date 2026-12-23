@@ -12,7 +12,7 @@ So toàn bộ file luật và art của Mental Omega 3.3.6 với mod (364 xe, 15
 | Tiếng trúng đạn nặng | Mọi xe tăng | Chỉ xe Mỹ và Chrono Tank | Mọi xe chiến đấu; xe Xô Viết có tiếng riêng, trầm hơn (`SVVehicleHit`) |
 | Khói khi hư hại | Bốc từ nóc xe | Nhiều xe bốc từ gầm | Từ nóc xe |
 | Xe nổ | Có chớp sáng hắt ra xung quanh | Không có | `ROWreckFlash`, gọi từ xác xe, không gây sát thương |
-| Xe đào quặng | Có tiếng máy | Câm | `ROMinerMove` |
+| Xe đào quặng | Có tiếng máy | Câm | `ROMinerMove`, `ALMinerMove`; hình và hiệu ứng: `docs/MINERS.md` |
 | Flak Cannon | Nhìn xa 10 ô | 5 ô, trong khi Patriot 10 | 10 ô |
 | Hàng đợi sản xuất | 49 | 29 | 49 |
 | Số điểm đặt đường đi | 25 | 15 | 25 |
