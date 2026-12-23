@@ -13,7 +13,7 @@ SUPPORT = {'USCMAidWH', 'USCMTickWH', 'USCMHealWH', 'USResupplyWH', 'USResupply2
 def hits(w):
     """nhom muc tieu ma vu khi w tu ban (Verses > 2%)"""
     d = R.get(w)
-    if d is None: return set(GROUPS)                                    # vu khi goc cua game
+    if d is None or 'Warhead' not in d: return set(GROUPS)              # vu khi goc cua game, hoac chi doi dan va lua dau nong
     ct = d.get('CanTarget', 'all'); wh = d['Warhead']
     v = [100] * 11 if wh in VANILLA else [int(x.strip().rstrip('%')) for x in R[wh]['Verses'].split(',')]
     return {g for g, s in GROUPS.items() if max(v[s]) > 2 and (ct == 'all' or g in ct)}
