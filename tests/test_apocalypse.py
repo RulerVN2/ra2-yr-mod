@@ -12,9 +12,38 @@ def points(n): t, V = vxl(os.path.join(SV, n))[1][0]; mn, mx = np.array(struct.u
 
 class Apocalypse(unittest.TestCase):
     def test_strength_is_unchanged(self):
-        self.assertFalse({'Strength', 'Cost', 'Speed', 'Armor', 'Weight', 'Primary', 'ElitePrimary', 'Secondary', 'Owner'} & set(U))
-        for w in ('120mmx', '120mmxE'): self.assertFalse({'Damage', 'ROF', 'Range', 'Burst', 'Warhead'} & set(R[w])); self.assertEqual(R[w]['ExtraWarheads'], 'SVRhinoHitWH'); self.assertIn(R[w]['Report'], W)
-        self.assertIn(U['MoveSound'], W)
+        self.assertFalse({'Strength', 'Cost', 'Speed', 'Armor', 'Weight', 'Owner'} & set(U))
+        for w, b, v in (('SVApocGun', '2', '25%,25%,25%,75%,100%,100%,100%,100%,70%,60%,100%'), ('SVApocGunE', '4', '100%,100%,100%,75%,100%,100%,100%,100%,70%,60%,100%')):
+            g = R[w]; h = R[g['Warhead']]; self.assertEqual((g['Damage'], g['ROF'], g['Range'], g['Burst']), ('100', '80', '5.75', b)); self.assertEqual((h['Verses'], h['CellSpread'], h['PercentAtMax'], h['InfDeath']), (v, '.3', '.5', '3'))
+        a = R['SVApocAir']; self.assertEqual((a['Damage'], a['ROF'], a['Range'], a['Burst'], a['Speed'], a['Warhead']), ('50', '80', '8', '2', '20', 'HE')); self.assertIn(U['MoveSound'], W)
+
+    def test_weapon_slots(self):
+        n = int(U['WeaponCount']); self.assertEqual((U['IsGattling'], U['Gattling.Cycle'], U['TurretCount'], n), ('yes', 'yes', '1', 2 * int(U['WeaponStages'])))
+        for i in range(1, n + 1):
+            for e in ('', 'Elite'):
+                w = R[U[f'{e}Weapon{i}']]; b = R[w['Projectile']]; self.assertEqual((b['AG'], b['AA']), ('yes', 'no') if i % 2 else ('no', 'yes')); self.assertEqual(P[f'{e}Weapon{i}FLH'], P['PrimaryFireFLH' if i == 1 else 'SecondaryFireFLH'])
+                self.assertNotIn('Report', w, 'xe Gattling khong phat Report cua vu khi')
+                for q in w['Anim'].split(','): self.assertIn(A[q]['Report'], W)
+                if i % 2: self.assertEqual(w['Range'], '5.75', 'hai chang cung tam, xe khong phai nhich len')
+
+    def play(self, elite, frames, gap=4):
+        """choi lai dong ho cua game: +1 moi khung khi con muc tieu, het chang cuoi thi ve 0; moi loat cach vien `gap` khung"""
+        e = 'Elite' * elite; S1, S2 = int(U[e + 'Stage1']), int(U[e + 'Stage2']); val = wait = burst = 0; shots = []
+        for t in range(frames):
+            w = U[e + ('Weapon1' if val < S1 else 'Weapon3')]
+            if not wait: burst += 1; shots.append((t, w)); full = burst >= int(R[w]['Burst']); wait = int(R[w]['ROF']) if full else gap; burst = 0 if full else burst
+            wait -= 1; val = val + 1 if val < S2 else 0
+        return shots
+
+    def test_rhythm_and_power(self):
+        for elite, base in ((0, 200), (1, 400)):
+            for gap in (3, 4, 5):
+                s = self.play(elite, 6000, gap); runs = []
+                for _, w in s: runs.append([w, 1]) if not runs or runs[-1][0] != w else runs[-1].__setitem__(1, runs[-1][1] + 1)
+                g, m = [n for w, n in runs[2:-2] if 'Gun' in w], [n for w, n in runs[2:-2] if 'Barrage' in w]
+                self.assertTrue(all(5 * (1 + elite) <= n <= 7 * (1 + elite) for n in g), g); self.assertTrue(all(5 <= n <= 11 for n in m), m)
+                heavy = lambda w: int(R[w]['Damage']) * float(R[R[w]['Warhead']]['Verses'].split(',')[5].rstrip('%')) / 100
+                old = 6000 / (80 + gap * (int(R[U['EliteWeapon1' if elite else 'Weapon1']]['Burst']) - 1)) * base; gain = sum(heavy(w) for _, w in s) / old; self.assertTrue(.98 < gain < 1.2, gain)
 
     def test_files(self):
         for f in ('svapx.vxl', 'svapx.hva', 'svapxtur.vxl', 'svapxtur.hva', P['CameoPCX'], P['AltCameoPCX']): self.assertTrue(os.path.isfile(os.path.join(SV, f)), f)
@@ -29,9 +58,18 @@ class Apocalypse(unittest.TestCase):
 
     def test_recoil(self):
         """cu giat phai qua nguong 0,01 cua game voi Weight 3,5 goc; cong thuc xem test_rhino.py"""
-        d = np.linalg.norm([int(v) for v in P['PrimaryFireFLH'].split(',')]); f = (.04 - d * 2.5e-5) * float(R['SVRhinoKickWH']['Rocker.AmplitudeOverride']) / 100 / 3.5; self.assertTrue(.0105 < f < .02, f)
-        for w in ('120mmx', '120mmxE'):
-            for n in R[w]['Anim'].split(','): self.assertEqual(A[n]['Weapon'], 'SVRhinoKick')
+        d = np.linalg.norm([int(v) for v in P['PrimaryFireFLH'].split(',')]); f = (.04 - d * 2.5e-5) * float(R['SVApocKickWH']['Rocker.AmplitudeOverride']) / 100 / 3.5; self.assertTrue(.0105 < f < .02, f); self.assertLess((.04 - 768 * 2.5e-5) * float(R['SVApocKickWH']['Rocker.AmplitudeOverride']) / 100 / 3.5, .01, 'xe cach ba o khong rung theo')
+        for w in ('SVApocGun', 'SVApocGunE'):
+            for n in R[w]['Anim'].split(','): self.assertEqual((A[n]['Weapon'], A[n]['Damage'], A[n]['Damage.ApplyOncePerLoop']), ('SVApocKick', '1', 'yes')); self.assertIn(n, R['Animations'].values())
+        for w in ('SVApocKickWH', 'SVApocHitWH'): self.assertEqual({float(v.rstrip('%')) for v in R[w]['Verses'].split(',')}, {0.}); self.assertIn(w, R['Warheads'].values())
+
+    def test_effects(self):
+        for n in ('SVAPH', 'SVAPHE', 'SVAPM'): b = open(os.path.join(SV, n.lower() + '.shp'), 'rb').read(8); self.assertEqual(struct.unpack('<4H', b)[3], int(A[n]['End']) + 1); self.assertIn(n, R['Animations'].values()); self.assertTrue(os.path.isfile(os.path.join(SV, A[n]['CustomPalette'])))
+        import make_apoc_fx as F
+        for z in F.SIZE:
+            for d in 'n ne e se s sw w nw'.split():
+                b = open(os.path.join(SV, f'{z}_{d}.shp'), 'rb').read()
+                for i in range(struct.unpack_from('<4H', b)[3]): x, y, w, h = struct.unpack_from('<4H', b, 8 + 24 * i); self.assertTrue(not w or (x > 0 and y > 0 and x + w < F.W and y + h < F.W), (z, d, i))
 
     def test_emblem_is_not_mirrored(self):
         """+y nam ben trai xe. Nhin tu sau xe: than luoi liem o ben phai (y am), dau bua phia truoc ben trai (y duong)"""

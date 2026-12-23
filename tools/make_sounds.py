@@ -147,6 +147,7 @@ def aagun(k):                                                           # bon no
     h = [i * k.j(.052, .04) for i in range(4)]
     return weigh(k, add(*[(shot(k, 480, .38, .15, 2.4, .11), q, 1 - .07 * i) for i, q in enumerate(h)], (metal(k, (1700, 2900), .012), .24, .05)), 0.38, 0.6, h)
 def aarocket(k): return weigh(k, rocket(k, .95, 2300, .95, 1.1), .32, .62)
+def apocrocket(k): return weigh(k, add((rocket(k, 1.15, 1700, 1.1, .9), 0, 1), (tone(.35, 170, 58, .05, .12), 0, .7), (metal(k, (330, 560, 940), .04, .3), .0, .16)), .46, .7)      # ten lua to roi ong: phut khi tram, ong thep vang
 def laa(k): return lbody(k, add(*[(laser(k, 3200 - 150 * i, 360, .3, .035, .07, .4, .28), i * .05, 1 - .1 * i) for i in range(4)]), .22, .5)
 def coax(k): return weigh(k, add((shot(k, 560, .48, .13, 2.2, .1), 0, 1), (shot(k, 620, .45, .13, 2.2, .1), .045, .75)), .26, .34, (0, .045))               # hai nong lech nhau
 def shotgun(k):
@@ -267,6 +268,7 @@ SOUNDS = {
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
     'SVRhinoAttack':       (rhino,    'srhna', 4, 80, 4, 10),
     'SVApocalypseAttack':  (apoc,     'sapca', 4, 86, 4, 7),
+    'SVApocalypseMissile': (apocrocket, 'sapcr', 4, 66, 5, 8),
     'SVRhinoTeslaAttack':  (rhinotesla, 'srhnt', 3, 82, 4, 6),
     'SVKrechetAttackLand': (krechetgun, 'skrcg', 4, 86, 3, 8, 'Range=15'),
     'SVKrechetAttackAir':  (krechetmsl, 'skrcm', 3, 62, 4, 8),

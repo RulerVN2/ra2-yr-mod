@@ -3,6 +3,7 @@ import os, struct, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from veterancy_table import load
 from make_muzzle import DIRS, SIZE, W, N
+from make_apoc_fx import SIZE as APOC
 
 R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini')); FX = os.path.join(ROOT, 'assets', 'fx')
 
@@ -13,7 +14,7 @@ class Shots(unittest.TestCase):
     def test_weapons(self):
         T = {w: v for w, v in R.items() if v.get('Projectile') == 'TankShot'}; self.assertEqual(len(T), 22)
         for w, v in T.items():
-            self.assertEqual(v['Speed'], '100', w); z = v['Anim'].split('_')[0]; self.assertIn(A[f'{z}_N'].get('Image', z).split('_')[0].lower(), SIZE); [self.assertEqual(A[f'{z}_{d.upper()}'].get('Image', f'{z}_{d.upper()}')[-3:].split('_')[-1], d.upper()) for d in DIRS]; self.assertEqual(v['Anim'].split(','), [f'{z}_{d.upper()}' for d in DIRS], w)
+            self.assertEqual(v['Speed'], '100', w); z = v['Anim'].split('_')[0]; self.assertIn(A[f'{z}_N'].get('Image', z).split('_')[0].lower(), {**SIZE, **APOC}); [self.assertEqual(A[f'{z}_{d.upper()}'].get('Image', f'{z}_{d.upper()}')[-3:].split('_')[-1], d.upper()) for d in DIRS]; self.assertEqual(v['Anim'].split(','), [f'{z}_{d.upper()}' for d in DIRS], w)
 
     def test_shell_is_blank(self):
         self.assertEqual(R['TankShot']['Image'], 'TKSHELL'); self.assertIn('TKSHELL', A); b = open(os.path.join(FX, 'tkshell.shp'), 'rb').read(); self.assertEqual(struct.unpack_from('<4H', b), (0, 4, 4, 1)); self.assertEqual(b[32], 0)
