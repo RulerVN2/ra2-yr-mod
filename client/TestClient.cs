@@ -360,6 +360,7 @@ namespace RA2TestClient
                     else if (p == "mod/aimod.ini") ai = Read(e);
                     else if (p == "client/TestClient.bat" || p == "client/choi.bat") want[e.Name] = Read(e);
                     else if (d[0] == "client" && d.Length == 2) want[Home + "/" + e.Name] = Read(e);
+                    else if (d[0] == "launcher" && HasPlayClient) want[p.Substring(9)] = Read(e);                                                                     // cau hinh va giao dien cua client kieu MO
                 }
             if (!want.ContainsKey("rulesmod.ini") || want.Count < 50) throw new Exception(L.S("Gói tải về không giống mod (chỉ có {0} file). Chưa thay gì.", "The download does not look like the mod (only {0} files). Nothing was changed.", want.Count));
             foreach (var m in new[] { new KeyValuePair<string, byte[]>("soundmd.ini", sound), new KeyValuePair<string, byte[]>("aimd.ini", ai) })
@@ -376,6 +377,7 @@ namespace RA2TestClient
             File.WriteAllLines(list, want.Keys.Where(k => k != "soundmd.ini" && k != "aimd.ini" && k != "test.ini").ToArray()); if (sha.Length > 0) File.WriteAllText(P(Home, "version.txt"), sha);
             return changed + added + gone == 0 ? L.S("Mod đã là bản mới nhất.", "The mod is up to date.") : L.S("Đã cập nhật: {0} file đổi, {1} file mới, {2} file bỏ.", "Updated: {0} changed, {1} new, {2} removed.", changed, added, gone) + (want.ContainsKey(Home + "/TestClient.cs") && !SameClient() ? L.S(" Client có bản mới: đóng rồi mở lại TestClient.bat.", " The client has a new version: close it and open TestClient.bat again.") : "");
         }
+        public bool HasPlayClient { get { return File.Exists(P("Resources", "clientdx.exe")); } }
         bool SameClient() { string a = P(Home, "TestClient.cs"), b = P(Home, "built.txt"); return !File.Exists(b) || File.Exists(a) && File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b)); }
         static void Keep(string back, string name, string file) { string t = Path.Combine(back, name); Directory.CreateDirectory(Path.GetDirectoryName(t)); File.Copy(file, t, true); }
 
@@ -588,7 +590,8 @@ namespace RA2TestClient
         static int Main(string[] a)
         {
             string dir = Path.GetDirectoryName(Path.GetDirectoryName(Path.GetFullPath(System.Reflection.Assembly.GetExecutingAssembly().Location))); var g = new Game(dir); L.En = Ini.Load(g.P(Game.Home, "settings.ini")).Get("Match", "lang", "vi") == "en";
-            if (a.Length > 0)                                                                                                         // dung cho kiem thu tu dong
+            string ask = a.Length > 0 && !a[0].StartsWith("--") ? a[0] : "";
+            if (a.Length > 0 && ask == "")                                                                                                         // dung cho kiem thu tu dong
             {
                 try
                 {
@@ -601,6 +604,11 @@ namespace RA2TestClient
             Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
             try
             {
+                if (ask == "update" || ask == "report")                                                                              // goi tu nut Update Mod, Bug Report cua client kieu MO
+                {
+                    if (ask == "update") { MessageBox.Show(g.Update(x => { }) + (g.HasPlayClient ? L.S("\nĐóng rồi mở lại client để thấy giao diện mới.", "\nClose and reopen the client to see interface changes.") : ""), L.S("Cập nhật mod", "Update mod")); return 0; }
+                    string z = g.Report("client"); try { Process.Start("explorer.exe", "/select,\"" + z + "\""); } catch (Exception) { } MessageBox.Show(L.S("Đã tạo gói báo lỗi:\n{0}", "Report created:\n{0}", z), L.S("Báo lỗi", "Bug report")); return 0;
+                }
                 Point? at = null; while (true) { var f = new MainForm(g); if (at != null) { f.StartPosition = FormStartPosition.Manual; f.Location = at.Value; } Application.Run(f); if (!f.Again) return 0; at = f.Location; }
             } catch (Exception e) { MessageBox.Show(e.ToString(), "US Mod Test Client"); return 1; }
         }

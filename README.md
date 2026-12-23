@@ -9,6 +9,7 @@ Mod cho **Command & Conquer: Red Alert 2 – Yuri's Revenge** (chạy trên Ares
 |---|---|
 | `mod/` | Phần INI của mod, nạp thêm vào bộ INI nền bằng `[#include]` |
 | `assets/` | SHP, VXL, HVA của các đơn vị mod (`assets/usa_t1/`, `assets/allied/`, `assets/fx/`, `assets/usa_t2/`, `assets/usa_t3/`, `assets/soviet/`, `assets/yuri/`) |
+| `launcher/` | Cấu hình và giao diện cho client kiểu Mental Omega, dựng trên CnCNet client (xem `docs/CLIENT.md`) |
 | `client/` | Client thử mod: chọn cấu hình rồi vào thẳng trận (xem `docs/TEST_CLIENT.md`) |
 | `tools/ra2lint.py` | Script kiểm tra tĩnh INI (không cần chạy game) |
 | `tests/` | Test cho script kiểm tra |

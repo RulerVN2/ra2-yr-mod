@@ -151,6 +151,9 @@ class Run(unittest.TestCase):
         s.assertIn('mới nhất', s.cli('--update', **e)); s.assertEqual(len(os.listdir(bk)), 1); s.assertEqual(s.get('test.ini').decode(), t)
         del f['assets/x/f3.shp']; s.assertIn('1 file bỏ', s.cli('--update', **s.mod_zip(f))); s.assertFalse(os.path.exists(os.path.join(s.g, 'f3.shp'))); s.assertTrue(os.path.exists(os.path.join(s.g, 'ltnk.vxl')))
 
+    def test_update_play_client(s):                    # co client kieu MO thi nut cap nhat thay ca giao dien; khong co thi bo qua launcher/
+        z = {**{f'assets/x/f{i}.shp': str(i) for i in range(60)}, 'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'a', 'client/a.cs': '1', 'launcher/Resources/Game Options/a b.ini': 'L'}; f = os.path.join(s.g, 'Resources', 'Game Options', 'a b.ini')
+        s.put('rulesmod.ini', 'old'); s.cli('--update', **s.mod_zip(z)); s.assertFalse(os.path.exists(f)); os.makedirs(os.path.join(s.g, 'Resources'), exist_ok=True); s.put('Resources/clientdx.exe', 'x'); s.cli('--update', **s.mod_zip(z)); s.assertTrue(os.path.exists(f))
     def test_english(s): s.put('_mod_client/settings.ini', '[Match]\nlang=en\n'); s.assertIn('1 changed, 63 new', s.cli('--update', **s.full()))
     def full(s): s.put('rulesmod.ini', 'old'); return s.mod_zip({**{f'assets/x/f{i}.shp': str(i) for i in range(60)}, 'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'a', 'client/a.cs': '1', 'client/b.ini': '2'})
     def test_update_refuses_wrong_zip(s): s.put('rulesmod.ini', 'old'); s.cli('--update', ok=False, **s.mod_zip({'mod/rulesmod.ini': 'x'})); s.assertEqual(s.get('rulesmod.ini'), b'old')

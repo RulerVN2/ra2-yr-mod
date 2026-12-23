@@ -15,4 +15,4 @@ echo Dang bien dich client... / Compiling the client...
 if errorlevel 1 ( echo Bien dich that bai. Neu client dang mo thi dong no truoc, roi chay lai. & echo Compile failed. If the client is open, close it and run this again. & pause & exit /b 1 )
 copy /y TestClient.cs built.txt >nul
 :run
-start "" RA2TestClient.exe
+start "" RA2TestClient.exe %*
