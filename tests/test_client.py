@@ -133,9 +133,10 @@ class Run(unittest.TestCase):
         open(os.path.join(s.web, 'mod.zip'), 'wb').write(b.getvalue()); return {'RA2TC_MOD': s.url + 'mod.zip'}
 
     def test_update(s):
-        f = {f'assets/x/f{i}.shp': str(i) for i in range(60)}; f.update({'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'art', 'mod/soundmod.ini': '[SoundList]\n+=NewSound\n[NewSound]\nVolume=70\n', 'mod/dev/test.ini': '[SuperWeaponTypes]\n+=Cheat\n[Cheat]\nA=2\n[SuperWeaponTypes]\n+=Base\n', 'client/TestClient.cs': 'x', 'client/TestClient.bat': 'y', 'docs/a.md': 'no'})
-        s.put('rulesmod.ini', 'old'); s.put('ltnk.vxl', 'mine'); s.put('soundmd.ini', '; dau\r\n[SoundList]\r\n0=A\r\n1=B\r\n\r\n[A]\r\nVolume=5\r\n'); s.put('test.ini', '[SuperWeaponTypes]\r\n+=Mine\r\n[Mine]\r\nX=1\r\n[SuperWeaponTypes]\r\n+=Cheat\r\n[Cheat]\r\nA=1\r\n'); e = s.mod_zip(f); s.cli('--update', **e)
+        f = {f'assets/x/f{i}.shp': str(i) for i in range(60)}; f.update({'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'art', 'mod/soundmod.ini': '[SoundList]\n+=NewSound\n[NewSound]\nVolume=70\n', 'mod/aimod.ini': '[T]\n1=2,B\n', 'mod/dev/test.ini': '[SuperWeaponTypes]\n+=Cheat\n[Cheat]\nA=2\n[SuperWeaponTypes]\n+=Base\n', 'client/TestClient.cs': 'x', 'client/TestClient.bat': 'y', 'docs/a.md': 'no'})
+        s.put('rulesmod.ini', 'old'); s.put('ltnk.vxl', 'mine'); s.put('aimd.ini', '; ai\r\n[T]\r\n0=1,A\r\n1=5,B\r\n'); s.put('soundmd.ini', '; dau\r\n[SoundList]\r\n0=A\r\n1=B\r\n\r\n[A]\r\nVolume=5\r\n'); s.put('test.ini', '[SuperWeaponTypes]\r\n+=Mine\r\n[Mine]\r\nX=1\r\n[SuperWeaponTypes]\r\n+=Cheat\r\n[Cheat]\r\nA=1\r\n'); e = s.mod_zip(f); s.cli('--update', **e)
         s.assertEqual(s.get('rulesmod.ini'), b'new'); s.assertEqual(s.get('ltnk.vxl'), b'mine'); s.assertFalse(os.path.exists(os.path.join(s.g, 'a.md'))); s.assertEqual(s.get('f3.shp'), b'3'); s.assertEqual(s.get('_mod_client/version.txt'), b'a' * 40)
+        q = s.get('aimd.ini').decode(); s.assertTrue(q.startswith('; ai')); s.assertIn('0=1,A\r\n1=2,B', q); s.assertNotIn('5,B', q)
         q = s.get('soundmd.ini').decode(); s.assertIn('1=B\r\n2=NewSound', q); s.assertIn('Volume=70', q); s.assertTrue(q.startswith('; dau'))
         t = s.get('test.ini').decode(); s.assertIn('+=Mine\r\n+=Cheat\r\n+=Base', t); s.assertEqual((t.count('[SuperWeaponTypes]'), t.count('+=Cheat')), (1, 1)); s.assertIn('A=2', t); s.assertNotIn('A=1', t)
         bk = os.path.join(s.h, 'backup'); s.assertEqual(open(os.path.join(bk, os.listdir(bk)[0], 'rulesmod.ini')).read(), 'old')

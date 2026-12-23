@@ -52,7 +52,7 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 |---|---|---|
 | Giá | 500 | 600 |
 | Máu | 180 | 240 |
-| Chở lính | 5 | 7 |
+| Chở lính | 2 | 3 |
 | Tốc độ | 8 | 7 |
 | Bắn đất | một súng máy 12,7 mm, tầm 5 | cặp đại liên 14,5 mm, tầm 5,5 |
 | Bắn máy bay | flak | flak, y hệt |
@@ -63,7 +63,8 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Giọng nói mượn của Flak Track. Máy tính chơi phe Nga chưa biết xây xe này. Kiểm tra: `tests/test_medved.py`. Chưa thử trong game.
 
 ## Flak Track (ID `HTK`, hình `SVFLT`; mọi nước Soviet trừ Nga)
-- Đổi hình, cameo, hoạt ảnh phá hủy và vũ khí bắn đất. Giá, máu, sức chở, flak bắn máy bay và giọng nói giữ nguyên bản gốc.
+- Chở 2 lính (bản gốc 5), Medved chở 3. `mod/aimod.ini` hạ ba đội của máy đi bằng xe này cho vừa chỗ: 5 Terrorist, 5 Engineer, 3 Crazy Ivan thành 2 mỗi loại.
+- Đổi hình, cameo, hoạt ảnh phá hủy và vũ khí bắn đất. Giá, máu, flak bắn máy bay và giọng nói giữ nguyên bản gốc.
 - **Súng máy tự vệ 12,7 mm** thay cho phát flak bắn đất của bản gốc: 25 sát thương mỗi 20 khung hình, tầm 5, trúng ngay và không lan. Với một lính thấp hơn flak cũ khoảng 17% (1,25 so với 1,5 mỗi khung hình) và mất phần nổ lan, đổi lại không còn bắn tản; với xe nhẹ và xe tăng thì khá hơn. Vẫn yếu hơn cặp 14,5 mm của Medved.
 - Hình tự tạc (`tools/make_flaktrack.py`): giữ dáng xe tải nửa xích mũi dài, ca bin trước, thùng hở sau và một khẩu flak trên thùng. Thêm ca bin bọc thép, vách thùng loe có tấm màu phe, lá chắn hai cánh mang sao, súng máy nằm ngang bên phải lá chắn, băng đạn đứng, tời cáp ở cản trước.
 - Không lẫn với Medved: Medved là hộp giáp kín, nhiều nòng ở giữa xe; Flak Track là thùng hở, một nòng dài có lá chắn ở phía sau.

@@ -5,7 +5,7 @@ from veterancy_table import load
 from polish_abrams import load as vxl
 
 R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini')); SV = os.path.join(ROOT, 'assets', 'soviet'); U, P = R['SVMDV'], A['SVMDV']
-HTK = dict(Cost=500, Strength=180, Passengers=5, Speed=8)                 # Flak Track goc
+HTK = dict(Cost=500, Strength=180, Passengers=int(R['HTK']['Passengers']), Speed=8)      # Flak Track: goc, tru suc cho
 
 
 class Medved(unittest.TestCase):
@@ -13,7 +13,7 @@ class Medved(unittest.TestCase):
         self.assertEqual((U['Owner'], U['RequiredHouses'], R['HTK']['ForbiddenHouses']), ('Russians',) * 3); self.assertIn('SVMDV', R['VehicleTypes'].values()); self.assertEqual((U['Prerequisite'], U['TechLevel']), ('NAWEAP', '3'), 'mo khoa cung luc voi Flak Track')
 
     def test_numbers(self):
-        q = {k: int(U[k]) / v for k, v in HTK.items()}; self.assertTrue(1.1 <= q['Cost'] <= 1.25 and 1.2 <= q['Strength'] <= 1.4 and 1.2 <= q['Passengers'] <= 1.5 and q['Speed'] < 1, q)
+        q = {k: int(U[k]) / v for k, v in HTK.items()}; self.assertTrue(1.1 <= q['Cost'] <= 1.25 and 1.2 <= q['Strength'] <= 1.4 and 1.2 <= q['Passengers'] <= 1.5 and q['Speed'] < 1, q); self.assertEqual(U['Passengers'], '3')
         g, e, w = R[U['Primary']], R[U['ElitePrimary']], R['SVMedvedWH']; dps = lambda x: int(x['Damage']) / int(x['ROF']); self.assertLessEqual(dps(g), 25 * 1.5 / 25, 'khong manh hon flak goc voi linh'); self.assertTrue(1.3 < dps(e) / dps(g) < 1.6)
         v = [float(x.rstrip('%')) for x in w['Verses'].split(',')]; self.assertLessEqual(v[5], 20); self.assertLessEqual(max(v[6:9]), 35); self.assertEqual((U['Secondary'], U['EliteSecondary']), ('FlakTrackAAGun', 'FlakTrackAAGunE'))
         self.assertNotIn('ROF', U['VeteranAbilities'].split(','))

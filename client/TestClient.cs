@@ -302,7 +302,7 @@ namespace RA2TestClient
         public string Update(Action<string> say)
         {
             say(L.S("Đang tải mod...", "Downloading mod...")); byte[] z = Get(ModZip, kb => say(L.S("Đang tải mod: {0} KB", "Downloading mod: {0} KB", kb))); string sha = Regex.Match(Encoding.ASCII.GetString(z, Math.Max(0, z.Length - 40), Math.Min(40, z.Length)), "^[0-9a-f]{40}$").Value;
-            var want = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); byte[] sound = null;
+            var want = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); byte[] sound = null, ai = null;
             using (var a = new ZipArchive(new MemoryStream(z), ZipArchiveMode.Read))
                 foreach (var e in a.Entries)
                 {
@@ -310,11 +310,13 @@ namespace RA2TestClient
                     if (d[0] == "assets" && d.Length == 3) want[e.Name] = Read(e);
                     else if (p == "mod/rulesmod.ini" || p == "mod/artmod.ini" || d[0] == "mod" && d.Length == 3 && d[1] == "dev") want[e.Name] = Read(e);
                     else if (p == "mod/soundmod.ini") sound = Read(e);
+                    else if (p == "mod/aimod.ini") ai = Read(e);
                     else if (p == "client/TestClient.bat") want[e.Name] = Read(e);
                     else if (d[0] == "client" && d.Length == 2) want[Home + "/" + e.Name] = Read(e);
                 }
             if (!want.ContainsKey("rulesmod.ini") || want.Count < 50) throw new Exception(L.S("Gói tải về không giống mod (chỉ có {0} file). Chưa thay gì.", "The download does not look like the mod (only {0} files). Nothing was changed.", want.Count));
-            if (sound != null && Has("soundmd.ini")) { Ini s = Ini.Load(P("soundmd.ini")); s.Merge(new Ini(Ini.Raw.GetString(sound)), false); want["soundmd.ini"] = Ini.Raw.GetBytes(s.ToString()); }
+            foreach (var m in new[] { new KeyValuePair<string, byte[]>("soundmd.ini", sound), new KeyValuePair<string, byte[]>("aimd.ini", ai) })
+                if (m.Value != null && Has(m.Key)) { Ini s = Ini.Load(P(m.Key)); s.Merge(new Ini(Ini.Raw.GetString(m.Value)), false); want[m.Key] = Ini.Raw.GetBytes(s.ToString()); }
             if (want.ContainsKey("test.ini") && Has("test.ini")) { Ini s = Ini.Load(P("test.ini")); s.Merge(new Ini(Ini.Raw.GetString(want["test.ini"])), true); want["test.ini"] = Ini.Raw.GetBytes(s.ToString()); }     // giu phan rieng cua nguoi dung
             string list = P(Home, "files.txt"), back = P(Home, "backup", DateTime.Now.ToString("yyyyMMdd-HHmmss")); int changed = 0, added = 0, gone = 0;
             foreach (var w in want)
@@ -324,7 +326,7 @@ namespace RA2TestClient
                 Directory.CreateDirectory(Path.GetDirectoryName(t)); File.WriteAllBytes(t, w.Value);
             }
             if (File.Exists(list)) foreach (string f in File.ReadAllLines(list)) if (f.Length > 0 && !want.ContainsKey(f) && !f.Contains("..") && File.Exists(P(f))) { Keep(back, f, P(f)); File.Delete(P(f)); gone++; }                  // chi xoa file do client tung cai
-            File.WriteAllLines(list, want.Keys.Where(k => k != "soundmd.ini" && k != "test.ini").ToArray()); if (sha.Length > 0) File.WriteAllText(P(Home, "version.txt"), sha);
+            File.WriteAllLines(list, want.Keys.Where(k => k != "soundmd.ini" && k != "aimd.ini" && k != "test.ini").ToArray()); if (sha.Length > 0) File.WriteAllText(P(Home, "version.txt"), sha);
             return changed + added + gone == 0 ? L.S("Mod đã là bản mới nhất.", "The mod is up to date.") : L.S("Đã cập nhật: {0} file đổi, {1} file mới, {2} file bỏ.", "Updated: {0} changed, {1} new, {2} removed.", changed, added, gone) + (want.ContainsKey(Home + "/TestClient.cs") && !SameClient() ? L.S(" Client có bản mới: đóng rồi mở lại TestClient.bat.", " The client has a new version: close it and open TestClient.bat again.") : "");
         }
         bool SameClient() { string a = P(Home, "TestClient.cs"), b = P(Home, "built.txt"); return !File.Exists(b) || File.Exists(a) && File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b)); }

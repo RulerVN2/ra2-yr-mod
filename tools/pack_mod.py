@@ -11,7 +11,7 @@ import argparse, glob, os, re, shutil, struct, subprocess, sys, zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LMD = 'local mix database.dat'
-INIS = {'rulesmd.ini': 'rulesmod.ini', 'artmd.ini': 'artmod.ini', 'aimd.ini': None, 'soundmd.ini': 'soundmod.ini', 'uimd.ini': None}
+INIS = {'rulesmd.ini': 'rulesmod.ini', 'artmd.ini': 'artmod.ini', 'aimd.ini': 'aimod.ini', 'soundmd.ini': 'soundmod.ini', 'uimd.ini': None}
 
 
 def mix_id(name):
@@ -154,7 +154,7 @@ def main(argv=None):
     for n, mod in INIS.items():
         p = os.path.join(o.base, n)
         if not os.path.isfile(p):
-            if mod: raise SystemExit('Thieu ' + p)
+            if mod and n != 'aimd.ini': raise SystemExit('Thieu ' + p)
             continue
         m = Merger(p, o.skip)
         if mod and mod not in [x.split()[-1] for x in m.log]: m.include(os.path.join(ROOT, 'mod', mod))
@@ -167,7 +167,8 @@ def main(argv=None):
     for p in glob.glob(os.path.join(ROOT, 'client', '*')): shutil.copy(p, dev if p.endswith('.bat') else os.path.join(dev, '_mod_client'))
     sha = subprocess.run(['git', '-C', ROOT, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     if sha: open(os.path.join(dev, '_mod_client', 'version.txt'), 'w').write(sha)                       # de goi bao loi ghi dung ban mod
-    if 'soundmd.ini' in ini: open(os.path.join(dev, 'soundmd.ini'), 'wb').write(ini['soundmd.ini'])      # ban nen khong co [#include], nen dua ban da tron
+    for n in ('soundmd.ini', 'aimd.ini'):
+        if n in ini: open(os.path.join(dev, n), 'wb').write(ini[n])                                     # ban nen khong co [#include], nen dua ban da tron
     for name, files in (('expandmd50.mix', {n: open(p, 'rb').read() for n, p in A.items()}), ('expandmd51.mix', ini)):
         b = build_mix(files); back = read_mix(b); back.pop(LMD)
         assert back == {k.lower(): v for k, v in files.items()}, 'doc lai khong khop'

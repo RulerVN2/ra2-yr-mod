@@ -10,12 +10,16 @@ R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini
 
 class FlakTrack(unittest.TestCase):
     def test_only_looks_and_ground_gun_changed(self):
-        self.assertLessEqual(set(U), {'Weight', 'ForbiddenHouses', 'Image', 'DestroyAnim', 'DestroyAnim.Random', 'Primary', 'ElitePrimary', 'EliteAbilities', 'VeteranAbilities'}); self.assertEqual((U['Image'], U['ForbiddenHouses']), ('SVFLT', 'Russians'))
+        self.assertLessEqual(set(U), {'Weight', 'Passengers', 'ForbiddenHouses', 'Image', 'DestroyAnim', 'DestroyAnim.Random', 'Primary', 'ElitePrimary', 'EliteAbilities', 'VeteranAbilities'}); self.assertEqual((U['Image'], U['ForbiddenHouses']), ('SVFLT', 'Russians'))
         for w in ('FlakTrackAAGun', 'FlakTrackAAGunE'): self.assertLessEqual(set(R.get(w, {})), {'Anim', 'Report'}, w)
 
     def test_machine_gun_is_self_defence(self):
         dps = lambda n: int(R[n]['Damage']) / int(R[n]['ROF'])
         for a, b in (('Primary', 'SVMedvedGun'), ('ElitePrimary', 'SVMedvedGunE')): w = R[U[a]]; self.assertTrue(.75 < dps(U[a]) / dps(b) < .95, 'yeu hon Medved'); self.assertLess(float(w['Range']), float(R[b]['Range']) + .01); self.assertTrue(w['Anim'].startswith('MGUN-N,')); self.assertEqual(w['Warhead'], 'SVMedvedWH')
+
+    def test_ai_teams_fit_inside(self):
+        self.assertEqual(U['Passengers'], '2'); ai = load(os.path.join(ROOT, 'mod', 'aimod.ini')); self.assertEqual(set(ai), {'0EC245EC-G', '08A2824C-G', '0A42EAEC-G'})
+        for k, v in ai.items(): self.assertEqual(v['1'].split(',')[0], U['Passengers'], k)
 
     def test_files(self):
         for f in ('svflt.vxl', 'svflt.hva', 'svflttur.vxl', 'svflttur.hva', P['CameoPCX'], P['AltCameoPCX'], *(q.lower() + '.shp' for q in U['DestroyAnim'].split(','))): self.assertTrue(os.path.isfile(os.path.join(SV, f)), f)
