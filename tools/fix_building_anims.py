@@ -15,9 +15,10 @@ RIENG = {'ggshld': 'eushld.pal', 'ggpurf': 'gapurf.pal', 'ggcwsp': 'eucwsp.pal'}
 find = lambda n: glob.glob(os.path.join(ROOT, '*', n + '.shp'))[0]
 pal = lambda p: np.frombuffer(open(p, 'rb').read(), np.uint8).reshape(256, 3).astype(float) * 255 / 63
 
+# 204-239 trong bang mau goc la hong canh sen (o bo trong); chi bang cua MO moi co dai xanh o do
 def bang(cu, moi):
     """so mau cu -> so mau gan nhat trong bang don vi; khong dung mau phe (16-31) va cac o dac biet"""
-    ok = np.array([i for i in range(32, 240)]); w = np.array([.3, .5, .2]); t = np.zeros(256, np.uint8)
+    ok = np.array([9, 10, *range(32, 204)]); w = np.array([.3, .5, .2]); t = np.zeros(256, np.uint8)
     for i in range(1, 256):
         d = moi[ok] - cu[i]; m = d.mean(1, keepdims=True); t[i] = ok[(((d - m) ** 2) @ w * 1.6 + (d ** 2) @ w).argmin()]
     return t
@@ -39,7 +40,7 @@ def diu_do(than, anim):
         A = anim[k * n:(k + 1) * n]; yen = (A == A[:1]).all(0); q = np.isin(A, (6, 200, 201)) & yen; A[q] = 202; than[k][than[k] == 201] = 202
 
 if __name__ == '__main__':
-    unit = pal(sys.argv[1])
+    unit = pal(sys.argv[1]); assert unit[215][1] < 60 < unit[215][0], 'day khong phai bang mau don vi goc (o 204-239 phai la hong canh sen)'
     for n in NHA:
         b, a = load(find(n)), load(find(n + '_a')); assert len(a) % 4 == 0, n
         if n in RIENG and len(sys.argv) > 2 and os.path.exists(p := os.path.join(sys.argv[2], RIENG[n])): a = bang(pal(p), unit)[a]

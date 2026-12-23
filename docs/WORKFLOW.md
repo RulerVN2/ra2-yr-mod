@@ -72,7 +72,9 @@ Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script
 
 - Dấu `-` là ghi thẳng vào `assets`; thay bằng một thư mục để xem thử. Bỏ trống tên là làm cả bộ (khoảng một phút).
 - **Xe:** nặn lại từ chính script của xe ở độ nét gấp ba, nên sửa model xong chỉ cần chạy lại là cameo khớp. Abrams, Apache, F-22, Stingray lấy từ VXL và bo tròn bớt voxel.
-- **Mỗi xe một cảnh đúng vai trò** (Đồng Minh; Xô Viết xem dưới)**:** xe tăng đang bắn, Bradley phóng tên lửa, Linebacker bắn lên trời chiều, Mirage cạnh cây ảo ảnh, Prism chiếu tia trong đêm. Nền chỉ vài mảng màu lớn, sáng tối đơn giản để đọc được ở cỡ thật.
+- **KHÔNG vẽ hiệu ứng bắn trong cameo** (người dùng dặn, bản 88): không lửa đầu nòng, tia, đạn, tên lửa bay, vệt khói. Chỉ có đơn vị trên nền.
+- **Đồng Minh chung một nền ban ngày** (bản 88, đối chiếu 47 cameo Đồng Minh và 69 cameo nhà của MO): `allied(seed, chân trời, 'dong'|'co'|'cat'|'duong'|None)`, trời nhạt nhiều mây, đất trầm; `None` là chỉ có trời, cho máy bay. Không tím, cam hoàng hôn hay xanh đêm. Thân xe thép sẫm (`tram`), vùng tối không đen đặc (`nang`), xe nằm giữa khung và rộng 50 đến 58 trên 60 điểm ảnh, dải tên xám trong. Đích đo: sáng trung bình khoảng 130, độ rực khoảng 25 đến 32.
+- Máy yếu bộ nhớ thì đặt `CAM_POOL=1` (Prism Gunship tốn nhất).
 - **Bộ binh:** giữ tranh của người chơi trong `tools/cameo_src`, chỉ chỉnh sáng và lên khung chung.
 - **Phe Xô Viết có nền riêng:** đồng tuyết công nghiệp do tác giả mod vẽ (`tools/cameo_bg/soviet_tundra.png`), dải tên xám. Bộ cameo trong `assets/soviet` do tác giả mod làm lại là bản chuẩn: `make_cameos.py` từ chối vẽ đè (danh sách `BY_HAND`). Cameo mới của phe dùng `tundra()` thay cho `scene(...)`, `key=KEY`; dải tên xám tự áp dụng khi file nằm trong `assets/soviet`. Lửa trên nền sáng thì giảm quầng (`glow=.35`).
 - Tranh bộ binh Xô Viết có nền tối thì tách người bằng mặt nạ `tools/cameo_src/<tên>_mask.png` rồi đặt lên nền chung (bảng `SNOW` trong `make_infantry_cameo.py`). Tranh mới nên vẽ sẵn trên nền tuyết hoặc trời xám như Liquidator.
@@ -120,6 +122,9 @@ Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi
 - Khi tạc xe mới: loa nòng không quá 15% bề ngang thân xe, thân nòng không quá 10%. `tests/test_barrels.py` kiểm tra; thêm xe mới vào bảng `TANKS`.
 - Hai cuộn Tesla của Groza cũng thu còn 74%, giữ nguyên chiều dài và điểm phóng điện. Cuộn không quá 23% bề ngang thân xe.
 - Không áp dụng cho đầu lăng kính của Prism Tank và súng phòng không nhiều nòng.
+
+## Bảng màu đơn vị: không dùng bảng của MO
+MO thay `unittem.pal` bằng bảng riêng, có dải xanh ở ô 204–239. Trong bảng gốc của game, các ô đó là hồng cánh sen. Bản 85 đến 87 từng chọn màu theo bảng MO nên hoạt cảnh của Chrono Warshop và Shield Command dính ô hồng. `fix_building_anims.py` và `fit_units.py` giờ dừng lại nếu nhận nhầm bảng; `tests/test_in_game_looks.py` kiểm tra lại. Khi đo hình của MO thì dùng bảng MO, khi tô hình của mod thì dùng bảng gốc.
 
 ## Đợt soi toàn bộ với Mental Omega (bản 87)
 

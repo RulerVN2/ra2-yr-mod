@@ -38,6 +38,14 @@ class Looks(unittest.TestCase):
             m = f > 0; t = (f >= 16) & (f < 32); l = L[f]; self.assertGreater(t.sum() / m.sum(), .048, n); self.assertTrue(80 < l[m & ~t].mean() < 112, n)
             d = (np.abs(np.diff(l, axis=1))[m[:, 1:] & m[:, :-1]].mean() + np.abs(np.diff(l, axis=0))[m[1:] & m[:-1]].mean()) / 2; self.assertGreater(d, 22, n)
 
+    def test_no_magenta_slots(self):
+        """bang mau don vi goc: o 204-239 la hong canh sen; nha, hoat canh nha va xe khong duoc dung"""
+        for n in NHA + ['ggafhq', 'ggptrt', 'ggptrl', 'ngsflk', 'ngsflt', 'ngssnt', 'ngssnl']:
+            for k in ('', '_a', 'mk', 'bb'):
+                for p in glob.glob(os.path.join(ROOT, 'assets', '*', n + k + '.shp')): f = shp(p); self.assertFalse(((f >= 204) & (f < 240)).any(), p)
+        for p in glob.glob(os.path.join(ROOT, 'assets', '*', '*.vxl')):
+            for _, V in U.load(p)[1]: self.assertFalse(any(204 <= v[0] < 240 for v in V.values()), p)
+
     def test_units_fitted(self):
         so = json.load(open(U.SO))['vxl']
         for p in glob.glob(os.path.join(ROOT, 'assets', '*', '*.vxl')):

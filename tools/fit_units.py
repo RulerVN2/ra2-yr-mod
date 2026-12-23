@@ -23,7 +23,7 @@ DIM = {'usskyd': .70, 'alcmn': .84}                                        # con
 
 def bang_tong(pal, manh, k=1.):
     """[nac][so mau] -> so mau moi; mau thuong chi trong 32-239, mau phe 16-31 dich nac"""
-    ok = np.arange(32, 240); T = np.tile(np.arange(256, dtype=np.uint8), (len(MUC), 1)); a, h = TONG[manh]
+    ok = np.arange(32, 204); T = np.tile(np.arange(256, dtype=np.uint8), (len(MUC), 1)); a, h = TONG[manh]
     for q, f in enumerate(MUC):
         for i in ok:
             c = pal[i]; l = c @ [.3, .59, .11]
@@ -69,7 +69,7 @@ def art(text, cu):
     return '\n'.join(out)
 
 if __name__ == '__main__':
-    nn = np.array(json.load(open(sys.argv[2]))['nn']); pal = np.frombuffer(open(sys.argv[1], 'rb').read(), np.uint8).reshape(256, 3).astype(float) * 255 / 63; so = json.load(open(SO)) if os.path.exists(SO) else {'art': {}, 'vxl': {}}; MAU = {k: bang_tong(pal, k) for k in (True, False)}; dau = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]
+    nn = np.array(json.load(open(sys.argv[2]))['nn']); pal = np.frombuffer(open(sys.argv[1], 'rb').read(), np.uint8).reshape(256, 3).astype(float) * 255 / 63; so = json.load(open(SO)) if os.path.exists(SO) else {'art': {}, 'vxl': {}}; assert pal[215][1] < 60 < pal[215][0], 'day khong phai bang mau don vi goc'; MAU = {k: bang_tong(pal, k) for k in (True, False)}; dau = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16]
     if len(sys.argv) > 3:                                                # than, thap tach roi cho make_wrecks.py
         for p in glob.glob(os.path.join(sys.argv[3], '*.vxl')):
             head, L = nhan(p, heso(os.path.basename(p)))

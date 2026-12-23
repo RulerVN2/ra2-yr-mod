@@ -96,6 +96,20 @@ def scene(hz, top, bot, ground, seed, cloud=(.45, (246, 248, 250), .8), far=None
         u = np.clip((yy - hz) / (H - hz + 1), 0, 1)[..., None]; e = V3(*ground) * (1.08 - .5 * u) * (.80 + .4 * noise((H, W), seed + 9, 3, 16)[..., None]); g = soft(yy > hz, 1.5)[..., None]; a = a * (1 - g) + e * g
     return a.astype(np.float32)
 
+DAT = dict(dong=(118, 114, 86), co=(98, 108, 72), cat=(150, 136, 108), duong=(122, 122, 118))
+def allied(seed=0, hz=20, dat='dong'):
+    """nen chung cua xe, may bay va nha Dong Minh (nhu MO: troi ban ngay nhat nhieu may, dat co tram, khong tim cam dem). dat=None: chi co troi va may"""
+    if dat is None: a = scene(90, (80, 118, 172), (186, 206, 226), None, seed, cloud=(.46, (240, 243, 247), .95))
+    else:
+        a = scene(hz, (92, 130, 180), (204, 216, 228), DAT[dat], seed, cloud=(.45, (242, 244, 247), .95), far=('hill', (138, 150, 162), 6, seed + 3), near=('tree', (92, 104, 88), 4, seed + 5) if dat in ('co', 'dong') else ('hill', (150, 146, 134), 3, seed + 7))
+        q = noise((H, W), seed + 21, 5, 40); g = soft(yy > hz * S, 2); a = a * (1 + (.34 * (q - .5) * g)[..., None])            # vet dat va co ngang, cho mat dat bot phang
+    return a
+def tram(im, k=.72):
+    """tong cua MO: xe va nha Dong Minh la thep xanh xam it ruc; lua, tia va den thi giu mau"""
+    l = (im @ V3(.3, .59, .11))[..., None]; sp = np.ptp(im, axis=2)[..., None]; q = np.clip((sp - 100) / 70, 0, 1) * np.clip((l - 110) / 60, 0, 1); return l + (im - l) * (k + (1 - k) * q)
+
+def nang(im): return im + 20 * np.exp(-(im @ V3(.3, .59, .11))[..., None] / 45)                    # vung toi cua MO khong den dac
+
 def streak(seed, ny, nx, slope=0.):
     """on keo dai theo chieu ngang nhu anh chup xe dang chay; slope: do nghieng"""
     r = np.random.default_rng(seed); o = np.zeros((H, W), np.float32)
@@ -144,7 +158,7 @@ def paint(a, r=4):
         for dx in (0, 1): m = box(l, dy, dx); B.append(box(a, dy, dx)); Vv.append(box(l * l, dy, dx) - m * m)
     w = 1 / (np.stack(Vv).clip(0) + 4)**2; w /= w.sum(0); return sum(b * w_[..., None] for b, w_ in zip(B, w)).astype(np.float32)
 
-def render(pal, vols, bg, yaw, el, span, cx, cy, dist=130, sunx=.8, key=(1.32, 1.22, 1.04), sky=(.50, .60, .78), bounce=(.34, .28, .22), rim=(120, 150, 190), lamps=(9, 33), tone=.80, steel=.80, under=None, over=None, shade=.62, team=(44, 92, 214), alt=0., paintc=(.95, .985, 1.10), glass=None, brush=4, matte=False):
+def render(pal, vols, bg, yaw, el, span, cx, cy, dist=130, sunx=.8, key=(1.24, 1.19, 1.12), sky=(.50, .60, .78), bounce=(.34, .28, .22), rim=(120, 150, 190), lamps=(9, 33), tone=.56, steel=.64, under=None, over=None, shade=.62, team=(48, 78, 156), alt=0., paintc=(.94, .985, 1.16), glass=None, brush=4, matte=False):
     """matte: tra ve them mat na cua xe, de ghep bong mo"""
     yaw, el = np.radians(yaw), np.radians(el); fw = -V3(np.cos(el) * np.cos(yaw), np.cos(el) * np.sin(yaw), np.sin(el)); rt = np.cross(fw, V3(0, 0, 1)); rt /= np.linalg.norm(rt); up = np.cross(rt, fw)
     pts = np.concatenate([v.pts for v in vols]); aim = (pts.max(0) + pts.min(0)) / 2; q = pts - aim; d = dist + q @ fw; X, Y = q @ rt / d, q @ up / d; F = span / np.ptp(X); ox, oy = cx - F * (X.max() + X.min()) / 2, cy + F * (Y.max() + Y.min()) / 2; eye = aim - fw * dist
@@ -175,9 +189,9 @@ def render(pal, vols, bg, yaw, el, span, cx, cy, dist=130, sunx=.8, key=(1.32, 1
     if over: over(img, pj)
     return (img, a) if matte else img
 
-def finish(img, s, p, elite=False, arrow=False, band=(12, 15, 24), dark=.80):
+def finish(img, s, p, elite=False, arrow=False, band=(12, 15, 24), dark=.80, net=70):
     """khung chung: vien kinh mong, dai chu toi dan, chu 5 pixel; PCX 256 mau bang rieng (Ares yeu cau)"""
-    a = np.array(Image.fromarray(img.clip(0, 255).astype(np.uint8)).resize((60, 48), Image.LANCZOS).filter(ImageFilter.UnsharpMask(.8, 70, 0)), np.float32); a = ((a - 116) * 1.10 + 116).clip(0, 255)
+    a = np.array(Image.fromarray(img.clip(0, 255).astype(np.uint8)).resize((60, 48), Image.LANCZOS).filter(ImageFilter.UnsharpMask(.8, net, 0)), np.float32); a = ((a - 116) * 1.10 + 116).clip(0, 255)
     for j in range(36, 48): k = np.clip((j - 35.5) / 5, 0, 1); a[j] = a[j] * (1 - dark * k) + V3(*band) * dark * k
     e = V3(222, 234, 248)
     for sl, k in ((np.s_[1:47, 59:60], .42), (np.s_[1:47, 58:59], .16), (np.s_[0:1, 1:59], .42), (np.s_[1:2, 1:59], .14), (np.s_[1:47, 0:1], .26)): a[sl] = a[sl] * (1 - k) + e * k
@@ -204,54 +218,35 @@ DAY = ((58, 116, 186), (190, 220, 238)); at = lambda p, d, k: (p[0] + d[0] * k *
 def dirn(pj, a, b): p, q = np.array(pj(a)), np.array(pj(b)); d = q - p; return tuple(p), d / np.hypot(*d)
 
 def u_bulldog(pal):
-    def fx(im, pj): p, d = dirn(pj, (37.6, 0, 18.2), (50, 0, 18.2)); muzzle(im, p, d, 14)
-    return render(pal, m_bulldog(), scene(19, *DAY, (142, 142, 88), 31, far=('hill', (118, 138, 150), 7, 5), near=('tree', (62, 84, 52), 7, 2)), -38, 15, 48, 25, 24, over=fx)
+    return render(pal, m_bulldog(), allied(31, 19, 'co'), -38, 15, 54, 30, 24)
 def u_bradley(pal):
-    def fx(im, pj): p, d = dirn(pj, (10, -7, 27), (60, -7, 33)); q = at(p, d, 17); smoke(im, at(p, d, -1), q, 1.6, 1.1, (236, 232, 224), 4, .9, 9); rocket(im, q, at(q, d, 6), 1.1, 5)
-    return render(pal, m_bradley(), scene(18, (70, 112, 160), (222, 214, 190), (168, 146, 104), 22, far=('hill', (150, 146, 138), 6, 8), near=('city', (128, 116, 100), 9, 6)), -42, 14, 50, 26, 25, over=fx, glass=(30, 46, 84))
+    return render(pal, m_bradley(), allied(22, 18, 'cat'), -42, 14, 54, 30, 24.5, glass=(30, 46, 84))
 def u_humvee(pal):
-    def un(im, pj): dust(im, (46 * S, 30 * S), 17, (222, 196, 150), 3, 1.1)
-    return render(pal, m_humvee(), scene(18, (62, 122, 190), (226, 220, 196), (204, 170, 116), 47, far=('hill', (190, 160, 122), 11, 13)), 38, 14, 50, 28, 23, sunx=-.8, under=un, glass=(30, 46, 84))
+    return render(pal, m_humvee(), allied(47, 18, 'cat'), 38, 14, 52, 30, 23, sunx=-.8, glass=(30, 46, 84))
 def u_mirage(pal):
     def un(im, pj):
         for x, y, h, a in ((7, 34, 27, .95), (50, 33, 30, .95), (57, 36, 24, .95)): pine(im, x, y, h, (54, 92, 58), a)
     def fx(im, pj):
         for x, y, h, a in ((10, 39, 33, .42),): pine(im, x, y, h, (120, 255, 214), a, .8); halo(im, (x * S, (y - h * .45) * S), 9, (20, 90, 80), .8)
-        p, d = dirn(pj, (46, 0, 23.1), (62, 0, 23.1)); muzzle(im, p, d, 11, 6)
-    return render(pal, m_mirage(), scene(19, (96, 146, 170), (206, 226, 206), (96, 118, 70), 5, cloud=(.4, (236, 244, 238), .7), far=('hill', (120, 152, 146), 9, 3), near=('tree', (58, 96, 70), 13, 9)), -40, 16, 50, 26, 24, under=un, over=fx, tone=1.02, steel=1.0, key=(1.45, 1.36, 1.14))
+    return render(pal, m_mirage(), allied(5, 19, 'co'), -40, 16, 52, 29, 24, under=un, over=fx)
 def u_prism(pal):
-    def fx(im, pj):
-        p, d = dirn(pj, (9.6, 0, 34.2), (60, 0, 35.4)); q = at(p, d, 40); beam(im, p, q, (150, 200, 255), 1.0, 1.7)
-        for k, c in ((-.22, (255, 120, 120)), (-.11, (255, 226, 120)), (.11, (120, 255, 190)), (.22, (130, 150, 255))): r = at(p, d, 6); e = (d[0] - k * d[1], d[1] + k * d[0]); m, t = line(r, at(r, e, 40), .25, .7); add(im, soft(m * np.clip(t * 3, 0, 1), 2) * .75, c)
-        halo(im, p, 5.5, (150, 175, 235), 1.)
-    return render(pal, m_prism(), scene(20, (24, 28, 74), (170, 118, 146), (92, 82, 104), 12, cloud=(.42, (214, 150, 160), .6), far=('hill', (84, 76, 118), 8, 4)), -36, 13, 51, 25, 24, key=(1.05, 1.06, 1.24), sky=(.52, .56, .86), over=fx, tone=.86)
+    return render(pal, m_prism(), allied(15, 19), -36, 13, 55, 30, 24.5)
 def u_abrams(pal):
-    def fx(im, pj): p, d = dirn(pj, (50, 0, 22.9), (66, 0, 22.9)); muzzle(im, at(p, d, -.6), d, 13, 8)
-    def un(im, pj): dust(im, (44 * S, 29 * S), 17, (226, 190, 140), 6)
-    return render(pal, m_abrams(), scene(18, (52, 110, 184), (232, 214, 180), (196, 150, 100), 15, far=('hill', (176, 138, 112), 9, 21)), 42, 13, 50, 34, 23.5, sunx=-.8, under=un, over=fx, tone=.90)
+    return render(pal, m_abrams(), allied(62, 18, 'cat'), 42, 13, 56, 30, 23.5, sunx=-.8)
 def u_arbalest(pal):
-    def fx(im, pj): p, d = dirn(pj, (56, 0, 20.2), (72, 0, 20.2)); muzzle(im, p, d, 14, 8)
-    def un(im, pj): dust(im, (40 * S, 33 * S), 15, (196, 182, 160), 6)
-    return render(pal, m_arbalest(), scene(18, (70, 84, 128), (246, 196, 140), (104, 110, 84), 27, cloud=(.42, (255, 216, 170), .75), far=('hill', (120, 116, 138), 9, 6), near=('city', (84, 82, 104), 8, 12)), 38, 15, 53, 32, 23.5, sunx=-.8, under=un, over=fx, tone=.92)
+    return render(pal, m_arbalest(), allied(33, 19), 38, 15, 56, 30, 23.5, sunx=-.8)
 def u_chrono(pal):
-    def fx(im, pj):
-        p, d = dirn(pj, (47, 0, 21.4), (80, 0, 21.4)); beam(im, p, at(p, d, 44), (96, 214, 255), .8, 1.3); halo(im, p, 7, (80, 190, 240), 1.); halo(im, p, 2.4, (230, 250, 255), 1.)
-    def un(im, pj): dust(im, (42 * S, 31 * S), 16, (150, 190, 214), 6)
-    return render(pal, m_chrono(), scene(19, (18, 34, 66), (92, 150, 178), (74, 84, 100), 21, cloud=(.45, (150, 214, 230), .7), far=('hill', (62, 86, 118), 8, 9), near=('city', (44, 58, 86), 9, 5)), 40, 15, 53, 31, 24, key=(1.06, 1.08, 1.2), sky=(.5, .62, .84), under=un, over=fx, tone=.90)
+    return render(pal, m_chrono(), allied(44, 19, 'co'), 40, 15, 56, 30, 24)
 def m_warminer():
     def f(M): import make_miners as N; C, (x, y), z = N.turret(); return [N.war(), (C, (x + N.OFF, y), z)]
     return m_allied(f)
 def u_warminer(pal):
-    def fx(im, pj):
-        for s in (-1, 1): p, d = dirn(pj, (19.4, 2.1 * s, 32.2), (34, 2.1 * s, 32.2)); muzzle(im, p, d, 6, 4 + s, .2)
-    def un(im, pj): dust(im, (40 * S, 35 * S), 19, (196, 197, 200), 6)
-    return render(pal, m_warminer(), tundra(37, 16), 34, 17, 47, 31, 22.5, sunx=-.8, team=(206, 26, 22), key=KEY, under=un, over=fx, tone=.84)
+    return render(pal, m_warminer(), tundra(37, 16), 34, 17, 52, 30, 23, sunx=-.8, team=(206, 26, 22), key=KEY, tone=.84)
 def u_chronominer(pal):
     import make_miners as M
     def fx(im, pj):
         for s in (-1, 1): p = pj((-7.6, 8.4 * s, 33.6)); halo(im, p, 5, (80, 190, 240), .7); halo(im, p, 1.7, (230, 250, 255), .8)
-    def un(im, pj): dust(im, (40 * S, 34 * S), 18, (150, 190, 214), 6)
-    return render(pal, m_allied(lambda _: [M.chrono()]), scene(19, (18, 34, 66), (92, 150, 178), (74, 84, 100), 23, cloud=(.45, (150, 214, 230), .7), far=('hill', (62, 86, 118), 8, 9), near=('city', (44, 58, 86), 9, 5)), 38, 17, 49, 31, 22.5, key=(1.06, 1.08, 1.2), sky=(.5, .62, .84), under=un, over=fx, tone=.90)
+    return render(pal, m_allied(lambda _: [M.chrono()]), allied(52, 19, 'cat'), 38, 17, 53, 30, 23, over=fx)
 def u_rhino(pal):
     def fx(im, pj): p, d = dirn(pj, (52, 0, 21.2), (68, 0, 21.2)); muzzle(im, p, d, 14, 8, .35)
     def un(im, pj): dust(im, (40 * S, 33 * S), 17, (196, 197, 200), 6)
@@ -283,9 +278,7 @@ def u_krechet(pal):
         p, d = dirn(pj, (12, 17.2, 9), (60, 17.2, 13)); smoke(im, at(p, d, 1), at(p, d, 13), 1.4, .8, (238, 230, 226), 7, .85, 8); rocket(im, at(p, d, 13), at(p, d, 20), 1.15, 5, (206, 30, 24))
     return render(pal, m_krechet(), tundra(58, 34), 40, 14, 57, 30, 21.5, dist=170, sunx=-.8, team=(206, 26, 22), key=KEY, over=fx, shade=0, tone=0.83)
 def u_gunship(pal):
-    def fx(im, pj):                                      # tia khuc xa bo chuc xuong thanh pho, loi trang, vien xanh bang
-        p, d = dirn(pj, (31.6, 0, 25), (80, 0, 14)); beam(im, p, at(p, d, 46), (120, 206, 255), 1.25, 1.35); halo(im, p, 5.5, (90, 180, 250), .9); halo(im, p, 2, (236, 250, 255), 1.)
-    return render(pal, m_gunship(), scene(38, (36, 48, 96), (236, 168, 140), (58, 60, 78), 63, cloud=(.45, (244, 206, 196), .75), far=('city', (112, 92, 118), 8, 8), near=('city', (56, 56, 82), 6, 23)), 38, 20, 53, 31, 21, dist=190, sunx=-.8, key=(1.02, .95, .90), sky=(.42, .50, .72), over=fx, shade=0, tone=.80, glass=(40, 70, 130))
+    return render(pal, m_gunship(), allied(77, dat=None), 38, 20, 57, 30, 21.5, dist=190, sunx=-.8, shade=0, glass=(40, 70, 130))
 def u_flaktrack(pal):
     def fx(im, pj):
         p, d = dirn(pj, (10, 0, 34.4), (30, 0, 43)); muzzle(im, p, d, 9, 5, .35)
@@ -320,54 +313,34 @@ def u_blastrun(pal):
     def un(im, pj): dust(im, (22 * S, 32 * S), 14, (196, 197, 200), 9)
     return render(pal, m_demo('runner')(), tundra(41, 17), 40, 17, 46, 31, 22.5, sunx=-.8, team=(206, 26, 22), key=KEY, under=un, tone=0.86, steel=1.05)
 def u_linebacker(pal):
-    def fx(im, pj):
-        for y in (-11.4, 11.4):
-            p, d = dirn(pj, (28, y, 34), (60, y, 46.4))
-            for k in (0, 9, 18): tracer(im, at(p, d, k), at(p, d, k + 6))
-            halo(im, p, 3, (255, 170, 60), 1.); 
-    return render(pal, m_linebacker(), scene(28, (38, 44, 96), (244, 158, 92), (112, 84, 74), 83, cloud=(.44, (255, 190, 140), .7), far=('city', (110, 78, 98), 10, 4), glow=(48, 26, 16, (110, 60, 10))), -34, 9, 45, 24, 24.5, key=(1.35, 1.12, .88), tone=.92)
+    return render(pal, m_linebacker(), allied(83, 26), -34, 9, 50, 30, 25)
 def u_robot(pal):
     def un(im, pj): halo(im, pj((0, 0, 0)), 15, (30, 120, 170), .7)
-    return render(pal, m_robot(), scene(19, (66, 88, 118), (206, 218, 228), (134, 142, 152), 58, cloud=(.4, (226, 232, 238), .8), far=('city', (150, 164, 180), 14, 9), near=('city', (106, 120, 138), 7, 15)), -38, 17, 47, 29, 23, under=un, tone=.88)
+    return render(pal, m_robot(), allied(58, 19, 'duong'), -38, 17, 49, 30, 23, under=un)
 def u_skyhammer(pal):
-    return render(pal, m_skyhammer(), scene(18, (84, 100, 152), (250, 206, 150), (170, 130, 100), 27, cloud=(.44, (255, 224, 190), .75), far=('hill', (150, 118, 124), 9, 5), glow=(8, 17, 12, (90, 60, 20))), -38, 17, 53, 30, 23.5, tone=.84, glass=(30, 46, 84))
+    return render(pal, m_skyhammer(), allied(27, 18, 'cat'), -38, 17, 55, 30, 23.5, glass=(30, 46, 84))
 def u_apache(pal):
-    def fx(im, pj):
-        p, d = dirn(pj, (10, -9, 5), (40, -9, -2)); d = d[0], d[1] + .25; smoke(im, p, at(p, d, 13), 1.3, .9, (250, 226, 200), 7, .85, 8); rocket(im, at(p, d, 13), at(p, d, 18.5), 1., 4)
-    return render(pal, m_apache(), scene(33, (64, 58, 116), (255, 176, 104), (70, 58, 62), 66, cloud=(.42, (255, 200, 150), .75), far=('hill', (112, 74, 92), 8, 5), glow=(48, 29, 15, (120, 70, 10))), 38, 8, 55, 32, 20, dist=170, sunx=-.8, shade=0, tone=.98, key=(1.42, 1.2, .96), glass=(28, 40, 78), brush=6)
+    return render(pal, m_apache(), allied(66, 33, 'cat'), 38, 8, 57, 30, 21, dist=170, sunx=-.8, shade=0, glass=(28, 40, 78), brush=6)
 def u_raptor(pal):
-    def un(im, pj):
-        for y in (-3.4, 3.4): p, d = dirn(pj, (-26, y, 5), (-60, y, 5)); beam(im, p, at(p, d, 17), (255, 176, 90), 1.4, .2)
-    return render(pal, m_raptor(), scene(90, (22, 74, 156), (150, 200, 236), None, 71, cloud=(.50, (250, 252, 255), .95)), -48, 27, 54, 31, 20.5, under=un, shade=0, lamps=(182, 33), tone=.80)
+    return render(pal, m_raptor(), allied(71, dat=None), -48, 27, 57, 30, 21, shade=0, lamps=(182, 33))
 def u_thunderbird(pal):
-    def fx(im, pj):                                      # hai qua bom vua roi khoi bung, chuc mui xuong thanh pho luc hoang hon
-        for x, y, k in ((22, 29, 1.15), (32, 31.5, 1.)):
-            p, q = np.array((x, y)) * S, np.array((x + 2.6 * k, y + 5.6 * k)) * S; d = (q - p) / np.hypot(*(q - p)); n = np.array((-d[1], d[0]))
-            for sg in (-1, 1): m, _ = line(p - d * 1.2 * S + n * sg * 1.3 * k * S, p + d * 1.4 * S, .35 * k); im[:] = mix(im, (150, 154, 166), m)
-            m, t = line(p, q, 1.15 * k, 1.15 * k); u = (xx - p[0]) * n[0] + (yy - p[1]) * n[1]; im[:] = mix(im, (62, 66, 78), m); im[:] = mix(im, (150, 156, 172), m * (u > .3 * S * k)); im[:] = mix(im, (255, 206, 64), m * (abs(t - .74) < .1)); m, _ = line(q, q + d * 1.9 * k * S, 1.1 * k, .15); im[:] = mix(im, (52, 54, 64), m)
-    return render(pal, m_thunderbird(), scene(39, (58, 66, 128), (255, 176, 104), (58, 48, 58), 41, cloud=(.44, (255, 206, 160), .7), far=('city', (150, 92, 92), 9, 8), near=('city', (72, 50, 68), 6, 21), glow=(46, 34, 15, (110, 60, 10))), -34, 38, 57, 30.5, 16.5, dist=230, sunx=.8, shade=0, lamps=(185, 200), steel=.50, key=(1.42, 1.22, 1.0), rim=(196, 176, 170), glass=(96, 150, 220), brush=4)
+    return render(pal, m_thunderbird(), allied(41, dat=None), -34, 38, 58, 30, 20, dist=230, sunx=.8, shade=0, lamps=(185, 200), glass=(96, 150, 220), brush=4)
 def u_stingray(pal):
-    def fx(im, pj):
-        p, d = dirn(pj, (36, 0, 19.6), (60, 0, 19.6)); g = np.random.default_rng(11)
-        for k, w in enumerate((.75, .4, .4)):
-            q = p
-            for t in np.linspace(3, 21, 6): o = g.uniform(1.2, 2.6) * (-1)**int(t) * (1 + k * .5) * S; e = at(p, d, t); e = (e[0] - d[1] * o, e[1] + d[0] * o); m, _ = line(q, e, w, w * .8); add(im, soft(m, 7) * 1.3, (150, 60, 210)); im[:] = mix(im, (246, 222, 255), soft(m, 1)); q = e
-        halo(im, p, 5, (190, 110, 255), 1.)
-    return render(pal, m_stingray(), scene(19, (44, 22, 66), (170, 96, 150), (92, 76, 88), 12, cloud=(.42, (200, 130, 190), .6), far=('hill', (84, 50, 92), 10, 4)), -38, 15, 50, 26, 24, team=(150, 54, 190), over=fx, key=(1.2, 1.06, 1.14), tone=.86)
+    return render(pal, m_stingray(), scene(19, (44, 22, 66), (170, 96, 150), (92, 76, 88), 12, cloud=(.42, (200, 130, 190), .6), far=('hill', (84, 50, 92), 10, 4)), -38, 15, 54, 30, 24, team=(150, 54, 190), key=(1.2, 1.06, 1.14), tone=.86)
 
 # ---------- cong trinh: sprite cua chinh no tren canh ve ----------
 def house(pal, shp, bg, w, x, y, glow, live=True, k=3, own=None, im=None, **kw):
     from make_orbital_cameos import sprite
     im = im or sprite(pal, shp, live, k, own, **kw); im = im.crop(im.getbbox()); im = im.resize((int(w * S), int(im.height * w * S / im.width)), Image.LANCZOS); L = Image.new('RGBA', (W, H)); L.paste(im, (int(x * S), int(y * S))); L = np.array(L, np.float32); a = L[..., 3] / 255
     img = bg.copy(); add(img, soft(a, 40) * .55, glow); img = img * (1 - .35 * soft(a, 10)[..., None]); c = L[..., :3] * 1.22 + 8; t = (yy / H)[..., None]; c = c * (1.10 - .22 * t); return img * (1 - a[..., None]) + c * a[..., None]
-def b_armory(pal): return house(pal, 'assets/usa_t1/ggarmy.shp', scene(22, *DAY, (150, 142, 108), 6, far=('hill', (124, 142, 154), 8, 5)), 58, 1, -1, (60, 70, 80))
-def b_laser(pal): return house(pal, 'assets/usa_t3/gglrtc.shp', scene(24, (16, 24, 64), (92, 112, 170), (70, 78, 104), 9, cloud=(.45, (120, 140, 200), .5), far=('hill', (50, 62, 108), 9, 3)), 58, 1, 0, (40, 110, 190))
-def b_warshop(pal): return house(pal, 'assets/allied/ggcwsp.shp', scene(25, (8, 14, 46), (56, 96, 150), (48, 60, 86), 9, cloud=(.45, (100, 140, 196), .5), far=('hill', (32, 52, 94), 9, 3)), 58, 1, 0, (30, 130, 190))
-def b_shield(pal): return house(pal, 'assets/allied/ggshld.shp', scene(25, (10, 22, 58), (74, 120, 176), (54, 66, 88), 11, cloud=(.45, (130, 170, 214), .6), far=('hill', (40, 62, 104), 9, 3)), 58, 1, 0, (40, 120, 230))
+def b_armory(pal): return house(pal, 'assets/usa_t1/ggarmy.shp', allied(6, 22, 'cat'), 58, 1, -1, (60, 70, 80))
+def b_laser(pal): return house(pal, 'assets/usa_t3/gglrtc.shp', allied(9, 24, 'co'), 58, 1, 0, (40, 110, 190))
+def b_warshop(pal): return house(pal, 'assets/allied/ggcwsp.shp', allied(12, 25), 58, 1, 0, (30, 130, 190))
+def b_shield(pal): return house(pal, 'assets/allied/ggshld.shp', allied(11, 25, 'co'), 58, 1, 0, (40, 120, 230))
 def b_purifier(pal):
     from make_orbital_cameos import sprite
     im = sprite(pal, 'assets/allied/ggpurfbb.shp', False, 0); im.alpha_composite(sprite(pal, 'assets/allied/ggpurf.shp', True, 3)); im = im.crop((18, 24, 262, 240))
-    return house(pal, None, scene(23, (74, 62, 66), (226, 160, 92), (112, 96, 74), 13, cloud=(.45, (250, 206, 150), .7), far=('hill', (112, 84, 78), 8, 5)), 60, 0, -1, (150, 96, 30), im=im)
+    return house(pal, None, allied(13, 23, 'cat'), 60, 0, -1, (150, 96, 30), im=im)
 def p_force(pal):
     """vom khien to ong trum len boong-ke va nha: nha that cua mod nam duoi vom"""
     from make_orbital_cameos import sprite
@@ -375,7 +348,7 @@ def p_force(pal):
     img = house(pal, None, scene(24, (6, 14, 44), (40, 86, 150), (34, 48, 78), 19, cloud=(.45, (90, 140, 200), .5), far=('hill', (22, 44, 86), 9, 5)), 33, 13.5, 6, (20, 80, 170), im=sprite(pal, 'assets/allied/ggshld.shp', True, 9))
     m, cell, e, z, rim = dome((xx / S - 30) * 6.6, (yy / S - 28.6) * 6.6, 169.7, .86, 3); r = np.random.default_rng(5).random(cell.max() + 1)[cell]; ln = np.exp(-(e / .10)**2) * m; add(img, soft(ln, 6) * (.5 + .5 * rim), (30, 130, 235)); img[:] = mix(img, (96, 180, 255), m * (.05 + .16 * rim + .20 * (r > .86))); img[:] = mix(img, (214, 242, 255), ln * (.45 + .5 * rim))
     d = np.hypot(xx / S - 30, (yy / S - 28.6) * 2); f = np.exp(-((d - 25.7) / .9)**2) * (yy / S > 28); add(img, soft(f, 8), (40, 150, 240)); return mix(img, (226, 246, 255), f * .8)
-def b_uplink(pal): return house(pal, 'assets/usa_t2/ggorbt.shp', scene(24, (10, 14, 46), (84, 84, 150), (70, 72, 100), 4, cloud=(.48, (130, 120, 190), .5), far=('hill', (46, 48, 92), 8, 8)), 56, 2, 0, (50, 100, 190))
+def b_uplink(pal): return house(pal, 'assets/usa_t2/ggorbt.shp', allied(4, 24), 56, 2, 0, (50, 100, 190))
 RED = (206, 24, 18)
 def b_sovlab(pal): return house(pal, 'assets/soviet/ngslab.shp', tundra(9, 26, .7), 60, 0, -1, (110, 70, 60), k=1, team=RED)
 def b_commissar(pal):
@@ -400,12 +373,10 @@ def b_sentry(pal):
 def b_patriot(pal):
     from make_orbital_cameos import sprite
     im = sprite(pal, 'assets/allied/ggptrt.shp', False, 0); im.alpha_composite(sprite(pal, 'assets/allied/ggptrl.shp', False, 21))
-    bg = scene(30, (40, 78, 140), (176, 200, 220), (104, 108, 92), 8, cloud=(.45, (226, 234, 242), .6), far=('hill', (96, 118, 140), 8, 6))
-    t = (xx / S - 40) * .56 + (yy / S - 14) * .83; d = (xx / S - 40) * .83 - (yy / S - 14) * .56; u = np.clip((d - 0) / 26, 0, 1)             # vet khoi mot qua da phong
-    bg = mix(bg, (244, 246, 250), np.exp(-(t / (.5 + 1.5 * (1 - u)))**2) * (d > 0) * (d < 17) * .85); add(bg, np.exp(-((t / 1.1)**2 + ((d - 17) / 1.6)**2)), (255, 190, 90))
+    bg = allied(8, 30, 'co')
     return house(pal, None, bg, 50, 4, 0, (60, 90, 120), im=im)
 def b_airhq(pal):
-    sky = scene(23, (64, 124, 196), (226, 224, 206), (146, 146, 128), 14, far=('hill', (136, 150, 158), 8, 6)); return house(pal, 'assets/allied/ggafhq.shp', render(pal, m_raptor(), sky, 40, 20, 23, 14, 11, sunx=-.8, shade=0, lamps=(182, 33)), 60, -4, -1, (60, 70, 80))
+    sky = allied(14, 23); return house(pal, 'assets/allied/ggafhq.shp', render(pal, m_raptor(), sky, 40, 20, 23, 14, 11, sunx=-.8, shade=0, lamps=(182, 33)), 60, -4, -1, (60, 70, 80))
 def canvas(a): return np.array(Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((W, H), Image.LANCZOS), np.float32)
 def drops(bg, js, cols):
     import make_drop_cameos as D
@@ -416,7 +387,7 @@ def drops(bg, js, cols):
     return canvas(a)
 WB, TN = ((238, 241, 246), (46, 98, 196)), ((226, 218, 194), (132, 126, 100))
 def b_drop(pal):
-    sky = scene(24, (64, 124, 196), (226, 224, 206), (146, 146, 128), 24, far=('hill', (136, 150, 158), 8, 6)); return house(pal, 'assets/allied/ggafdc.shp', drops(sky, ((39, 9, 5, 5, 1), (50, 21, 6, 5, 1)), WB), 33, 1, 2, (60, 70, 80), False)
+    sky = allied(24, 24, 'co'); return house(pal, 'assets/allied/ggafdc.shp', drops(sky, ((39, 9, 5, 5, 1), (50, 21, 6, 5, 1)), WB), 33, 1, 2, (60, 70, 80), False)
 
 # ---------- support power ----------
 def p_shift(pal):
@@ -468,7 +439,9 @@ UNITS = {
 }
 
 def job(a):
-    os.environ['OMP_NUM_THREADS'] = '1'; pal, out, u, hi = a; name, d, f, fn = UNITS[u][:4]; im = fn(pal); o = out or d; os.makedirs(o, exist_ok=True); sv = dict(band=(74, 76, 82), dark=.66) if d.endswith('soviet/') else {}; finish(im, name, f'{o}/{f}ic.pcx', **sv, **(UNITS[u][5] if len(UNITS[u]) > 5 else {}))
+    os.environ['OMP_NUM_THREADS'] = '1'; pal, out, u, hi = a; name, d, f, fn = UNITS[u][:4]; im = fn(pal); o = out or d; os.makedirs(o, exist_ok=True); sv = dict(band=(74, 76, 82), dark=.66) if d.endswith('soviet/') or fn.__name__[:2] in ('u_', 'b_') else {}
+    if fn.__name__[:2] in ('u_', 'b_') and not d.endswith(('soviet/', 'yuri/')): im = nang(tram(im)); sv['net'] = 105
+    finish(im, name, f'{o}/{f}ic.pcx', **sv, **(UNITS[u][5] if len(UNITS[u]) > 5 else {}))
     if len(UNITS[u]) < 5 or UNITS[u][4]: finish(im, name, f'{o}/{f}el.pcx', True, **sv)
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
@@ -477,5 +450,5 @@ BY_HAND = {'morzh', 'medved', 'krechet', 'flaktrack', 'groza', 'apoc', 'demo', '
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None
     if not out and BY_HAND & set(w): print('giu ban ve tay:', *sorted(BY_HAND & set(w)), flush=True); w = [u for u in w if u not in BY_HAND]
-    with Pool(4, maxtasksperchild=1) as p:
+    with Pool(int(os.environ.get('CAM_POOL', 2)), maxtasksperchild=1) as p:
         for u in p.imap_unordered(job, [(pal, out, u, hi) for u in w]): print(u, flush=True)
