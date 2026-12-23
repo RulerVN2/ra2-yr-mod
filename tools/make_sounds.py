@@ -118,10 +118,10 @@ def rhinotesla(k):                                                       # phat 
     T = .62; t = t_(T); gate = np.repeat(k.r.random(int(T * 160) + 2) > .45, SR // 160)[:len(t)]; z = k.sweep(T, lambda q, f: np.exp(-q / .16) * (.5 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 3400) / .9)**2) + np.exp(-.5 * (np.log2(np.maximum(f, 20) / 1300) / .7)**2))); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.35 + .65 * gate[:n])
     hum = tone(T, 118, 96, .1, .17, saw) * (1 + .5 * np.sin(2 * np.pi * 50 * t))
     return add((weigh(k, add((cannon(k, 1.12, .7, 2.8), 0, .9), (hum, .004, .24)), .48, .72, size=1.2, room=.22, drive=1.8), 0, 1), (z, .002, .46), (crack(.0008), 0, .5))
-def groza(k):                                                            # cuon Tesla phong dien: nut xe chat, tieng set truot xuong lach tach, bien ap u tram dap lai
+def groza(k):                                                            # cuon Tesla phong dien: nut xe chat, tieng set truot xuong lach tach, cu dam tram nhu phao nang, bien ap u tram dap lai
     T = .5; t = t_(T); gate = np.repeat(k.r.random(int(T * 190) + 2) > .38, SR // 190)[:len(t)]; z = k.sweep(T, lambda q, f: min(1, q / .003) * np.exp(-q / .13) * (np.exp(-.5 * (np.log2(np.maximum(f, 20) / (900 + 3800 * np.exp(-q / .07))) / .8)**2) + .35 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 5200) / .6)**2))); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.3 + .7 * gate[:n])
     hum = tone(T, 200, 98, .06, .16, saw) * (1 + .6 * np.sin(2 * np.pi * 50 * t))
-    return weigh(k, np.tanh(1.8 * add((crack(.0012), 0, 1.2), (z, .001, 1.), (hum, .002, .42), (k.burst(.06, 1800, 11000, lambda f: 1, lambda f: .008), 0, .6))), .34, .52, size=1.05, room=.2, drive=1.6)
+    return weigh(k, np.tanh(1.8 * add((crack(.0012), 0, 1.2), (z, .001, 1.), (hum, .002, .42), (k.burst(.06, 1800, 11000, lambda f: 1, lambda f: .008), 0, .6), (cannon(k, 1.0, .5, 2.0), 0, .55))), .5, .74, size=1.3, room=.24, drive=1.9)
 def shock(k):                                                           # dan chan dong: no tram + vong xung ngan
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
     return weigh(k, add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45)), .46, .6)
@@ -293,7 +293,7 @@ SOUNDS = {
     # dong co: phat mot lan khi xe bat dau chay, tre ngau nhien de ca doan khong keu cung luc
     'USBulldogMove':       (m_bulldog,   'ubdgm', 2, 46, 2, 8, MOVE),
     'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
-    'SVGrozaAttack':       (groza,       'sgrza', 4, 74, 4, 6),
+    'SVGrozaAttack':       (groza,       'sgrza', 4, 82, 4, 6),
     'SVGrozaMove':         (m_groza,     'sgrzm', 2, 44, 2, 8, MOVE),
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
     'SVMedvedMove':        (m_medved,    'smdvm', 2, 44, 2, 8, MOVE),

@@ -66,8 +66,8 @@ def corona(N=6):
     """phong dien o qua cau: loi trang nho dan, tia ngan toa quanh roi tat"""
     o = []
     for t in range(N):
-        g = np.random.default_rng(610 + t); k = Ink(40, 40); u = t / (N - 1); k.blob((0, 0), 9.5 - 6 * u, 1.7 - 1.0 * u)
-        for j in range((6, 6, 5, 4, 3, 2)[t]): a = j * 6.283 / 6 + t * .7 + g.uniform(-.35, .35); r = g.uniform(10, 16.5) * (1 - .25 * u); arc(k, g, (2.5 * np.cos(a), 2.5 * np.sin(a)), (r * np.cos(a), r * np.sin(a)), .95, 1.35 - .55 * u, .34, 5, .5)
+        g = np.random.default_rng(610 + t); k = Ink(60, 60); u = t / (N - 1); k.blob((0, 0), 12.5 - 8 * u, 1.8 - 1.0 * u)
+        for j in range((6, 6, 5, 4, 3, 2)[t]): a = j * 6.283 / 6 + t * .7 + g.uniform(-.35, .35); r = g.uniform(17, 26) * (1 - .25 * u); arc(k, g, (4 * np.cos(a), 4 * np.sin(a)), (r * np.cos(a), r * np.sin(a)), 1.3, 1.45 - .55 * u, .3, 6, .5)
         o.append(k.out(.26))
     return o
 
@@ -84,7 +84,7 @@ def ground(z=1., N=11, seed=31):
     return o
 
 if __name__ == '__main__':
-    for n, F in (('svgzm', corona()), ('svgzh', ground()), ('svgzhe', ground(1.3, 12, 43)), ('svtht', hit()), ('svthte', hit(1.4, 17, 11)), ('svtst', stun())): shp(f'{sys.argv[1]}/{n}.shp', F)
+    for n, F in (('svgzm', corona()), ('svgzh', ground(1.3)), ('svgzhe', ground(1.65, 12, 43)), ('svtht', hit()), ('svthte', hit(1.4, 17, 11)), ('svtst', stun())): shp(f'{sys.argv[1]}/{n}.shp', F)
     v = np.linspace(0, 1, 31)[:, None]; pal = np.zeros((256, 3)); lo, mid, hi = np.array([(26, 34, 130), (84, 132, 255), (240, 248, 255)], float)
     pal[1:32] = np.where(v < .55, lo + (mid - lo) * v / .55, mid + (hi - mid) * (v - .55) / .45); pal[33:64] = np.array((44, 44, 52.)) + (np.array((206, 206, 212.)) - (44, 44, 52)) * v
     open(sys.argv[1] + '/svtfx.pal', 'wb').write((pal / 4).astype(np.uint8).tobytes())

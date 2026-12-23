@@ -234,7 +234,7 @@ def u_groza(pal):
         return P
     def fx(im, pj):
         for s, sd in ((-1, 5), (1, 12)):
-            p, d = dirn(pj, (29.3, 13.8 * s, 29.7), (52, 13.8 * s, 31)); halo(im, p, 7, (70, 110, 230), .75); halo(im, p, 2.2, (220, 236, 255), 1.); P = bolt(im, p, (2 * S, (24 + 3 * s) * S), 1.25, sd); bolt(im, P[3], P[3] + np.array((-5, 6 * s)) * S, .7, sd + 1)
+            p, d = dirn(pj, (19.8, 15.4 * s, 29.7), (45, 15.4 * s, 31)); halo(im, p, 5.5, (70, 110, 230), .6); halo(im, p, 2, (220, 236, 255), .8); P = bolt(im, p, (2 * S, (13 + 7 * s) * S), 1.35, sd); bolt(im, P[3], P[3] + np.array((-6, 4 * s)) * S, .7, sd + 1)
     def un(im, pj): dust(im, (40 * S, 33 * S), 17, (150, 150, 168), 6)
     return render(pal, m_groza(), scene(18, (30, 34, 66), (120, 116, 150), (92, 90, 88), 71, cloud=(.4, (92, 96, 136), .85), far=('hill', (66, 70, 96), 9, 14), near=('city', (44, 46, 66), 8, 6), glow=(8, 22, 20, (30, 50, 110))), 38, 15, 52, 32, 23.8, sunx=-.8, team=(206, 26, 22), key=(1.26, 1.18, 1.1), under=un, over=fx, tone=.96)
 def u_medved(pal):
