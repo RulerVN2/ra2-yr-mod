@@ -169,6 +169,10 @@ Cần `pip install bpy==5.3.1` trong môi trường ảo riêng (khoảng 1,1 GB
 2. `python tools/blender/nha.py <thư mục> <ảnh> 3 20 <khung ...>`: kết xuất. Biến `LUONG` là số luồng, `VUNG=x0,y0,x1,y1` chỉ kết xuất phần động nên nhanh hơn nhiều.
 3. `python3 tools/blender/ghep.py <unit.pal> <thư mục> <ảnh> <assets/.../tên> <ra>`: ghép thành thân, hoạt cảnh, cảnh xây. Tự chọn độ phơi sáng để giữ nguyên độ sáng của hình đang dùng (đã đo với MO), tự đục thân dưới phần động, tự xử lý sân (`bb`) và tháp xoay 32 hướng.
 
+AFC HQ có bộ dựng riêng: `node tools/airforce_hq/dump.js <thư mục>`, rồi `nha.py`, rồi `tools/blender/ghep_hq.py` (lấy mặt nạ từng lớp từ SHP đang dùng, nên đổi dáng thì chạy `build.js` trước).
+
+Các bẫy đã gặp: khung cảnh xây dùng ít mẫu hơn (`nha.py` tự giảm) vì chỉ hiện một giây; vàng để kim loại cao sẽ thành nâu ở cỡ nhỏ; đỏ hắt lên thép phải quy về dải đỏ, không thì ra cam nâu; thiếu danh sách `burn` thì cảnh hư hại không có vết cháy.
+
 Sửa cảnh JS thì phải chạy lại cả ba bước; chạy thẳng `build.js` sẽ ra lại hình kiểu cũ.
 
 **Xe**: có hai cách, chọn theo ảnh ở **đúng cỡ trong game**, không theo ảnh phóng to.

@@ -20,7 +20,7 @@ w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree
 METAL = {109: (.55, .38), 110: (.55, .42), 111: (.5, .45), 57: (.4, .5), 45: (.6, .4), 53: (.6, .4), 48: (.6, .4), 46: (.6, .4)}
 GLOW = {228: 5, 229: 4, 230: 3, 231: 2.2, 232: 1.6, 233: .8, 234: 3.4, 170: 1.6, 169: 1.6, 173: 2.2}
 for q in range(225, 240): GLOW.pop(q, None) if q not in (info.get('glow') or []) and q != 234 or info['warm'] else None
-if info['warm']: METAL = {232: (.55, .4), 233: (.5, .45), 234: (.5, .45), 236: (.85, .3), 237: (.85, .32), 238: (.8, .4)}
+if info['warm']: METAL = {232: (.55, .4), 233: (.5, .45), 234: (.5, .45), 236: (.25, .4), 237: (.25, .42), 238: (.3, .45)}; PAL[239] = [v * .84 for v in PAL[239]]         # vang it kim loai thi moi sang o co nho; san be tong bot choi
 for q in set(info.get('glow') or []) | {98, 99, 100, 200, 201, 6, 9}: GLOW.setdefault(q, 1.6 if max(PAL[q]) > 150 else .8)
 def mat(c):
     if not info['warm'] and info['name'] != 'ggafhq' and 212 <= c < 225: c = 219                          # dai xam ve san bong: de Blender tu do bong

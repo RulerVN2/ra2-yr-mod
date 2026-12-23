@@ -12,7 +12,7 @@ DO=np.array([6,*range(200,204),111,*range(33,63)])
 def box(a,ss): h,w=a.shape[:2]; return a.reshape(h//ss,ss,w//ss,ss,-1).mean((1,3))
 def frame(c,m,ss,gain=.95,gam=1.22,net=1.0,anim=False,team=.86,burn=None,warm=False):
     c=np.array(Image.open(c),float); m=np.array(Image.open(m),float); al=c[...,3:]/255; C=box(c[...,:3]*al,ss); A=box(al,ss)[...,0]; M=box(m[...,:3]*(m[...,3:]/255),ss)/255; s=A>.44; C=C/np.maximum(A,.01)[...,None]; M=M/np.maximum(A,.01)[...,None]
-    tm=s&(M[...,0]>.5); gl=s&(M[...,2]>.4)&~tm; bd=s&~tm&~gl; L=C@LW
+    tm=s&(M[...,0]>.43); gl=s&(M[...,2]>.4)&~tm; bd=s&~tm&~gl; L=C@LW
     bl=lambda a:sum(np.roll(a,(i,j),(0,1)) for i in(-1,0,1) for j in(-1,0,1)); N=s.astype(float); loc=L-bl(L*N)/np.maximum(bl(N),1); B=255*np.clip(C/255*gain,0,1)**gam; B=B*np.clip(1+net*loc/np.maximum(L,26),.5,1.5)[...,None]
     P=np.pad(s,1); ed=s&~(P[1:-1,:-2]&P[1:-1,2:]&P[2:,1:-1]&P[:-2,1:-1]); 
     if not anim: B[ed]*=.55

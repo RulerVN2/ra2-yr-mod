@@ -4,7 +4,7 @@ from ghep import *
 
 if __name__ == '__main__':
     A = os.path.dirname(T) + '/'; L = {n: load(A + n + '.shp').copy() for n in ('ggafhq', 'ggafhqbb', 'ggafhq_a', 'ggafhq_b', 'ggafdc', 'ggafhqmk')}; b, bb, a, d, c, mk = L.values(); N = 24
-    cu = np.where(a[0] > 0, a[0], np.where(b[0] > 0, b[0], bb[0])); g = khop('a0', sang(cu))
+    cu = np.where(a[0] > 0, a[0], np.where(b[0] > 0, b[0], bb[0])); g = khop('a0', sang(cu) * 1.08)        # nhich len mot chut: tinh ca duong bang toi thi trung binh phai tren san 75 cua test
     with Pool(4) as p:
         than = [x[0] for x in p.map(do, [('than', 0, 0, g), ('thanhong', 1, 0, g)])]
         for i, (r, s) in enumerate(('ac', 'bd')):

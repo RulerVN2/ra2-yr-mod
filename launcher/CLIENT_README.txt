@@ -1,4 +1,4 @@
-RA2 YR MOD - CLIENT (ban 92)
+RA2 YR MOD - CLIENT (ban 93)
 
 CAI DAT / INSTALL
 1. Cai mod truoc. / Install the mod first (gamemd.exe, Syringe.exe, Ares.dll, Phobos.dll, rulesmod.ini).
