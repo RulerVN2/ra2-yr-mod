@@ -22,6 +22,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 
 ## Công trình chung với America
 - **Armory** (ID `USARMY`): cùng hình, giá, hai chiêu Field Resupply và quà 2 Combat Medic khi xây lần đầu. Chi tiết ở `ALLIED_BUILDINGS.md`. Khác nhau ở lính mở khóa: America có Mortarman, Châu Âu có Prism Trooper. Cách chia này theo Arsenal Depot của Mental Omega, nơi mở Siege Cadre.
+- **Chrono Legionnaire** (ID `CLEG`): công nghệ chung của khối Đồng minh, mọi phe đều có (quyết định của tác giả mod, giống Mental Omega). Không khóa theo phe; hình mới nếu làm thì dùng chung.
 - **Air Force Command** (ID `GAAIRC`): dùng chung hình HQ 4x4 với America (`GAAFHQ`). Không có nâng cấp Drop Control và F-22; hai thứ đó vẫn của riêng America.
 
 ## Arbalest
