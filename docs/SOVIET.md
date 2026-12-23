@@ -6,7 +6,7 @@
 - Khác V9: từ xám đều sang thép ô liu sẫm cùng nhà với Rhino, Medved, Groza; thêm gạch giáp hai hàng, biển sao, mắt xích dự phòng, trục treo giữa hai cụm xích, lưới tản nhiệt, hòm đồ và cuộn bạt, tháp chỉ huy có đại liên, ống phóng khói.
 - Bản 59 cho uy lực hơn: loa giảm giật ba khe (bản 60 thu nòng còn 66% vì trông quá to, xem `docs/WORKFLOW.md`); khối phóng rộng và cao hơn, tám ống miệng lớn thấy đầu đạn đỏ, kính ngắm đỏ; bàn húc thép có tám răng nhọn; tấm thép bắt bu lông ở hông; khe máy và ống xả rực đỏ.
 - Đối chiếu Mental Omega chỉ để so tông màu và mức chi tiết; không dùng hình hay file của MO.
-- Hiệu ứng riêng (`tools/make_apoc_fx.py`): lửa nòng `SVAF`/`SVAX` nhỉnh hơn cỡ của Rhino (bản 61 thu lại theo tỷ lệ của MO, xem `docs/TANK_SHOTS.md`), chỗ trúng `SVAPH`/`SVAPHE` có quả lửa, vòng bụi tạt ngang và mảnh vỡ, chỗ tên lửa rơi `SVAPM`. Lửa nòng giật thân xe (`SVApocKick`), xe trúng đạn lắc mạnh hơn Rhino một bậc (`SVApocHitWH`), đều không thêm sát thương.
+- Hiệu ứng riêng (`tools/make_apoc_fx.py`): lửa nòng `VF`/`VX` nhỉnh hơn cỡ của Rhino (bản 61 thu lại theo tỷ lệ của MO, xem `docs/TANK_SHOTS.md`), chỗ trúng `SVAPH`/`SVAPHE` có quả lửa, vòng bụi tạt ngang và mảnh vỡ, chỗ tên lửa rơi `SVAPM`. Lửa nòng giật thân xe (`SVApocKick`), xe trúng đạn lắc mạnh hơn Rhino một bậc (`SVApocHitWH`), đều không thêm sát thương.
 - Điểm bắn: pháo đôi `332,71,174`, tên lửa `6,62,243`.
 
 ### Loạt tên lửa bắn đất
@@ -29,7 +29,7 @@
 
 ### Sức nặng khi bắn
 - `TurretRecoil` không dùng được: game chỉ đọc giật nòng khi vẽ công trình và xe thân SHP, không đọc khi vẽ xe thân voxel (xem mã máy của gamemd.exe).
-- Thay bằng `Rocker` của đầu đạn. Lửa đầu nòng `SVKH`/`SVKX` nổ `SVRhinoKick` một lần ngay miệng nòng nên thân xe bị hất ngược hướng bắn, tính ra khoảng 2,5 độ.
+- Thay bằng `Rocker` của đầu đạn. Lửa đầu nòng `KH`/`KX` nổ `SVRhinoKick` một lần ngay miệng nòng nên thân xe bị hất ngược hướng bắn, tính ra khoảng 2,5 độ.
 - `ExtraWarheads=SVRhinoHitWH` làm xe trúng đạn lắc khoảng 2 độ, xe nhẹ lắc nhiều hơn. `CellSpread=0` nên chỉ xe trong đúng ô đó bị lắc.
 - Xe đứng ngay trước đầu nòng, trong khoảng 2 ô, cũng rung nhẹ theo. Muốn mạnh hay nhẹ hơn thì sửa `Rocker.AmplitudeOverride`; công thức ghi trong `rulesmod.ini`.
 - `Weight` không khai thì game lấy 1, quá nhẹ, nên các xe chiến đấu của mod đều đã khai (3,5 cho xe tăng, 2 đến 2,5 cho xe nhẹ). Chỉ số này chỉ ảnh hưởng độ lắc.

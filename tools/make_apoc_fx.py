@@ -1,5 +1,5 @@
 """Hieu ung rieng cua Apocalypse (docs/SOVIET.md), hinh tu ve:
-svaf / svax   lua dau nong 8 huong, thuong va tinh nhue; cung cach ve voi make_muzzle.py, to hon mot bac
+vf / vx       lua dau nong 32 huong, thuong va tinh nhue; cung cach ve voi make_muzzle.py, to hon mot bac
 svaph/svaphe  cho trung phao: qua lua, vong bui tat ngang mat dat, manh vo keo khoi, cot khoi boc len
 svapm         cho trung ten lua: cung kieu, nho va nhanh hon
 svafx.pal     1..31 do tham, cam, vang, trang; 33..63 khoi nau xam toi den sang
@@ -13,12 +13,11 @@ from make_orbital_fx import ease, shp
 from make_tesla_fx import noise, smoke
 from make_wrecks import write_shp
 
-SIZE = {'svaf': (22, 4.5, .4, 53), 'svax': (26, 5.2, .46, 71)}; W = 80
+SIZE = {'vf': (22, 4.5, .4, 53), 'vx': (26, 5.2, .46, 71)}; W = 80
 
 def muzzle(out):
     M.W, M.SIZE = W, SIZE; M.yy, M.xx = np.mgrid[0:W, 0:W] + .5 - W / 2
-    for z in SIZE:
-        for k, n in enumerate(M.DIRS): write_shp(f'{out}/{z}_{n}.shp', [M.frame(z, k, i) for i in range(M.N)])
+    with M.Pool() as p: p.map(M.one, [(out, z, k) for z in SIZE for k in range(M.ND)])
 
 def blast(z, N, seed, ring=1., bits=8):
     W, H = int(96 * z) // 2 * 2, int(104 * z) // 2 * 2; o = []; g0 = np.random.default_rng(seed); by = 7 * z                              # by: mat dat nam thap hon tam khung

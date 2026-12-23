@@ -67,8 +67,8 @@ class Apocalypse(unittest.TestCase):
         for n in ('SVAPH', 'SVAPHE', 'SVAPM'): b = open(os.path.join(SV, n.lower() + '.shp'), 'rb').read(8); self.assertEqual(struct.unpack('<4H', b)[3], int(A[n]['End']) + 1); self.assertIn(n, R['Animations'].values()); self.assertTrue(os.path.isfile(os.path.join(SV, A[n]['CustomPalette'])))
         import make_apoc_fx as F
         for z in F.SIZE:
-            for d in 'n ne e se s sw w nw'.split():
-                b = open(os.path.join(SV, f'{z}_{d}.shp'), 'rb').read()
+            for d in range(32):
+                b = open(os.path.join(SV, f'{z}{d:02}.shp'), 'rb').read()
                 for i in range(struct.unpack_from('<4H', b)[3]): x, y, w, h = struct.unpack_from('<4H', b, 8 + 24 * i); self.assertTrue(not w or (x > 0 and y > 0 and x + w < F.W and y + h < F.W), (z, d, i))
 
     def test_emblem_is_not_mirrored(self):

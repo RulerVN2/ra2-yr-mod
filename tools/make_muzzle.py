@@ -1,15 +1,17 @@
-"""Chop lua dau nong phao tang, ve rieng cho 8 huong, bon co: tkfs (xe nho), tkfm (phao thuong), tkfh (phao lon, xi hai ben), tkfx (tinh nhue).
+"""Chop lua dau nong phao tang, ve rieng cho 32 huong, bon co: ts (xe nho), tm (phao thuong), th (phao lon, xi hai ben), tx (tinh nhue).
 Chop dai khoang mot phan ba than xe, theo ty le cua Mental Omega (docs/TANK_SHOTS.md).
 Kem tkshell.shp trong suot: dan phao khong con hinh, chi con lua o mieng nong va no o muc tieu (docs/TANK_SHOTS.md).
-Thu tu huong trong Anim=: N la thang len man hinh, roi theo chieu kim dong ho (Phobos, BulletExt::SimulatedFiringAnim).
+Thu tu trong Anim=: 00 la thang len man hinh, moi so sau quay 11,25 do theo chieu kim dong ho. Ares chon theo goc that cua thap phao (hook 6FF2D1).
+Nong quay len tren hoac ngang thi lua bat dau dung mep nong, vi phan phia sau bi nong che; quay xuong duoi thi lua trum len mieng nong mot chut.
 Mau theo bang mau don vi (AltPalette=yes). Chay: python3 tools/make_muzzle.py <thu_muc_ra>
 """
 import struct, sys
+from multiprocessing import Pool
 import numpy as np
 from make_wrecks import write_shp
 
-DIRS = ('n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'); W = 72; N = 13
-SIZE = {'tkfs': (11.5, 2.5, 0., 11), 'tkfm': (15.5, 3.1, 0., 11), 'tkfh': (19, 3.7, .3, 23), 'tkfx': (22.5, 4.3, .36, 37)}      # dai, day, xi hai ben, hat giong
+ND = 32; W = 72; N = 13
+SIZE = {'ts': (11.5, 2.5, 0., 11), 'tm': (15.5, 3.1, 0., 11), 'th': (19, 3.7, .3, 23), 'tx': (22.5, 4.3, .36, 37)}      # dai, day, xi hai ben, hat giong
 RAMP = np.array([15, 15, 176, 177, 179, 181, 182, 184, 185, 186, 187, 188, 189, 190])           # nong toi nguoi
 SMOKE = np.array([41, 43, 46, 49, 53])
 yy, xx = (np.mgrid[0:W, 0:W] + .5 - W / 2)
@@ -31,7 +33,7 @@ def blot(seed, q=3.2):
     return np.clip((o / 1.5 - .5) * 1.9 + .5, 0, 1)
 
 def frame(size, k, i):
-    L, w, side, seed = SIZE[size]; th = np.radians(-90 + 45 * k); d = np.array([np.cos(th), np.sin(th), 0]); s = np.array([-d[1], d[0], 0]); up = np.array([0, 0, 1.]); r = np.random.default_rng(seed); K = L / 30                    # K: thu cac do doi co dinh theo co lua
+    L, w, side, seed = SIZE[size]; th = np.radians(-90 + 360 / ND * k); d = np.array([np.cos(th), np.sin(th), 0]); s = np.array([-d[1], d[0], 0]); up = np.array([0, 0, 1.]); r = np.random.default_rng(seed); K = L / 30                    # K: thu cac do doi co dinh theo co lua
     P, R, A = [], [], []; grow = (.55, 1, 1.04, .92, .72, .46, .2)[i] if i < 7 else 0; heat = (1.5, 1.5, 1.2, .95, .74, .55, .38)[i] if i < 7 else 0
     if grow:
         for j in range(20):                                             # loi nong: hep, thang theo nong, truoi dan khoi mieng nong
@@ -52,12 +54,13 @@ def frame(size, k, i):
         for j in range(M):
             u = r2.uniform(.05, .95); sg = r2.uniform(-1, 1); wide = side * L * .55 * (r2.random() < .5); P.append(d * (u * L * .85 + 7 * K * t * u) + s * sg * (w * .7 + wide + 4 * K * t) + up * (r2.uniform(0, 2) * K + 11 * K * t * r2.uniform(.6, 1.2))); R.append(w * r2.uniform(.85, 1.25) * (.85 + .75 * t**.6)); A.append(.9)
         g = field(np.array(P), R, A); den = np.clip(g * 2.4, 0, 1) * (1.12 - 1.05 * t); m = (den > blot(seed + k, max(2.6, 5.5 * K)) * .72 + .12 + .3 * t); out[m] = SMOKE[np.clip((3.3 - g * .9 - (yy + 14 * K) * -.06 * (yy < 0) + 1.2 * blot(seed + 7, max(2.4, 4 * K)) - .6).astype(int), 0, 4)][m]
+    a, c = d[0], d[1] * .5; h = np.hypot(a, c); l = (xx * a + yy * c) / h; f = np.where((l < -.8 - 3.4 * K * max(0, d[1])) & (abs(yy * a - xx * c) / h < w), 0, f)      # cat phan lua lui sau mep nong
     v = f * (.52 + .34 * blot(seed + 90 + i, 2.2)); m = v > .2; out[m] = RAMP[np.clip(((1.75 - v) / 1.55 * 13.9).astype(int), 0, 13)][m]; return out
 
 def shell(path): open(path, 'wb').write(struct.pack('<4H', 0, 4, 4, 1) + struct.pack('<4HB3x4x4xI', 2, 2, 1, 1, 0, 32) + bytes(8))      # mot diem trong suot
 
+def one(a): o, z, k = a; write_shp(f'{o}/{z}{k:02}.shp', [frame(z, k, i) for i in range(N)])
+
 if __name__ == '__main__':
     o = sys.argv[1]; shell(o + '/tkshell.shp')
-    for z in SIZE:
-        for k, n in enumerate(DIRS): write_shp(f'{o}/{z}_{n}.shp', [frame(z, k, i) for i in range(N)])
-        print(z)
+    with Pool() as p: p.map(one, [(o, z, k) for z in SIZE for k in range(ND)])

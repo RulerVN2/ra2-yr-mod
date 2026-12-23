@@ -63,7 +63,7 @@ Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu
 
 - Model tạc từ đầu (`tools/make_arbalest.py`), không dùng khối của game gốc. Giữ cấu trúc cổ điển: gốc nòng và đầu nòng màu phe, kính ngắm lệch một bên. Nét riêng: khiên giáp uốn hình cánh nỏ, hai thanh giằng chạy về khóa nòng như dây nỏ.
 - Học Mental Omega (Paladin Tank Hunter): tên gợi thời hiệp sĩ, nòng rất dài. Đầu nòng cách tâm xe 334 (xe gốc 210); hình, tên và tiếng tự làm.
-- Tiếng súng riêng `EUArbalestAttack`, lửa đầu nòng cỡ lớn (`TKFH`, xem `TANK_SHOTS.md`), xác xe `ACARBDIE`, `ACARBDI2`, cameo riêng. Vũ khí `SABOT`, `SABOTE` chỉ xe này dùng.
+- Tiếng súng riêng `EUArbalestAttack`, lửa đầu nòng cỡ lớn (`TH`, xem `TANK_SHOTS.md`), xác xe `ACARBDIE`, `ACARBDI2`, cameo riêng. Vũ khí `SABOT`, `SABOTE` chỉ xe này dùng.
 - Chỉ số giữ nguyên: máu 400, sát thương 150, tầm 5, giá 900.
 - Dựng lại: `python3 tools/make_arbalest.py <normals.json> assets/allied <thu_muc_tam>`, `tools/make_wrecks.py <data.json> <thu_muc_tam> assets/die acarb`, `tools/make_cameos.py <pal.json> - arbalest`.
 
