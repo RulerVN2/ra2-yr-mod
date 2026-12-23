@@ -54,10 +54,10 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 | Máu | 180 | 240 |
 | Chở lính | 5 | 7 |
 | Tốc độ | 8 | 7 |
-| Bắn đất | flak, nổ lan 1 ô, tầm 5 | cặp đại liên 14,5 mm, không lan, tầm 5,5 |
+| Bắn đất | một súng máy 12,7 mm, tầm 5 | cặp đại liên 14,5 mm, tầm 5,5 |
 | Bắn máy bay | flak | flak, y hệt |
 
-- Đại liên ngang flak về sát thương một mục tiêu là lính không giáp, mất phần nổ lan, bù lại ăn được xe nhẹ. `OpportunityFire=yes`: vừa chạy vừa tự bắn mục tiêu trong tầm.
+- So với phát flak bắn đất của Flak Track gốc: đại liên ngang về sát thương một mục tiêu là lính không giáp, mất phần nổ lan, bù lại ăn được xe nhẹ. Súng máy của Flak Track mới yếu hơn cặp này khoảng 17%. `OpportunityFire=yes`: vừa chạy vừa tự bắn mục tiêu trong tầm.
 - Lính trong xe thoát ra khi xe nổ theo cách mặc định của Ares, không đặt tỉ lệ như Mental Omega vì sẽ làm yếu đi.
 - Hình tự tạc (`tools/make_medved.py`): giữ bánh trước và xích sau của Flak Track; thân hộp giáp vát, lỗ châu mai, váy thép, cản húc, bạt cuộn sau đuôi. Hai nòng flak chếch lên hai bên tháp để nhìn là biết bắn được máy bay.
 - Giọng nói mượn của Flak Track. Máy tính chơi phe Nga chưa biết xây xe này. Kiểm tra: `tests/test_medved.py`. Chưa thử trong game.
