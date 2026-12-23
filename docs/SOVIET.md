@@ -1,19 +1,14 @@
 # Liên Xô
 
-## Apocalypse Tank (ID `APOC`): model V9
-- Chỉ thay hình: `[APOC] Image=SVAPX`. Giá, máu, vũ khí, tốc độ giữ nguyên bản gốc. Mọi phe có Apocalypse đều dùng model này.
-- File: 4 file `svapx*` trong `assets/soviet/`. Tổng 24.338 voxel (thân và xích 16.802, tháp 7.536).
-- Cameo vẫn là cameo gốc (`MTNKICON`, `MTNKUICO`) vì gói V9 không kèm cameo.
-- Điểm bắn đo từ voxel V9 (1 voxel khoảng 6,03 đơn vị FLH):
-  - Pháo đôi: `366,66,184`.
-  - Tên lửa Mammoth Tusk: `-12,66,267`.
-  - Bộ số của V7 (`339,53,135`) không hợp vì nòng V9 cao và xa hơn.
-- Chưa thử trong game. Cần xem: bắn 8 hướng cả thường và Elite, tên lửa bắn máy bay, xe đứng sát nhau, đi qua cầu, FPS khi đông.
-- Khôi phục xe gốc: xóa `[APOC] Image=SVAPX` trong `mod/rulesmod.ini`.
-
-### Làm dịu màu (`tools/calm_units.py`)
-- Apocalypse V9: chỉ dịu đinh tán và chấm sáng, giữ quạt máy, nòng và phù hiệu.
-- Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.
+## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
+- Giá, máu, giáp, tốc độ, sát thương, tầm và nhịp bắn giữ như bản gốc. Mọi phe có Apocalypse đều dùng hình này.
+- Hình tự tạc lại (`tools/make_apocalypse.py`) theo mẫu V9 của chủ mod: bốn cụm xích rời, tháp lớn có khối phóng tên lửa cao in búa liềm trên nóc, hai nòng dày có vành màu phe, hai quạt máy, thùng tròn ngang đuôi. Mẫu V9 gốc nằm ở commit `b83a53e`.
+- Khác V9: từ xám đều sang thép ô liu sẫm cùng nhà với Rhino, Medved, Groza; nòng ngắn hơn chút và dày hơn, có loa giảm giật; thêm gạch giáp hai hàng, biển sao, mắt xích dự phòng ở mũi, bàn húc, trục treo giữa hai cụm xích, ống xả đứng, lưới tản nhiệt, hòm đồ và cuộn bạt sau tháp, tháp chỉ huy có đại liên, ống phóng khói, kính ngắm tên lửa.
+- Đối chiếu Mental Omega chỉ để so tông màu và mức chi tiết; không dùng hình hay file của MO.
+- Sức nặng khi bắn dùng chung với Rhino: lửa `SVKH`/`SVKX` giật thân xe theo từng nòng, `SVRhinoHitWH` làm xe trúng đạn lắc nhẹ, không thêm sát thương. Tiếng pháo `SVApocalypseAttack` và tiếng máy `SVApocalypseMove` tự tổng hợp.
+- Điểm bắn: pháo đôi `332,65,173`, tên lửa Mammoth Tusk `2,59,235`.
+- Trục y của voxel và FLH: số dương nằm bên trái xe (lính tay phải của game gốc có FLH ngang âm). Phù hiệu có chiều như búa liềm phải tính theo đó; `tests/test_apocalypse.py` canh việc này.
+- Model khoảng 104.000 voxel, gần gấp đôi Rhino. Chưa thử trong game: cần xem FPS khi đông xe, xe đứng sát nhau, đi qua cầu, tên lửa bắn máy bay.
 
 ## Rhino Tank (ID `HTNK`, hình `SVRHN`)
 - Giữ nguyên giá, máu, giáp, tốc độ, sát thương, tầm và nhịp bắn của bản gốc. Chỉ đổi hình, cameo, tiếng, hiệu ứng và cảm giác bắn.

@@ -122,6 +122,8 @@ def groza(k):                                                            # cuon 
     T = .5; t = t_(T); gate = np.repeat(k.r.random(int(T * 190) + 2) > .38, SR // 190)[:len(t)]; z = k.sweep(T, lambda q, f: min(1, q / .003) * np.exp(-q / .13) * (np.exp(-.5 * (np.log2(np.maximum(f, 20) / (900 + 3800 * np.exp(-q / .07))) / .8)**2) + .35 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 5200) / .6)**2))); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.3 + .7 * gate[:n])
     hum = tone(T, 200, 98, .06, .16, saw) * (1 + .6 * np.sin(2 * np.pi * 50 * t))
     return weigh(k, np.tanh(1.8 * add((crack(.0012), 0, 1.2), (z, .001, 1.), (hum, .002, .42), (k.burst(.06, 1800, 11000, lambda f: 1, lambda f: .008), 0, .6), (cannon(k, 1.0, .5, 2.0), 0, .55))), .5, .74, size=1.3, room=.24, drive=1.9)
+def apoc(k):                                                             # phao doi co lon cua Apocalypse: than tram nhat phe Soviet, duoi dai, khoa nong thep nang dong lai
+    return add((weigh(k, np.tanh(1.5 * add((cannon(k, 1.36, .6, 3.4), 0, 1), (crack(.0018), 0, .7))), .62, .82, size=1.5, room=.26, drive=2.0), 0, 1), (metal(k, (176, 298, 512, 830), .1, .42), .4, .2))
 def shock(k):                                                           # dan chan dong: no tram + vong xung ngan
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
     return weigh(k, add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45)), .46, .6)
@@ -236,6 +238,7 @@ def engine(k, idle, rev, T=2.6, whine=None, tracks=0, rough=.35, dark=700):
 def m_bulldog(k): return engine(k, 26, 52, tracks=.6)
 def m_abrams(k): return engine(k, 22, 40, 3.0, (780, 1750, .24), .55, .5, 620)          # tua bin khi: gio va tieng rit, khong phai tieng no phut
 def m_rhino(k): return engine(k, 19, 37, 2.9, tracks=.75, rough=.6, dark=560)              # may dau V12 lon: no phut cham va nang
+def m_apoc(k): return engine(k, 15, 29, 3.2, tracks=1.0, rough=.7, dark=460)               # hai may dau ghep: cham, tram, bon cum xich nghien dat
 def m_groza(k): return engine(k, 17, 34, whine=(260, 720, .34), tracks=.5, rough=.3, dark=620)                                                     # may dau keo may phat, mo to dien hu len
 def m_medved(k): return engine(k, 24, 50, 2.6, tracks=.4, rough=.6, dark=760)               # may dau xe tai quan su, xich nhe hon xe tang
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
@@ -263,6 +266,7 @@ SOUNDS = {
     'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
     'SVRhinoAttack':       (rhino,    'srhna', 4, 80, 4, 10),
+    'SVApocalypseAttack':  (apoc,     'sapca', 4, 86, 4, 7),
     'SVRhinoTeslaAttack':  (rhinotesla, 'srhnt', 3, 82, 4, 6),
     'SVKrechetAttackLand': (krechetgun, 'skrcg', 4, 86, 3, 8, 'Range=15'),
     'SVKrechetAttackAir':  (krechetmsl, 'skrcm', 3, 62, 4, 8),
@@ -295,6 +299,7 @@ SOUNDS = {
     'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
     'SVGrozaAttack':       (groza,       'sgrza', 4, 82, 4, 6),
     'SVGrozaMove':         (m_groza,     'sgrzm', 2, 44, 2, 8, MOVE),
+    'SVApocalypseMove':    (m_apoc,      'sapcm', 2, 48, 2, 7, MOVE),
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
     'SVMedvedMove':        (m_medved,    'smdvm', 2, 44, 2, 8, MOVE),
     'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),

@@ -11,8 +11,8 @@ Theo cách của Mental Omega: không thấy viên đạn bay, chỉ có chớp 
 | Cỡ lửa | Xe |
 |---|---|
 | Vừa (`TKFM`) | Bulldog, Grizzly, Lasher, Robot Tank, War Miner tinh nhuệ |
-| Lớn (`TKFH`) | M1 Abrams, Arbalest, Apocalypse, Rhino (dùng tên `SVKH`); các xe cỡ vừa khi lên tinh nhuệ |
-| Rất lớn (`TKFX`) | Abrams, Arbalest, Apocalypse, Rhino (`SVKX`) khi lên tinh nhuệ |
+| Lớn (`TKFH`) | M1 Abrams, Arbalest, Apocalypse và Rhino (dùng tên `SVKH`); các xe cỡ vừa khi lên tinh nhuệ |
+| Rất lớn (`TKFX`) | Abrams, Arbalest, Apocalypse và Rhino (`SVKX`) khi lên tinh nhuệ |
 
 - Flak bắn đất (Flak Track, Flak Trooper) cũng ẩn viên đạn tròn; độ tản mát và tốc độ giữ nguyên.
 - Còn thấy đạn: Mortarman, tàu khu trục, Grand Cannon và pháo tầm xa khác, vì đạn cầu vồng cần nhìn thấy để né. Tên lửa: xem `docs/MISSILES.md`.

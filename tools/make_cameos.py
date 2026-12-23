@@ -60,6 +60,7 @@ def m_flaktrack():
     def f(M): import make_flaktrack as F; C, (x, y), z = F.turret(); return [F.hull(), (C, (x + F.OFF, y), z)]
     return m_allied(f)
 def m_groza(): return m_allied(lambda M: [__import__('make_groza').hull(), __import__('make_groza').turret()])
+def m_apoc(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_apocalypse').hull(), __import__('make_apocalypse').turret())])      # doi ben y: trong game +y la ben trai xe, khong thi bua liem nguoc
 def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
@@ -226,6 +227,11 @@ def u_rhino(pal):
     def fx(im, pj): p, d = dirn(pj, (52, 0, 21.2), (68, 0, 21.2)); muzzle(im, p, d, 14, 8)
     def un(im, pj): dust(im, (40 * S, 33 * S), 17, (206, 184, 158), 6)
     return render(pal, m_rhino(), scene(18, (92, 60, 62), (240, 170, 112), (122, 104, 84), 33, cloud=(.42, (255, 202, 150), .75), far=('hill', (132, 96, 92), 9, 14), near=('city', (88, 62, 62), 8, 6)), 38, 15, 53, 32, 23.5, sunx=-.8, team=(206, 26, 22), key=(1.3, 1.14, .94), under=un, over=fx, tone=.94)
+def u_apoc(pal):
+    def fx(im, pj):
+        for s, k in ((-1, 1.), (1, .82)): p, d = dirn(pj, (55, 10.8 * s, 28.6), (72, 10.8 * s, 28.6)); muzzle(im, p, d, 13 * k, 8)
+    def un(im, pj): dust(im, (40 * S, 35 * S), 19, (206, 176, 150), 6)
+    return render(pal, m_apoc(), scene(18, (74, 34, 40), (232, 132, 84), (112, 92, 76), 47, cloud=(.45, (255, 176, 120), .8), far=('hill', (112, 70, 70), 9, 14), near=('city', (66, 42, 46), 9, 6)), 37, 21, 49, 33.5, 25, sunx=-.8, team=(206, 26, 22), key=(1.3, 1.14, .94), under=un, over=fx, tone=.94)
 def u_groza(pal):
     def bolt(im, a, b, w, sd):                          # tia set gay khuc: quang xanh, loi trang
         g = np.random.default_rng(sd); a, b = np.array(a, float), np.array(b, float); d = b - a; m = np.array((-d[1], d[0])); n = 7; t = np.linspace(0, 1, n); o = g.uniform(-.17, .17, n) * np.sin(np.pi * t)**.5; P = a + d * t[:, None] + m * o[:, None]
@@ -364,6 +370,7 @@ UNITS = {
     'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
     'flaktrack': ('FLAK TRACK', 'assets/soviet/', 'svflt', u_flaktrack),
     'groza': ('TESLA GROZA', 'assets/soviet/', 'svgrz', u_groza),
+    'apoc': ('APOCALYPSE', 'assets/soviet/', 'svapx', u_apoc),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),

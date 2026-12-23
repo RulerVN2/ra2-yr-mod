@@ -13,7 +13,6 @@ CFG = {
     'usbdg': dict(slate=2, gray=2, hi=50, keep=.45, edge=2, thr=14), 'usbdgtur': dict(slate=1, gray=2, hi=50, keep=0, edge=1, thr=14),
     'usbrd': dict(slate=1, gray=2, hi=50, keep=.45, edge=0, thr=14), 'usbrdtur': dict(slate=2, gray=1, hi=50, keep=0, edge=1, thr=20),
     'usapch': dict(slate=2, gray=1, hi=0, keep=0, edge=1, thr=20, white=True),
-    'svapx': dict(slate=0, gray=0, hi=51, keep=.4, edge=0, thr=45), 'svapxtur': dict(slate=0, gray=0, hi=48, keep=0, edge=0, thr=45),
     'yustry': dict(slate=2, gray=1, hi=52, keep=.35, edge=0, thr=14), 'yustrytur': dict(slate=2, gray=1, hi=52, keep=0, edge=0, thr=14),
 }
 NEAR = [(a, b, c) for a in range(-2, 3) for b in range(-2, 3) for c in range(-2, 3) if 0 < a * a + b * b + c * c <= 5]
