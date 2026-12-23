@@ -57,7 +57,7 @@ Quân y đi cùng bộ binh, hồi máu bằng tia đỏ theo cách của Mental
 
 | Mục | Giá trị |
 |---|---|
-| Mở khóa | Barracks + Armory (như Mortarman), chỉ nước Mỹ; xây Armory lần đầu được tặng 2 lính |
+| Mở khóa | Barracks + Armory (như Mortarman), America và European Coalition; xây Armory lần đầu được tặng 2 lính |
 | Giá / máu / giáp / tốc độ | 450 / 130 / flak / 5, tự hồi máu |
 | Hồi máu | 20 máu mỗi 30 khung hình cho bộ binh phe mình và đồng minh bị thương trong 3 ô; vừa đi vừa hồi, nhiều Medic thì cộng dồn |
 | Hình và tiếng | Mỗi người bị thương có một tia đỏ nối với Medic, kèm tiếng `USMedicHeal`. Không ai bị thương thì không có gì |

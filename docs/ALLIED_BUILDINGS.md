@@ -51,13 +51,13 @@ Nâng cấp gắn lên Air Force Command của America (`PowersUpBuilding=AMRADR
 - Pill Box, Sentry Gun và tường không dùng điện nên chỉ cần Barracks: phòng thủ sớm hơn game gốc.
 
 ## Armory (ID `USARMY`, hình `GAARMY`)
-Công trình đầu trận của riêng America. Vai trò theo Arsenal Depot của Mental Omega (mở lính hỗ trợ sớm và một chiêu nhỏ có hai cấp); tên, hình, hiệu ứng và chiêu tự làm.
+Công trình đầu trận của America và European Coalition. Vai trò theo Arsenal Depot của Mental Omega (mở lính hỗ trợ sớm và một chiêu nhỏ có hai cấp); tên, hình, hiệu ứng và chiêu tự làm.
 
 | | |
 |---|---|
 | Cần | Barracks + Power Plant |
 | Giá, điện, máu | 1.000, -50, 800; 3 x 2 ô, mỗi người chơi một cái |
-| Mở khóa | Combat Medic, Mortarman (trước đây cần Air Force Command) |
+| Mở khóa | Cả hai phe: Combat Medic. America: Mortarman. Châu Âu: Prism Trooper |
 | Xây xong lần đầu | Tặng 2 Combat Medic (`USMedicArrivalSW`, `SW.Shots=1`) |
 
 | Support power | Giá mỗi lần | Hồi | Tác dụng trong 2,5 ô, cho lính và xe phe mình, đồng minh |

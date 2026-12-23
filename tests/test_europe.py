@@ -26,6 +26,11 @@ class Europe(unittest.TestCase):
         for n in ('acarb.vxl', 'acarb.hva', A['ACARB']['CameoPCX'], A['ACARB']['AltCameoPCX']): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)), n)
         for n in t['DestroyAnim'].split(','): self.assertIn(n, A); self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'die', n.lower() + '.shp')))
 
+    def test_armory_shared_with_america(self):
+        both = EU | {'Americans'}
+        for u, k in (('USARMY', 'RequiredHouses'), ('USARMY', 'Owner'), ('USCMED', 'RequiredHouses'), ('USCMED', 'Owner'), ('USMedicArrivalSW', 'SW.RequiredHouses')): self.assertEqual(H(u, k), both, (u, k))
+        self.assertEqual(H('EUPRT', 'Prerequisite'), {'GAPILE', 'USARMY'}); self.assertEqual(H('USMTR', 'RequiredHouses'), {'Americans'}); self.assertEqual(R['GAAIRC']['Image'], R['AMRADR']['Image'])       # san bay chung mot hinh
+
     def test_prism_trooper(self):
         A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); t, art = R['EUPRT'], A['EUPRT']; F = lambda n: os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)); self.assertIn('EUPRT', R['InfantryTypes'].values())
         for n in ('euprt.shp', 'euprmz.shp', 'euprht.shp', 'euprfx.pal', art['CameoPCX'], art['AltCameoPCX']): self.assertTrue(F(n), n)

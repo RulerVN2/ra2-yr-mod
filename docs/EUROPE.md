@@ -13,12 +13,16 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 |---|---|---|
 | 1 | GI, Guardian GI, Grizzly Tank, IFV (dùng chung với Hàn Quốc) | như game gốc |
 | 2 | Sniper (ID `SNIPE`), Arbalest (tên cũ Tank Destroyer, ID `TNKD`) | Air Force Command |
-| 2 | Prism Trooper (ID `EUPRT`) | Barracks + Air Force Command |
+| 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`) | Battle Lab |
 
 - Máy bay vẫn là Harrier. Battle Fortress và Black Eagle tạm để cho Hàn Quốc; Hàn Quốc không còn Mirage và Prism.
 - Chỉ số chưa đổi, trừ giới hạn số Grand Cannon.
+
+## Công trình chung với America
+- **Armory** (ID `USARMY`): cùng hình, giá, hai chiêu Field Resupply và quà 2 Combat Medic khi xây lần đầu. Chi tiết ở `ALLIED_BUILDINGS.md`. Khác nhau ở lính mở khóa: America có Mortarman, Châu Âu có Prism Trooper. Cách chia này theo Arsenal Depot của Mental Omega, nơi mở Siege Cadre.
+- **Air Force Command** (ID `GAAIRC`): dùng chung hình HQ 4x4 với America (`GAAFHQ`). Không có nâng cấp Drop Control và F-22; hai thứ đó vẫn của riêng America.
 
 ## Arbalest
 Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu Âu thời trung cổ: nạp chậm, một phát rất mạnh.
@@ -34,7 +38,7 @@ Bộ binh công thành tầm xa, vai trò như Siege Cadre của Mental Omega: �
 
 | | Gói gốc | Đang dùng |
 |---|---|---|
-| Mở khóa | Battle Lab (Tier 3) | Air Force Command (Tier 2) |
+| Mở khóa | Battle Lab (Tier 3) | Barracks + Armory (Tier 2) |
 | Giá / máu / giáp | 750 / 185 / flak | 600 / 150 / plate |
 | Sát thương / nhịp | 115 / 75 | 45 / 55 |
 | Tầm | 7,5 (tinh nhuệ 8,5) | 8 |
