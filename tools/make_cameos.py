@@ -53,6 +53,7 @@ def m_mirage(): return m_allied(lambda M: [M.mirage()])
 def m_prism(): return m_allied(lambda M: [M.prism_body(), M.prism_turret(0)])
 def m_arbalest(): return m_allied(lambda M: [__import__('make_arbalest').arbalest()])
 def m_chrono(): return m_allied(lambda M: [__import__('make_chrono_tank').hull(), __import__('make_chrono_tank').turret()])
+def m_medved(): return m_allied(lambda M: [__import__('make_medved').hull(), __import__('make_medved').turret()])
 def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
@@ -219,6 +220,12 @@ def u_rhino(pal):
     def fx(im, pj): p, d = dirn(pj, (52, 0, 21.2), (68, 0, 21.2)); muzzle(im, p, d, 14, 8)
     def un(im, pj): dust(im, (40 * S, 33 * S), 17, (206, 184, 158), 6)
     return render(pal, m_rhino(), scene(18, (92, 60, 62), (240, 170, 112), (122, 104, 84), 33, cloud=(.42, (255, 202, 150), .75), far=('hill', (132, 96, 92), 9, 14), near=('city', (88, 62, 62), 8, 6)), 38, 15, 53, 32, 23.5, sunx=-.8, team=(206, 26, 22), key=(1.3, 1.14, .94), under=un, over=fx, tone=.94)
+def u_medved(pal):
+    def fx(im, pj):
+        for y in (-1.9, 1.9): p, d = dirn(pj, (27, y, 27.4), (52, y, 27.4)); tracer(im, at(p, d, 7), at(p, d, 15))
+        p, d = dirn(pj, (27, 0, 27.4), (40, 0, 27.4)); muzzle(im, p, d, 8, 5)
+    def un(im, pj): dust(im, (38 * S, 33 * S), 16, (214, 216, 220), 6)
+    return render(pal, m_medved(), scene(18, (64, 78, 104), (226, 196, 172), (188, 192, 200), 47, cloud=(.42, (240, 214, 200), .75), far=('hill', (124, 128, 148), 9, 14), near=('city', (84, 84, 104), 7, 6)), 38, 15, 52, 31, 23.5, sunx=-.8, team=(206, 26, 22), key=(1.24, 1.12, 1.), under=un, over=fx, tone=.94)
 def u_linebacker(pal):
     def fx(im, pj):
         for y in (-11.4, 11.4):
@@ -326,6 +333,7 @@ def man(n):
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
+    'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),

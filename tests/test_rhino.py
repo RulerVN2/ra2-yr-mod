@@ -34,7 +34,7 @@ class Rhino(unittest.TestCase):
 
     def test_target_weights(self):
         """game mac dinh Weight=1: xe chien dau nao cua mod cung phai khai, neu khong se bi hat nghieng nhu o to con"""
-        for u in ('USBDG', 'USM1', 'USM1L', 'TNKD', 'MTNK', 'MGTK', 'USLBK', 'USLBKL', 'USSKYH', 'EUCHT', 'EUCHTL', 'USBRD', 'FV', 'HTK', 'HOWI', 'USHMV', 'USROBO', 'USROBOL', 'ROBO'): self.assertGreaterEqual(float(R[u]['Weight']), 2, u)
+        for u in ('USBDG', 'USM1', 'USM1L', 'TNKD', 'MTNK', 'MGTK', 'USLBK', 'USLBKL', 'USSKYH', 'EUCHT', 'EUCHTL', 'USBRD', 'FV', 'HTK', 'SVMDV', 'HOWI', 'USHMV', 'USROBO', 'USROBOL', 'ROBO'): self.assertGreaterEqual(float(R[u]['Weight']), 2, u)
 
     def test_every_third_shot_is_tesla(self):
         """choi lai chuoi ban: moi vien thuong cong mot, du so thi doi vu khi, vien Tesla xoa so dem"""

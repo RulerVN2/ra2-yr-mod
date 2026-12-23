@@ -127,6 +127,9 @@ def rifle(k):                                                           # moi la
 def hmg(k):                                                             # .50: cham va day hon sung truong
     h = [i * k.j(.098, .03) for i in range(4)]
     return weigh(k, add(*[(shot(k, 430, .42, .2, 2.7, .16), q, 1 - .05 * i) for i, q in enumerate(h)], (metal(k, (1900, 3100), .012), .44, .06)), 0.36, 0.5, h)
+def kpv(k):                                                             # cap dai lien 14,5 mm: cham, tram va nang hon .50
+    h = [i * k.j(.112, .03) for i in range(4)]
+    return weigh(k, add(*[(shot(k, 310, .38, .26, 3.1, .18), q, 1 - .05 * i) for i, q in enumerate(h)], *[(shot(k, 350, .36, .2, 2.8, .16), q + .028, .55) for q in h], (metal(k, (1500, 2500), .014), .5, .06)), .42, .56, h, size=1.15)
 def apgun(k): return weigh(k, shot(k, 400, .36, .2, 2.6, .14), .34, .36)
 def aagun(k):                                                           # bon nong lien thanh, mot tieng moi loat
     h = [i * k.j(.052, .04) for i in range(4)]
@@ -223,6 +226,7 @@ def engine(k, idle, rev, T=2.6, whine=None, tracks=0, rough=.35, dark=700):
 def m_bulldog(k): return engine(k, 26, 52, tracks=.6)
 def m_abrams(k): return engine(k, 22, 40, 3.0, (780, 1750, .24), .55, .5, 620)          # tua bin khi: gio va tieng rit, khong phai tieng no phut
 def m_rhino(k): return engine(k, 19, 37, 2.9, tracks=.75, rough=.6, dark=560)              # may dau V12 lon: no phut cham va nang
+def m_medved(k): return engine(k, 24, 50, 2.6, tracks=.4, rough=.6, dark=760)               # may dau xe tai quan su, xich nhe hon xe tang
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
 def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
 def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
@@ -249,6 +253,7 @@ SOUNDS = {
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
     'SVRhinoAttack':       (rhino,    'srhna', 4, 80, 4, 10),
     'SVRhinoTeslaAttack':  (rhinotesla, 'srhnt', 3, 82, 4, 6),
+    'SVMedvedAttack':      (kpv,      'smdva', 4, 60, 4, 6),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
     'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),
     'EUChronoTankErase':   (chronoerase, 'ectke', 3, 74, 3, 4),
@@ -275,6 +280,7 @@ SOUNDS = {
     'USBulldogMove':       (m_bulldog,   'ubdgm', 2, 46, 2, 8, MOVE),
     'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
+    'SVMedvedMove':        (m_medved,    'smdvm', 2, 44, 2, 8, MOVE),
     'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),
     'USHumveeMove':        (m_humvee,    'uhmvm', 2, 42, 2, 8, MOVE),
     'USLinebackerMove':    (m_linebacker,'ulbkm', 2, 46, 2, 8, MOVE),
