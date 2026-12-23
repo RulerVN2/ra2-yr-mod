@@ -11,7 +11,7 @@ class Shots(unittest.TestCase):
     def test_no_round_shell(self): self.assertEqual([w for w, v in R.items() if v.get('Projectile') == 'Cannon'], [])
 
     def test_weapons(self):
-        T = {w: v for w, v in R.items() if v.get('Projectile') == 'TankShot'}; self.assertEqual(len(T), 20)
+        T = {w: v for w, v in R.items() if v.get('Projectile') == 'TankShot' and 'IsElectricBolt' not in v}; self.assertEqual(len(T), 20)
         for w, v in T.items():
             self.assertEqual(v['Speed'], '100', w); z = v['Anim'].split('_')[0]; self.assertIn(A[f'{z}_N'].get('Image', z).split('_')[0].lower(), SIZE); [self.assertEqual(A[f'{z}_{d.upper()}'].get('Image', f'{z}_{d.upper()}')[-3:].split('_')[-1], d.upper()) for d in DIRS]; self.assertEqual(v['Anim'].split(','), [f'{z}_{d.upper()}' for d in DIRS], w)
 

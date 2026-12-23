@@ -114,6 +114,10 @@ def arbalest(k):                                                         # phao 
     return add((weigh(k, add((cannon(k, 1.22, 1.1, 3.0), 0, 1), (crack(.0014), .0, .9)), .54, .8, size=1.3, room=.24, drive=1.8), 0, 1), (s, .13, .13), (metal(k, (520, 910, 1480), .06, .3), .34, .1))
 def rhino(k):                                                            # phao xe tang Soviet: than tram, day, cut hon phao Dong Minh; khoa nong thep lon dap lai
     return add((weigh(k, cannon(k, 1.18, .72, 3.1), .56, .74, size=1.25, room=.22, drive=1.9), 0, 1), (metal(k, (238, 402, 690, 1080), .07, .35), .36, .17))
+def rhinotesla(k):                                                       # phat Tesla: van la phao nang, them tieng phong dien xe toac roi lach tach tat dan
+    T = .62; t = t_(T); gate = np.repeat(k.r.random(int(T * 160) + 2) > .45, SR // 160)[:len(t)]; z = k.sweep(T, lambda q, f: np.exp(-q / .16) * (.5 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 3400) / .9)**2) + np.exp(-.5 * (np.log2(np.maximum(f, 20) / 1300) / .7)**2))); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.35 + .65 * gate[:n])
+    hum = tone(T, 118, 96, .1, .17, saw) * (1 + .5 * np.sin(2 * np.pi * 50 * t))
+    return add((weigh(k, add((cannon(k, 1.12, .7, 2.8), 0, .9), (hum, .004, .35)), .48, .72, size=1.2, room=.22, drive=1.8), 0, 1), (z, .002, .62), (crack(.0008), 0, .5))
 def shock(k):                                                           # dan chan dong: no tram + vong xung ngan
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
     return weigh(k, add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45)), .46, .6)
@@ -244,6 +248,7 @@ SOUNDS = {
     'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
     'SVRhinoAttack':       (rhino,    'srhna', 4, 80, 4, 10),
+    'SVRhinoTeslaAttack':  (rhinotesla, 'srhnt', 3, 82, 4, 6),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
     'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),
     'EUChronoTankErase':   (chronoerase, 'ectke', 3, 74, 3, 4),

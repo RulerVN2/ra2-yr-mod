@@ -36,8 +36,32 @@ class Rhino(unittest.TestCase):
         """game mac dinh Weight=1: xe chien dau nao cua mod cung phai khai, neu khong se bi hat nghieng nhu o to con"""
         for u in ('USBDG', 'USM1', 'USM1L', 'TNKD', 'MTNK', 'MGTK', 'USLBK', 'USLBKL', 'USSKYH', 'EUCHT', 'EUCHTL', 'USBRD', 'FV', 'HTK', 'HOWI', 'USHMV', 'USROBO', 'USROBOL', 'ROBO'): self.assertGreaterEqual(float(R[u]['Weight']), 2, u)
 
+    def test_every_third_shot_is_tesla(self):
+        """choi lai chuoi ban: moi vien thuong cong mot, du so thi doi vu khi, vien Tesla xoa so dem"""
+        t = R['HTNK']; ae = R['SVRhinoCountAE']; self.assertEqual((ae['Duration'], ae['Cumulative']), ('-1', 'yes'))
+        self.assertEqual(R[R['SVRhinoCount']['Warhead']]['AttachEffect.AttachTypes'], 'SVRhinoCountAE'); self.assertEqual(R[R['SVRhinoReset']['Warhead']]['AttachEffect.RemoveTypes'], 'SVRhinoCountAE')
+        for g, z in (('Primary', 'Secondary'), ('ElitePrimary', 'EliteSecondary')):
+            g, z = R[t[g]], R[t[z]]; lim = int(g['AttachEffect.DisallowedMinCounts']); self.assertEqual(lim, int(z['AttachEffect.RequiredMinCounts'])); self.assertLessEqual(lim, int(ae['Cumulative.MaxCount']))
+            for w in (g, z): self.assertEqual(w['AttachEffect.CheckOnFirer'], 'yes')
+            n, seq = 0, ''
+            for _ in range(9):
+                if n >= lim: seq += 'T'; n = 0
+                else: seq += '-'; n += int(g.get('Burst', 1))
+            self.assertEqual(seq, '--T' * 3)
+            self.assertNotIn('Burst', z); self.assertEqual(int(g['Damage']) * int(g.get('Burst', 1)), int(z['Damage'])); self.assertEqual([g[k] for k in ('ROF', 'Range', 'Warhead')], [z[k] for k in ('ROF', 'Range', 'Warhead')]); self.assertEqual((g['FeedbackWeapon'], z['FeedbackWeapon']), ('SVRhinoCount', 'SVRhinoReset')); self.assertIn('SVRhinoStunWH', z['ExtraWarheads'])
+        for w in ('SVRhinoCount', 'SVRhinoReset'): self.assertIn(w, R['WeaponTypes'].values())
+        a = A[t['Image']]; self.assertEqual({a[k] for k in ('PrimaryFireFLH', 'ElitePrimaryFireFLH', 'SecondaryFireFLH', 'EliteSecondaryFireFLH')}, {a['PrimaryFireFLH']}, 'tia dien phai ra tu dau nong')
+
+    def test_stun(self):
+        s, h = R['SVRhinoStunAE'], R['SVRhinoStunWH']; v = [float(q.rstrip('%')) for q in h['Verses'].split(',')]
+        self.assertEqual((s['Duration'], float(s['SpeedMultiplier']), s['DisableWeapons'], s['Cumulative']), ('10', 0., 'yes', 'no')); self.assertEqual(v[6:9], [0., 0., 0.], 'khong lam choang cong trinh'); self.assertGreater(min(v[:6]), 0); self.assertLess(max(v) / 100 * 1.6, 1, 'khong gay them sat thuong'); self.assertEqual((h['EffectsRequireVerses'], h['AffectsAllies'], h['AffectsOwner']), ('yes', 'no', 'no'))
+        for n in ('SVTMZ', 'SVTHT', 'SVTST'):
+            a = A[n]; self.assertIn(n, R['Animations'].values()); b = open(os.path.join(SV, n.lower() + '.shp'), 'rb').read(); self.assertGreater(struct.unpack_from('<4H', b)[3], int(a['End'])); self.assertTrue(os.path.isfile(os.path.join(SV, a['CustomPalette'])))
+        self.assertEqual(A['SVTMZ']['Weapon'], 'SVRhinoKick')
+
     def test_hit(self):
         h = R[R['SVRhinoGun']['ExtraWarheads']]; self.assertEqual(h['CellSpread'], '0'); self.assertTrue(.01 < force(float(h['Rocker.AmplitudeOverride']), 10) < .02)
+        for w in ('SVRhinoCountWH', 'SVRhinoResetWH'): self.assertEqual({float(v.rstrip('%')) for v in R[w]['Verses'].split(',')}, {0.}); self.assertIn(w, R['Warheads'].values())
         for w in ('SVRhinoKickWH', 'SVRhinoHitWH'): self.assertEqual({float(v.rstrip('%')) for v in R[w]['Verses'].split(',')}, {0.}); self.assertEqual(R[w]['Rocker'], 'yes'); self.assertIn(w, R['Warheads'].values())
 
 

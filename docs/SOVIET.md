@@ -30,6 +30,17 @@
 - `Weight` không khai thì game lấy 1, quá nhẹ, nên các xe chiến đấu của mod đều đã khai (3,5 cho xe tăng, 2 đến 2,5 cho xe nhẹ). Chỉ số này chỉ ảnh hưởng độ lắc.
 - Dựng lại: `python3 tools/make_rhino.py <normals.json> assets/soviet`, rồi `tools/make_wrecks.py ... svrhn` và `tools/make_cameos.py ... rhino`. Kiểm tra: `tests/test_rhino.py`. Chưa thử trong game.
 
+### Phát thứ ba là đạn Tesla
+
+Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi một phát Tesla, rồi đếm lại. Số đếm giữ nguyên khi xe chạy, nghỉ hay đổi mục tiêu.
+
+- **Sát thương, tầm bắn, tốc độ bắn:** bằng phát thường. Phần thêm chỉ là choáng.
+- **Choáng:** lính và xe địch đứng im, không bắn được trong 10 khung hình, tức khoảng 0,3 giây khi game chạy 30 khung hình mỗi giây. Game chạy nhanh hơn thì ngắn hơn. Công trình, phòng thủ, đồng minh và mục tiêu đang được Iron Curtain che thì không bị choáng.
+- **Tinh nhuệ:** bắn 2 viên mỗi loạt nên đếm theo loạt; phát Tesla là một viên 180, bằng cả loạt.
+- **Cách làm:** `FeedbackWeapon` gắn `SVRhinoCountAE` lên chính xe; `AttachEffect.CheckOnFirer` khóa vũ khí chính khi đủ số và mở vũ khí phụ `SVRhinoTesla`; bắn xong `SVRhinoReset` xóa số đếm.
+- **Chỉnh thời gian choáng:** sửa `Duration` của `SVRhinoStunAE`.
+- Hiệu ứng vẽ bằng `tools/make_tesla_fx.py`; tiếng `SVRhinoTeslaAttack` tổng hợp bằng `tools/make_sounds.py`.
+
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
 - Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Mọi nước Soviet dùng chung.
 - Giữ dáng quen thuộc: thân gạch chia tầng, vòm củ hành nan vàng, ngôi sao đỏ trên đỉnh, hai cuộn Tesla ở hai góc.
