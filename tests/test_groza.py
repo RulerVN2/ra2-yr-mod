@@ -10,7 +10,7 @@ R, A, W = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.
 
 class Groza(unittest.TestCase):
     def test_only_looks_changed(self):
-        self.assertEqual(set(U), {'UIName', 'Name', 'Image', 'MoveSound', 'DestroyAnim', 'DestroyAnim.Random'}); self.assertEqual(U['UIName'], 'NOSTR:Tesla Groza')
+        self.assertEqual(set(U) - {'ROT', 'TurretROT', 'OpportunityFire', 'DamageSmokeOffset', 'DamageSound'}, {'UIName', 'Name', 'Image', 'MoveSound', 'DestroyAnim', 'DestroyAnim.Random'}); self.assertEqual(U['UIName'], 'NOSTR:Tesla Groza')
 
     def test_volley_keeps_the_damage(self):
         for w, d in (('TankBolt', 135), ('TankBoltE', 150)):

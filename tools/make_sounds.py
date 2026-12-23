@@ -240,6 +240,7 @@ def m_bulldog(k): return engine(k, 26, 52, tracks=.6)
 def m_abrams(k): return engine(k, 22, 40, 3.0, (780, 1750, .24), .55, .5, 620)          # tua bin khi: gio va tieng rit, khong phai tieng no phut
 def m_rhino(k): return engine(k, 19, 37, 2.9, tracks=.75, rough=.6, dark=560)              # may dau V12 lon: no phut cham va nang
 def m_apoc(k): return engine(k, 15, 29, 3.2, tracks=1.0, rough=.7, dark=460)               # hai may dau ghep: cham, tram, bon cum xich nghien dat
+def m_miner(k): return engine(k, 16, 27, 2.9, tracks=.8, rough=.5, dark=480)             # xe dao quang: may to chay cham, thung rong rung
 def m_groza(k): return engine(k, 17, 34, whine=(260, 720, .34), tracks=.5, rough=.3, dark=620)                                                     # may dau keo may phat, mo to dien hu len
 def m_medved(k): return engine(k, 24, 50, 2.6, tracks=.4, rough=.6, dark=760)               # may dau xe tai quan su, xich nhe hon xe tang
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
@@ -249,6 +250,9 @@ def m_skyhammer(k): return engine(k, 20, 36, 3.1, (260, 520, .22), .42, .4, 520)
 def hurt(k):                                                                             # xe trung dan nang: no duc, vo thep rung, manh vo roi
     x = add((np.tanh(2 * k.burst(.5, 70, 6000, lambda f: 1 / (1 + (np.log2(f / 260) / 1.6)**2), lambda f: .05 * (200 / f)**.5)), 0, 1), (metal(k, (180, 310, 545, 890, 1490), .09, .5), .01, .8), *[(metal(k, (900, 1700, 2900), .02), q, k.r.uniform(.08, .22)) for q in np.sort(k.r.uniform(.15, .7, 6))])
     return weigh(k, x, .42, .5)
+def hurtsv(k):                                                                           # xe Xo Viet trung dan nang: thep day, no tram hon, rung lau hon, it manh vun
+    x = add((np.tanh(2.3 * k.burst(.6, 55, 4200, lambda f: 1 / (1 + (np.log2(f / 190) / 1.5)**2), lambda f: .06 * (170 / f)**.5)), 0, 1), (metal(k, (120, 205, 365, 610, 1040), .15, .7), .012, .85), *[(metal(k, (640, 1210, 2050), .03), q, k.r.uniform(.07, .18)) for q in np.sort(k.r.uniform(.18, .8, 4))])
+    return weigh(k, x, .46, .55)
 
 MOVE = 'Control=random predelay\nDelay=0 400\nPriority=low'
 #        ten trong INI           ham       file   so bien the, am luong INI, so tieng cung luc, lech cao do %, dong INI them
@@ -296,6 +300,7 @@ SOUNDS = {
     'USSkyLaunch':         (skylaunch,'uskla', 2, 68, 3, 4),
     'USSkyBombAttack':     (skybomb,  'uskba', 3, 90, 3, 8, 'Range=15'),
     'USVehicleHit':        (hurt,     'uvhit', 4, 42, 3, 12),
+    'SVVehicleHit':        (hurtsv,   'svhit', 4, 44, 3, 10),
     # dong co: phat mot lan khi xe bat dau chay, tre ngau nhien de ca doan khong keu cung luc
     'USBulldogMove':       (m_bulldog,   'ubdgm', 2, 46, 2, 8, MOVE),
     'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
@@ -307,6 +312,7 @@ SOUNDS = {
     'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),
     'USHumveeMove':        (m_humvee,    'uhmvm', 2, 42, 2, 8, MOVE),
     'USLinebackerMove':    (m_linebacker,'ulbkm', 2, 46, 2, 8, MOVE),
+    'ROMinerMove':         (m_miner,     'rminm', 2, 42, 2, 9, MOVE),
     'USSkyhammerMove':     (m_skyhammer, 'uskym', 2, 46, 2, 8, MOVE),
 }
 names = lambda n: [f'{SOUNDS[n][1]}{i + 1}' for i in range(SOUNDS[n][2])]
