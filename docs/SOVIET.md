@@ -47,7 +47,7 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 ## Tesla Groza (ID `TTNK`, hình `SVGRZ`, chỉ Nga; trước là Tesla Tank)
 - Groza (Гроза) nghĩa là giông bão, cùng cách đặt tên Nga với Medved và Krechet.
 - Giá, máu, giáp, tốc độ, tầm, nhịp bắn và giọng nói giữ như bản gốc. Chỉ đổi tên, hình, cameo, tia điện, tiếng và hoạt ảnh phá hủy.
-- Hình tự tạc (`tools/make_groza.py`): giữ dáng cũ là hai cuộn Tesla kẹp hai bên tháp trên thân bè. Cuộn ngắn và mập, có lõi đồng, ba đĩa sứ và quả cầu phóng điện to (bản đầu nòng dài, người dùng thấy thiếu lực); mũi bọc giáp, xích trước lộ ra; sau xe là máy phát với cánh tản nhiệt và ba cột sứ.
+- Hình tự tạc (`tools/make_groza.py`): giữ dáng cũ là hai cuộn Tesla kẹp hai bên tháp trên thân bè. Cuộn ngắn và mập, có lõi đồng, ba đĩa sứ và quả cầu phóng điện to (bản đầu nòng dài, người dùng thấy thiếu lực); mũi bọc giáp, xích trước lộ ra. Chi tiết: tấm giáp hông đinh tán có dấu tia sét vàng, xẻng, cuộn cáp, mắt xích dự phòng ở mũi, đèn pha, quạt tản nhiệt, ống xả, ống phóng khói và hộp nối dây trên tháp; sau xe là máy phát với cánh tản nhiệt và ba cột sứ.
 - Mỗi loạt là 2 tia, mỗi cuộn một tia, cách nhau 4 khung hình. Tổng sát thương 2 × 68 = 136 thay cho 135, tinh nhuệ 2 × 75 = 150 như cũ. Đạn tinh nhuệ gốc tách 2 tia phụ; giờ mỗi tia tách 1 nên tổng vẫn là 2 (`SVGrozaBounce`).
 - Sức nặng khi bắn: chớp và sét chỗ trúng to, tiếng có cú đấm trầm, xe trúng đạn lắc nhẹ (`SVRhinoHitWH`, không gây thêm sát thương).
 - `SVGrozaWH`/`SVGrozaEWH` chép từ `Electric` gốc, chỉ đổi hình chỗ trúng và thêm ánh chớp xanh. Màu tia đặt bằng `Bolt.Color1..3` của Ares.
