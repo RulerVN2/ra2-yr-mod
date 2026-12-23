@@ -56,6 +56,9 @@ def m_chrono(): return m_allied(lambda M: [__import__('make_chrono_tank').hull()
 def m_medved(): return m_allied(lambda M: [__import__('make_medved').hull(), __import__('make_medved').turret()])
 def m_krechet():
     import make_linebacker as L; L.VOX = 5; import make_krechet as M; C, (f, y), z = M.rotor(); return [dense(M.body(), 5), dense((C, (f + M.MF, y), z + M.MZ), 5)]
+def m_flaktrack():
+    def f(M): import make_flaktrack as F; C, (x, y), z = F.turret(); return [F.hull(), (C, (x + F.OFF, y), z)]
+    return m_allied(f)
 def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
@@ -232,6 +235,12 @@ def u_krechet(pal):
     def fx(im, pj):
         p, d = dirn(pj, (12, 17.2, 9), (60, 17.2, 13)); smoke(im, at(p, d, 1), at(p, d, 13), 1.4, .8, (238, 230, 226), 7, .85, 8); rocket(im, at(p, d, 13), at(p, d, 20), 1.15, 5, (206, 30, 24))
     return render(pal, m_krechet(), scene(34, (52, 74, 122), (244, 178, 132), (92, 78, 74), 58, cloud=(.46, (255, 214, 184), .8), far=('hill', (120, 94, 108), 8, 9), near=('city', (70, 58, 78), 6, 5)), 40, 14, 57, 30, 21.5, dist=170, sunx=-.8, team=(206, 26, 22), key=(1.36, 1.2, 1.), over=fx, shade=0, tone=.96)
+def u_flaktrack(pal):
+    def fx(im, pj):
+        p, d = dirn(pj, (10, 0, 34.4), (30, 0, 43)); muzzle(im, p, d, 9, 5)
+        for x, y, r in ((9, 9, 3.4), (17, 5.4, 2.6), (6, 17, 2.2)): halo(im, (x * S, y * S), r * 1.5, (150, 92, 40), .8); smoke(im, (x * S, y * S), (x * S + 6, y * S - 8), r * .8, r, (84, 78, 80), 7 + int(x), .85, 5)      # cum dan flak no tren troi
+    def un(im, pj): dust(im, (38 * S, 33 * S), 16, (196, 176, 140), 6)
+    return render(pal, m_flaktrack(), scene(18, (74, 108, 128), (226, 206, 160), (150, 134, 96), 53, cloud=(.42, (244, 232, 204), .75), far=('hill', (120, 128, 112), 9, 14), near=('tree', (74, 88, 56), 7, 4)), 38, 15, 50, 31, 24, sunx=-.8, team=(206, 26, 22), key=(1.3, 1.18, .98), under=un, over=fx, tone=.95)
 def u_linebacker(pal):
     def fx(im, pj):
         for y in (-11.4, 11.4):
@@ -341,6 +350,7 @@ UNITS = {
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
     'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
     'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
+    'flaktrack': ('FLAK TRACK', 'assets/soviet/', 'svflt', u_flaktrack),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),

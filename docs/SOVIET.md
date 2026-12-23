@@ -45,7 +45,7 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Hiệu ứng vẽ bằng `tools/make_tesla_fx.py`; tiếng `SVRhinoTeslaAttack` tổng hợp bằng `tools/make_sounds.py`.
 
 ## Medved APC (ID `SVMDV`, chỉ Nga)
-- Thay hẳn Flak Track cho Nga (`[HTK] ForbiddenHouses=Russians`). Các nước Soviet khác giữ Flak Track gốc. Mở khóa cùng lúc, cùng nhà xây.
+- Thay hẳn Flak Track cho Nga (`[HTK] ForbiddenHouses=Russians`). Các nước Soviet khác giữ Flak Track. Mở khóa cùng lúc, cùng nhà xây.
 - Tham chiếu cặp Halftrack / Tigr APC của Mental Omega: ở đó Tigr đắt hơn 9%, nhiều máu hơn 17% và lên một bậc giáp, chở 3 lính thay vì 2, chậm hơn một nấc. Flak Track gốc đã là giáp `heavy` nên phần bậc giáp đổi thành máu.
 
 | | Flak Track | Medved APC |
@@ -61,6 +61,14 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Lính trong xe thoát ra khi xe nổ theo cách mặc định của Ares, không đặt tỉ lệ như Mental Omega vì sẽ làm yếu đi.
 - Hình tự tạc (`tools/make_medved.py`): giữ bánh trước và xích sau của Flak Track; thân hộp giáp vát, lỗ châu mai, váy thép, cản húc, bạt cuộn sau đuôi. Hai nòng flak chếch lên hai bên tháp để nhìn là biết bắn được máy bay.
 - Giọng nói mượn của Flak Track. Máy tính chơi phe Nga chưa biết xây xe này. Kiểm tra: `tests/test_medved.py`. Chưa thử trong game.
+
+## Flak Track (ID `HTK`, hình `SVFLT`; mọi nước Soviet trừ Nga)
+- Chỉ đổi hình, cameo và hoạt ảnh phá hủy. Giá, máu, sức chở, vũ khí, tiếng và giọng nói giữ nguyên bản gốc.
+- Hình tự tạc (`tools/make_flaktrack.py`): giữ dáng xe tải nửa xích mũi dài, ca bin trước, thùng hở sau và một khẩu flak trên thùng. Thêm ca bin bọc thép, vách thùng loe có tấm màu phe, lá chắn hai cánh mang sao, băng đạn đứng, tời cáp ở cản trước.
+- Không lẫn với Medved: Medved là hộp giáp kín, nhiều nòng ở giữa xe; Flak Track là thùng hở, một nòng dài có lá chắn ở phía sau.
+- `TurretOffset=-80` giữ như bản gốc, điểm bắn dời ra đúng đầu nòng mới `139,0,207`. Tầm bắn không đổi.
+- Hai phe Eastern Bloc và Latin Union theo thiết kế sẽ dùng chung xe này; khi tách phe có thể sơn riêng.
+- Kiểm tra: `tests/test_flaktrack.py`. Chưa thử trong game.
 
 ## Krechet (ID `SCHP`, trước là Siege Chopper; mọi nước Soviet)
 Hai chế độ tách hẳn nhau: đang bay chỉ bắn máy bay, hạ xuống chỉ bắn mặt đất.
