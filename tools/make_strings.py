@@ -5,7 +5,7 @@ import struct, sys
 
 TEXT = {
     'LoadBrief:EUCoalition': 'One command for all of Europe. Mirage Tanks ambush from cover while Prism Tanks and Grand Cannons strike from long range. Weak in the air.',
-    'STT:EUCoalition': 'European Coalition: Mirage Tank, Prism Tank, Tank Destroyer, Sniper, Grand Cannon.',
+    'STT:EUCoalition': 'European Coalition: Mirage Tank, Prism Tank, Arbalest, Sniper, Grand Cannon.',
 }
 
 def csf(d):

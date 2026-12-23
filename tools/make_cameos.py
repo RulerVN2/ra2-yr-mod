@@ -51,6 +51,7 @@ def m_allied(fn):
     import make_linebacker as L; L.VOX = 6; import make_allied_tanks as M; return [dense(q, 6) for q in fn(M)]
 def m_mirage(): return m_allied(lambda M: [M.mirage()])
 def m_prism(): return m_allied(lambda M: [M.prism_body(), M.prism_turret(0)])
+def m_arbalest(): return m_allied(lambda M: [__import__('make_arbalest').arbalest()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
     for (C, o), w in ((M.body(), 0.), (M.turret(), .2)): r.append(Vol(C[::-1], o, 6, w, 1, .15))
@@ -201,6 +202,10 @@ def u_abrams(pal):
     def fx(im, pj): p, d = dirn(pj, (50, 0, 22.9), (66, 0, 22.9)); muzzle(im, at(p, d, -.6), d, 13, 8)
     def un(im, pj): dust(im, (44 * S, 29 * S), 17, (226, 190, 140), 6)
     return render(pal, m_abrams(), scene(18, (52, 110, 184), (232, 214, 180), (196, 150, 100), 15, far=('hill', (176, 138, 112), 9, 21)), 42, 13, 50, 34, 23.5, sunx=-.8, under=un, over=fx, tone=.90)
+def u_arbalest(pal):
+    def fx(im, pj): p, d = dirn(pj, (56, 0, 20.2), (72, 0, 20.2)); muzzle(im, p, d, 14, 8)
+    def un(im, pj): dust(im, (40 * S, 33 * S), 15, (196, 182, 160), 6)
+    return render(pal, m_arbalest(), scene(18, (70, 84, 128), (246, 196, 140), (104, 110, 84), 27, cloud=(.42, (255, 216, 170), .75), far=('hill', (120, 116, 138), 9, 6), near=('city', (84, 82, 104), 8, 12)), 38, 15, 53, 32, 23.5, sunx=-.8, under=un, over=fx, tone=.92)
 def u_linebacker(pal):
     def fx(im, pj):
         for y in (-11.4, 11.4):
@@ -267,6 +272,7 @@ def man(n):
 
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
+    'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),
     'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),

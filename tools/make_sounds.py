@@ -109,6 +109,9 @@ def weigh(k, x, low, tail, hits=(0,), size=1, room=.2, drive=1.35):
 
 def bulldog(k): return weigh(k, cannon(k, .88, .75), .45, .62)
 def abrams(k): return add((weigh(k, cannon(k, 1.32, 1.15, 2.7), .56, .85, size=1.35, room=.24, drive=1.7), 0, 1), (metal(k, (410, 655, 1130, 1720), .05, .3), .42, .12))      # khoa nong lui ve
+def arbalest(k):                                                         # phao chong tang nong dai: nut xe gat, than tram, roi hai thanh giang bat ve nhu day no
+    t = t_(.5); s = tone(.5, 196, 118, .16, .1) * (1 + .5 * np.sin(2 * np.pi * 46 * t)) / 1.5
+    return add((weigh(k, add((cannon(k, 1.22, 1.1, 3.0), 0, 1), (crack(.0014), .0, .9)), .54, .8, size=1.3, room=.24, drive=1.8), 0, 1), (s, .13, .13), (metal(k, (520, 910, 1480), .06, .3), .34, .1))
 def shock(k):                                                           # dan chan dong: no tram + vong xung ngan
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
     return weigh(k, add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45)), .46, .6)
@@ -218,6 +221,7 @@ SOUNDS = {
     'USApacheRocketAttack':(aprocket, 'uapra', 3, 58, 4, 8),
     'USApacheLaserAttack': (lair,     'uapla', 3, 62, 4, 5),
     'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
+    'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
     'USAbramsGunAttack':   (coax,     'um1ga', 4, 48, 4, 6),
     'USAbramsLaserAttack': (lheavy,   'um1la', 3, 68, 4, 5),
     'USRobotLaserAttack':  (lrobot,   'urbla', 3, 68, 4, 5),

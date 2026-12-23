@@ -6,6 +6,7 @@
 | Bulldog (ID `USBDG`) | Tháp pháo bật tung, xoay trên không rồi rơi cạnh xác |
 | Bradley (ID `USBRD`) | Tháp văng, tên lửa còn lại bay tung tóe |
 | Mirage Tank (ID `MGTK`) | Hầm súng bật khỏi thân, rơi cạnh xác |
+| Arbalest (ID `TNKD`) | Hầm pháo cùng nòng dài bật khỏi thân |
 | Prism Tank (ID `SREF`) | Tháp tinh thể văng ra, xoay trên không |
 | M1 Abrams (ID `USM1`, `USM1L`) | Khoang đạn sau tháp phụt cột lửa lên trời, tháp xô lệch |
 | Apocalypse (ID `APOC`) | Tháp đổ xuống, nổ lần hai ở khoang máy |

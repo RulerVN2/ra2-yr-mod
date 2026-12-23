@@ -1,6 +1,6 @@
 # Âm thanh vũ khí
 
-- 33 tiếng, 95 file trong `assets/sound/`, tổng hợp hoàn toàn bằng `tools/make_sounds.py`. Không lấy mẫu từ game gốc hay Mental Omega, nên phát hành được.
+- 34 tiếng, 99 file trong `assets/sound/`, tổng hợp hoàn toàn bằng `tools/make_sounds.py`. Không lấy mẫu từ game gốc hay Mental Omega, nên phát hành được.
 - Tiếng súng có 2 đến 4 biến thể, tiếng động cơ 2, game chọn ngẫu nhiên và lệch cao độ nhẹ.
 - Bảng `SOUNDS` trong script là nguồn duy nhất: hàm tạo tiếng, tên file, âm lượng, số tiếng cùng lúc. `mod/soundmod.ini` được sinh từ đó, không sửa tay.
 - Dựng lại: `python3 tools/make_sounds.py assets/sound`. Chỉ một tiếng: thêm tên ở cuối, ví dụ `USAbramsAttack`.

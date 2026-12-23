@@ -21,6 +21,11 @@ class Europe(unittest.TestCase):
             for k in ('RequiredHouses', 'ForbiddenHouses', 'SW.RequiredHouses'):
                 if k in v: self.assertIn(H(u, k) & EU, (set(), EU), (u, k))
 
+    def test_arbalest(self):
+        A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); t = R['TNKD']; self.assertEqual((t['UIName'], t['Image']), ('NOSTR:Arbalest', 'ACARB')); self.assertIn('VeteranAbilities', t)
+        for n in ('acarb.vxl', 'acarb.hva', A['ACARB']['CameoPCX'], A['ACARB']['AltCameoPCX']): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)), n)
+        for n in t['DestroyAnim'].split(','): self.assertIn(n, A); self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'die', n.lower() + '.shp')))
+
     def test_strings(self):
         p = os.path.join(ROOT, 'assets', 'allied', 'stringtable50.csf'); self.assertEqual(open(p, 'rb').read(), csf(TEXT)); self.assertEqual(read(csf(TEXT)), TEXT)
         for k in ('LoadScreenText.Brief', 'MenuText.Status'): self.assertIn(R['Germans'][k], TEXT)

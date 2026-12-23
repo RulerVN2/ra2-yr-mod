@@ -27,7 +27,7 @@ class SoundTest(unittest.TestCase):
         def loud(n): return M.np.mean([10 * M.np.log10(M.np.convolve(x * x, M.np.ones(2205) / 2205).max()) for x in load(n)]) + 20 * M.np.log10(M.SOUNDS[n][3] / 100)
         guns = [n for n in M.SOUNDS if n.endswith("Attack") or n in ("USLinebackerGun", "USLinebackerRocket", "USLinebackerLaser")]; self.assertGreater(len(guns), 18)
         for n in guns: self.assertGreater(min(map(low, load(n))), .15, n)
-        self.assertLess(loud("USRangerAttack"), loud("USBulldogAttack") - 2); self.assertLess(loud("USBulldogAttack"), loud("USAbramsAttack") - 1); self.assertLess(loud("USHumveeAttack"), loud("USPeaceAttack") - 3)
+        self.assertLess(loud("USRangerAttack"), loud("USBulldogAttack") - 2); self.assertLess(loud("USBulldogAttack"), loud("USAbramsAttack") - 1); self.assertLess(loud("USBulldogAttack"), loud("EUArbalestAttack")); self.assertLess(loud("USHumveeAttack"), loud("USPeaceAttack") - 3)
         for n in M.SOUNDS:
             if n.endswith("Move"): self.assertLess(loud(n), loud("USRangerAttack") - 1, n)                 # dong co khong lan at tieng sung
 
