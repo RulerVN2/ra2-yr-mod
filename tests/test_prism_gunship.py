@@ -4,6 +4,7 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from veterancy_table import load
 from polish_abrams import load as vxl
+from fit_units import heso
 from vanilla_grade import load as shp
 
 R, A, SND = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini', 'soundmod.ini')); AL = os.path.join(ROOT, 'assets', 'allied'); U, P = R['EUPGS'], A['EUPGS']; V = lambda w: [int(x.split(';')[0].strip().rstrip('%')) for x in R[w]['Verses'].split(',')]
@@ -35,11 +36,11 @@ class PrismGunship(unittest.TestCase):
 
     def test_muzzles_sit_on_the_turret(self):
         import make_prism_gunship as M
-        r = lambda p: ','.join(str(round(6.034 * v)) for v in p); t, X = vxl(os.path.join(AL, 'eupgstur.vxl'))[1][0]; mn, mx = np.array(struct.unpack('<3f', t[64:76])), np.array(struct.unpack('<3f', t[76:88])); q = mn + (np.array(list(X)) + .5) * (mx - mn) / np.array(list(t[88:91]))
+        K = heso('eupgs'); r = lambda p: ','.join(str(round(round(6.034 * v) * K)) for v in p); t, X = vxl(os.path.join(AL, 'eupgstur.vxl'))[1][0]; mn, mx = np.array(struct.unpack('<3f', t[64:76])), np.array(struct.unpack('<3f', t[76:88])); q = mn + (np.array(list(X)) + .5) * (mx - mn) / np.array(list(t[88:91]))
         for e in ('', 'Elite'):
             self.assertEqual(P[f'{e}Weapon1FLH'], r(M.FLH['beam']))
             for i in range(4): self.assertEqual(P[f'{e}Weapon2FLH.Burst{i}'], r(M.FLH['msl'][i]))
-        for p in (M.FLH['beam'], *M.FLH['msl'][:4]): self.assertLess(np.linalg.norm(q - np.array(p), axis=1).min(), 1.6, p)
+        for p in (M.FLH['beam'], *M.FLH['msl'][:4]): self.assertLess(np.linalg.norm(q - np.array(p) * K, axis=1).min(), 1.6 * K, p)
 
     def test_barrel_is_slim(self):
         h, q = (np.array(list(vxl(os.path.join(AL, n + '.vxl'))[1][0][1])) for n in ('eupgs', 'eupgstur')); x = q[:, 0].max(); s = q[(q[:, 0] > x - 30) & (q[:, 2] < 22)]; self.assertLess(np.ptp(s[:, 1]) / np.ptp(h[:, 1]), .15)

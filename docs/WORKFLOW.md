@@ -124,6 +124,7 @@ Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi
 ## Cỡ và độ sáng của xe (bản 85)
 - Ảnh chụp trong game cho thấy xe Mỹ nhỏ và nhạt hơn hẳn nền cát. Mốc cỡ (đơn vị voxel, dài x rộng): xe nhẹ 50 x 30, xe tăng chính 61 x 40, tăng nặng 80 x 43, xe phóng drone 84 x 45, máy bay 79 trở lên.
 - `tools/fit_units.py` làm một lượt: phóng khung `.vxl` và `.hva`, nhân tọa độ nòng trong `mod/artmod.ini`, hạ xám sáng và màu phe nhạt. Dấu vân tay ở `tools/fit_units.json` nên chạy lại không bị nhân chồng. **Chạy nó sau mỗi lần dựng lại xe bằng `make_*.py`,** rồi dựng lại xác xe bằng `tools/make_wrecks.py`.
+- Máy bay (bản 86, dài x rộng): Prism Gunship 115 x 101 (Thor Gunship của MO 115 x 76, trước là 94 x 83); Thunderbird sải cánh 132 (máy bay ném bom của MO 119 đến 150, trước là 106). Krechet lúc đáp 102 x 51, MO 108 x 56 nên giữ nguyên. Đổi cỡ thì sửa bảng `CO` rồi chạy lại công cụ, nó chỉ nhân phần chênh.
 - `ExtraUnitLight`, `ExtraInfantryLight`, `ExtraAircraftLight` trong `[AudioVisual]` là 0,08 thay cho 0,2.
 
 ## Hoạt cảnh gắn trên nhà (bản 85)

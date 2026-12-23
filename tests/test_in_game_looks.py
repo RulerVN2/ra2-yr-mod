@@ -32,7 +32,7 @@ class Looks(unittest.TestCase):
     def test_units_fitted(self):
         so = json.load(open(U.SO))['vxl']
         for p in glob.glob(os.path.join(ROOT, 'assets', '*', '*.vxl')):
-            if os.path.basename(os.path.dirname(p)) not in ('fx', 'yuri'): self.assertEqual(so[os.path.basename(p)[:-4]], hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16], p + ': chay lai tools/fit_units.py')
+            if os.path.basename(os.path.dirname(p)) not in ('fx', 'yuri'): self.assertEqual(so[os.path.basename(p)[:-4]], [hashlib.sha256(open(p, 'rb').read()).hexdigest()[:16], U.heso(os.path.basename(p)[:-4])], p + ': chay lai tools/fit_units.py')
         for k in ('ExtraUnitLight', 'ExtraInfantryLight', 'ExtraAircraftLight'): self.assertEqual(R['AudioVisual'][k], '.08')
 
     def test_drone_stays_on_target(self):
