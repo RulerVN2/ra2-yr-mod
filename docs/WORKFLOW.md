@@ -148,10 +148,13 @@ MO thay `unittem.pal` bằng bảng riêng, có dải xanh ở ô 204–239. Tro
 - Ảnh chụp trong game cho thấy xe Mỹ nhỏ và nhạt hơn hẳn nền cát. Mốc cỡ (đơn vị voxel, dài x rộng): xe nhẹ 50 x 30, xe tăng chính 61 x 40, tăng nặng 80 x 43, xe phóng drone 84 x 45, máy bay 79 trở lên.
 - `tools/fit_units.py` làm một lượt: phóng khung `.vxl` và `.hva`, nhân tọa độ nòng trong `mod/artmod.ini`, hạ xám sáng và màu phe nhạt. Dấu vân tay ở `tools/fit_units.json` nên chạy lại không bị nhân chồng. **Chạy nó sau mỗi lần dựng lại xe bằng `make_*.py`,** rồi dựng lại xác xe bằng `tools/make_wrecks.py`.
 - Máy bay (bản 86, dài x rộng): Prism Gunship 115 x 101 (Thor Gunship của MO 115 x 76, trước là 94 x 83); Thunderbird sải cánh 132 (máy bay ném bom của MO 119 đến 150, trước là 106). Krechet lúc đáp 102 x 51, MO 108 x 56 nên giữ nguyên. Đổi cỡ thì sửa bảng `CO` rồi chạy lại công cụ, nó chỉ nhân phần chênh.
+- **Độ chói theo hướng quay** (bản 90): đèn của game chiếu từ phía trái-dưới màn hình (góc 240 độ, chúi 20 độ), mặt nào quay trúng đèn thì xám vừa cũng thành gần trắng. Phải đo cả 8 hướng, lấy hướng chói nhất, không chỉ lấy trung bình. Mốc: trực thăng MO 101 đến 118, dưới 18% điểm gần trắng; Apache từng là 130 và 22%, nay 97 và 4%. Hạ riêng một xe bằng bảng `DIM`, dựng lại từ model gốc. Xám xanh 88–95 bị chiếu mạnh thì ngả tím: tên trong `XAM` được đổi mặt hông sang xám trung tính.
+- Người dùng thấy đơn vị bé (bản 89): đo trên màn hình thì xe của mod bằng hoặc to hơn MO. Màn 1920x1080 làm mọi thứ nhỏ đi, kể cả hình gốc; chỉnh ở **Cỡ hình** của Test Client trước khi phóng model.
 - `ExtraUnitLight`, `ExtraInfantryLight`, `ExtraAircraftLight` trong `[AudioVisual]` là 0,08 thay cho 0,2.
 
 ## Hoạt cảnh gắn trên nhà (bản 85)
 - Game vẽ `ActiveAnim`, `SpecialAnim` của nhà bằng **bảng màu của nhà** và bỏ qua `CustomPalette`: dùng bảng riêng thì ra nhiễu màu (Ore Purifier). Chỉ dùng màu trong bảng đơn vị.
 - Thân nhà che mất hoạt cảnh nằm trước nó. `tools/fix_building_anims.py` khoét thân nhà đúng vùng đó và đưa phần nền vào khung hoạt cảnh. Chạy sau mỗi lần dựng lại nhà.
 - `BibShape` phải trỏ tên có chữ `GG`, có khối riêng trong art (`Layer=ground`, `NewTheater=no`) và có tên trong `[Animations]`.
+- **Bóng của thân không được phủ lên sân** (bản 90): game vẽ bóng trước, sân vẽ sau và bị loại ở mọi điểm đã có bóng. Ore Purifier từng mất cả sân vì khung bóng có hình cái sân. `fix_building_anims.py` khoét bóng khỏi vùng sân.
 - `tests/test_in_game_looks.py` canh các quy tắc này.

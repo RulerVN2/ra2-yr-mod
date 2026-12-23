@@ -1,6 +1,7 @@
 """Lam cho hoat canh gan tren nha (ActiveAnim) hien dung trong game. Hai loi thay o anh chup that cua nguoi dung:
 1. Game ve hoat canh cua nha bang bang mau cua NHA, bo qua CustomPalette cua Ares: moi diem anh phai dung bang mau don vi.
 2. Than nha co do sau rieng nen che mat phan hoat canh nam tren no: khoet dung vung do khoi than, roi hoat canh mang luon hinh nen.
+3. San (BibShape) bien mat o cho co bong cua than: khoet bong khoi vung san (ban 90, Ore Purifier).
 Chay: python3 tools/fix_building_anims.py <unit.pal cua game goc> [thu muc bang mau rieng cu]
 Chay lai nhieu lan khong doi gi them. Phai chay sau moi lan dung lai hinh nha bang tools/orbital_uplink/build.js.
 """
@@ -33,6 +34,10 @@ def ha_san(than, bib, y0):
     for k in (0, 1):
         t = than[k, y0:]; bib[k, y0:] = np.where(t > 0, t, bib[k, y0:]); t[:] = 0
 
+def bo_bong(than, bib):
+    """bong cua than (khung 3, 4) khong duoc phu len san: game ve bong truoc va ghi do sau, san ve sau nen bi loai o moi diem co bong"""
+    for k in (0, 1): than[len(than) // 2 + k][bib[k] > 0] = 0
+
 def diu_do(than, anim):
     """long tu laser: do bet va choi (6, 200, 201) o phan dung yen thanh do tham, de vien loi noi len"""
     n = len(anim) // 4
@@ -46,5 +51,5 @@ if __name__ == '__main__':
         if n in RIENG and len(sys.argv) > 2 and os.path.exists(p := os.path.join(sys.argv[2], RIENG[n])): a = bang(pal(p), unit)[a]
         khoet(b, a)
         if n == 'gglrtc': diu_do(b, a)
-        if n == 'ggpurf': f = load(find('ggpurfbb')); ha_san(b, f, b.shape[1] // 2 + 58); save(find('ggpurfbb'), f)
+        if n == 'ggpurf': f = load(find('ggpurfbb')); ha_san(b, f, b.shape[1] // 2 + 58); bo_bong(b, f); save(find('ggpurfbb'), f)
         save(find(n), b); save(find(n + '_a'), a); print(n, a.shape)

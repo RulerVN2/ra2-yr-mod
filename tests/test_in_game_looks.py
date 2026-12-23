@@ -26,6 +26,12 @@ class Looks(unittest.TestCase):
             if b and glob.glob(os.path.join(ROOT, 'assets', '*', b.lower() + '.shp')): self.assertIn(b, own)
         for b in own: self.assertIn(b, R['Animations'].values()); self.assertEqual((A[b]['Layer'], A[b]['NewTheater']), ('ground', 'no'))
 
+    def test_hull_shadow_never_covers_bib(self):
+        """game ve bong than truoc, san bi loai o moi diem co bong: Ore Purifier tung mat ca san vi the"""
+        for n in ('ggpurf', 'ggafhq'):
+            b, s = shp(find(n)), shp(find(n + 'bb'))
+            for k in (0, 1): self.assertTrue((s[k] > 0).any(), n); self.assertFalse(((b[len(b) // 2 + k] > 0) & (s[k] > 0)).any(), (n, k))
+
     def test_purifier_hull_above_cut(self):
         b = shp(find('ggpurf')); self.assertFalse((b[:2, b.shape[1] // 2 + 58:] > 0).any())
 

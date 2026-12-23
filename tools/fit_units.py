@@ -19,7 +19,7 @@ def heso(n): return next((s for k, s in CO.items() if n.startswith(k)), 1)
 
 MUC = np.array([.62, .72, .82, .91, 1., 1.1, 1.21, 1.33, 1.46])         # cac nac dam nhat theo khoi
 
-DIM = {'usskyd': .70, 'alcmn': .84}                                        # con sang hon mon cung loai cua MO: ha them
+DIM = {'usskyd': .70, 'alcmn': .84, 'usapch': .70}                                        # con sang hon mon cung loai cua MO: ha them
 
 def bang_tong(pal, manh, k=1.):
     """[nac][so mau] -> so mau moi; mau thuong chi trong 32-239, mau phe 16-31 dich nac"""
@@ -50,8 +50,13 @@ def khoi(V, nn):
     f = D[tuple((K + 3).T)]; up = np.array([nn[min(v[1], 243)][2] for v in V.values()]); g = np.where(f < .6, (.6 - f) * np.clip(.7 + .4 * up, .1, 1.1), (.6 - f) * 1.4)
     return np.abs(1 + g[:, None] - MUC[None]).argmin(1)
 
-def to(V, nn, T):
-    for v, q in zip(list(V.values()), khoi(V, nn)): v[0] = int(T[q, v[0]])
+XAM = ('usapch',)                                                          # xam xanh 88-95 bi den chieu thi ra tim: mat hong cua cac may nay doi sang xam trung tinh cung do sang
+TRUNG = {88: 49, 89: 50, 90: 51, 91: 52, 92: 53, 93: 55, 94: 56, 95: 57}
+
+def to(V, nn, T, xam=False):
+    for v, q in zip(list(V.values()), khoi(V, nn)):
+        v[0] = int(T[q, v[0]])
+        if xam and nn[min(v[1], 243)][2] < .5: v[0] = TRUNG.get(v[0], v[0])
 
 def nhan(p, s):
     head, L = load(p); L = [(t[:64] + struct.pack('<6f', *(np.array(struct.unpack('<6f', t[64:88])) * s)) + t[88:], V) for t, V in L]; h = p[:-4] + '.hva'
@@ -81,7 +86,7 @@ if __name__ == '__main__':
         s = heso(n); c, k = so['vxl'].get(n, ('', 1)); xong = c == dau(p)
         if d in ('fx', 'yuri') or xong and k == s: return
         head, L = nhan(p, s / k if xong else s)
-        for _, V in () if xong else L: to(V, nn, next((bang_tong(pal, d in MY, f) for u, f in DIM.items() if n.startswith(u)), MAU[d in MY]))
+        for _, V in () if xong else L: to(V, nn, next((bang_tong(pal, d in MY, f) for u, f in DIM.items() if n.startswith(u)), MAU[d in MY]), n.startswith(XAM))
         save(p, head, L); return n, [dau(p), s]
     from multiprocessing import get_context
     with get_context('fork').Pool() as P: r = [x for x in P.imap(mot, sorted(glob.glob(os.path.join(ROOT, 'assets', '*', '*.vxl')))) if x]
