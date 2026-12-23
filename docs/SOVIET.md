@@ -34,13 +34,14 @@
 
 Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi một phát Tesla, rồi đếm lại. Số đếm giữ nguyên khi xe chạy, nghỉ hay đổi mục tiêu.
 
-- **Sát thương, tầm bắn, tốc độ bắn:** bằng phát thường. Phần thêm chỉ là choáng.
-- **Choáng:** lính và xe địch đứng im, không bắn được trong 10 khung hình, tức khoảng 0,3 giây khi game chạy 30 khung hình mỗi giây. Game chạy nhanh hơn thì ngắn hơn. Công trình, phòng thủ, đồng minh và mục tiêu đang được Iron Curtain che thì không bị choáng.
+- **Tầm bắn, tốc độ bắn, sát thương lên xe và công trình:** bằng phát thường.
+- **Mạnh hơn với lính (như Mental Omega):** 60% sát thương lên mọi loại lính, phát thường chỉ 25% (15% với giáp plate); lan 0,6 ô thay vì 0,3. Xe tinh nhuệ vốn đã 100% với lính nên chỉ thêm phần lan.
+- **Choáng:** lính và xe địch đứng im, không bắn được trong 15 khung hình, tức khoảng 0,5 giây khi game chạy 30 khung hình mỗi giây. Game chạy nhanh hơn thì ngắn hơn. Công trình, phòng thủ, đồng minh và mục tiêu đang được Iron Curtain che thì không bị choáng.
 - **Tinh nhuệ:** bắn 2 viên mỗi loạt nên đếm theo loạt; phát Tesla là một viên 180, bằng cả loạt.
 - **Cách làm:** `FeedbackWeapon` gắn `SVRhinoCountAE` lên chính xe; `AttachEffect.CheckOnFirer` khóa vũ khí chính khi đủ số và mở vũ khí phụ `SVRhinoTesla`; bắn xong `SVRhinoReset` xóa số đếm.
 - **Chỉnh thời gian choáng:** sửa `Duration` của `SVRhinoStunAE`.
 - **Hình thức theo cách Mental Omega làm:** không có tia sét nối hai xe. Lửa nòng và đường đạn y hệt phát thường; chỉ cú nổ ở đích đổi thành chớp điện xanh có vài tia ngắn rồi tan thành khói (`SVTHT`, tinh nhuệ `SVTHTE` to hơn), kẻ bị choáng nhảy vài tia lửa nhỏ. Bản đầu dùng `IsElectricBolt`, người dùng bảo không đúng.
-- Đầu đạn `SVRhinoTeslaWH`/`SVRhinoTeslaEWH` chép từ `AP`/`RHINAPE` gốc nên sát thương không đổi.
+- Đầu đạn `SVRhinoTeslaWH`/`SVRhinoTeslaEWH` chép từ `AP`/`RHINAPE` gốc, chỉ khác phần đánh lính và tầm lan.
 - Hiệu ứng vẽ bằng `tools/make_tesla_fx.py`; tiếng `SVRhinoTeslaAttack` tổng hợp bằng `tools/make_sounds.py`.
 
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)

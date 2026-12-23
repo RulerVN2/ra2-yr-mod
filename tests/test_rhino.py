@@ -54,12 +54,12 @@ class Rhino(unittest.TestCase):
 
     def test_stun(self):
         s, h = R['SVRhinoStunAE'], R['SVRhinoStunWH']; v = [float(q.rstrip('%')) for q in h['Verses'].split(',')]
-        self.assertEqual((s['Duration'], float(s['SpeedMultiplier']), s['DisableWeapons'], s['Cumulative']), ('10', 0., 'yes', 'no')); self.assertEqual(v[6:9], [0., 0., 0.], 'khong lam choang cong trinh'); self.assertGreater(min(v[:6]), 0); self.assertLess(max(v) / 100 * 1.6, 1, 'khong gay them sat thuong'); self.assertEqual((h['EffectsRequireVerses'], h['AffectsAllies'], h['AffectsOwner']), ('yes', 'no', 'no'))
+        self.assertEqual((s['Duration'], float(s['SpeedMultiplier']), s['DisableWeapons'], s['Cumulative']), ('15', 0., 'yes', 'no')); self.assertEqual(v[6:9], [0., 0., 0.], 'khong lam choang cong trinh'); self.assertGreater(min(v[:6]), 0); self.assertLess(max(v) / 100 * 1.6, 1, 'khong gay them sat thuong'); self.assertEqual((h['EffectsRequireVerses'], h['AffectsAllies'], h['AffectsOwner']), ('yes', 'no', 'no'))
         for n in ('SVTHT', 'SVTHTE', 'SVTST'):
             a = A[n]; self.assertIn(n, R['Animations'].values()); b = open(os.path.join(SV, n.lower() + '.shp'), 'rb').read(); self.assertGreater(struct.unpack_from('<4H', b)[3], int(a['End'])); self.assertTrue(os.path.isfile(os.path.join(SV, a['CustomPalette'])))
         self.assertNotIn('AnimList', h)
-        for n, v, a in (('SVRhinoTeslaWH', '25%,25%,15%,75%,100%,100%,65%,45%,60%,60%,100%', 'SVTHT'), ('SVRhinoTeslaEWH', '100%,100%,100%,100%,100%,100%,65%,45%,60%,60%,100%', 'SVTHTE')):   # nhu AP va RHINAPE goc
-            w = R[n]; self.assertIn(n, R['Warheads'].values()); self.assertEqual((w['Verses'], w['AnimList'], w['CellSpread'], w['PercentAtMax']), (v, a, '.3', '.5'))
+        for n, v, a in (('SVRhinoTeslaWH', '60%,60%,60%,75%,100%,100%,65%,45%,60%,60%,100%', 'SVTHT'), ('SVRhinoTeslaEWH', '100%,100%,100%,100%,100%,100%,65%,45%,60%,60%,100%', 'SVTHTE')):   # nhu AP va RHINAPE goc, chi manh hon voi linh
+            w = R[n]; self.assertIn(n, R['Warheads'].values()); self.assertEqual((w['Verses'], w['AnimList'], w['CellSpread'], w['PercentAtMax']), (v, a, '.6', '.5'))
 
     def test_hit(self):
         h = R[R['SVRhinoGun']['ExtraWarheads']]; self.assertEqual(h['CellSpread'], '0'); self.assertTrue(.01 < force(float(h['Rocker.AmplitudeOverride']), 10) < .02)
