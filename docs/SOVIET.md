@@ -15,6 +15,21 @@
 - Apocalypse V9: chỉ dịu đinh tán và chấm sáng, giữ quạt máy, nòng và phù hiệu.
 - Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.
 
+## Rhino Tank (ID `HTNK`, hình `SVRHN`)
+- Giữ nguyên giá, máu, giáp, tốc độ, sát thương, tầm và nhịp bắn của bản gốc. Chỉ đổi hình, cameo, tiếng, hiệu ứng và cảm giác bắn.
+- Giữ nét nhận ra ngay: thân thấp bè ngang, tháp vòm, cặp thùng dầu màu phe ở hai góc sau, một khẩu pháo. Lấy cảm hứng từ tông ô liu và cách đặt màu phe của Rhino trong Mental Omega; khối tự dựng, không lấy file của Mental Omega hay game gốc.
+- Nặng hơn: xích rộng hở bánh lớn, váy thép năm tấm chồng mép, gạch giáp ở mũi và má tháp, khúc gỗ chống lầy sau đuôi, nòng dày có loa giảm giật. Sao vàng trên nền màu phe để cùng nhà với Apocalypse.
+- Tiếng riêng: pháo `SVRhinoAttack` trầm, cụt, có tiếng khóa nòng; động cơ `SVRhinoMove` là máy dầu nổ chậm.
+- Khi bị phá: tháp bật tung, sau đó hai thùng dầu nổ tiếp (`SVRHNDIE`, `SVRHNDI2`).
+
+### Sức nặng khi bắn
+- `TurretRecoil` không dùng được: game chỉ đọc giật nòng khi vẽ công trình và xe thân SHP, không đọc khi vẽ xe thân voxel (xem mã máy của gamemd.exe).
+- Thay bằng `Rocker` của đầu đạn. Lửa đầu nòng `SVKH`/`SVKX` nổ `SVRhinoKick` một lần ngay miệng nòng nên thân xe bị hất ngược hướng bắn, tính ra khoảng 2,5 độ.
+- `ExtraWarheads=SVRhinoHitWH` làm xe trúng đạn lắc khoảng 2 độ, xe nhẹ lắc nhiều hơn. `CellSpread=0` nên chỉ xe trong đúng ô đó bị lắc.
+- Xe đứng ngay trước đầu nòng, trong khoảng 2 ô, cũng rung nhẹ theo. Muốn mạnh hay nhẹ hơn thì sửa `Rocker.AmplitudeOverride`; công thức ghi trong `rulesmod.ini`.
+- `Weight` không khai thì game lấy 1, quá nhẹ, nên các xe chiến đấu của mod đều đã khai (3,5 cho xe tăng, 2 đến 2,5 cho xe nhẹ). Chỉ số này chỉ ảnh hưởng độ lắc.
+- Dựng lại: `python3 tools/make_rhino.py <normals.json> assets/soviet`, rồi `tools/make_wrecks.py ... svrhn` và `tools/make_cameos.py ... rhino`. Kiểm tra: `tests/test_rhino.py`. Chưa thử trong game.
+
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
 - Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Mọi nước Soviet dùng chung.
 - Giữ dáng quen thuộc: thân gạch chia tầng, vòm củ hành nan vàng, ngôi sao đỏ trên đỉnh, hai cuộn Tesla ở hai góc.

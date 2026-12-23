@@ -112,6 +112,8 @@ def abrams(k): return add((weigh(k, cannon(k, 1.32, 1.15, 2.7), .56, .85, size=1
 def arbalest(k):                                                         # phao chong tang nong dai: nut xe gat, than tram, roi hai thanh giang bat ve nhu day no
     t = t_(.5); s = tone(.5, 196, 118, .16, .1) * (1 + .5 * np.sin(2 * np.pi * 46 * t)) / 1.5
     return add((weigh(k, add((cannon(k, 1.22, 1.1, 3.0), 0, 1), (crack(.0014), .0, .9)), .54, .8, size=1.3, room=.24, drive=1.8), 0, 1), (s, .13, .13), (metal(k, (520, 910, 1480), .06, .3), .34, .1))
+def rhino(k):                                                            # phao xe tang Soviet: than tram, day, cut hon phao Dong Minh; khoa nong thep lon dap lai
+    return add((weigh(k, cannon(k, 1.18, .72, 3.1), .56, .74, size=1.25, room=.22, drive=1.9), 0, 1), (metal(k, (238, 402, 690, 1080), .07, .35), .36, .17))
 def shock(k):                                                           # dan chan dong: no tram + vong xung ngan
     t = t_(.8); ring = tone(.8, 520, 150, .09, .2) * (1 + .6 * np.sin(2 * np.pi * 27 * t)) / 1.6
     return weigh(k, add((cannon(k, 1.0, .7, 1.8), 0, .8), (ring, .012, .42), (tone(.8, 170, 62, .09, .17), .01, .45)), .46, .6)
@@ -216,6 +218,7 @@ def engine(k, idle, rev, T=2.6, whine=None, tracks=0, rough=.35, dark=700):
 
 def m_bulldog(k): return engine(k, 26, 52, tracks=.6)
 def m_abrams(k): return engine(k, 22, 40, 3.0, (780, 1750, .24), .55, .5, 620)          # tua bin khi: gio va tieng rit, khong phai tieng no phut
+def m_rhino(k): return engine(k, 19, 37, 2.9, tracks=.75, rough=.6, dark=560)              # may dau V12 lon: no phut cham va nang
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
 def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
 def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
@@ -240,6 +243,7 @@ SOUNDS = {
     'USApacheLaserAttack': (lair,     'uapla', 3, 62, 4, 5),
     'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
+    'SVRhinoAttack':       (rhino,    'srhna', 4, 80, 4, 10),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
     'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),
     'EUChronoTankErase':   (chronoerase, 'ectke', 3, 74, 3, 4),
@@ -265,6 +269,7 @@ SOUNDS = {
     # dong co: phat mot lan khi xe bat dau chay, tre ngau nhien de ca doan khong keu cung luc
     'USBulldogMove':       (m_bulldog,   'ubdgm', 2, 46, 2, 8, MOVE),
     'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
+    'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
     'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),
     'USHumveeMove':        (m_humvee,    'uhmvm', 2, 42, 2, 8, MOVE),
     'USLinebackerMove':    (m_linebacker,'ulbkm', 2, 46, 2, 8, MOVE),

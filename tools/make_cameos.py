@@ -53,6 +53,7 @@ def m_mirage(): return m_allied(lambda M: [M.mirage()])
 def m_prism(): return m_allied(lambda M: [M.prism_body(), M.prism_turret(0)])
 def m_arbalest(): return m_allied(lambda M: [__import__('make_arbalest').arbalest()])
 def m_chrono(): return m_allied(lambda M: [__import__('make_chrono_tank').hull(), __import__('make_chrono_tank').turret()])
+def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
     for (C, o), w in ((M.body(), 0.), (M.turret(), .2)): r.append(Vol(C[::-1], o, 6, w, 1, .15))
@@ -214,6 +215,10 @@ def u_chrono(pal):
         p, d = dirn(pj, (47, 0, 21.4), (80, 0, 21.4)); beam(im, p, at(p, d, 44), (96, 214, 255), .8, 1.3); halo(im, p, 7, (80, 190, 240), 1.); halo(im, p, 2.4, (230, 250, 255), 1.)
     def un(im, pj): dust(im, (42 * S, 31 * S), 16, (150, 190, 214), 6)
     return render(pal, m_chrono(), scene(19, (18, 34, 66), (92, 150, 178), (74, 84, 100), 21, cloud=(.45, (150, 214, 230), .7), far=('hill', (62, 86, 118), 8, 9), near=('city', (44, 58, 86), 9, 5)), 40, 15, 53, 31, 24, key=(1.06, 1.08, 1.2), sky=(.5, .62, .84), under=un, over=fx, tone=.90)
+def u_rhino(pal):
+    def fx(im, pj): p, d = dirn(pj, (52, 0, 21.2), (68, 0, 21.2)); muzzle(im, p, d, 14, 8)
+    def un(im, pj): dust(im, (40 * S, 33 * S), 17, (206, 184, 158), 6)
+    return render(pal, m_rhino(), scene(18, (92, 60, 62), (240, 170, 112), (122, 104, 84), 33, cloud=(.42, (255, 202, 150), .75), far=('hill', (132, 96, 92), 9, 14), near=('city', (88, 62, 62), 8, 6)), 38, 15, 53, 32, 23.5, sunx=-.8, team=(206, 26, 22), key=(1.3, 1.14, .94), under=un, over=fx, tone=.94)
 def u_linebacker(pal):
     def fx(im, pj):
         for y in (-11.4, 11.4):
@@ -321,6 +326,7 @@ def man(n):
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
+    'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),

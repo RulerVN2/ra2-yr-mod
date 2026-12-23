@@ -20,6 +20,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'acarb':  dict(out='acarbdie', W=220, H=200, kind='pop', up=4.4, to=(18, 26), spin=(3.8, -1.0), a=.62, fire=1.2),   # ham phao tach roi, xem make_arbalest.py
     'euchr':  dict(out='euchdie', W=210, H=196, kind='pop', up=5.0, to=(-18, 27), spin=(4.4, 1.0), a=.62, fire=1.15),
     'svapx':  dict(out='svapxdie', W=200, H=210, kind='pop', up=3.6, to=(-22, 30), spin=(2.9, .5), a=.62, fire=1.6, boom=26),
+    'svrhn':  dict(out='svrhndie', W=210, H=196, kind='pop', up=4.4, to=(-18, 27), spin=(3.6, .9), a=.62, fire=1.3, boom=22),   # hai thung dau no theo
     'ltnk':   dict(out='ltnkdie', W=150, H=150, kind='pop', up=4.4, to=(8, -26), spin=(4.4, -1.2), a=.62, fire=.8, yuri=True),
 }
 CH = .866
