@@ -1,4 +1,4 @@
-"""Commissariat, Field Bunker, Volt Trooper, Flame Trooper va Firebrand (docs/SOVIET.md)."""
+"""Commissariat, Bunker Drop, Volt Trooper, Flame Trooper va Firebrand (docs/SOVIET.md)."""
 import os, re, struct, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import vanilla_grade as G
@@ -32,7 +32,7 @@ class Commissariat(unittest.TestCase):
             self.assertIn(team, AI['TeamTypes'].values()); self.assertIn(tf, AI['TaskForces'].values())
 
 
-class FieldBunker(unittest.TestCase):
+class BunkerDrop(unittest.TestCase):
     def test_flak_trooper_can_garrison(self):
         q = R['FLAKT']; self.assertEqual((q['Occupier'], q['OccupyPip']), ('yes', 'PersonWhite')); self.assertGreater(float(R[q['OccupyWeapon']]['Range']), 5)
         for k in ('OccupyWeapon', 'EliteOccupyWeapon'): w = R[q[k]]; self.assertIn(q[k], R['WeaponTypes'].values()); self.assertEqual((w['Warhead'], w['Projectile']), ('FlakTWH', 'InvisibleHigh')); self.assertIn('OccupantAnim', w)
@@ -48,12 +48,10 @@ class FieldBunker(unittest.TestCase):
         self.assertEqual([B[k] for k in ('Strength', 'Armor')], [R['NABNKR'][k] for k in ('Strength', 'Armor')]); self.assertGreater(int(B['TechLevel']), 10); self.assertEqual((B['CanBeOccupied'], B['CanOccupyFire'], B['InitialPayload.Types'], B['InitialPayload.Nums']), ('yes', 'yes', 'E2', '2'))
         self.assertLess(int(B['Soylent']), 800, 'ban ham khong duoc lai')
 
-    def test_four_states(self):
-        """game chon khung 2 va 3 khi co linh ben trong"""
-        b, mk = G.load(os.path.join(SV, 'ngsbnk.shp')), G.load(os.path.join(SV, 'ngsbnkmk.shp')); self.assertEqual((len(b), len(mk)), (8, 50)); self.assertEqual(b.shape[1:], mk.shape[1:])
-        for i, j in ((0, 1), (0, 2), (1, 3), (2, 3)): self.assertTrue((b[i] != b[j]).any(), (i, j))
-        q = b[0][b[0] > 0]; self.assertTrue(.025 < ((q >= 16) & (q < 32)).mean() < .10); self.assertTrue((mk[24] == b[0]).mean() > .98); h, w = b[0].shape; a = A['NASBNK']
-        for k in range(int(B['MaxNumberOccupants'])): x, y = map(int, a[f'MuzzleFlash{k}'].split(',')); self.assertTrue((b[2][h // 2 + y - 3:h // 2 + y + 4, w // 2 + x - 3:w // 2 + x + 4] > 0).any(), k)
+    def test_dropped_bunker_is_the_original(self):
+        """tac gia mod muon hinh va ten Battle Bunker goc, khong con ham rieng"""
+        self.assertEqual((B['Image'], B['UIName']), ('NABNKR', 'Name:NABNKR')); self.assertNotIn('Image', R['NABNKR']); self.assertNotIn('NABNKR', A); self.assertNotIn('NASBNK', A); self.assertEqual(P['Name'], 'Bunker Drop')
+        self.assertFalse([f for f in os.listdir(SV) if f.startswith('ngsbnk')]); self.assertTrue(os.path.isfile(os.path.join(SV, P['SidebarPCX'])))
 
 
 class Troops(unittest.TestCase):

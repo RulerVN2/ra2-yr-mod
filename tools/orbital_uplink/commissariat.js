@@ -1,5 +1,5 @@
 // Commissariat (Soviet, 3x2 o, ID SVCOMM): toa nha chi huy tien tuyen. Khoi gach dai co tru op va cua so, thap giua vuot bac treo hai bang ron mau phe,
-// co lon bay tren dinh, cot loa phong thanh, den pha quay; goc phai la mot ham be tong duc san dang cho cau di (chieu Field Bunker).
+// co lon bay tren dinh, cot loa phong thanh, den pha quay; goc phai la mot ham be tong duc san dang cho cau di (chieu Bunker Drop).
 // Vai tro theo Field Bureau cua Mental Omega, dang va chi tiet tu thiet ke. Vat lieu chung voi Red Star Citadel o soviet.js.
 // Dung: node tools/orbital_uplink/build.js <thu muc> commissariat, roi loc bang tools/vanilla_grade.py --warm (tru _a)
 const U=require('./uplink'),V=require('./soviet'),{face,loft,tile,box,cyl,ring,rod,pipe,fan,concrete,circ,TAU}=U.kit
@@ -73,7 +73,7 @@ function speakers(){
  cyl(LX,LY,t+2,1.2,1.6,T1,10,T1)
 }
 function horn(p,d){let q=(r,s)=>Array.from({length:12},(_,i)=>{let a=i*TAU/12,u=[-d[1],d[0],0];return [0,1,2].map(k=>p[k]+d[k]*s+r*(C(a)*u[k]+(k===2?S(a):0)))});loft(q(.9,0),q(1.3,2.6),ID,ID);loft(q(1.3,2.6),q(4,6.4),IM,0);loft(q(4,6.4),q(1.5,3.6),INK,INK);let a=q(4.3,6.3),b=q(4.3,6.9);loft(a,b,IL,0)}
-// Ham be tong duc san tren gia, can cau truc: chi cho thay chieu Field Bunker
+// Ham be tong duc san tren gia, can cau truc: chi cho thay chieu Bunker Drop
 const KX=46,KY=17
 function bunker(){
  for(let s of [-1,1])box(KX,KY+s*7,2.6,22,2.6,2,ID,.3,0,IM);let o=(z,r)=>circ(KX,KY,z,r,8,PI/8);loft(o(4.6,11.4),o(11.6,10.6),PD,PV);loft(o(11.6,10.6),o(12.6,11.4),PD,PV);loft(o(12.6,11.4),o(15,10.6),PV,PV);loft(o(15,10.2),o(17,6),PV,OL);cyl(KX,KY,17,3.4,1.4,ID,14,IM)

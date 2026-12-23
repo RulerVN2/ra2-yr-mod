@@ -6,15 +6,15 @@
 Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu. Vai trò theo Field Bureau của Mental Omega, bỏ phần nhà tù và nghiên cứu ngược.
 
 - 800$, 1000 máu, giáp `wood`, tốn 50 điện, cần Construction Yard và Barracks, chỉ xây một.
-- **Mở khóa:** Tesla Trooper, lính riêng của từng phe và chiêu Field Bunker. Tesla Trooper vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
+- **Mở khóa:** Tesla Trooper, lính riêng của từng phe và chiêu Bunker Drop. Tesla Trooper vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
 - **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper) và Flame Trooper; Eastern Bloc có Tesla Trooper và Flame Trooper; Latin Union có Tesla Trooper và Firebrand.
 - Máy tính tự xây (`AIBuildThis=yes`). Có thêm đội lính riêng cho máy từng phe. Các đội cũ có Tesla Trooper của máy chơi Nga sẽ thiếu phần lính đó.
 - Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> commissariat`, lọc bằng `vanilla_grade.py --warm` (trừ `ngscom_a`). Cờ bay, đèn pha quét, đèn báo nháy. Khi hỏng: cờ rách, cột loa gãy, đèn tắt.
 
-### Field Bunker (chiêu `SVFieldBunkerSW`, công trình `SVBNKF`, hình `NASBNK`)
-- 800$ mỗi lần, hồi 5,5 phút, thả một hầm bê tông kèm hai Conscript. Chỉ đặt được trong 9 ô quanh Commissariat hoặc Construction Yard, trên đất liền. Mất điện thì không dùng được. Máy tính không dùng.
-- Hầm mạnh bằng Battle Bunker (950 máu, giáp `defense`, 5 chỗ). Không xây được từ thanh bên (`TechLevel=11`).
-- Bốn khung thân: trống, hỏng, có lính, có lính và hỏng; game chọn khung 2, 3 khi có lính. `MuzzleFlash` đo từ hình.
+### Bunker Drop (chiêu `SVFieldBunkerSW`, công trình `SVBNKF`)
+- 800$ mỗi lần, hồi 5,5 phút, thả một Battle Bunker kèm hai Conscript. Chỉ đặt được trong 9 ô quanh Commissariat hoặc Construction Yard, trên đất liền. Mất điện thì không dùng được. Máy tính không dùng.
+- Hầm thả xuống là Battle Bunker gốc: cùng tên, hình, cảnh dựng, hiệu ứng nổ, 950 máu, giáp `defense`, 5 chỗ. Tách ID chỉ để có sẵn lính bên trong. Không xây được từ thanh bên (`TechLevel=11`).
+- Từ bản 77 bỏ hầm bê tông riêng của mod (Field Bunker) theo ý tác giả. Cameo vẽ từ `tools/cameo_src/bunkerdrop.shp` (`node tools/orbital_uplink/build.js <thư mục tạm> bunkerdrop`, lọc `vanilla_grade.py --warm`), tự dựng theo dáng hầm gốc.
 
 ### Lính riêng từng phe
 | | Tesla Trooper | Volt Trooper (`SVVOLT`) | Flame Trooper (`SVFLMT`) | Firebrand (`SVBRAND`) |
@@ -54,7 +54,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 
 ### Battle Bunker và Flak Trooper
 - Battle Bunker mở khóa như bản gốc, chỉ cần Construction Yard, không cần Commissariat.
-- Flak Trooper vào được Battle Bunker và Field Bunker (`Occupier=yes`). Cờ này của game áp dụng cho mọi nhà chiếm được, nên Flak Trooper cũng vào được nhà dân, giống Mental Omega.
+- Flak Trooper vào được Battle Bunker, kể cả hầm từ chiêu Bunker Drop (`Occupier=yes`). Cờ này của game áp dụng cho mọi nhà chiếm được, nên Flak Trooper cũng vào được nhà dân, giống Mental Omega.
 - Ở trong nhà dùng `SVUCFlak`: 36 mỗi 25 khung hình như khi đứng ngoài, tầm 6, chỉ bắn mặt đất.
 
 - Luồng lửa (`tools/make_flame_fx.py`): hạt lửa nhỏ kéo theo cụm lửa `SVFPF` mỗi khung hình, mỗi khung một hình riêng để luồng không lặp hoa văn; trúng đích dùng `SVFHX`.
