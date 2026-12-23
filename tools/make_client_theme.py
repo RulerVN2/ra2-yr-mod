@@ -95,11 +95,14 @@ def controls(ac, hi):
     return o
 
 def flags():
-    """bieu tuong sau phe + Yuri + ngau nhien, 26 x 16. Tu ve, khong dung quoc ky vi cac khoi khong phai mot nuoc"""
+    """bieu tuong sau phe + Yuri + ngau nhien, 26 x 16. Tu ve; chi Hoa Ky dung quoc ky, cac khoi khac khong phai mot nuoc"""
     w, h = 26, 16; o = {}
     def mk(n, bg, f): o[n + 'icon'] = icon(w, h, lambda d, W_, H_: (d.rectangle((0, 0, W_, H_), fill=(8, 9, 12)), d.rectangle((K, K, W_ - 1 - K, H_ - 1 - K), fill=bg), f(d, W_, H_)))
     wh, go = (240, 243, 248), (255, 204, 70)
-    mk('United States', (32, 62, 140), lambda d, W_, H_: (d.polygon(star(W_ * .5, H_ * .53, H_ * .4), fill=wh), [d.line((W_ * a, H_ * y, W_ * b, H_ * y), fill=(206, 60, 56), width=K) for a, b in ((.1, .3), (.7, .9)) for y in (.36, .53, .7)]))
+    # Hoa Ky dung quoc ky nhu game goc (yeu cau cua chu mod), dat tung diem anh cho net: 24 x 14, bay soc do, goc xanh cham sao
+    a = np.zeros((h, w, 3), np.uint8); a[:] = (8, 9, 12); a[1:15, 1:25] = (236, 238, 242); a[1:15:2, 1:25] = (190, 30, 44); a[1:9, 1:12] = (34, 52, 120)
+    for r, y in enumerate(range(2, 9, 2)): a[y, (2 if r % 2 == 0 else 3):11:2] = (240, 243, 248)
+    o['United Statesicon'] = Image.fromarray(a)
     # European Coalition, Pacific Coalition, Eastern Bloc, Latin Union: tools/make_factions.py --client
     mk('Russia', (170, 28, 26), lambda d, W_, H_: d.polygon([(W_ * .56, H_ * .1), (W_ * .36, H_ * .56), (W_ * .5, H_ * .56), (W_ * .42, H_ * .92), (W_ * .66, H_ * .42), (W_ * .52, H_ * .42)], fill=(150, 220, 255)))
     mk('Yuri', (84, 34, 118), lambda d, W_, H_: (d.line((W_ * .5, H_ * .14, W_ * .5, H_ * .88), fill=wh, width=int(K * 1.6)), d.arc((W_ * .5 - H_ * .3, -H_ * .1, W_ * .5 + H_ * .3, H_ * .62), 0, 180, fill=wh, width=int(K * 1.6))))
