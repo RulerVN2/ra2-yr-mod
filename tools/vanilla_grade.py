@@ -1,5 +1,6 @@
 """Lam cu sprite cong trinh cho hop voi nha goc cua game: tong tram, vet ban, canh toi, bot anh tim.
-Chay: python3 tools/vanilla_grade.py <palette.json> <vao.shp> <ra.shp> [--pad]
+Chay: python3 tools/vanilla_grade.py <palette.json> <vao.shp> <ra.shp> [--pad] [--warm]
+--warm: nha Soviet, giu tong gach nau hong.
 --pad: doi tam nen vuong sach thanh be tong o-liu (truoc day dung cho hinh goc cua Laser Tech Center).
 Luon chay tren ban CHUA loc, khong chay chong hai lan.
 """
@@ -48,9 +49,10 @@ def smooth(h, w, sy, sx, seed):
     return (a(0, 0) * (1 - fy) + a(1, 0) * fy) * (1 - fx) + (a(0, 1) * (1 - fy) + a(1, 1) * fy) * fx
 
 class Grade:
-    def __init__(s, pal, h, w, pad=False):
+    def __init__(s, pal, h, w, pad=False, warm=False):
         s.P = np.array(pal, float); s.pad = pad; P = s.P
         s.ok = np.array([i for i in range(32, 200) if not 96 <= i < 112 and not 144 <= i < 162 and not 168 <= i < 176 and not 192 <= i])
+        if warm: s.ok = np.array([i for i in range(32, 192) if not 168 <= i < 176 and not 80 <= i < 96])     # nha Soviet: duoc dung gach hong 96-111 va dong vang 144-161, bo dai xam tim
         mx, mn = P.max(1), P.min(1); s.lum = P @ [.3, .59, .11]
         s.glow = ((mx - mn) / np.maximum(mx, 1) > .5) & (mx > 120); s.glow[192:204] = True; s.glow[[6, 9, 10, 11]] = True; s.glow[12] = True; s.glow[128:168] = False
         s.blot = .6 * smooth(h, w, 15, 19, 1) + .4 * smooth(h, w, 6, 7, 2); s.streak = smooth(h, w, 19, 2.2, 3); s.rust = smooth(h, w, 11, 9, 4); s.grain = np.random.default_rng(5).uniform(-1, 1, (h, w)); s.cache = {}
@@ -82,6 +84,6 @@ class Grade:
         return f
 
 if __name__ == '__main__':
-    pal, src, dst = sys.argv[1:4]; F = load(src); n = len(F) // 2; g = Grade(json.load(open(pal))['pal'], *F.shape[1:], '--pad' in sys.argv)
+    pal, src, dst = sys.argv[1:4]; F = load(src); n = len(F) // 2; g = Grade(json.load(open(pal))['pal'], *F.shape[1:], '--pad' in sys.argv, '--warm' in sys.argv)
     for i in range(n): F[i] = g(F[i])                                      # nua sau la bong, giu nguyen
     save(dst, F); print(dst, len(F))

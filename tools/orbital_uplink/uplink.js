@@ -1,6 +1,6 @@
 // Bo dung hinh khoi va do bong cho nha phe My; moi nha la mot canh rieng: orbital.js, armory.js, laser.js (danh sach trong build.js).
 // Cong cu hinh khoi va do bong dung chung cach voi tools/airforce_hq/hq.js.
-const pal=require('../airforce_hq/unitt.json').slice()
+const pal=require('../airforce_hq/unitt.json').slice(),real=pal.slice()                                   // real: bang mau goc, dung khi SC.warm (nha Soviet can dai gach hong 96-111)
 pal[98]=[214,142,52];pal[99]=[250,200,100];pal[100]=[126,240,255];pal[101]=[52,150,226];pal[102]=[24,70,140];pal[103]=[164,157,116];pal[104]=[84,80,54];pal[105]=[92,87,60]   // den am, xanh ba chieu: quy ve bang mau game luc xuat
 const {PI,round:R,ceil,floor:F,min,max,sin:S,cos:C,sqrt,abs,hypot:H}=Math,TAU=PI*2,Q=Math.SQRT1_2
 const SC=global.SCENE||{},W=SC.W||176,T=SC.T||200,sz=W*T,ss=SC.ss||3,w=W*ss,h=T*ss,nn=w*h,CX=SC.CX||0,CY=SC.CY||30                   // tam nen 2x2 nam duoi tam anh 30 px; thap hon la game cat mat chan de
@@ -51,7 +51,7 @@ function fan(x,y,z,r){
 // Nen be tong o-liu kieu cong trinh goc: vien lom chom, vet nut, khong vien mau
 function concrete(pts,z,cracks){
  const at=h=>pts.map(([x,y])=>[x,y,h])
- loft(at(0),at(z),105,103)
+ loft(at(0),at(z),SC.warm?247:105,SC.warm?239:103)
  for(let l of cracks)for(let i=1;i<l.length;i++)rod([...l[i-1],z-.25],[...l[i],z-.25],.42,104,4)
 }
 const LIVE=5                                         // nhom tu day tro len la phan chuyen dong
@@ -124,8 +124,8 @@ function match(r,g,b){
  if(lut[key])return lut[key];r=(key>>12)*4;g=((key>>6)&63)*4;b=(key&63)*4
  let i0=0,d0=1e8
  for(let i=32;i<=203;i++){
-  if(i>97&&i<112||i>167&&i<176)continue
-  let a=pal[i],d=(a[0]-r)**2*.34+(a[1]-g)**2*.45+(a[2]-b)**2*.21
+  if(!SC.warm&&i>97&&i<112||i>167&&i<176)continue
+  let a=(SC.warm?real:pal)[i],d=(a[0]-r)**2*.34+(a[1]-g)**2*.45+(a[2]-b)**2*.21
   if(d<d0){i0=i;d0=d}
  }
  for(let i of [6,9,10,11]){

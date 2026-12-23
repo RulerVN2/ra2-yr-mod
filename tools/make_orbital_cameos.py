@@ -17,12 +17,12 @@ def glow(a, m, c, s): a += np.array(Image.fromarray((m * 255).clip(0, 255).astyp
 def paste(a, im, x, y, w):
     im = im.crop(im.getbbox()); h = im.height * w / im.width; im = im.resize((int(w * Z), int(h * Z)), Image.LANCZOS if w * Z < im.width else Image.NEAREST); o = Image.fromarray(a.clip(0, 255).astype(np.uint8)); o.paste(im, (int(x * Z), int(y * Z)), im); return np.array(o, float)
 
-def sprite(P, shp, live=True, k=3, own=None):
-    """own: file .pal rieng cua hoat anh; khung nguyen ven cua cong trinh (ghep them hoat anh _a) thanh anh RGBA, mau phe xanh"""
+def sprite(P, shp, live=True, k=3, own=None, team=(52, 104, 214)):
+    """own: file .pal rieng cua hoat anh; khung nguyen ven cua cong trinh (ghep them hoat anh _a) thanh anh RGBA, mau phe mac dinh xanh"""
     from vanilla_grade import load
     f = load(shp)[0 if live else k]
     if live: a = load(shp.replace('.shp', '_a.shp'))[k]; f = np.where(a > 0, a, f)
-    P = np.array(P, float); g = a if live and own else None; im = np.zeros((*f.shape, 4)); t = (f >= 16) & (f < 32); q = P[f]; q[t] = np.array((52, 104, 214)) * ((32 - f[t]) / 16.)[:, None]; m = (f > 0) & (f != 12); im[m, :3] = q[m]; im[m, 3] = 255
+    P = np.array(P, float); g = a if live and own else None; im = np.zeros((*f.shape, 4)); t = (f >= 16) & (f < 32); q = P[f]; q[t] = np.array(team) * ((32 - f[t]) / 16.)[:, None]; m = (f > 0) & (f != 12); im[m, :3] = q[m]; im[m, 3] = 255
     if g is not None: q = np.frombuffer(open(own, 'rb').read(), np.uint8).reshape(256, 3) * 4.; im[g > 0, :3] = q[g[g > 0]]
     return Image.fromarray(im.clip(0, 255).astype(np.uint8), 'RGBA')
 

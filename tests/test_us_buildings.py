@@ -1,4 +1,4 @@
-"""Bon cong trinh My theo cung mot chuan (docs/WORKFLOW.md, muc Mental Omega): xam trung tinh, mau phe la diem nhan, du trang thai."""
+"""Cong trinh cua mod theo cung mot chuan (docs/WORKFLOW.md, muc Mental Omega): xam trung tinh, mau phe la diem nhan, du trang thai."""
 import json
 import os
 import sys
@@ -13,7 +13,7 @@ import veterancy_table as T  # noqa: E402
 
 P = np.array(json.load(open(os.path.join(ROOT, 'tools', 'airforce_hq', 'unitt.json'))), float)
 A = T.load(os.path.join(ROOT, 'mod', 'artmod.ini'))
-SHEETS = {'GAARMY': ('usa_t1/ggarmy', 48), 'GAORBT': ('usa_t2/ggorbt', 48), 'GALRTC': ('usa_t3/gglrtc', 24), 'GAAFHQ': ('allied/ggafhq', 48), 'GACWSP': ('allied/ggcwsp', 48)}
+SHEETS = {'GAARMY': ('usa_t1/ggarmy', 48), 'GAORBT': ('usa_t2/ggorbt', 48), 'GALRTC': ('usa_t3/gglrtc', 24), 'GAAFHQ': ('allied/ggafhq', 48), 'GACWSP': ('allied/ggcwsp', 48), 'NASLAB': ('soviet/ngslab', 32)}
 load = lambda f: G.load(os.path.join(ROOT, 'assets', f + '.shp'))
 
 
@@ -41,6 +41,24 @@ class SharedStandard(unittest.TestCase):
             for k, v in A[name].items():
                 if k.startswith('DamageFireOffset'):
                     x, y = map(int, v.split(',')); self.assertTrue(m[h // 2 + y - 2:h // 2 + y + 3, w // 2 + x - 2:w // 2 + x + 3].any(), (name, k))
+
+class FlakCannon(unittest.TestCase):
+    R = T.load(os.path.join(ROOT, 'mod', 'rulesmod.ini'))
+
+    def test_turret_is_drawn_on_the_base(self):
+        base, tur, mk = load('soviet/ngsflk'), load('soviet/ngsflt'), load('soviet/ngsflkmk'); r = self.R['NAFLAK']
+        self.assertEqual((r['Image'], r['TurretAnim'], r['TurretAnimIsVoxel']), ('NASFLK', 'NASFLT', 'no')); self.assertEqual((len(base), len(tur), len(mk)), (6, 64, 50)); self.assertEqual(base.shape[1:], tur.shape[1:])
+        for k in range(32):                                                      # moi huong deu cham vao be va khong bi cat mep
+            m = tur[k] > 0; self.assertTrue((m & (base[0] > 0)).any(), k); self.assertFalse(m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any(), k); self.assertTrue(tur[32 + k].any(), k)
+        top = lambda k: np.argwhere(tur[k])[:4].mean(0) - np.array(tur.shape[1:]) / 2                      # dau nong: 0 len, 8 trai, 24 phai
+        self.assertLess(top(8)[1], -8); self.assertGreater(top(24)[1], 8); self.assertLess(abs(top(0)[1]), 14); self.assertLess(top(0)[0], top(16)[0] - 8)
+
+    def test_twin_guns_keep_the_original_damage(self):
+        w = self.R['SVFlakTwin']; self.assertEqual(int(w['Damage']) * int(w['Burst']), 40); self.assertEqual((w['ROF'], w['Range'], w['Projectile'], w['Warhead']), ('20', '12', 'FlakProj', 'FlakWH'))
+        self.assertGreater(int(A['NASFLK']['PrimaryFireFLH'].split(',')[1]), 30)
+
+    def test_soviet_buildings_keep_their_stats(self):
+        self.assertEqual(set(self.R['NATECH']), {'Image'}); self.assertFalse({'Cost', 'Strength', 'Power', 'Armor'} & set(self.R['NAFLAK']))
 
 
 if __name__ == '__main__':
