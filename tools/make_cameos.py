@@ -116,9 +116,10 @@ def streak(seed, ny, nx, slope=0.):
     for k, am in ((1, .6), (2, .4)):
         q = Image.fromarray(r.uniform(0, 1, (ny * k, nx * k)).astype(np.float32)).resize((W * 2, H * 2), Image.BICUBIC); q = np.array(q); i = (yy + slope * (xx - W / 2) + H / 2).clip(0, 2 * H - 1).astype(int); o += am * q[i, xx.astype(int)]
     return np.clip(o, 0, 1)
-def tundra(seed=0, hz=22, run=1.):
-    """nen chung cua moi cameo Xo Viet: dong tuyet cong nghiep do tac gia mod ve (tools/cameo_bg/soviet_tundra.png). Cac tham so cu giu lai cho loi goi san co"""
-    return np.array(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameo_bg', 'soviet_tundra.png')).convert('RGB').resize((W, H), Image.LANCZOS), np.float32)
+def nen(ten):
+    """anh nen theo phe do tac gia mod ve, trong tools/cameo_bg: america_desert, europe_alpine, soviet_tundra, yuri_volcanic"""
+    return np.array(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameo_bg', ten + '.png')).convert('RGB').resize((W, H), Image.LANCZOS), np.float32)
+def tundra(seed=0, hz=22, run=1.): return nen('soviet_tundra')                                 # cac tham so cu giu lai cho loi goi san co
 
 # ---------- hieu ung ----------
 def add(img, m, c): img += m[..., None] * V3(*c)
@@ -189,10 +190,25 @@ def render(pal, vols, bg, yaw, el, span, cx, cy, dist=130, sunx=.8, key=(1.24, 1
     if over: over(img, pj)
     return (img, a) if matte else img
 
+def luu(a, p): Image.fromarray(a.clip(0, 255).astype(np.uint8)).quantize(255, method=Image.MEDIANCUT, dither=0).save(p)
+
+def chu(a, s):
+    """in ten 5 pixel len dai chu va khoet bon goc"""
+    w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; assert w <= 58, (s, w); px = (60 - w) // 2; P = []
+    for c in s:
+        if c == ' ': px += 3; continue
+        g = G[c].split(','); P += [(41 + j, px + i, j) for j, l in enumerate(g) for i, b in enumerate(l) if b == '1']; px += len(g[0]) + 1
+    for j, i, _ in P: a[j + 1, i] = a[j + 1, min(59, i + 1)] = a[j, min(59, i + 1)] = (6, 7, 12)
+    for j, i, r in P: a[j, i] = (255, 252, 246, 232, 214)[r]
+    for j, i in ((0, 0), (0, 1), (1, 0), (0, 59), (0, 58), (1, 59), (47, 0), (47, 59), (46, 0), (46, 59), (47, 1), (47, 58)): a[j, i] = 0
+
+def dai(a, band=(74, 76, 82), dark=.66):
+    for j in range(36, 48): k = np.clip((j - 35.5) / 5, 0, 1); a[j] = a[j] * (1 - dark * k) + V3(*band) * dark * k
+
 def finish(img, s, p, elite=False, arrow=False, band=(12, 15, 24), dark=.80, net=70):
     """khung chung: vien kinh mong, dai chu toi dan, chu 5 pixel; PCX 256 mau bang rieng (Ares yeu cau)"""
     a = np.array(Image.fromarray(img.clip(0, 255).astype(np.uint8)).resize((60, 48), Image.LANCZOS).filter(ImageFilter.UnsharpMask(.8, net, 0)), np.float32); a = ((a - 116) * 1.10 + 116).clip(0, 255)
-    for j in range(36, 48): k = np.clip((j - 35.5) / 5, 0, 1); a[j] = a[j] * (1 - dark * k) + V3(*band) * dark * k
+    dai(a, band, dark)
     e = V3(222, 234, 248)
     for sl, k in ((np.s_[1:47, 59:60], .42), (np.s_[1:47, 58:59], .16), (np.s_[0:1, 1:59], .42), (np.s_[1:2, 1:59], .14), (np.s_[1:47, 0:1], .26)): a[sl] = a[sl] * (1 - k) + e * k
     y, x = np.mgrid[0:48, 0:60]; a += (np.exp(-np.hypot(x - 2.5, y - 1.5)**2 / 5) * 90)[..., None]
@@ -203,14 +219,7 @@ def finish(img, s, p, elite=False, arrow=False, band=(12, 15, 24), dark=.80, net
         a[4:16, 45:57] = (214, 224, 234); a[5:15, 46:56] = (14, 22, 34)
         for j, w in enumerate((0, 1, 2, 3)): a[6 + j, 50 - w:52 + w] = 255
         a[10:14, 50:52] = 255
-    w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; assert w <= 58, (s, w); px = (60 - w) // 2; P = []
-    for c in s:
-        if c == ' ': px += 3; continue
-        g = G[c].split(','); P += [(41 + j, px + i, j) for j, l in enumerate(g) for i, b in enumerate(l) if b == '1']; px += len(g[0]) + 1
-    for j, i, _ in P: a[j + 1, i] = a[j + 1, min(59, i + 1)] = a[j, min(59, i + 1)] = (6, 7, 12)
-    for j, i, r in P: a[j, i] = (255, 252, 246, 232, 214)[r]
-    for j, i in ((0, 0), (0, 1), (1, 0), (0, 59), (0, 58), (1, 59), (47, 0), (47, 59), (46, 0), (46, 59), (47, 1), (47, 58)): a[j, i] = 0
-    Image.fromarray(a.clip(0, 255).astype(np.uint8)).quantize(255, method=Image.MEDIANCUT, dither=0).save(p)
+    chu(a, s); luu(a, p)
 
 # ---------- tung don vi ----------
 KEY = (1.24, 1.19, 1.12)                                                 # nang nhat cua troi may, cho moi xe Xo Viet
@@ -446,7 +455,8 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-BY_HAND = {'morzh', 'medved', 'krechet', 'flaktrack', 'groza', 'apoc', 'demo', 'warhead', 'blastrun', 'v3', 'sentry', 'rhino', 'sovlab', 'commissar', 'flak', 'volt', 'flame', 'liquidator', 'firebrand'}
+MOI = set()                                                             # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None
     if not out and BY_HAND & set(w): print('giu ban ve tay:', *sorted(BY_HAND & set(w)), flush=True); w = [u for u in w if u not in BY_HAND]
