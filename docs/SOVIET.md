@@ -26,6 +26,7 @@
 ## Flak Cannon (ID `NAFLAK`, hình `NASFLK`, tháp `NASFLT`)
 - Bệ gạch thép bốn chân hình chữ thập trong 1 ô, tháp pháo hai khẩu nòng kép và kính ngắm tròn.
 - Tháp pháo là ảnh vẽ sẵn 32 hướng (`TurretAnimIsVoxel=no`), không còn là voxel, nên nét và sáng đồng bộ với bệ. Khung 0 nòng chỉ lên trên màn hình, quay ngược chiều kim; bệ và tháp vẽ chung khung nên `TurretAnimX/Y=0`.
+- Cảnh xây: bệ mọc trước, tháp pháo trồi lên sau và dừng ở hướng bắc, đúng hướng game đặt khi xây xong.
 - Vũ khí `SVFlakTwin`: bắn lần lượt hai nòng, `Burst=2`, mỗi viên 20 sát thương. Tổng 40 mỗi loạt, bằng bản gốc; tầm và nhịp bắn giữ nguyên. Tách khỏi `FlakWeapon` vì Sea Scorpion vẫn dùng vũ khí đó.
 - `PrimaryFireFLH=140,55,220`: 140 và 55 đo từ hình, 220 giữ theo bản gốc. Cần xem trong game chớp lửa có đúng đầu nòng không.
 

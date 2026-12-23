@@ -26,9 +26,9 @@ function base(){
  pipe([[14,13,1.6],[12,15,3],[8,12,5]],.8,INK)
 }
 // Thap phao: truc nong theo +f, ngang r. h = goc quay (0 = len tren man hinh)
-function turret(h){
- let f=[C(h),S(h)],r=[-S(h),C(h)],K=1.2,P=(x,y,z)=>[K*(x*f[0]+y*r[0]),K*(x*f[1]+y*r[1]),HX+K*z],B=(x,y,z,a,b,t,c,cap=c,sh=0)=>{let q=(z,e)=>[[x-a/2+e,y-b/2+e*.6],[x+a/2-e,y-b/2+e*.6],[x+a/2-e,y+b/2-e*.6],[x-a/2+e,y+b/2-e*.6]].map(([u,v])=>P(u,v,z));loft(q(z,0),q(z+t,sh),c,cap)}
- cyl(0,0,HX,8.6,1.8,IM,20,IL,8);cyl(0,0,HX+1.8,6.6,1,ID,16,INK)
+function turret(h,dz=0){
+ let f=[C(h),S(h)],r=[-S(h),C(h)],K=1.2,P=(x,y,z)=>[K*(x*f[0]+y*r[0]),K*(x*f[1]+y*r[1]),HX+dz+K*z],B=(x,y,z,a,b,t,c,cap=c,sh=0)=>{let q=(z,e)=>[[x-a/2+e,y-b/2+e*.6],[x+a/2-e,y-b/2+e*.6],[x+a/2-e,y+b/2-e*.6],[x-a/2+e,y+b/2-e*.6]].map(([u,v])=>P(u,v,z));loft(q(z,0),q(z+t,sh),c,cap)}
+ cyl(0,0,HX+dz,8.6,1.8,IM,20,IL,8);cyl(0,0,HX+dz+1.8,6.6,1,ID,16,INK)
  B(-1.4,0,1.8,11.6,8.8,5.8,BM,BL,1);B(-1.8,0,7.4,7,5.4,1.6,T1,T2,.7);B(-6.8,0,2.4,3,7.4,3.8,ID,IM,.4)                             // hop may giua, nap mau phe, doi trong sau
  let el=.75,ce=C(el),se=S(el),G=(d,y,v)=>P(-1+d*ce-v*se,y,7.6+d*se+v*ce)                                          // d doc theo nong, v vuong goc nong
  for(let s of [-1,1]){let y=s*7.6
@@ -46,4 +46,5 @@ function turret(h){
  rod(P(1.6,0,7.6),P(1.6,0,12.6),.6,ID,5);{let c=P(2,0,14.4),e1=[r[0],r[1],0],e2=[-f[0]*S(.3),-f[1]*S(.3),C(.3)],at=(q,a)=>c.map((v,i)=>v+q*(C(a)*e1[i]+S(a)*e2[i]));for(let i=0;i<14;i++){let a=i*TAU/14,b=a+TAU/14;face(IL,at(3,a),at(3,b),at(2.2,b),at(2.2,a))}face(V.E2,...Array.from({length:12},(_,i)=>at(2.2,i*TAU/12)));for(let i=0;i<2;i++)rod(at(2.4,i*PI/2),at(2.4,i*PI/2+PI),.28,INK,4)}
 }
 // step < 0: be; step = k: thap phao huong k (quay nguoc chieu kim tren man hinh)
-U.scene((s,grp)=>{df=s.df;if(s.step<0||s.phase<1||global.FLAK_ALL){grp(1);base()}if(s.phase===1&&s.step>=0){grp(5);turret(-3*PI/4-s.step*TAU/32)}})
+U.scene((s,grp)=>{df=s.df;if(s.step<0||s.phase<1||global.FLAK_ALL){grp(1);base()}if(s.phase===1&&s.step>=0){grp(5);turret(-3*PI/4-s.step*TAU/32)}
+ else if(s.phase<1&&s.phase>.5){let t=min(1,(s.phase-.5)/.42);grp(8);turret(-3*PI/4-28*TAU/32,-46*(1-t*t*(3-2*t)))}})          // dang xay: thap troi len, huong 28 la huong bac cua game

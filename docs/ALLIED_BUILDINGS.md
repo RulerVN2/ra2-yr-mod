@@ -66,3 +66,15 @@ Công trình đầu trận của America và European Coalition. Vai trò theo A
 - Bài học áp dụng cho công trình sau: một dáng chính đọc được từ xa, tường vát, xám trung tính (không ngả tím), màu phe là điểm nhấn dưới 10%, góc khuất tối rõ, một chi tiết chuyển động.
 - Vật liệu và chi tiết dùng chung của phe Mỹ (tường vát, trụ chống, cửa chống nổ, lam gió, bảng màu xám) nằm ở `tools/orbital_uplink/mat.js`. `tests/test_us_buildings.py` canh bốn nhà theo cùng chuẩn.
 - AI chưa biết xây. Chưa thử trong game.
+
+## Patriot Missile (ID `NASAM`, hình `GAPTRT`, tháp `GAPTRL`)
+Thay hình Patriot gốc cho mọi nước Đồng Minh. Dáng theo mẫu "Patriot Mk.II" của người dùng, dựng lại bằng vật liệu chung của nhà Đồng Minh.
+
+- Giữ từ mẫu: đế tròn 1x1 có 8 ngoàm, vòm giáp bạc chia khe, hai cụm 4 ống phóng, mắt ngắm xanh, radar nhỏ trên đỉnh, hoạt cảnh trồi lên từ giếng.
+- Sửa so với mẫu: mẫu xếp 32 hướng quay vào file công trình, nhưng game đọc các khung đó là trạng thái thường / hư hại nên tháp sẽ không quay. Nay tách bệ (`ggptrt`) và tháp (`ggptrl`, `TurretAnim`). Màu phe giảm còn khoảng 5% trên bệ. Bỏ hiệu ứng ngôi sao và vòng tròn ở đầu nòng, điểm nổ.
+- Không lấy phần chỉ số của mẫu (công trình riêng sau Battle Lab, giá 1.350, tầm 12,5, dò tàng hình) vì yêu cầu là thay Patriot gốc. Giá, máu, điện, tầm, nhịp bắn giữ nguyên.
+- `RedEye2` (chỉ Patriot dùng): bắn nối tiếp từ hai cụm ống, 2 x 38 = 76, bản gốc 1 x 75.
+- Tên lửa riêng `alptrm.vxl` (`tools/make_patriot_missile.py`) và vệt khói mỏng `ALPatriotTrail` (LaserTrail của Phobos, khai báo ở artmod.ini).
+- `PrimaryFireFLH=60,57,105`: 60 và 57 đo từ hình, 105 suy ra từ bản gốc; cần xem trong game.
+- Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> patriot`, lọc cả ba file bằng `tools/vanilla_grade.py`.
+- Chưa thử trong game.

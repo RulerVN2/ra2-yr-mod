@@ -60,6 +60,27 @@ class FlakCannon(unittest.TestCase):
     def test_soviet_buildings_keep_their_stats(self):
         self.assertEqual(set(self.R['NATECH']), {'Image', 'UIName'}); self.assertFalse({'Cost', 'Strength', 'Power', 'Armor'} & set(self.R['NAFLAK']))
 
+class Patriot(unittest.TestCase):
+    R = T.load(os.path.join(ROOT, 'mod', 'rulesmod.ini'))
+
+    def test_turret_is_drawn_on_the_base(self):
+        base, tur, mk = load('allied/ggptrt'), load('allied/ggptrl'), load('allied/ggptrtmk'); r = self.R['NASAM']
+        self.assertEqual((r['Image'], r['TurretAnim'], r['TurretAnimIsVoxel']), ('GAPTRT', 'GAPTRL', 'no')); self.assertEqual((len(base), len(tur), len(mk)), (6, 64, 50)); self.assertEqual(base.shape[1:], tur.shape[1:])
+        q = base[0][base[0] > 0]; self.assertTrue(.025 < ((q >= 16) & (q < 32)).mean() < .10)
+        for k in range(32):
+            m = tur[k] > 0; self.assertTrue((m & (base[0] > 0)).any(), k); self.assertFalse(m[0].any() or m[-1].any() or m[:, 0].any() or m[:, -1].any(), k); self.assertTrue(tur[32 + k].any(), k)
+
+    def test_buildup_ends_with_the_turret_up(self):
+        for d, f in (('allied', 'ggptrt'), ('soviet', 'ngsflk')):                       # khung xay cuoi = be + thap huong 28 (bac), khong nhay hinh khi xay xong
+            mk, base, tur = load(f'{d}/{f}mk')[24], load(f'{d}/{f}')[0], load(f'{d}/' + {'ggptrt': 'ggptrl', 'ngsflk': 'ngsflt'}[f])[28]
+            want = (base > 0) | (tur > 0); self.assertLess(((mk > 0) != want).mean() / want.mean(), .02, f)
+
+    def test_same_strength_as_the_original(self):
+        w, p = self.R['RedEye2'], self.R['ALPatriotMsl']; self.assertTrue(75 <= int(w['Damage']) * int(w['Burst']) <= 77); self.assertFalse({'ROF', 'Range', 'Warhead'} & set(w))
+        self.assertEqual((p['AA'], p['AG'], p['Image']), ('yes', 'no', 'ALPTRM')); self.assertFalse({'Cost', 'Strength', 'Power', 'Range'} & set(self.R['NASAM']))
+        for n in ('alptrm.vxl', 'alptrm.hva', A['GAPTRT']['CameoPCX']): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)), n)
+        self.assertEqual(A['ALPTRM']['LaserTrail.Types'], 'ALPatriotTrail'); self.assertIn('ALPatriotTrail', A)
+
 
 if __name__ == '__main__':
     unittest.main()

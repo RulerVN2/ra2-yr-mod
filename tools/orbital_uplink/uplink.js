@@ -58,7 +58,7 @@ const LIVE=5                                         // nhom tu day tro len la p
 let build=()=>{throw Error('chua chon canh, xem build.js')}
 const B=Buffer.alloc,GLOW=new Set([98,99,100,101,102,200,6,9,193,194,195].concat(SC.glow||[]))
 function render(stage=1,broken=false,k=0,part='all'){
- faces=[];df=broken;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/.76):1e9;build(stage)
+ faces=[];df=broken;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/(SC.grow||.76)):1e9;build(stage)
  let color=new Uint8Array(nn),grp=new Uint8Array(nn),bright=new Float32Array(nn),depth=new Float32Array(nn).fill(-1e4),shad=new Float32Array(nn).fill(-1e4)
  const oy=T/2+CY,proj=([x,y,z])=>[(W/2+CX+(x-y)*Q)*ss,(oy+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z],sun=([x,y,z])=>[ss*(W/2+CX+(x-y)*Q+z*.59),ss*(oy+(x+y)*Q*.5-z*.165),z]
  let polygons=[]

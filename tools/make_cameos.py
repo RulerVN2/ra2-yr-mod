@@ -264,6 +264,13 @@ def b_flak(pal):
         for _ in range(9): a, b = r.normal(0, q * .6, 2); m = np.exp(-(((xx / S - x - a) / q)**2 + ((yy / S - y - b) / q)**2)**1.6); bg = mix(bg, (52, 44, 46), m * .32)
         add(bg, np.exp(-(((xx / S - x) / (q * .32))**2 + ((yy / S - y) / (q * .32))**2)), (200, 110, 40))
     return house(pal, None, bg, 40, 13, 0, (90, 70, 50), im=im)
+def b_patriot(pal):
+    from make_orbital_cameos import sprite
+    im = sprite(pal, 'assets/allied/ggptrt.shp', False, 0); im.alpha_composite(sprite(pal, 'assets/allied/ggptrl.shp', False, 21))
+    bg = scene(30, (40, 78, 140), (176, 200, 220), (104, 108, 92), 8, cloud=(.45, (226, 234, 242), .6), far=('hill', (96, 118, 140), 8, 6))
+    t = (xx / S - 40) * .56 + (yy / S - 14) * .83; d = (xx / S - 40) * .83 - (yy / S - 14) * .56; u = np.clip((d - 0) / 26, 0, 1)             # vet khoi mot qua da phong
+    bg = mix(bg, (244, 246, 250), np.exp(-(t / (.5 + 1.5 * (1 - u)))**2) * (d > 0) * (d < 17) * .85); add(bg, np.exp(-((t / 1.1)**2 + ((d - 17) / 1.6)**2)), (255, 190, 90))
+    return house(pal, None, bg, 50, 4, 0, (60, 90, 120), im=im)
 def b_airhq(pal):
     sky = scene(23, (64, 124, 196), (226, 224, 206), (146, 146, 128), 14, far=('hill', (136, 150, 158), 8, 6)); return house(pal, 'assets/allied/ggafhq.shp', render(pal, m_raptor(), sky, 40, 20, 23, 14, 11, sunx=-.8, shade=0, lamps=(182, 33)), 60, -4, -1, (60, 70, 80))
 def canvas(a): return np.array(Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((W, H), Image.LANCZOS), np.float32)
@@ -310,7 +317,7 @@ UNITS = {
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),
-    'sovlab': ('CITADEL', 'assets/soviet/', 'svlab', b_sovlab, False), 'flak': ('FLAK CANNON', 'assets/soviet/', 'svflk', b_flak, False),
+    'patriot': ('PATRIOT', 'assets/allied/', 'alptr', b_patriot, False), 'sovlab': ('CITADEL', 'assets/soviet/', 'svlab', b_sovlab, False), 'flak': ('FLAK CANNON', 'assets/soviet/', 'svflk', b_flak, False),
     'warshop': ('WARSHOP', 'assets/allied/', 'eucws', b_warshop, False), 'shift': ('CHRONO SHIFT', 'assets/allied/', 'eucsh', p_shift, False), 'rewind': ('REWIND', 'assets/allied/', 'eucrw', p_chrono('rewind'), False), 'overdrive': ('OVERDRIVE', 'assets/allied/', 'eucov', p_chrono('overdrive'), False),
     'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),
     'airborne': ('AIRBORNE', 'assets/allied/', 'usab', p_airborne, False), 'vehdrop': ('VEHICLE DROP', 'assets/allied/', 'usvd', p_vehicle, False), 'scan': ('ORBITAL SCAN', T2, 'ussc', p_old('make_orbital_cameos', 'power_scan'), False), 'mark': ('TARGET MARK', T2, 'usmk', p_old('make_orbital_cameos', 'power_mark'), False),
