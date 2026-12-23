@@ -29,7 +29,7 @@
 - Cấp `M1LaserUpgrade`, tự chạy theo chu kỳ, đổi xe của chủ trạm (đang có và mới sản xuất):
   - M1 Abrams thành `USM1L`: súng máy thành hai tia đỏ.
   - Apache thành `USAPCHL`: súng máy mũi thành laser 2 x 42 (Elite 2 x 50), chỉ bắn bộ binh. Tên lửa giữ nguyên.
-  - Robot Tank thành `USROBOL`: pháo chính thành laser 60 sát thương.
+  - Robot Tank thành `USROBOL`: pháo chính thành laser 80 sát thương.
   - Linebacker thành `USLBKL`: bốn nòng súng thành bốn tia laser phòng không.
 - Mất trạm: xe đã nâng cấp giữ laser, xe mới chờ xây lại. Thiếu điện không ảnh hưởng.
 - `AIBuildThis=no` vì AI chưa dùng Abrams và Apache.
