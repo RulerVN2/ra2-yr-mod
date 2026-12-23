@@ -63,7 +63,7 @@ function render(stage=1,broken=false,k=0,part='all'){
  const oy=T/2+CY,proj=([x,y,z])=>[(W/2+CX+(x-y)*Q)*ss,(oy+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z],sun=([x,y,z])=>[ss*(W/2+CX+(x-y)*Q+z*.59),ss*(oy+(x+y)*Q*.5-z*.165),z]
  let polygons=[]
  for(let [c,b,p,g] of faces){
-  if(stage<1&&g===0){let t=clamp(stage/.12);p=p.map(([x,y,z])=>[x,y,z-(1-t)*3])}
+  if(stage<1&&(g===0||g===9)){let t=clamp(stage/.12);p=p.map(([x,y,z])=>[x,y,z-(1-t)*3])}
   polygons.push([c,b,p,stage<1&&g>0&&g<6?cutZ:1e9,g])
  }
  for(let sh of [1,0]){
@@ -87,7 +87,7 @@ function render(stage=1,broken=false,k=0,part='all'){
  }
  let out=B(sz),shadow=B(sz)
  for(let v=0;v<T;v++)for(let u=0;u<W;u++){
-  let nc=0,sm=0,rm=0,rt=0,r=0,g=0,b=0,live=0,idx=v*W+u
+  let nc=0,bib=0,sm=0,rm=0,rt=0,r=0,g=0,b=0,live=0,idx=v*W+u
   for(let j=0;j<ss;j++)for(let i=0;i<ss;i++){
    let x=u*ss+i,y=v*ss+j,p=y*w+x,c=color[p]
    if(shad[p]>0)sm++
@@ -99,12 +99,14 @@ function render(stage=1,broken=false,k=0,part='all'){
    if(SC.ao){let e=0;for(let [i,j] of [[9,0],[-9,0],[0,9],[0,-9],[6,6],[-6,6],[6,-6],[-6,-6]]){let q=p+R(i*ss/3)+R(j*ss/3)*w;if(depth[q]-depth[p]>2&&depth[q]-depth[p]<26)e++}L*=1-SC.ao*e}
    if(GLOW.has(c))L=c===101||c===102?.8+.3*min(1.1,bright[p]):1
    if(grp[p]>=LIVE&&grp[p]<8)live++
+   if(grp[p]===9)bib++
    if(c>=16&&c<=31){rm++;rt+=pal[c][0]*L}else{r+=pal[c][0]*L;g+=pal[c][1]*L;b+=pal[c][2]*L}
    nc++
   }
   if(sm>=ss*ss*.44)shadow[idx]=1
   if(nc<ss*ss*.44)continue
   if(part==='live'?live<nc*.5:part==='still'&&live>=nc*.5)continue
+  if(SC.bib&&(part==='bib'?bib<nc*.5:part==='body'&&bib>=nc*.5))continue                  // nen cho xe chay len xuat ra file bib rieng, than nha khong de len xe
   let x=u-W/2,y=v-T/2+22,noise=((x*661+y*10331+x*y*17)&63)/63-.5,team=rm>=nc*.5,mm=max(1,nc-rm),burnt=0;r/=mm;g/=mm;b/=mm
   if(team){r=rt/rm;if(df)g=b=0}
   if(df){

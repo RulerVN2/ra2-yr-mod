@@ -1,10 +1,12 @@
-// node build.js <thu_muc_ra> <orbital|armory|laser|chrono|sovlab|commissariat|flak|sentry|patriot>
+// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|flak|sentry|patriot>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const SCENES={
  orbital:{name:'ggorbt',W:200,T:200,CY:30,top:70,ss:4,ao:.05,glow:G,burn:[[-26,8,10,9],[22,2,10,9],[2,36,10,7],[34,28,8,7],[-34,-14,6,8]]},
  armory:{name:'ggarmy',W:240,T:220,CX:15,CY:37.5,top:64,ss:4,ao:.05,glow:[169,170],burn:[[-26,2,11,9],[24,14,10,9],[-2,44,11,8],[46,40,8,7],[-48,32,9,7]]},      // 3x2 o
  laser:{name:'gglrtc',loop:12,W:268,T:292,CY:45,top:118,ss:3,ao:.05,glow:G,burn:[[-40,40,14,11],[38,34,12,10],[0,72,13,9],[-34,2,9,12],[30,-8,9,10],[62,58,9,8]]},      // 3x3 o
  chrono:{name:'ggcwsp',loop:24,W:268,T:284,CY:45,top:112,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-52,21,12,10],[-24,7,10,9],[-2,55,12,9],[36,37,12,8],[-26,-39,8,10],[62,1,8,9]],own:'eucwsp'},      // 3x3 o, phan chuyen dong dung bang mau rieng
+ shield:{name:'ggshld',loop:24,W:268,T:270,CY:45,top:80,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-52,24,12,10],[-24,42,10,8],[8,56,13,9],[34,34,11,8],[-6,-44,9,11],[52,12,10,8]],own:'eushld'},      // 3x3 o
+ purifier:{name:'ggpurf',loop:24,W:300,T:290,CX:15,CY:52.5,top:90,ss:4,ao:.05,glow:G.concat([98,99,228,229]),bib:true,burn:[[-22,6,12,10],[-46,46,12,9],[-8,30,10,9],[18,40,11,8],[-14,-58,8,10],[22,4,9,8]],own:'gapurf'},      // 4x3 o, hang o ngoai cung la nen xe chay (bib)
  sovlab:{name:'ngslab',loop:16,W:268,T:270,CY:45,top:130,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-46,30,13,11],[30,40,12,10],[-4,2,10,12],[-20,-46,9,11],[58,10,10,9],[2,66,12,8]]},      // 3x3 o
  commissariat:{name:'ngscom',loop:16,W:240,T:250,CX:15,CY:37.5,top:118,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-40,-4,11,10],[-8,14,10,9],[26,26,10,8],[-2,-34,9,11],[52,34,9,7]]},      // 3x2 o
  flak:{name:'ngsflk',W:130,T:130,CY:15,top:17,ss:5,ao:.05,warm:true,grow:.5,turret:'ngsflt',burn:[[-14,18,9,7],[12,10,8,7],[2,30,8,6]]},      // 1x1 o, thap phao xoay la file rieng
@@ -66,12 +68,12 @@ if(SC.turret){                                                                  
 if(SC.garrison){                                                                                     // khung 0 trong, 1 hong, 2 co linh, 3 co linh va hong
  save(NAME,[[false,-1],[true,-1],[false,0],[true,0]].map(([b,k])=>render(1,b,k)));save(NAME+'mk',Array.from({length:25},(_,i)=>render(Math.min(.999,(i+1)/25),false,-1)));process.exit(0)
 }
-const empty=Buffer.alloc(sz),still=[],live=[]
+const empty=Buffer.alloc(sz),still=[],live=[],bibs=[]
 for(let bad of [false,true]){
  let [,shade]=render(1,bad,0)
- let cover=render(1,bad,-1)[0];still.push([cover,shade])                       // than khong co phan dong, bong do gom ca chao
+ let cover=render(1,bad,-1,SC.bib?'body':'all')[0];still.push([cover,shade]);if(SC.bib)bibs.push([render(1,bad,-1,'bib')[0],empty])                       // than khong co phan dong, bong do gom ca chao
  for(let k=0;k<LOOP;k++)live.push([render(1,bad,k,'live')[0],empty])
 }
 save(NAME,[...still,still[1]])
-save(NAME+'_a',live)
+save(NAME+'_a',live);if(SC.bib)save(NAME+'bb',bibs)
 save(NAME+'mk',Array.from({length:30},(_,i)=>render((i+1)/30,false,0)))

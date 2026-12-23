@@ -59,6 +59,8 @@ class LightEffects(unittest.TestCase):
             an = v.get('SW.Animation')
             if not an: continue
             big = an in ('EUCOVD', 'EUCRWD')                                                # chieu cap cao cua Chrono Warshop: duoc day hon, van duoi muc Mental Omega (20.000 moi khung)
+            if an == 'EUSHDM':                                                              # vom Force Shield phu 4 o nhung chi la vien mong; Mental Omega to kin 47.000 diem moi khung
+                n = self.frames(an); self.assertLess(n.max(), 27000); self.assertLess(n.sum(), 320000); self.assertEqual(A[an]['Layer'], 'top'); continue
             n = self.frames(an); self.assertLess(n.max(), 16000 if big else 3500, an); self.assertLess(n.sum(), 170000 if big else 60000, an); self.assertEqual(A[an]['Layer'], 'ground')
 
     def test_target_icons_are_static_and_tiny(self):

@@ -18,7 +18,7 @@ class Miners(unittest.TestCase):
         for a, b in ((H, 'HORV'), (C, 'CMON')):              # luc do quang game doi sang loai xe kia: mau va giap phai nhu nhau
             for k in ('Strength', 'Armor', 'ROT'): self.assertEqual(a[k], R[b][k], (b, k))
             self.assertEqual((a['Soylent'], a['AutoCrush']), ('700', 'no')); self.assertNotEqual(a['Image'], R[b]['Image'])
-            for k in ('Storage', 'Cost', 'Speed', 'UnloadingClass', 'Locomotor', 'Dock'): self.assertNotIn(k, a)          # kinh te giu nhu ban goc
+            for k in ('Storage', 'Cost', 'Speed', 'UnloadingClass', 'Locomotor'): self.assertNotIn(k, a)          # kinh te giu nhu ban goc
         self.assertNotIn('Primary', C)
 
     def test_unload_model_tips_the_bin(self):

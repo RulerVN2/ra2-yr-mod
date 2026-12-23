@@ -9,7 +9,7 @@
 - Bradley: tên lửa mặc định tách thành `USHover` (chỉ số y hệt `HoverMissile`) để có tiếng riêng. Vũ khí khi chở lính dùng chung với IFV nên giữ tiếng gốc.
 - Chưa nghe thử trong game.
 
-Support power của Orbital Uplink: `USOrbitalScan` (`uoscn1`) và `USTargetMark` (`uomrk1`), gọi bằng `SW.Sound`. Của Chrono Warshop: `EUChronoOverdrive` (`euovd1`) và `EUChronoRewind` (`eurwd1`).
+Support power của Orbital Uplink: `USOrbitalScan` (`uoscn1`) và `USTargetMark` (`uomrk1`), gọi bằng `SW.Sound`. Của Chrono Warshop: `EUChronoOverdrive` (`euovd1`) và `EUChronoRewind` (`eurwd1`). Force Shield: `EUShieldUp` (`eushu1`) khi bật, `EUShieldFade` (`eushf1`) khi sắp tắt.
 
 ## So với Mental Omega
 Đo 485 vũ khí của MO 3.3.6 (đọc `soundmo.ini` và tiếng thật chỉ để lấy số liệu, không dùng lại mẫu nào). Trung vị:

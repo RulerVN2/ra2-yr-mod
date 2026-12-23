@@ -18,6 +18,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`), Chrono Tank (ID `EUCHT`) | Battle Lab |
+| 1 | Công trình Shield Command (ID `GASHLD`), tối đa 1 | Allied Construction Yard + Power Plant + Ore Refinery |
 | 3 | Công trình Chrono Warshop (ID `GACWSP`), tối đa 1 | Battle Lab |
 | 4 | Prism Gunship (ID `EUPGS`) | War Factory + Battle Lab + Chrono Warshop |
 
@@ -28,6 +29,21 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 - **Armory** (ID `USARMY`): cùng hình, giá và quà 2 Combat Medic khi xây lần đầu. Chi tiết ở `ALLIED_BUILDINGS.md`. Khác nhau ở lính mở khóa: America có Mortarman, Châu Âu có Prism Trooper. Cách chia này theo Arsenal Depot của Mental Omega, nơi mở Siege Cadre.
 - **Chrono Legionnaire** (ID `CLEG`): công nghệ chung của khối Đồng minh, mọi phe đều có (quyết định của tác giả mod, giống Mental Omega). Không khóa theo phe; hình mới nếu làm thì dùng chung.
 - **Air Force Command** (ID `GAAIRC`): dùng chung hình HQ 4x4 với America (`GAAFHQ`). Không có nâng cấp Drop Control và F-22; hai thứ đó vẫn của riêng America.
+
+## Shield Command
+Công trình riêng của Châu Âu, nơi duy nhất có **Force Shield**. Bố cục từ gói của tác giả mod (boong-ke chỉ huy có radar, hai tháp tụ điện, hầm lõi khiên), hình dựng lại bằng bộ dựng chung.
+
+| | Gói gốc | Mental Omega | Đang dùng |
+|---|---|---|---|
+| Giá / điện | 2200 / -120 | 1500 / -150 | 1500 / -150 |
+| Điều kiện | cần Battle Lab | Construction Yard, điện, nhà lọc | như Mental Omega |
+| Máu / giáp / số lượng | | 1000 / gỗ / không giới hạn | 1000 / gỗ / tối đa 1 (theo gói) |
+
+**Force Shield** (`ForceShieldSpecial`): công trình phe mình và đồng minh trong 4 ô bất tử 450 khung hình, hồi 6 phút, **không tắt điện**. Ngừng hồi khi căn cứ thiếu điện.
+- Battle Lab của cả ba phe gốc đều có sẵn Force Shield, nên đã đặt `SuperWeapon=none` cho `GATECH`, `NATECH`, `YATECH`. Shield Command không bị chiếm được để chiêu này không lọt sang phe khác.
+- **Thẻ đúng của Ares** (đối chiếu mã nguồn): `Protect.PowerOutage=0`. Thẻ `Protect.PowerOutageDuration` trong gói không tồn tại nên game vẫn sẽ tắt điện.
+- Hiệu ứng `EUSHDM`: vòm viền tổ ong dựng từ mặt đất lên trong 24 khung rồi tan, bán kính vẽ đúng 4 ô. Làm bằng `tools/make_shield_fx.py`.
+- Mental Omega còn chiêu thứ hai ở nhà này (cột thu lôi). Chưa làm.
 
 ## Chrono Warshop
 Công trình cuối trận, vai trò là mở khóa support power cấp cao của Châu Âu (quyết định của tác giả mod). Ý tưởng, tên và bố cục từ gói của tác giả mod; hình dựng lại bằng bộ dựng chung.

@@ -67,6 +67,20 @@ Công trình đầu trận của America và European Coalition. Vai trò theo A
 - Vật liệu và chi tiết dùng chung của phe Mỹ (tường vát, trụ chống, cửa chống nổ, lam gió, bảng màu xám) nằm ở `tools/orbital_uplink/mat.js`. `tests/test_us_buildings.py` canh bốn nhà theo cùng chuẩn.
 - AI chưa biết xây. Chưa thử trong game.
 
+## Ore Purifier (ID `GAOREP`, hình `GAPURF`)
+Dùng chung cho mọi phe Đồng Minh. Bố cục từ gói của tác giả mod (nhà luyện bậc thang, hai ống khói, bồn áp suất, miệng nhận quặng), hình dựng lại bằng bộ dựng chung, cơ chế theo Mental Omega.
+
+| | |
+|---|---|
+| Cần | Battle Lab + Ore Refinery + Construction Yard |
+| Giá, điện, máu | 3.000, -200, 1.100 giáp bê tông; 4 x 3 ô, tối đa 1, không bị chiếm |
+| Thưởng quặng | +25% như bản gốc |
+| Nhận quặng | War Miner và Chrono Miner vào đổ được như Ore Refinery; không tặng xe |
+| Thu đều | 20 mỗi 100 khung hình |
+
+- **4 x 3 ô thay vì 3 x 3:** chỗ đỗ của xe đào bị game cố định ở ô (3,1). Mental Omega dời được bằng `DockUnloadCell`, thẻ này không có trong Ares 3.0p1 và Phobos đang dùng. Cột ô ngoài là sân xe chạy, vẽ riêng ở `ggpurfbb.shp` (`BibShape`) để xe nằm trên sân.
+- Không vẽ gì cao trong ô đỗ; `tests/test_shield_purifier.py` canh việc này.
+
 ## Patriot Missile (ID `NASAM`, hình `GAPTRT`, tháp `GAPTRL`)
 Thay hình Patriot gốc cho mọi nước Đồng Minh. Dáng theo mẫu "Patriot Mk.II" của người dùng, dựng lại bằng vật liệu chung của nhà Đồng Minh.
 

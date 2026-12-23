@@ -89,6 +89,7 @@ Học cách làm của Mental Omega (chỉ học cách dựng, hình tự vẽ):
 
 - Hoạt ảnh chính: dưới 3.500 điểm ảnh mỗi khung, tổng dưới 60.000, `Layer=ground`; hình phẳng thêm `Flat=yes` để nhà che lên trên.
 - Ngoại lệ: hai chiêu cấp cao của Chrono Warshop được dày hơn, dưới 16.000 điểm ảnh mỗi khung và 170.000 tổng (Mental Omega tới khoảng 20.000 và 197.000), tắt trong 20 đến 24 khung, trong suốt 25%.
+- Ngoại lệ: vòm Force Shield (`EUSHDM`) phủ 4 ô nên dưới 27.000 điểm ảnh mỗi khung, nhưng chỉ vẽ viền tổ ong mảnh, rỗng giữa (vòm của Mental Omega tô kín khoảng 47.000).
 - Biểu tượng trên mục tiêu: đúng 1 khung, dưới 160 điểm ảnh. Không dùng `Tint`.
 - `tests/test_armory.py` canh các giới hạn này.
 

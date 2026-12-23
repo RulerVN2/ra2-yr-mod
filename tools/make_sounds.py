@@ -241,6 +241,12 @@ def heal(k):                                                             # may h
 def rewind(k):                                                           # tieng hut nguoc dang len, roi ba not am di len
     T = .75; t = t_(T); up = (t / T)**2.2; x = (np.sin(2 * np.pi * np.cumsum(180 + 720 * up) / SR) * .6 + .3 * np.sin(2 * np.pi * np.cumsum(361 + 1440 * up) / SR)) * up; n = lambda f, T: tone(T, f, f, .02, T * .45) + .3 * tone(T, 2 * f, 2 * f, .03, T * .3)
     return k.reverb(np.tanh(add((x, 0, .7), (k.burst(.7, 900, 5000, lambda f: 1, lambda f: .3)[::-1], .02, .12), (n(523, .3), .74, .6), (n(659, .3), .83, .6), (n(784, .5), .92, .7))), .6, .28, 4200)
+def shieldup(k):                                                         # vom khien dung len: hai not thuy tinh nang dan, cu dap tram khi khep vom, tieng o nho
+    T = 1.5; t = t_(T); u = np.clip(t / .5, 0, 1); f = 180 + 260 * u**1.6; p = 2 * np.pi * np.cumsum(f) / SR; e = np.clip(t / .08, 0, 1) * np.where(t < .5, .35 + .65 * u, np.exp(-(t - .5) / .42)); x = (np.sin(p) + .5 * np.sin(1.5 * p + .4) + .28 * np.sin(3.01 * p)) * e * (1 + .18 * np.sin(2 * np.pi * 17 * t))
+    tick = add(*[(tone(.12, k.j(2100 + 130 * i, .04), 1500, .02, .025), .05 + .045 * i, .16) for i in range(10)]); return weigh(k, k.reverb(np.tanh(add((x, 0, .9), (tick, 0, 1), (tone(.6, 150, 46, .05, .16), .48, 1.1), (k.burst(.4, 900, 6000, lambda f: 1, lambda f: .09), .48, .25))), .8, .3, 3600), .30, .9, (.0, .48))
+def shieldoff(k):                                                        # khien tat: not truot xuong va vun roi thua dan
+    T = 1.1; t = t_(T); p = 2 * np.pi * np.cumsum(430 * np.exp(-t / .7) + 60) / SR; x = (np.sin(p) + .45 * np.sin(1.5 * p)) * np.exp(-t / .34) * np.clip(t / .02, 0, 1); q = [k.r.uniform(.02, .7) for _ in range(12)]
+    return weigh(k, k.reverb(add((x, 0, .9), *[(tone(.1, k.j(2600, .2), 1700, .02, .022), z, .15 * (1 - z)) for z in q]), .7, .28, 3600), .18, .7, (0,))
 def overdrive(k):                                                        # dong co rong hai nhip len so roi vut di: khong co tieng dong ho, de tai phan biet voi rewind
     def rev(T, f0, f1): t = t_(T); p = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * (t / T)**.7) / SR; return (saw(p) + .6 * saw(p * 1.505) + .5 * np.sin(p * .5)) * np.minimum(1, t / .02) * np.minimum(1, (T - t) / .04) * (1 + .25 * np.sin(2 * np.pi * 31 * t))
     whoosh = k.burst(.7, 500, 3800, lambda f: 1, lambda f: .28)
@@ -379,6 +385,8 @@ SOUNDS = {
     'USMedicHeal':         (heal,     'umedh', 2, 38, 3, 3),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
     'EUChronoRewind':      (rewind,   'eurwd', 1, 72, 1, 1),
+    'EUShieldUp':          (shieldup, 'eushu', 1, 78, 1, 1),
+    'EUShieldFade':        (shieldoff, 'eushf', 1, 70, 1, 1),
     'EUChronoOverdrive':   (overdrive, 'euovd', 1, 74, 1, 1),
     'USLinebackerGun':    (aagun,    'ulbga', 4, 58, 4, 6),
     'USLinebackerRocket': (aarocket, 'ulbma', 3, 56, 4, 8),

@@ -13,7 +13,7 @@ import veterancy_table as T  # noqa: E402
 
 P = np.array(json.load(open(os.path.join(ROOT, 'tools', 'airforce_hq', 'unitt.json'))), float)
 A = T.load(os.path.join(ROOT, 'mod', 'artmod.ini'))
-SHEETS = {'GAARMY': ('usa_t1/ggarmy', 48), 'GAORBT': ('usa_t2/ggorbt', 48), 'GALRTC': ('usa_t3/gglrtc', 24), 'GAAFHQ': ('allied/ggafhq', 48), 'GACWSP': ('allied/ggcwsp', 48), 'NASLAB': ('soviet/ngslab', 32), 'NASCOM': ('soviet/ngscom', 32)}
+SHEETS = {'GAARMY': ('usa_t1/ggarmy', 48), 'GAORBT': ('usa_t2/ggorbt', 48), 'GALRTC': ('usa_t3/gglrtc', 24), 'GAAFHQ': ('allied/ggafhq', 48), 'GACWSP': ('allied/ggcwsp', 48), 'GASHLD': ('allied/ggshld', 48), 'GAPURF': ('allied/ggpurf', 48), 'NASLAB': ('soviet/ngslab', 32), 'NASCOM': ('soviet/ngscom', 32)}
 load = lambda f: G.load(os.path.join(ROOT, 'assets', f + '.shp'))
 
 
@@ -58,7 +58,7 @@ class FlakCannon(unittest.TestCase):
         self.assertGreater(int(A['NASFLK']['PrimaryFireFLH'].split(',')[1]), 30)
 
     def test_soviet_buildings_keep_their_stats(self):
-        self.assertEqual(set(self.R['NATECH']), {'Image', 'UIName', 'Strength'}); self.assertFalse({'Cost', 'Strength', 'Power'} & set(self.R['NAFLAK']))
+        self.assertEqual(set(self.R['NATECH']), {'Image', 'UIName', 'Strength', 'SuperWeapon'}); self.assertFalse({'Cost', 'Strength', 'Power'} & set(self.R['NAFLAK']))
 
 class Patriot(unittest.TestCase):
     R = T.load(os.path.join(ROOT, 'mod', 'rulesmod.ini'))

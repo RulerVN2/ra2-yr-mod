@@ -31,3 +31,6 @@ Hai xe đào quặng dùng chung cho mọi nước trong phe. Kinh tế giữ ng
 Máu 1200 / 1100, tiền bán lại một nửa, không tự cán lính, tầm súng 6, thùng hất lên khi đổ quặng, vệt sáng sau Chrono Miner. Không theo: sức chứa 20 / 10 của họ, vì quặng của họ đáng giá hơn.
 
 Kiểm tra: `tests/test_miners.py`. Chưa thử trong game; cần xem kỹ bụi đào có đúng miệng xúc và thùng hất có chạm nhà máy lọc không.
+
+## Chỗ đổ quặng
+Cả hai xe đổ được ở Ore Refinery của hai phe và ở Ore Purifier (`Dock=NAREFN,GAREFN,GAOREP`).
