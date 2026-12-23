@@ -117,6 +117,14 @@ class Run(unittest.TestCase):
         s.assertIn(b'ScreenWidth=1280 ; giu', s.get('RA2MD.INI')); s.assertIn(b'QuickExit=yes', s.get('RA2MD.INI')); s.assertTrue(os.path.isfile(os.path.join(s.h, 'RA2MD.INI.goc')))
         p = load(os.path.join(s.g, 'spawn.ini')); s.assertEqual(p['Settings']['Scenario'], 'spawnmap.ini'); s.assertEqual(p['HouseCountries']['Multi2'], '8')
 
+    def test_screen(s):
+        """game phai phu het man hinh: khong con cua so 800x600 nam o goc"""
+        hd = '1920x1080;1536x864;1536x824;800x600,1024x768,1280x720,1366x768,1600x900,1920x1080'; k4 = '3840x2160;2560x1440;2560x1400;1280x720,1600x900,1920x1080,2560x1440,3840x2160'; ws = '1680x1050;1680x1050;1680x1010;800x600,1280x800,1440x900,1680x1050'
+        for d, mode, zoom, want in ((hd, 0, 0, (1366, 768)), (hd, 0, 1, (1600, 900)), (hd, 0, 2, (1920, 1080)), (hd, 1, 1, (1536, 864)), (hd, 2, 1, (1392, 784)), (k4, 0, 2, (1920, 1080)), (k4, 1, 0, (2560, 1440)), (ws, 0, 1, (1440, 900)), (ws, 0, 2, (1680, 1050)), (hd, 0, 3, (800, 600)), (hd, 2, 3, (800, 600)), ('1366x768;1366x768;1366x728;800x600', 0, 1, (1366, 768))):
+            s.put('RA2MD.INI', '[Video]\r\nScreenWidth=800\r\nScreenHeight=600\r\nStretchMovies=no\r\n[Audio]\r\nX=1\r\n'); s.cli('--screen', str(mode), str(zoom), RA2TC_SCREEN=d); v = load(os.path.join(s.g, 'RA2MD.INI'))
+            s.assertEqual((int(v['Video']['ScreenWidth']), int(v['Video']['ScreenHeight'])), want, (d[:9], mode, zoom)); s.assertEqual((v['Video']['Video.Windowed'], v['Video']['NoWindowFrame'], v['Video']['StretchMovies'], v['Audio']['X']), ('yes' if mode else 'no', 'yes' if mode == 1 else 'no', 'no', '1'))
+        t = open(os.path.join(ROOT, 'client', 'TestClient.cs'), encoding='utf-8').read(); s.assertEqual(t.count('"-win '), 1); s.assertIn('(window ? "-win " : "")', t); s.assertNotIn('-win', open(os.path.join(ROOT, 'client', 'choi.bat')).read())
+
     def test_range_full(s): s.cli('--prepare', 'Range', '', '10'); m = s.check_map(80); n = lambda *g: 10 * sum(len(U[i]) for i in g); s.assertEqual((len(m['Units']), len(m['Infantry'])), (n('Vehicles', 'TargetVehicles'), n('Infantry', 'TargetInfantry')))
     def test_range_europe(s):
         s.cli('--prepare', 'Range', '', '10', '3'); m = s.check_map(80); own = {v.split(',')[1] for g in ('Structures', 'Units', 'Infantry') for v in m[g].values() if v.startswith('<Player @ A>')}

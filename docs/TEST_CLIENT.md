@@ -15,11 +15,22 @@ Nút **English / Tiếng Việt** ở đầu cửa sổ đổi cả giao diện,
 ## Các nút
 | Nút | Việc |
 |---|---|
-| Vào trận | Đóng trận cũ nếu còn, ghi `spawn.ini` + `spawnmap.ini`, chạy `Syringe.exe "gamemd.exe" -SPAWN -win -LOG` |
+| Vào trận | Đóng trận cũ nếu còn, ghi `spawn.ini` + `spawnmap.ini`, chạy `Syringe.exe "gamemd.exe" -SPAWN -LOG` (thêm `-win` nếu chọn cửa sổ) |
 | Đóng game | Tắt `gamemd.exe` |
 | Mở menu game | Chạy game theo cách thường, có menu |
 | Cập nhật mod | Tải nhánh `main`, chỉ thay file đã đổi, cất bản cũ vào `_mod_client/backup`. Không đụng `ltnk*`. `soundmd.ini`, `aimd.ini` và `test.ini` được trộn thêm phần của mod, giữ phần còn lại |
 | Gói báo lỗi | Gom log, `except.txt`, 4 ảnh chụp mới nhất, `spawn.ini`, phiên bản DLL vào `_mod_client/bao_loi`. Tên tài khoản Windows trong log được thay bằng `USER`; không kèm `.dmp` |
+
+## Màn hình
+Trước bản 81, game luôn chạy với `-win` nên chỉ là một cửa sổ đúng bằng độ phân giải trong `RA2MD.INI` (có máy là 800x600), nằm ở góc trên bên trái. Nay mặc định là toàn màn hình; `choi.bat` cũng vậy.
+
+| Lựa chọn | Việc |
+|---|---|
+| Toàn màn hình | Không dùng `-win`. Bản Steam có sẵn DDrawCompat, tự phóng game vừa màn hình và Alt+Tab được |
+| Cửa sổ phủ kín | `-win`, `Video.Windowed=yes`, `NoWindowFrame=yes` (thẻ của CnCNet Spawner), cửa sổ bằng cả màn hình |
+| Cửa sổ có viền | `-win`, cửa sổ lớn nhất vừa vùng làm việc |
+
+**Cỡ hình** To / Vừa / Nhỏ chọn độ phân giải cao khoảng 768 / 900 / 1080 cùng tỉ lệ với màn hình: số càng thấp, xe và lính càng to. "Giữ như trong game" không đụng `ScreenWidth`, `ScreenHeight`.
 
 ## Ba chế độ
 - **Thao trường**: map phẳng tự sinh, đặt sẵn công trình, quân và bia đã chọn. Dùng chủ sở hữu `<Player @ A>` / `<Player @ B>` của Phobos.

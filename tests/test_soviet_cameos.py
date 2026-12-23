@@ -1,4 +1,4 @@
-"""Moi cameo cua phe Xo Viet chung mot nen: troi xam trang, khong am mau, dai ten xam (docs/WORKFLOW.md)."""
+"""Moi cameo cua phe Xo Viet chung mot nen dong tuyet cong nghiep cua tac gia mod: troi xam trang hoi xanh (docs/WORKFLOW.md)."""
 import glob, os, unittest
 import numpy as np
 from PIL import Image
@@ -10,7 +10,7 @@ class SovietCameos(unittest.TestCase):
         F = sorted(glob.glob(os.path.join(SV, '*ic.pcx'))); self.assertGreaterEqual(len(F), 19)
         for p in F:
             a = np.array(Image.open(p).convert('RGB'), float); self.assertEqual(a.shape, (48, 60, 3)); s = np.concatenate([a[2:14, 3:57].reshape(-1, 3)]); g = s[(s.mean(1) > 165) & (np.ptp(s, axis=1) < 32)]
-            self.assertGreater(len(g) / len(s), .25, (os.path.basename(p), 'troi phai xam trang')); self.assertLess(np.ptp(np.median(g, 0)), 16, os.path.basename(p))
+            self.assertGreater(len(g) / len(s), .25, (os.path.basename(p), 'troi phai xam trang')); self.assertLess(np.ptp(np.median(g, 0)), 24, os.path.basename(p))
 
     def test_elite_matches(self):
         for p in glob.glob(os.path.join(SV, '*el.pcx')):

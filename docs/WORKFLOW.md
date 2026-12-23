@@ -70,7 +70,7 @@ Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script
 - **Xe:** nặn lại từ chính script của xe ở độ nét gấp ba, nên sửa model xong chỉ cần chạy lại là cameo khớp. Abrams, Apache, F-22, Stingray lấy từ VXL và bo tròn bớt voxel.
 - **Mỗi xe một cảnh đúng vai trò** (Đồng Minh; Xô Viết xem dưới)**:** xe tăng đang bắn, Bradley phóng tên lửa, Linebacker bắn lên trời chiều, Mirage cạnh cây ảo ảnh, Prism chiếu tia trong đêm. Nền chỉ vài mảng màu lớn, sáng tối đơn giản để đọc được ở cỡ thật.
 - **Bộ binh:** giữ tranh của người chơi trong `tools/cameo_src`, chỉ chỉnh sáng và lên khung chung.
-- **Phe Xô Viết có nền riêng:** trời xám trắng, vệt mờ ngang như xe đang chạy, đất xám tối dần, dải tên xám. Mọi cameo mới của phe dùng `tundra(seed, đường_chân_trời)` thay cho `scene(...)`, `key=KEY`; dải tên xám tự áp dụng khi file nằm trong `assets/soviet`. Lửa trên nền sáng thì giảm quầng (`glow=.35`).
+- **Phe Xô Viết có nền riêng:** đồng tuyết công nghiệp do tác giả mod vẽ (`tools/cameo_bg/soviet_tundra.png`), dải tên xám. Bộ cameo trong `assets/soviet` do tác giả mod làm lại là bản chuẩn: `make_cameos.py` từ chối vẽ đè (danh sách `BY_HAND`). Cameo mới của phe dùng `tundra()` thay cho `scene(...)`, `key=KEY`; dải tên xám tự áp dụng khi file nằm trong `assets/soviet`. Lửa trên nền sáng thì giảm quầng (`glow=.35`).
 - Tranh bộ binh Xô Viết có nền tối thì tách người bằng mặt nạ `tools/cameo_src/<tên>_mask.png` rồi đặt lên nền chung (bảng `SNOW` trong `make_infantry_cameo.py`). Tranh mới nên vẽ sẵn trên nền tuyết hoặc trời xám như Liquidator.
 - Thêm đơn vị: một hàm dựng cảnh và một dòng trong bảng `UNITS`.
 - Trong art: `CameoPCX=`, `AltCameoPCX=` (Elite, ba vạch vàng). Cameo SHP cũ vẫn giữ làm dự phòng; muốn quay lại thì xóa hai dòng này.

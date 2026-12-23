@@ -9,6 +9,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -109,7 +110,7 @@ namespace RA2TestClient
     {
         public Mode Mode = Mode.Range; public string MapFile = "";
         public int Side = 0, Color = 2, Credits = 100000, Speed = 1, Enemy = 0, EnemySide = 8, Rank = 0, Health = 256, Seed = 0;
-        public bool FastBuild = true, FightBack = false;
+        public bool FastBuild = true, FightBack = false; public Video Video = null;
         public Dictionary<string, List<Item>> Pick = new Dictionary<string, List<Item>>();
         public static readonly int[] SideIds = { 0, 3, 1, 5, 6, 7, 8, 9 }; public const int Europe = 3;                                  // so thu tu nuoc trong rulesmd; Duc dai dien Chau Au, Phap va Anh bi an
         public string Sec(string g) { return Side == Europe && !g.StartsWith("Target") ? "EU." + g : g; }
@@ -236,6 +237,47 @@ namespace RA2TestClient
         }
     }
 
+    // ---------------------------------------------------------------- Man hinh
+    // Mode 0 toan man hinh, 1 cua so khong vien phu kin, 2 cua so co vien. Zoom 0 to, 1 vua, 2 nho (net nhat), 3 giu do phan giai trong RA2MD.INI
+    class Video
+    {
+        public int Mode = 0, Zoom = 1;
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
+        struct DevMode
+        {
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Device; public ushort Spec, Driver, Size, Extra; public uint Fields; public int X, Y; public uint Turn, Fixed; public short Color, Duplex, YRes, TT, Collate;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string Form; public ushort Log; public uint Bits, W, H, Flags, Hz, A, B, C, D, E, F, G, I;
+        }
+        [DllImport("user32.dll", CharSet = CharSet.Ansi)] static extern bool EnumDisplaySettingsA(string dev, int n, ref DevMode m);
+        static Size Mode_(int n) { var m = new DevMode(); m.Size = (ushort)Marshal.SizeOf(typeof(DevMode)); return EnumDisplaySettingsA(null, n, ref m) ? new Size((int)m.W, (int)m.H) : Size.Empty; }
+        static readonly int[] Tall = { 768, 900, 1080 };
+
+        // desk: co that cua man hinh; seen: co ma ung dung cu nhin thay (Windows phong to 125% thi nho hon); work: vung tru thanh tac vu; modes: cac do phan giai man hinh ho tro
+        public static Size Pick(int mode, int zoom, Size desk, Size seen, Size work, List<Size> modes)
+        {
+            if (mode == 1) return seen;
+            int tall = Tall[zoom]; Size s = mode == 2 ? seen : desk; double r = (double)s.Width / s.Height;
+            if (mode == 2) { int h = Math.Min(tall, Math.Min(work.Height - 40, (int)((work.Width - 16) / r))); return new Size((int)(h * r) & ~7, h & ~1); }
+            var ok = modes.Where(m => m.Width >= 1024 && m.Height >= 600 && m.Width <= 2048 && m.Height <= desk.Height && Math.Abs((double)m.Width / m.Height - r) < .03).ToList(); return ok.Count == 0 ? desk : ok.OrderBy(m => Math.Abs(m.Height - tall)).ThenByDescending(m => m.Height).First();
+        }
+        public Size Want()
+        {
+            string t = Environment.GetEnvironmentVariable("RA2TC_SCREEN"); Size desk, seen, work; var modes = new List<Size>();                 // bien moi truong nay chi de kiem thu: "that;nhin thay;vung lam viec;che do,che do"
+            if (!string.IsNullOrEmpty(t)) { Func<string, Size> z = q => { var v = q.Split('x'); return new Size(int.Parse(v[0]), int.Parse(v[1])); }; var a = t.Split(';'); desk = z(a[0]); seen = z(a[1]); work = z(a[2]); modes = a[3].Split(',').Select(z).ToList(); }
+            else
+            {
+                seen = Screen.PrimaryScreen.Bounds.Size; work = Screen.PrimaryScreen.WorkingArea.Size; desk = seen;
+                try { Size d = Mode_(-1); if (!d.IsEmpty) desk = d; for (int i = 0; i < 500; i++) { Size m = Mode_(i); if (m.IsEmpty) break; if (!modes.Contains(m)) modes.Add(m); } } catch (DllNotFoundException) { } catch (EntryPointNotFoundException) { }
+            }
+            return Pick(Mode, Zoom, desk, seen, work, modes);
+        }
+        public void Write(Ini o)
+        {
+            o.Set("Video", "Video.Windowed", Mode == 0 ? "no" : "yes"); o.Set("Video", "NoWindowFrame", Mode == 1 ? "yes" : "no");      // hai the cua CnCNet Spawner
+            if (Zoom == 3 && Mode != 1) return; Size s = Want(); o.Set("Video", "ScreenWidth", s.Width.ToString()); o.Set("Video", "ScreenHeight", s.Height.ToString());
+        }
+    }
+
     // ---------------------------------------------------------------- Moi viec dung toi thu muc game
     class Game
     {
@@ -268,14 +310,19 @@ namespace RA2TestClient
         {
             string map = s.Mode == Mode.MapFile ? MapMaker.Overrides(File.ReadAllText(s.MapFile, Ini.Raw), s) : MapMaker.Build(s);
             File.WriteAllText(P("spawnmap.ini"), map, Ini.Raw); File.WriteAllText(P("spawn.ini"), SpawnIni(s), new UTF8Encoding(false));
+            Options(s.Video);
+        }
+        // cai dat cua game: thoat nhanh va man hinh. Ban goc cat o _mod_client\RA2MD.INI.goc
+        public void Options(Video v)
+        {
             string cfg = P("RA2MD.INI"); if (!File.Exists(cfg)) { string f = Directory.GetFiles(Dir).FirstOrDefault(x => Path.GetFileName(x).ToLowerInvariant() == "ra2md.ini"); if (f != null) cfg = f; }
             Directory.CreateDirectory(P(Home)); if (File.Exists(cfg) && !File.Exists(P(Home, "RA2MD.INI.goc"))) File.Copy(cfg, P(Home, "RA2MD.INI.goc"));
-            Ini o = Ini.Load(cfg); if (o.Get("Options", "QuickExit", "") != "yes") { o.Set("Options", "QuickExit", "yes"); o.Save(cfg); }                                      // Alt+F4 thoat ngay
+            Ini o = Ini.Load(cfg); string was = o.ToString(); o.Set("Options", "QuickExit", "yes"); if (v != null) v.Write(o); if (o.ToString() != was) o.Save(cfg);                                      // Alt+F4 thoat ngay
         }
-        public void Start(bool spawn)
+        public void Start(bool spawn, bool window)
         {
             bool unix = (int)Environment.OSVersion.Platform == 4;
-            var i = new ProcessStartInfo(P("Syringe.exe"), "\"gamemd.exe\" " + (spawn ? "-SPAWN " : "") + "-win -LOG") { WorkingDirectory = Dir, UseShellExecute = !unix };
+            var i = new ProcessStartInfo(P("Syringe.exe"), "\"gamemd.exe\" " + (spawn ? "-SPAWN " : "") + (window ? "-win " : "") + "-LOG") { WorkingDirectory = Dir, UseShellExecute = !unix };
             Process.Start(i);
         }
         public static Process[] Running() { return Process.GetProcessesByName("gamemd"); }
@@ -311,7 +358,7 @@ namespace RA2TestClient
                     else if (p == "mod/rulesmod.ini" || p == "mod/artmod.ini" || d[0] == "mod" && d.Length == 3 && d[1] == "dev") want[e.Name] = Read(e);
                     else if (p == "mod/soundmod.ini") sound = Read(e);
                     else if (p == "mod/aimod.ini") ai = Read(e);
-                    else if (p == "client/TestClient.bat") want[e.Name] = Read(e);
+                    else if (p == "client/TestClient.bat" || p == "client/choi.bat") want[e.Name] = Read(e);
                     else if (d[0] == "client" && d.Length == 2) want[Home + "/" + e.Name] = Read(e);
                 }
             if (!want.ContainsKey("rulesmod.ini") || want.Count < 50) throw new Exception(L.S("Gói tải về không giống mod (chỉ có {0} file). Chưa thay gì.", "The download does not look like the mod (only {0} files). Nothing was changed.", want.Count));
@@ -356,6 +403,7 @@ namespace RA2TestClient
                 Action<string, string> text = (n, p) => { try { using (var r = new FileStream(p, FileMode.Open, FileAccess.Read, FileShare.ReadWrite)) { var m = new MemoryStream(); r.CopyTo(m); string t = Ini.Raw.GetString(m.ToArray()); if (user.Length > 2) t = Regex.Replace(t, Regex.Escape(user), "USER", RegexOptions.IgnoreCase); put(n, Ini.Raw.GetBytes(t)); } } catch (IOException) { } };
                 var info = new StringBuilder(L.S("Mô tả: ", "Note: ") + note + "\r\nMod: " + (Commit.Length > 0 ? Commit : "?") + "\r\n");
                 foreach (string f in new[] { "gamemd.exe", "Syringe.exe", "Ares.dll", "Phobos.dll", SpawnerDll }) info.Append(f + ": " + (Has(f) ? new FileInfo(P(f)).Length + L.S(" byte, bản ", " bytes, version ") + VersionOf(f) : L.S("KHÔNG CÓ", "MISSING")) + "\r\n");
+                Ini vd = Ini.Load(P("RA2MD.INI")); info.Append(L.S("Màn hình: ", "Display: ") + vd.Get("Video", "ScreenWidth", "?") + "x" + vd.Get("Video", "ScreenHeight", "?") + ", Video.Windowed=" + vd.Get("Video", "Video.Windowed", "?") + ", ddraw.dll " + (Has("ddraw.dll") ? VersionOf("ddraw.dll") : "-") + "\r\n");
                 put("thong_tin.txt", new UTF8Encoding(true).GetPreamble().Concat(Encoding.UTF8.GetBytes(info.ToString())).ToArray());
                 string dbg = P("debug"); if (Directory.Exists(dbg)) foreach (string f in Directory.GetFiles(dbg, "*.log").OrderByDescending(File.GetLastWriteTime).Take(2)) text("log/" + Path.GetFileName(f), f);
                 foreach (string f in new[] { "syringe.log", "spawn.ini", "debug.log", "except.txt" }) if (Has(f)) text(f, P(f));
@@ -396,7 +444,7 @@ namespace RA2TestClient
         static string[] Colors { get { return new[] { L.S("Vàng", "Yellow"), L.S("Đỏ", "Red"), L.S("Xanh dương", "Blue"), L.S("Xanh lá", "Green"), L.S("Cam", "Orange"), L.S("Xanh trời", "Sky blue"), L.S("Tím", "Purple"), L.S("Hồng", "Pink") }; } }
         static readonly int[] Money = { 10000, 30000, 100000, 500000 }, Hp = { 256, 110, 50 };
         readonly Game game; readonly Units units; readonly Dictionary<string, Control> inputs = new Dictionary<string, Control>(); readonly RadioButton[] modes = new RadioButton[3];
-        ComboBox side, color, money, speed, enemy, enemySide, rank, health; CheckBox fast, fight; TextBox mapPath, note; Label status, checks; Button play, update, spawner; Panel own, foe, info; Label infoText; readonly List<Control> rangeOnly = new List<Control>(); bool was, waiting, ownEu; int crashes; Button lang; static DateTime started = DateTime.Now; static string keep = ""; public bool Again; readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 1000 };
+        ComboBox side, color, money, speed, enemy, enemySide, rank, health, view, zoom; CheckBox fast, fight; TextBox mapPath, note; Label status, checks; Button play, update, spawner; Panel own, foe, info; Label infoText; readonly List<Control> rangeOnly = new List<Control>(); bool was, waiting, ownEu; int crashes; Button lang; static DateTime started = DateTime.Now; static string keep = ""; public bool Again; readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 1000 };
 
         public MainForm(Game g)
         {
@@ -421,10 +469,11 @@ namespace RA2TestClient
             for (int i = 0; i < 3; i++) { var r = new RadioButton { Text = n[i], Left = 16, Top = 40 + i * 26, Width = 274, Height = 24, Checked = i == 0, Font = Ui.F, ForeColor = Ui.Text }; r.CheckedChanged += (s, e) => Sync(); a.Controls.Add(r); modes[i] = r; }
             mapPath = new TextBox { Left = 16, Top = 122, Width = 190, BackColor = Ui.Field, ForeColor = Ui.Text, BorderStyle = BorderStyle.FixedSingle, ReadOnly = true, Font = Ui.F }; a.Controls.Add(mapPath);
             Ui.Button(a, L.S("Chọn...", "Browse..."), 212, 120, 74, 26, Ui.Field, (s, e) => { using (var d = new OpenFileDialog { Filter = L.S("Bản đồ RA2/YR", "RA2/YR maps") + "|*.map;*.yrm;*.mpr", InitialDirectory = game.Dir }) if (d.ShowDialog() == DialogResult.OK) { mapPath.Text = d.FileName; modes[2].Checked = true; } });
-            var b = Ui.Box(this, L.S("Cài đặt trận", "Match settings"), 14, 268, 300, 320); int y = 42; Func<string, string[], int, ComboBox> row = (t, v, d) => { var l = Ui.Label(b, t, 16, y + 3, 100, Ui.F, Ui.Dim); var c = Ui.Combo(b, 118, y, 168, v, Math.Max(0, d)); y += 30; if (d < 0) rangeOnly.AddRange(new Control[] { l, c }); return c; };
+            var b = Ui.Box(this, L.S("Cài đặt trận", "Match settings"), 14, 268, 300, 320); int y = 40; Func<string, string[], int, ComboBox> row = (t, v, d) => { var l = Ui.Label(b, t, 16, y + 3, 100, Ui.F, Ui.Dim); var c = Ui.Combo(b, 118, y, 168, v, Math.Max(0, d)); y += 25; if (d < 0) rangeOnly.AddRange(new Control[] { l, c }); return c; };
             side = row(L.S("Phe mình", "Country"), Sides, 0); color = row(L.S("Màu", "Colour"), Colors, 2); money = row(L.S("Tiền", "Credits"), new[] { "10 000", "30 000", "100 000", "500 000" }, 2); speed = row(L.S("Tốc độ", "Speed"), new[] { L.S("Nhanh nhất", "Fastest"), L.S("Nhanh hơn", "Faster"), L.S("Nhanh", "Fast"), L.S("Vừa", "Medium"), L.S("Chậm", "Slow"), L.S("Chậm hơn", "Slower"), L.S("Chậm nhất", "Slowest") }, 2);
             enemy = row(L.S("Địch", "Enemy"), new[] { L.S("Đứng yên", "Idle"), L.S("AI dễ", "Easy AI"), L.S("AI vừa", "Medium AI"), L.S("AI khó", "Hard AI") }, 0); enemySide = row(L.S("Phe địch", "Enemy country"), Sides, 6); rank = row(L.S("Cấp quân mình", "My veterancy"), new[] { L.S("Lính mới", "Rookie"), "Veteran", "Elite" }, -1); health = row(L.S("Máu", "Health"), new[] { L.S("Đầy", "Full"), L.S("Hư hại (vàng)", "Damaged (yellow)"), L.S("Nguy kịch (đỏ)", "Critical (red)") }, -1);
-            fast = Ui.Check(b, L.S("Xây nhanh", "Fast build"), 16, y + 4, 110, true); fight = Ui.Check(b, L.S("Bia bắn trả", "Targets fire back"), 140, y + 4, 140, false); rangeOnly.Add(fight);
+            view = row(L.S("Màn hình", "Display"), new[] { L.S("Toàn màn hình", "Full screen"), L.S("Cửa sổ phủ kín", "Borderless window"), L.S("Cửa sổ có viền", "Framed window") }, 0); zoom = row(L.S("Cỡ hình", "Picture size"), new[] { L.S("To", "Large"), L.S("Vừa", "Medium"), L.S("Nhỏ, nét nhất", "Small, sharpest"), L.S("Giữ như trong game", "Keep the game setting") }, 1); view.SelectedIndexChanged += (s, e) => zoom.Enabled = view.SelectedIndex != 1;
+            fast = Ui.Check(b, L.S("Xây nhanh", "Fast build"), 16, y + 2, 110, true); fight = Ui.Check(b, L.S("Bia bắn trả", "Targets fire back"), 140, y + 2, 140, false); rangeOnly.Add(fight);
         }
         void Group(Panel p, string g, string title, int x, int y, int w, bool tick)
         {
@@ -440,7 +489,7 @@ namespace RA2TestClient
         void Range()
         {
             Own();
-            foe = Ui.Box(this, L.S("Bia tập bắn", "Targets"), 838, 98, 248, 490); Group(foe, "TargetInfantry", L.S("BỘ BINH", "INFANTRY"), 16, 42, 218, false); Group(foe, "TargetVehicles", L.S("XE, MÁY BAY", "VEHICLES, AIR"), 16, 188, 218, false); Group(foe, "TargetBuildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 360, 218, true);
+            foe = Ui.Box(this, L.S("Bia tập bắn", "Targets"), 838, 98, 248, 490); Group(foe, "TargetInfantry", L.S("BỘ BINH", "INFANTRY"), 16, 42, 218, false); Group(foe, "TargetVehicles", L.S("XE, MÁY BAY", "VEHICLES, AIR"), 16, 180, 218, false); Group(foe, "TargetBuildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 345, 218, true);
             info = Ui.Box(this, "", 326, 98, 760, 490); infoText = Ui.Label(info, "", 30, 60, 700, Ui.F, Ui.Text); infoText.Height = 380; rangeOnly.Add(foe);
         }
         // khung quan minh theo phe dang chon; doi giua My va Chau Au thi dung lai khung nay, lua chon cua tung phe duoc nho rieng
@@ -449,15 +498,15 @@ namespace RA2TestClient
         {
             if (own != null) { Save_(); foreach (string k in inputs.Keys.Where(k => !k.StartsWith("Target")).ToList()) inputs.Remove(k); rangeOnly.Remove(own); Controls.Remove(own); own.Dispose(); }
             string e = Eu ? "EU." : ""; ownEu = Eu;
-            own = Ui.Box(this, Eu ? L.S("Quân mình: Châu Âu", "My forces: Europe") : L.S("Quân mình: Mỹ", "My forces: America"), 326, 98, 500, 490); Group(own, e + "Buildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 42, 215, true); Group(own, e + "Infantry", L.S("BỘ BINH", "INFANTRY"), 258, 42, 226, false); Group(own, e + "Vehicles", L.S("XE", "VEHICLES"), 258, 216, 226, false); rangeOnly.Add(own);
-            int y = 348; Ui.Label(own, L.S("TRONG TRẬN", "IN THE MATCH"), 16, y, 200, Ui.B, Ui.Amber);
-            foreach (string t in new[] { Eu ? L.S("Harrier: xây tại Air Force Command.", "Harrier: build it at Air Force Command.") : L.S("F-22, Thunderbird: Air Force Command.", "F-22, Thunderbird: Air Force Command."), L.S("Thêm quân: nút Base, US Army,", "More units: Base, US Army,"), L.S("EU Army, Targets ở thanh bên.", "EU Army and Targets on the sidebar.") }) Ui.Label(own, t, 16, y += 24, 236, Ui.F, Ui.Dim);
+            own = Ui.Box(this, Eu ? L.S("Quân mình: Châu Âu", "My forces: Europe") : L.S("Quân mình: Mỹ", "My forces: America"), 326, 98, 500, 490); Group(own, e + "Buildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 42, 215, true); Group(own, e + "Infantry", L.S("BỘ BINH", "INFANTRY"), 258, 42, 226, false); Group(own, e + "Vehicles", L.S("XE", "VEHICLES"), 258, Math.Max(216, 76 + 27 * units.G[e + "Infantry"].Count), 226, false); rangeOnly.Add(own);
+            int y = Math.Max(348, 76 + 23 * units.G[e + "Buildings"].Count); Ui.Label(own, L.S("TRONG TRẬN", "IN THE MATCH"), 16, y, 200, Ui.B, Ui.Amber);
+            foreach (string t in new[] { Eu ? L.S("Harrier: xây tại Air Force Command.", "Harrier: build it at Air Force Command.") : L.S("F-22, Thunderbird: Air Force Command.", "F-22, Thunderbird: Air Force Command."), L.S("Thêm quân: nút Base, US Army,", "More units: Base, US Army,"), L.S("EU Army, Targets ở thanh bên.", "EU Army and Targets on the sidebar.") }) Ui.Label(own, t, 16, y += 21, 236, Ui.F, Ui.Dim);
         }
         void Footer()
         {
             play = Ui.Button(this, L.S("VÀO TRẬN", "PLAY"), 14, 600, 300, 58, Ui.Blue, (s, e) => Play()); play.Font = Ui.Big;
             Ui.Button(this, L.S("Đóng game", "Close game"), 326, 600, 116, 58, Ui.Field, (s, e) => { if (Game.Running().Length == 0) Say(L.S("Game không chạy.", "The game is not running."), Ui.Dim); else if (!Game.StopGame()) Say(L.S("Windows không cho đóng game. Hãy đóng bằng tay, hoặc mở client bằng quyền quản trị.", "Windows refused to close the game. Close it by hand, or run the client as administrator."), Ui.Amber); });
-            Ui.Button(this, L.S("Mở menu game", "Game menu"), 450, 600, 124, 58, Ui.Field, (s, e) => Try(() => { game.Start(false); Say(L.S("Đang mở game theo cách thường.", "Starting the game the normal way."), Ui.Dim); }));
+            Ui.Button(this, L.S("Mở menu game", "Game menu"), 450, 600, 124, 58, Ui.Field, (s, e) => Try(() => { Video v = Screen_(); game.Options(v); game.Start(false, v.Mode != 0); Say(L.S("Đang mở game theo cách thường.", "Starting the game the normal way."), Ui.Dim); }));
             update = Ui.Button(this, L.S("Cập nhật mod", "Update mod"), 582, 600, 122, 58, Ui.Field, (s, e) => Work(() => game.Update(SayAsync)));
             spawner = Ui.Button(this, L.S("Cài Spawner", "Install Spawner"), 712, 600, 114, 58, Ui.Field, (s, e) => Work(() => { try { return game.InstallSpawner(SayAsync); } catch (Exception x) { throw new Exception(x.Message + L.S(" Có thể tải tay ở {0}", " You can download it by hand from {0}", "github.com/CnCNet/yrpp-spawner/releases")); } }));
             note = new TextBox { Left = 838, Top = 600, Width = 248, Height = 27, BackColor = Ui.Field, ForeColor = Ui.Text, BorderStyle = BorderStyle.FixedSingle, Font = Ui.F, Text = keep }; Controls.Add(note); Ui.Button(this, L.S("Gói báo lỗi (ghi mô tả ở trên)", "Bug report (describe it above)"), 838, 629, 248, 29, Ui.Field, (s, e) => MakeReport());
@@ -485,6 +534,7 @@ namespace RA2TestClient
                 : L.S("MAP CÓ SẴN\n\nChọn file .map, .yrm hoặc .mpr ở ô bên trái. File gốc không bị sửa, client chỉ dùng bản sao.\nTrận có 1 người chơi và 1 AI.", "EXISTING MAP\n\nPick a .map, .yrm or .mpr file on the left. The original is not changed, the client uses a copy.\nThe match has 1 player and 1 AI."))
                 + L.S("\n\nPhe, màu, tiền, tốc độ, mức AI lấy ở cột bên trái.\nĐịch để \"Đứng yên\" thì AI không xây, không tấn công.\nXây nhanh có tác dụng cho cả hai bên.\n\nTrong trận, thanh bên có sẵn các nút Cheat, Base, US Army, EU Army, Target Dummies.", "\n\nCountry, colour, credits, speed and AI level come from the left column.\nWith Enemy set to \"Idle\" the AI does not build or attack.\nFast build applies to both sides.\n\nIn the match, the sidebar has the Cheat, Base, US Army, EU Army and Target Dummies buttons.");
         }
+        Video Screen_() { return new Video { Mode = view.SelectedIndex, Zoom = zoom.SelectedIndex }; }
         public Setup Read()
         {
             var s = new Setup { Mode = modes[0].Checked ? Mode.Range : modes[1].Checked ? Mode.Skirmish : Mode.MapFile, MapFile = mapPath.Text, Side = Setup.SideIds[side.SelectedIndex], Color = color.SelectedIndex, Credits = Money[money.SelectedIndex], Speed = speed.SelectedIndex, Enemy = enemy.SelectedIndex, EnemySide = Setup.SideIds[enemySide.SelectedIndex], Rank = rank.SelectedIndex * 100, Health = Hp[health.SelectedIndex], FastBuild = fast.Checked, FightBack = fight.Checked, Seed = new Random().Next(1, int.MaxValue) };
@@ -497,7 +547,7 @@ namespace RA2TestClient
             if (game.SpawnerCrashes) { Work(() => game.InstallSpawner(SayAsync) + L.S(" Bản cũ làm văng game khi bấm Esc. Bấm Vào trận lần nữa.", " The old version crashed the game on Esc. Press Play again.")); return; }
             Setup s = Read(); if (s.Mode == Mode.MapFile && !File.Exists(s.MapFile)) { Say(L.S("Chưa chọn file bản đồ.", "No map file selected."), Ui.Amber); return; }
             if (!Game.StopGame()) { Say(L.S("Không đóng được trận cũ. Hãy đóng bằng tay rồi bấm lại.", "Could not close the previous match. Close it by hand and try again."), Ui.Amber); return; }
-            Try(() => { Save_(); game.Prepare(s); crashes = game.Snapshots().Length; started = DateTime.Now; waiting = true; game.Start(true); Say(L.S("Đang vào trận. Muốn thoát nhanh: Alt+F4, cửa sổ này vẫn giữ nguyên lựa chọn.", "Starting the match. Quick exit: Alt+F4. This window keeps your choices."), Ui.Green); });
+            Try(() => { Save_(); s.Video = Screen_(); game.Prepare(s); crashes = game.Snapshots().Length; started = DateTime.Now; waiting = true; game.Start(true, s.Video.Mode != 0); Say(L.S("Đang vào trận. Muốn thoát nhanh: Alt+F4, cửa sổ này vẫn giữ nguyên lựa chọn.", "Starting the match. Quick exit: Alt+F4. This window keeps your choices."), Ui.Green); });
         }
         void MakeReport() { Try(() => { string f = game.Report(note.Text); Say(L.S("Đã tạo {0}. Gửi file này kèm một câu mô tả.", "Created {0}. Send this file with a short description.", Path.GetFileName(f)), Ui.Green); if ((int)Environment.OSVersion.Platform != 4) Process.Start("explorer.exe", "/select,\"" + f + "\""); }); }
         void Watch()
@@ -508,7 +558,7 @@ namespace RA2TestClient
             was = on;
         }
         string Cfg { get { return game.P(Game.Home, "settings.ini"); } }
-        IEnumerable<KeyValuePair<string, ComboBox>> Combos() { return new[] { "country", "color", "money", "speed", "enemy", "enemyCountry", "rank", "health" }.Zip(new[] { side, color, money, speed, enemy, enemySide, rank, health }, (a, b) => new KeyValuePair<string, ComboBox>(a, b)); }
+        IEnumerable<KeyValuePair<string, ComboBox>> Combos() { return new[] { "country", "color", "money", "speed", "enemy", "enemyCountry", "rank", "health", "view", "zoom" }.Zip(new[] { side, color, money, speed, enemy, enemySide, rank, health, view, zoom }, (a, b) => new KeyValuePair<string, ComboBox>(a, b)); }
         void Save_()
         {
             try
@@ -542,7 +592,7 @@ namespace RA2TestClient
             {
                 try
                 {
-                    if (a[0] == "--update") Console.WriteLine(g.Update(x => { })); else if (a[0] == "--spawner") Console.WriteLine(g.InstallSpawner(x => { })); else if (a[0] == "--check") Console.WriteLine(g.SpawnerCrashes ? "BAD" : "OK"); else if (a[0] == "--report") Console.WriteLine(g.Report(a.Length > 1 ? a[1] : ""));
+                    if (a[0] == "--update") Console.WriteLine(g.Update(x => { })); else if (a[0] == "--spawner") Console.WriteLine(g.InstallSpawner(x => { })); else if (a[0] == "--check") Console.WriteLine(g.SpawnerCrashes ? "BAD" : "OK"); else if (a[0] == "--screen") g.Options(new Video { Mode = int.Parse(a[1]), Zoom = int.Parse(a[2]) }); else if (a[0] == "--report") Console.WriteLine(g.Report(a.Length > 1 ? a[1] : ""));
                     else if (a[0] == "--prepare") { var s = new Setup { Seed = 1, Pick = new Units(g.P(Game.Home, "units.ini")).G }; if (a.Length > 1) s.Mode = (Mode)Enum.Parse(typeof(Mode), a[1]); if (a.Length > 2) s.MapFile = a[2]; if (a.Length > 4) s.Side = int.Parse(a[4]); if (a.Length > 3 && a[3] != "") foreach (var p in s.Pick.Values) foreach (Item i in p) i.Count = i.H > 1 || i.W > 1 || p == s.Pick["TargetBuildings"] ? 1 : int.Parse(a[3]); g.Prepare(s); }
                     return 0;
                 }

@@ -102,11 +102,9 @@ def streak(seed, ny, nx, slope=0.):
     for k, am in ((1, .6), (2, .4)):
         q = Image.fromarray(r.uniform(0, 1, (ny * k, nx * k)).astype(np.float32)).resize((W * 2, H * 2), Image.BICUBIC); q = np.array(q); i = (yy + slope * (xx - W / 2) + H / 2).clip(0, 2 * H - 1).astype(int); o += am * q[i, xx.astype(int)]
     return np.clip(o, 0, 1)
-def tundra(seed, hz=22, run=1.):
-    """nen chung cua moi cameo Xo Viet: troi xam trang, vet mo ngang, dat xam toi dan ve phia nguoi xem; run: do ro cua vet chuyen dong"""
-    hz *= S; t = np.clip(yy / hz, 0, 1)[..., None]; sky = V3(186, 190, 198) * (1 - t) + V3(228, 230, 233) * t; sky = sky + ((streak(seed, 24, 4) - .5) * 66 * run + (noise((H, W), seed + 1, 2, 5) - .5) * 34)[..., None]
-    u = np.clip((yy - hz) / (H - hz), 0, 1)[..., None]; gr = V3(176, 178, 183) * (1 - u) + V3(92, 94, 100) * u; z = streak(seed + 2, 26, 3, .16); gr = gr + ((z - .5) * 165 * run * (.45 + .55 * u[..., 0]) + (noise((H, W), seed + 3, 12, 22) - .5) * 60)[..., None]
-    m = np.clip((yy + 6 * np.sin(xx / 90. + seed) - hz) / (2.2 * S) + .5, 0, 1)[..., None]; return (sky * (1 - m) + gr * m).clip(40, 246).astype(np.float32)
+def tundra(seed=0, hz=22, run=1.):
+    """nen chung cua moi cameo Xo Viet: dong tuyet cong nghiep do tac gia mod ve (tools/cameo_bg/soviet_tundra.png). Cac tham so cu giu lai cho loi goi san co"""
+    return np.array(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameo_bg', 'soviet_tundra.png')).convert('RGB').resize((W, H), Image.LANCZOS), np.float32)
 
 # ---------- hieu ung ----------
 def add(img, m, c): img += m[..., None] * V3(*c)
@@ -474,7 +472,10 @@ def job(a):
     if len(UNITS[u]) < 5 or UNITS[u][4]: finish(im, name, f'{o}/{f}el.pcx', True, **sv)
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
+# cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
+BY_HAND = {'morzh', 'medved', 'krechet', 'flaktrack', 'groza', 'apoc', 'demo', 'warhead', 'blastrun', 'v3', 'sentry', 'rhino', 'sovlab', 'commissar', 'flak', 'volt', 'flame', 'liquidator', 'firebrand'}
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None
+    if not out and BY_HAND & set(w): print('giu ban ve tay:', *sorted(BY_HAND & set(w)), flush=True); w = [u for u in w if u not in BY_HAND]
     with Pool(4, maxtasksperchild=1) as p:
         for u in p.imap_unordered(job, [(pal, out, u, hi) for u in w]): print(u, flush=True)
