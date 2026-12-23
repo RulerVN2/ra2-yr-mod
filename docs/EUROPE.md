@@ -45,7 +45,11 @@ Công trình cuối trận, vai trò là mở khóa support power cấp cao củ
 
 - **Mỗi chiêu một việc:** Overdrive không hồi máu, Rewind không tăng sức. Cả hai bỏ qua công trình và ngừng hồi khi thiếu điện.
 - Mức số tham khảo Mental Omega (chỉ học con số): chiêu tăng tốc của họ 800 / 7 phút / bán kính 4 / 450 khung / nhanh 1,5 lần; chiêu hồi sức 800 đến 1.000 / khoảng 5 phút / bán kính 2,5 và chỉ cho lính. Rewind lo cả xe nên hồi lâu hơn.
-- Hiệu ứng, cameo và tiếng của hai chiêu phải khác nhau về **hình**, không chỉ khác màu, để không bấm nhầm. Rewind: mặt đồng hồ xanh lục, kim quay ngược, tiếng ba nốt lên; không gắn gì lên đơn vị. Overdrive: mũi tên vàng lướt ngang vùng cùng vệt gió, cameo là ba mũi tên lớn cùng kiểu (không vẽ xe, để khỏi lẫn với nút xây xe), tiếng động cơ rồ; mỗi đơn vị một biểu tượng tĩnh. Cả hai nằm sát đất, bán kính 4 ô, bảng màu `euchfx.pal`.
+- Hai chiêu phải khác nhau về **hình và hướng**, không chỉ khác màu, để không bấm nhầm:
+  - **Overdrive bùng ra ngoài:** lõi gai năng lượng, mạng điện nứt và vệt tốc độ loang tới 4 ô. Xanh thép lên vàng trắng. Cameo: Arbalest lao đi, kéo bóng mờ thời gian. Tiếng động cơ rồ. Mỗi đơn vị một biểu tượng tĩnh.
+  - **Rewind hút vào trong:** mảnh kính xoáy ngược, ghép thành mặt đồng hồ La Mã, kim quay ngược, lóe sáng rồi tan. Ngọc bạc. Cameo: đồng hồ quả quýt vỡ đang tự ghép lại, lộ bánh răng. Tiếng ba nốt đi lên. Không gắn gì lên đơn vị.
+- Học từ Mental Omega (chỉ học cách làm, hình tự vẽ): cameo support power là tranh vật thật, tông thép lạnh, ít bão hòa; hiệu ứng là năng lượng bùng từ tâm rồi rỗng giữa, tắt nhanh, không dùng nét hình học phẳng.
+- Tranh cameo ở `tools/make_chrono_cameos.py`, gọi qua `make_cameos.py`. Bảng màu hiệu ứng `euchfx.pal`.
 
 - **Chỉ bộ binh:** Chronosphere vẫn dịch chuyển xe và giết bộ binh. Nếu Warshop chuyển cả hai thì Chronosphere thành thừa. Mental Omega cũng chia mỗi chiêu thời không một loại mục tiêu.
 - Cách dùng: bấm nút, bấm chỗ toán lính, rồi bấm chỗ đáp. Đáp trúng ô bị chiếm thì game tự tìm ô trống gần đó. Đừng đáp xuống nước.
