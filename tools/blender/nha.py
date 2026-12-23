@@ -19,6 +19,7 @@ sun((.65, -.184, 1.05), 3.7, 5, (1, .965, .9)); sun((.5, 1, .55), .35, 40, (.8, 
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes['Background'] if 'Background' in nt.nodes else nt.nodes.new('ShaderNodeBackground'); tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); cr = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'], sx.inputs[0]); nt.links.new(sx.outputs[2], cr.inputs[0]); nt.links.new(cr.outputs[0], bg.inputs[0]); cr.color_ramp.elements[0].color = (.10, .095, .08, 1); cr.color_ramp.elements[1].color = (.62, .70, .82, 1); bg.inputs[1].default_value = .42
 METAL = {109: (.55, .38), 110: (.55, .42), 111: (.5, .45), 57: (.4, .5), 45: (.6, .4), 53: (.6, .4), 48: (.6, .4), 46: (.6, .4)}
 GLOW = {228: 5, 229: 4, 230: 3, 231: 2.2, 232: 1.6, 233: .8, 234: 3.4, 170: 1.6, 169: 1.6, 173: 2.2}
+for q in set(info.get('glow') or []) | {98, 99, 100, 200, 201, 6, 9}: GLOW.setdefault(q, 1.6 if max(PAL[q]) > 150 else .8)
 def mat(c):
     n = f'm{c}'
     if n in bpy.data.materials: return bpy.data.materials[n]
