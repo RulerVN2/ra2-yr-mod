@@ -388,4 +388,14 @@ function match(r,g,b){
  }
  return lut[key]=i0
 }
-module.exports={render,W,T,pal,sz}
+// Luoi tung khung cho tools/blender: gop san cac nhom roi (san, ang ten, may dien tu) theo tien do xay nhu trong render()
+function dump(stage,bad,k,drop){
+ withDrop=!!drop;faces=[];df=bad;step=k;cutZ=stage<1?1+94*clamp((stage-.12)/.74):1e9;build(stage);withDrop=false
+ let out=[]
+ for(let [c,,p,g] of faces){
+  if(stage<1){let t=clamp((stage-[0,0,0,0,0,.86,.9,.95,0][g])/[.12,1,1,1,1,.12,.1,.05,1][g]);if(!t)continue;if(g===0||g===5||g===6)p=p.map(([x,y,z])=>[x,y,z-(1-t)*[2.45,0,0,0,0,24,22][g]])}
+  out.push([c,g===5?6:g,p.map(q=>q.map(v=>+v.toFixed(3)))])
+ }
+ return {cutZ,faces:out}
+}
+module.exports={render,W,T,pal,sz,dump,src}

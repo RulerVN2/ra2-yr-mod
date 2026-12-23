@@ -19,8 +19,11 @@ sun((.65, -.184, 1.05), 3.7, 5, (1, .965, .9)); sun((.5, 1, .55), .35, 40, (.8, 
 w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; nt = w.node_tree; bg = nt.nodes['Background'] if 'Background' in nt.nodes else nt.nodes.new('ShaderNodeBackground'); tc = nt.nodes.new('ShaderNodeTexCoord'); sx = nt.nodes.new('ShaderNodeSeparateXYZ'); cr = nt.nodes.new('ShaderNodeValToRGB'); nt.links.new(tc.outputs['Generated'], sx.inputs[0]); nt.links.new(sx.outputs[2], cr.inputs[0]); nt.links.new(cr.outputs[0], bg.inputs[0]); cr.color_ramp.elements[0].color = (.10, .095, .08, 1); cr.color_ramp.elements[1].color = (.62, .70, .82, 1); bg.inputs[1].default_value = .42
 METAL = {109: (.55, .38), 110: (.55, .42), 111: (.5, .45), 57: (.4, .5), 45: (.6, .4), 53: (.6, .4), 48: (.6, .4), 46: (.6, .4)}
 GLOW = {228: 5, 229: 4, 230: 3, 231: 2.2, 232: 1.6, 233: .8, 234: 3.4, 170: 1.6, 169: 1.6, 173: 2.2}
+for q in range(225, 240): GLOW.pop(q, None) if q not in (info.get('glow') or []) and q != 234 or info['warm'] else None
+if info['warm']: METAL = {232: (.55, .4), 233: (.5, .45), 234: (.5, .45), 236: (.85, .3), 237: (.85, .32), 238: (.8, .4)}
 for q in set(info.get('glow') or []) | {98, 99, 100, 200, 201, 6, 9}: GLOW.setdefault(q, 1.6 if max(PAL[q]) > 150 else .8)
 def mat(c):
+    if not info['warm'] and info['name'] != 'ggafhq' and 212 <= c < 225: c = 219                          # dai xam ve san bong: de Blender tu do bong
     n = f'm{c}'
     if n in bpy.data.materials: return bpy.data.materials[n]
     m = bpy.data.materials.new(n); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links; b = N.get('Principled BSDF') or N.new('ShaderNodeBsdfPrincipled'); new = lambda t, **k: (lambda q: ([setattr(q, a, v) for a, v in k.items()], q)[1])(N.new('ShaderNode' + t))
@@ -48,8 +51,8 @@ def mat(c):
     L.new(math_('ADD', ro - .12, math_('MULTIPLY', n1.outputs[0], .28)), b.inputs['Roughness']); return m
 FLAT = {}
 def flat(c, g):
-    k = (16 <= c < 32, g, c in GLOW)
-    if k not in FLAT: m = bpy.data.materials.new('f'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs[0]); e.inputs[0].default_value = (float(k[0]), float(5 <= g < 8), float(k[2]), 1); FLAT[k] = m
+    k = (16 <= c < 32, g, c in GLOW) if g != 'san' else (0, 7 if c == 9 else 0, 0)
+    if k not in FLAT: m = bpy.data.materials.new('f'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); e = nt.nodes.new('ShaderNodeEmission'); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(e.outputs[0], o.inputs[0]); e.inputs[0].default_value = (float(k[0]), float(5 <= k[1] < 8), float(k[2]), 1); FLAT[k] = m
     return FLAT[k]
 for fr in sys.argv[5:]:
     J = json.load(open(f'{D}/{fr}.json')); cut = J['cutZ']; key = {}; vs = []; F = []; M = []; mats = []
@@ -69,7 +72,10 @@ for fr in sys.argv[5:]:
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces); [setattr(f, 'smooth', True) for f in bm.faces]
     for e in bm.edges: e.smooth = len(e.link_faces) == 2 and e.calc_face_angle(4) < math.radians(33) and e.link_faces[0].material_index == e.link_faces[1].material_index
     bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new(fr, me); sc.collection.objects.link(ob)
-    cy.samples = SPP; cy.use_denoising = True; sc.render.filepath = f'{OUT}/{fr}_c.png'; bpy.ops.render.render(write_still=True)
+    cy.samples = SPP if fr[:2] != 'mk' else max(6, SPP // 3); cy.use_denoising = True; sc.render.filepath = f'{OUT}/{fr}_c.png'; bpy.ops.render.render(write_still=True)
     for i, (c, g) in enumerate(mats): me.materials[i] = flat(c, g)
     cy.samples = 1; cy.use_denoising = False; sc.render.filepath = f'{OUT}/{fr}_m.png'; vt = sc.view_settings.view_transform; sc.view_settings.view_transform = 'Raw'; bpy.ops.render.render(write_still=True); sc.view_settings.view_transform = vt
+    if info['bib'] and fr in ('than', 'thanhong', 'a0', 'b0'):                    # mat na san (BibShape) rieng
+        for i, (c, g) in enumerate(mats): me.materials[i] = flat(g, 'san')
+        sc.render.filepath = f'{OUT}/{fr}_s.png'; sc.view_settings.view_transform = 'Raw'; bpy.ops.render.render(write_still=True); sc.view_settings.view_transform = vt
     bpy.data.objects.remove(ob); bpy.data.meshes.remove(me)

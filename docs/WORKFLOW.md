@@ -158,3 +158,24 @@ MO thay `unittem.pal` bằng bảng riêng, có dải xanh ở ô 204–239. Tro
 - `BibShape` phải trỏ tên có chữ `GG`, có khối riêng trong art (`Layer=ground`, `NewTheater=no`) và có tên trong `[Animations]`.
 - **Bóng của thân không được phủ lên sân** (bản 90): game vẽ bóng trước, sân vẽ sau và bị loại ở mọi điểm đã có bóng. Ore Purifier từng mất cả sân vì khung bóng có hình cái sân. `fix_building_anims.py` khoét bóng khỏi vùng sân.
 - `tests/test_in_game_looks.py` canh các quy tắc này.
+
+## Dựng hình bằng Blender (bản 92 trở đi)
+
+Cần `pip install bpy==5.3.1` trong môi trường ảo riêng (khoảng 1,1 GB); không cần mở giao diện Blender.
+
+**Công trình**: các cảnh trong `tools/orbital_uplink/` vẫn là bản vẽ gốc, Blender chỉ lo ánh sáng, vật liệu và bóng.
+
+1. `node tools/orbital_uplink/dump.js <thư mục> <cảnh>`: xuất lưới từng khung.
+2. `python tools/blender/nha.py <thư mục> <ảnh> 3 20 <khung ...>`: kết xuất. Biến `LUONG` là số luồng, `VUNG=x0,y0,x1,y1` chỉ kết xuất phần động nên nhanh hơn nhiều.
+3. `python3 tools/blender/ghep.py <unit.pal> <thư mục> <ảnh> <assets/.../tên> <ra>`: ghép thành thân, hoạt cảnh, cảnh xây. Tự chọn độ phơi sáng để giữ nguyên độ sáng của hình đang dùng (đã đo với MO), tự đục thân dưới phần động, tự xử lý sân (`bb`) và tháp xoay 32 hướng.
+
+Sửa cảnh JS thì phải chạy lại cả ba bước; chạy thẳng `build.js` sẽ ra lại hình kiểu cũ.
+
+**Xe**: có hai cách, chọn theo ảnh ở **đúng cỡ trong game**, không theo ảnh phóng to.
+
+- `tools/blender/to_khoi.py`: giữ nguyên dáng voxel, chỉ tô lại (khe tối, gờ sáng, pháp tuyến mượt, chọn màu theo độ sáng nhìn thấy sau `voxels.vpl`). Mặc định cho cả dàn xe. Tông thép Đồng Minh đo theo MO: mặt trên xanh lam đậm, hông xám sáng. Xe Xô Viết: mặt trên ô liu tối, hông sáng.
+- `tools/blender/luoi_xe.py` + một tệp cho mỗi xe (`rhino.py`): dựng lưới thật từ đầu. Đáng làm khi dáng cũ yếu. Đã thử với Bulldog: chi tiết nhỏ hơn một điểm ảnh biến thành hạt nhiễu, thua bản tô lại, nên không dùng.
+
+Các tệp `make_<xe>.py` vẫn dựng dáng; chạy xong phải qua `to_khoi.py` rồi mới chép vào `assets/`. Không chạy `to_khoi.py` chồng lên tệp đã tô. Tháp phụ (`usbrdtur1..4`, `acprstur1..3`) tô bằng hệ số `k...` của xe chính để không lệch màu. Rhino hiện dùng `tools/blender/rhino.py`, `make_rhino.py` là bản cũ.
+
+Đổi voxel xong: làm lại xác xe bằng `make_wrecks.py` và cập nhật dấu trong `tools/fit_units.json`. Bảng VPL lấy từ tệp của game nên không đưa vào repo.
