@@ -66,8 +66,8 @@ def corona(N=6):
     """phong dien o qua cau: loi trang nho dan, tia ngan toa quanh roi tat"""
     o = []
     for t in range(N):
-        g = np.random.default_rng(610 + t); k = Ink(60, 60); u = t / (N - 1); k.blob((0, 0), 12.5 - 8 * u, 1.8 - 1.0 * u)
-        for j in range((6, 6, 5, 4, 3, 2)[t]): a = j * 6.283 / 6 + t * .7 + g.uniform(-.35, .35); r = g.uniform(17, 26) * (1 - .25 * u); arc(k, g, (4 * np.cos(a), 4 * np.sin(a)), (r * np.cos(a), r * np.sin(a)), 1.3, 1.45 - .55 * u, .3, 6, .5)
+        g = np.random.default_rng(610 + t); k = Ink(40, 40); u = t / (N - 1); k.blob((0, 0), 6.4 - 3.8 * u, 1.8 - 1.0 * u)
+        for j in range((6, 6, 5, 4, 3, 2)[t]): a = j * 6.283 / 6 + t * .7 + g.uniform(-.35, .35); r = g.uniform(9, 14) * (1 - .25 * u); arc(k, g, (2.4 * np.cos(a), 2.4 * np.sin(a)), (r * np.cos(a), r * np.sin(a)), 1.05, 1.4 - .55 * u, .3, 5, .4)
         o.append(k.out(.26))
     return o
 

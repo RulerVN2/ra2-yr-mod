@@ -1,4 +1,5 @@
-"""Chop lua dau nong phao tang, ve rieng cho 8 huong, ba co: tkfm (phao thuong), tkfh (phao lon, xi hai ben), tkfx (linh tinh nhue).
+"""Chop lua dau nong phao tang, ve rieng cho 8 huong, bon co: tkfs (xe nho), tkfm (phao thuong), tkfh (phao lon, xi hai ben), tkfx (tinh nhue).
+Chop dai khoang mot phan ba than xe, theo ty le cua Mental Omega (docs/TANK_SHOTS.md).
 Kem tkshell.shp trong suot: dan phao khong con hinh, chi con lua o mieng nong va no o muc tieu (docs/TANK_SHOTS.md).
 Thu tu huong trong Anim=: N la thang len man hinh, roi theo chieu kim dong ho (Phobos, BulletExt::SimulatedFiringAnim).
 Mau theo bang mau don vi (AltPalette=yes). Chay: python3 tools/make_muzzle.py <thu_muc_ra>
@@ -7,8 +8,8 @@ import struct, sys
 import numpy as np
 from make_wrecks import write_shp
 
-DIRS = ('n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'); W = 112; N = 13
-SIZE = {'tkfm': (21, 4.6, 0., 11), 'tkfh': (30, 6.4, .62, 23), 'tkfx': (37, 7.8, .74, 37)}      # dai, day, xi hai ben, hat giong
+DIRS = ('n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'); W = 72; N = 13
+SIZE = {'tkfs': (11.5, 2.5, 0., 11), 'tkfm': (15.5, 3.1, 0., 11), 'tkfh': (19, 3.7, .3, 23), 'tkfx': (22.5, 4.3, .36, 37)}      # dai, day, xi hai ben, hat giong
 RAMP = np.array([15, 15, 176, 177, 179, 181, 182, 184, 185, 186, 187, 188, 189, 190])           # nong toi nguoi
 SMOKE = np.array([41, 43, 46, 49, 53])
 yy, xx = (np.mgrid[0:W, 0:W] + .5 - W / 2)
@@ -30,28 +31,28 @@ def blot(seed, q=3.2):
     return np.clip((o / 1.5 - .5) * 1.9 + .5, 0, 1)
 
 def frame(size, k, i):
-    L, w, side, seed = SIZE[size]; th = np.radians(-90 + 45 * k); d = np.array([np.cos(th), np.sin(th), 0]); s = np.array([-d[1], d[0], 0]); up = np.array([0, 0, 1.]); r = np.random.default_rng(seed)
+    L, w, side, seed = SIZE[size]; th = np.radians(-90 + 45 * k); d = np.array([np.cos(th), np.sin(th), 0]); s = np.array([-d[1], d[0], 0]); up = np.array([0, 0, 1.]); r = np.random.default_rng(seed); K = L / 30                    # K: thu cac do doi co dinh theo co lua
     P, R, A = [], [], []; grow = (.55, 1, 1.04, .92, .72, .46, .2)[i] if i < 7 else 0; heat = (1.5, 1.5, 1.2, .95, .74, .55, .38)[i] if i < 7 else 0
     if grow:
         for j in range(20):                                             # loi nong: hep, thang theo nong, truoi dan khoi mieng nong
-            u = (j + .5) / 20; q = u * L * .78 * grow + (0, 0, .6, 1.8, 3.4, 5.2, 7.)[i]; b = w * (.42 + .9 * u) * (1 - u)**.7 + .5; P.append(d * q); R.append(b * 1.5); A.append(heat * (.36 - .24 * u))
+            u = (j + .5) / 20; q = u * L * .78 * grow + (0, 0, .6, 1.8, 3.4, 5.2, 7.)[i] * K; b = w * (.42 + .9 * u) * (1 - u)**.7 + .5 * K; P.append(d * q); R.append(b * 1.5); A.append(heat * (.36 - .24 * u))
         for ang, ln, wd in ((r.uniform(-.05, .05), 1.12, 1.), (-r.uniform(.2, .3), r.uniform(.72, .9), .8), (r.uniform(.2, .3), r.uniform(.72, .9), .8), (r.uniform(-.14, .14), r.uniform(.85, 1), .7)):
             e = d * np.cos(ang) + s * np.sin(ang); z = r.uniform(-.08, .16)                                                             # bon luoi lua nhon, xoe quanh truc nong
-            for j in range(16): u = (j + .5) / 16; q = u * L * ln * grow + (0, 0, .8, 2.2, 4, 6, 8.)[i]; P.append(e * q + up * (z * q + .02 * q * i)); R.append(w * wd * (.5 + .8 * u) * (1 - u)**.85 * 1.35 + .6); A.append(heat * (.19 - .06 * u))
+            for j in range(16): u = (j + .5) / 16; q = u * L * ln * grow + (0, 0, .8, 2.2, 4, 6, 8.)[i] * K; P.append(e * q + up * (z * q + .02 * q * i)); R.append(w * wd * (.5 + .8 * u) * (1 - u)**.85 * 1.35 + .6 * K + .15); A.append(heat * (.19 - .06 * u))
         P.append(d * w * .35); R.append(w * (1.15 if i < 3 else .8)); A.append(heat * (.45 if i < 3 else .3))
         if side and i < 5:                                              # loa giam giat: hai luoi xi ngang, hoi nguoc ra sau
             for sg in (-1, 1):
-                for j in range(12): u = (j + .5) / 12; P.append(d * (1 - 4.2 * u) + s * sg * u * L * side * grow * .72 + up * r.normal(0, .5)); R.append(w * (.72 * (1 - u)**.7 + .1)); A.append(heat * (.26 - .11 * u))
+                for j in range(12): u = (j + .5) / 12; P.append(d * (1 - 4.2 * u) + s * sg * u * L * side * grow * .72 + up * r.normal(0, .5) * K); R.append(w * (.72 * (1 - u)**.7 + .1)); A.append(heat * (.26 - .11 * u))
         if i in (1, 2, 3):                                              # tia lua bay
-            for j in range(5 if not side else 9): a = r.uniform(-.38, .38); q = L * r.uniform(.8, 1.0) * (1 + .22 * (i - 1)); P.append(d * q * np.cos(a) + s * q * np.sin(a) + up * r.uniform(-2, 4)); R.append(1.25); A.append(.85)
+            for j in range(4 if not side else 6): a = r.uniform(-.38, .38); q = L * r.uniform(.8, 1.0) * (1 + .22 * (i - 1)); P.append(d * q * np.cos(a) + s * q * np.sin(a) + up * r.uniform(-2, 4) * K); R.append(1.0); A.append(.85)
     f = field(np.array(P), R, A) if P else np.zeros((W, W)); out = np.zeros((W, W), np.uint8)
     # khoi: lan ra truoc, bay len, tan dan theo cham
     if i > 1:
         t = (i - 2) / 11; r2 = np.random.default_rng(seed + 5); M = 9 if not side else 15; P, R, A = [], [], []
         for j in range(M):
-            u = r2.uniform(.05, .95); sg = r2.uniform(-1, 1); wide = side * L * .55 * (r2.random() < .5); P.append(d * (u * L * .85 + 7 * t * u) + s * sg * (w * .7 + wide + 4 * t) + up * (r2.uniform(0, 2) + 11 * t * r2.uniform(.6, 1.2))); R.append(w * r2.uniform(.85, 1.25) * (.85 + .75 * t**.6)); A.append(.9)
-        g = field(np.array(P), R, A); den = np.clip(g * 2.4, 0, 1) * (1.12 - 1.05 * t); m = (den > blot(seed + k, 5.5) * .72 + .12 + .3 * t); out[m] = SMOKE[np.clip((3.3 - g * .9 - (yy + 14) * -.06 * (yy < 0) + 1.2 * blot(seed + 7, 4) - .6).astype(int), 0, 4)][m]
-    v = f * (.52 + .34 * blot(seed + 90 + i, 2.6)); m = v > .2; out[m] = RAMP[np.clip(((1.75 - v) / 1.55 * 13.9).astype(int), 0, 13)][m]; return out
+            u = r2.uniform(.05, .95); sg = r2.uniform(-1, 1); wide = side * L * .55 * (r2.random() < .5); P.append(d * (u * L * .85 + 7 * K * t * u) + s * sg * (w * .7 + wide + 4 * K * t) + up * (r2.uniform(0, 2) * K + 11 * K * t * r2.uniform(.6, 1.2))); R.append(w * r2.uniform(.85, 1.25) * (.85 + .75 * t**.6)); A.append(.9)
+        g = field(np.array(P), R, A); den = np.clip(g * 2.4, 0, 1) * (1.12 - 1.05 * t); m = (den > blot(seed + k, max(2.6, 5.5 * K)) * .72 + .12 + .3 * t); out[m] = SMOKE[np.clip((3.3 - g * .9 - (yy + 14 * K) * -.06 * (yy < 0) + 1.2 * blot(seed + 7, max(2.4, 4 * K)) - .6).astype(int), 0, 4)][m]
+    v = f * (.52 + .34 * blot(seed + 90 + i, 2.2)); m = v > .2; out[m] = RAMP[np.clip(((1.75 - v) / 1.55 * 13.9).astype(int), 0, 13)][m]; return out
 
 def shell(path): open(path, 'wb').write(struct.pack('<4H', 0, 4, 4, 1) + struct.pack('<4HB3x4x4xI', 2, 2, 1, 1, 0, 32) + bytes(8))      # mot diem trong suot
 

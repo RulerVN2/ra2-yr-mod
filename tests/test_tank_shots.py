@@ -29,5 +29,12 @@ class Shots(unittest.TestCase):
                     if s: self.assertGreater(c * s, 1, (z, d))
                     else: self.assertLess(abs(c), 5, (z, d))
 
+    def test_flash_stays_small(self):
+        """ty le theo Mental Omega: lua khong dai qua nua than xe (docs/TANK_SHOTS.md)"""
+        TOP = {'tkfs': 18, 'tkfm': 24, 'tkfh': 30, 'tkfx': 35, 'svaf': 33, 'svax': 41}; self.assertEqual(set(TOP), {**SIZE, **APOC}.keys())
+        for z, top in TOP.items():
+            b = open(os.path.join(FX if z in SIZE else os.path.join(ROOT, 'assets', 'soviet'), f'{z}_e.shp'), 'rb').read(); _, w, h, n = struct.unpack_from('<4H', b); f = [struct.unpack_from('<4H', b, 8 + 24 * i) for i in range(n)]
+            self.assertLessEqual(max(x + v - w // 2 for x, y, v, _ in f if v), top, z); self.assertLessEqual(max(v for *_, v in f), top * .7, z)
+
 
 if __name__ == '__main__': unittest.main()

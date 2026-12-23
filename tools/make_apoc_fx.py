@@ -13,7 +13,7 @@ from make_orbital_fx import ease, shp
 from make_tesla_fx import noise, smoke
 from make_wrecks import write_shp
 
-SIZE = {'svaf': (44, 9.6, .84, 53), 'svax': (50, 11., .92, 71)}; W = 152
+SIZE = {'svaf': (22, 4.5, .4, 53), 'svax': (26, 5.2, .46, 71)}; W = 80
 
 def muzzle(out):
     M.W, M.SIZE = W, SIZE; M.yy, M.xx = np.mgrid[0:W, 0:W] + .5 - W / 2

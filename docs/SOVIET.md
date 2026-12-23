@@ -6,7 +6,7 @@
 - Khác V9: từ xám đều sang thép ô liu sẫm cùng nhà với Rhino, Medved, Groza; thêm gạch giáp hai hàng, biển sao, mắt xích dự phòng, trục treo giữa hai cụm xích, lưới tản nhiệt, hòm đồ và cuộn bạt, tháp chỉ huy có đại liên, ống phóng khói.
 - Bản 59 cho uy lực hơn: loa giảm giật ba khe (bản 60 thu nòng còn 66% vì trông quá to, xem `docs/WORKFLOW.md`); khối phóng rộng và cao hơn, tám ống miệng lớn thấy đầu đạn đỏ, kính ngắm đỏ; bàn húc thép có tám răng nhọn; tấm thép bắt bu lông ở hông; khe máy và ống xả rực đỏ.
 - Đối chiếu Mental Omega chỉ để so tông màu và mức chi tiết; không dùng hình hay file của MO.
-- Hiệu ứng riêng (`tools/make_apoc_fx.py`): lửa nòng `SVAF`/`SVAX` to hơn cỡ của Rhino, chỗ trúng `SVAPH`/`SVAPHE` có quả lửa, vòng bụi tạt ngang và mảnh vỡ, chỗ tên lửa rơi `SVAPM`. Lửa nòng giật thân xe (`SVApocKick`), xe trúng đạn lắc mạnh hơn Rhino một bậc (`SVApocHitWH`), đều không thêm sát thương.
+- Hiệu ứng riêng (`tools/make_apoc_fx.py`): lửa nòng `SVAF`/`SVAX` nhỉnh hơn cỡ của Rhino (bản 61 thu lại theo tỷ lệ của MO, xem `docs/TANK_SHOTS.md`), chỗ trúng `SVAPH`/`SVAPHE` có quả lửa, vòng bụi tạt ngang và mảnh vỡ, chỗ tên lửa rơi `SVAPM`. Lửa nòng giật thân xe (`SVApocKick`), xe trúng đạn lắc mạnh hơn Rhino một bậc (`SVApocHitWH`), đều không thêm sát thương.
 - Điểm bắn: pháo đôi `332,71,174`, tên lửa `6,62,243`.
 
 ### Loạt tên lửa bắn đất
