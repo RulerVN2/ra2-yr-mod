@@ -51,7 +51,7 @@ Nâng cấp gắn lên Air Force Command của America (`PowersUpBuilding=AMRADR
 - Pill Box, Sentry Gun và tường không dùng điện nên chỉ cần Barracks: phòng thủ sớm hơn game gốc.
 
 ## Armory (ID `USARMY`, hình `GAARMY`)
-Công trình đầu trận của America và European Coalition. Vai trò theo Arsenal Depot của Mental Omega (mở lính hỗ trợ sớm và một chiêu nhỏ có hai cấp); tên, hình, hiệu ứng và chiêu tự làm.
+Công trình đầu trận của America và European Coalition. Vai trò theo Arsenal Depot của Mental Omega (mở lính hỗ trợ sớm); tên và hình tự làm.
 
 | | |
 |---|---|
@@ -60,14 +60,8 @@ Công trình đầu trận của America và European Coalition. Vai trò theo A
 | Mở khóa | Cả hai phe: Combat Medic. America: Mortarman. Châu Âu: Prism Trooper |
 | Xây xong lần đầu | Tặng 2 Combat Medic (`USMedicArrivalSW`, `SW.Shots=1`) |
 
-| Support power | Giá mỗi lần | Hồi | Tác dụng trong 2,5 ô, cho lính và xe phe mình, đồng minh |
-|---|---|---|---|
-| Field Resupply | 500 | 4 phút | Hồi 60 máu; 450 khung hình bắn nhanh hơn khoảng 25%, chạy nhanh hơn 15% |
-| Field Resupply II (có Allied Battle Lab) | 800 | 5 phút | Hồi 120 máu; 600 khung hình bắn nhanh hơn khoảng 43%, chạy nhanh hơn 15%, chịu đòn tốt hơn 25% |
-
-- Hiệu ứng: một thùng dù rơi rồi biến mất; lính và xe được tiếp tế có một mũi tên xanh tĩnh (`USBUFF`).
-- Hai cấp loại trừ nhau bằng `SW.NegBuildings` / `SW.AuxBuildings=GATECH`. Không sửa công trình. Cả hai ngừng khi thiếu điện.
-- Hình: `node tools/orbital_uplink/build.js <thư mục tạm> armory` (cảnh ở `armory.js`), rồi lọc bằng `tools/vanilla_grade.py`. Hiệu ứng và ba cameo: `tools/make_armory_art.py`. Âm thanh `USResupply`: `tools/make_sounds.py`.
+- Không có support power: Field Resupply hai cấp đã bỏ vì không hợp concept của mod (quyết định của tác giả mod). Đừng thêm lại chiêu tiếp tế ở đây.
+- Hình: `node tools/orbital_uplink/build.js <thư mục tạm> armory` (cảnh ở `armory.js`), rồi lọc bằng `tools/vanilla_grade.py`. Cameo: `tools/make_armory_art.py`.
 - Hình bản 2 (3x2 ô), soi theo tiêu chuẩn công trình của Mental Omega, dáng tự thiết kế: một khối boongke liền bằng bê tông xám trung tính thay cho nhiều món rời. Cửa chống nổ có dốc và sọc vàng; mâm 6 tên lửa xoay chậm trên nóc; vòm bọc thép đầu hồi kính sáng; khối quân y chữ thập đỏ. Màu phe chỉ khoảng 4% diện tích.
 - Bài học áp dụng cho công trình sau: một dáng chính đọc được từ xa, tường vát, xám trung tính (không ngả tím), màu phe là điểm nhấn dưới 10%, góc khuất tối rõ, một chi tiết chuyển động.
 - Vật liệu và chi tiết dùng chung của phe Mỹ (tường vát, trụ chống, cửa chống nổ, lam gió, bảng màu xám) nằm ở `tools/orbital_uplink/mat.js`. `tests/test_us_buildings.py` canh bốn nhà theo cùng chuẩn.

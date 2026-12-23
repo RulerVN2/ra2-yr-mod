@@ -1,4 +1,4 @@
-"""Mo dau tran va Armory: xay som duoc nhung khong bo qua duoc nha dien; chuoi support power dung cap."""
+"""Mo dau tran va Armory: xay som duoc nhung khong bo qua duoc nha dien; qua mo dau la hai Combat Medic."""
 import os
 import sys
 import unittest
@@ -31,20 +31,9 @@ class Armory(unittest.TestCase):
             self.assertEqual(pre(u), {'GAPILE', 'USARMY'})
         self.assertNotIn('RADAR', pre('USARMY'))
 
-    def test_powers_registered_and_exclusive(self):
-        b = R['USARMY']; sw = [b['SuperWeapon'], b['SuperWeapon2'], b['SuperWeapons']]
-        self.assertLessEqual(set(sw), set(R['SuperWeaponTypes'].values()) | registered('SuperWeaponTypes'))
-        self.assertEqual(R[sw[0]]['SW.NegBuildings'], R[sw[1]]['SW.AuxBuildings'])           # khong bao gio co ca hai
-        self.assertEqual(R[sw[2]]['SW.Shots'], '1')
-
-    def test_resupply_helps_own_side_only(self):
-        for s in ('USResupplySW', 'USResupply2SW'):
-            wh = R[R[s]['SW.Warhead']]; ae = R[wh['AttachEffect.AttachTypes']]
-            self.assertLess(int(R[s]['SW.Damage']), 0)
-            self.assertEqual((wh['ApplyModifiersOnNegativeDamage'], wh['AffectsEnemies']), ('yes', 'no'))
-            self.assertEqual(wh['Verses'].split(',')[6:], ['0%'] * 5)                      # khong sua cong trinh
-            self.assertEqual(wh['CellSpread'], R[s]['Range'])
-            self.assertLess(float(ae['ROFMultiplier']), 1)
+    def test_only_gift_is_the_medics(self):
+        b = R['USARMY']; self.assertEqual(b['SuperWeapon'], 'USMedicArrivalSW'); self.assertEqual(R[b['SuperWeapon']]['SW.Shots'], '1')
+        self.assertFalse({'SuperWeapon2', 'SuperWeapons'} & set(b))                         # khong con Field Resupply
 
     def test_cursor_names_exist(self):
         known = {'Paradrop', 'Chronosphere', 'IronCurtain', 'AirStrike', 'PsychicReveal', 'UnitRepair', 'InfantryHeal'}   # [MouseCursors] cua Ares, phan biet hoa thuong
@@ -57,8 +46,6 @@ class Armory(unittest.TestCase):
     def test_art(self):
         for f, n in (('ggarmy', 6), ('ggarmy_a', 96), ('ggarmymk', 60)):
             self.assertEqual(asset(f + '.shp').shape, (n, 220, 240))
-        fx, ring = asset('ussupd.shp'), A['USSUPD']; self.assertEqual(int(ring['End']) + 1, len(fx))
-        self.assertFalse(fx[:, 0].any() or fx[:, -1].any() or fx[:, :, 0].any() or fx[:, :, -1].any())
 
 
 class LightEffects(unittest.TestCase):
@@ -80,8 +67,8 @@ class LightEffects(unittest.TestCase):
             self.assertNotIn('Tint.Color', R[wh]); an = R[wh].get('Animation')
             if an: self.assertEqual(len(self.frames(an)), 1); self.assertLess(self.frames(an).max(), 160)
 
-    def test_scan_and_resupply_skip_buildings(self):
-        for w in ('USScanWH', 'USResupplyWH', 'USResupply2WH'):
+    def test_area_powers_skip_buildings(self):
+        for w in ('USScanWH', 'EUOverdriveWH', 'EURewindWH'):
             self.assertEqual(R[w]['Verses'].split(';')[0].strip().split(',')[6:9], ['0%'] * 3)
 
 

@@ -55,6 +55,18 @@ class Europe(unittest.TestCase):
         for n in (a['Chronosphere.BlastSrc'], a['Chronosphere.BlastDest']): self.assertIn(n, R['Animations'].values()); c = struct.unpack_from('<4H', open(os.path.join(ROOT, 'assets', 'allied', A[n]['Image'].lower() + '.shp'), 'rb').read())[3]; self.assertEqual(int(A[n]['End']), c - 1)
         for n in ('GACWSP_A', 'GACWSP_AD'): self.assertEqual(A[n]['CustomPalette'], 'eucwsp.pal')
 
+    def test_overdrive_and_rewind(self):
+        """hai chieu vung cua Chrono Warshop: chi phe minh, chi linh va xe, moi chieu mot viec"""
+        A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); b = R['GACWSP']; F = lambda n: os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)); o, w = R[b['SuperWeapon2']], R[b['SuperWeapons']]; sounds = open(os.path.join(ROOT, 'mod', 'soundmod.ini'), encoding='utf-8').read()
+        for n in (b['SuperWeapon2'], b['SuperWeapons']):
+            s = R[n]; wh = R[s['SW.Warhead']]; an = s['SW.Animation']; self.assertIn(n, R['SuperWeaponTypes'].values()); self.assertIn(s['SW.Warhead'], R['Warheads'].values()); self.assertIn(an, R['Animations'].values())
+            self.assertEqual((wh['AffectsEnemies'], wh['AffectsOwner'], wh['CellSpread']), ('no', 'yes', s['Range'])); v = [x.strip() for x in wh['Verses'].split(';')[0].split(',')]; self.assertEqual((v[:6], v[6:]), (['100%'] * 6, ['0%'] * 5))
+            self.assertTrue(F(s['SidebarPCX'])); self.assertTrue(F(an.lower() + '.shp')); self.assertTrue(F(A[an]['CustomPalette'])); self.assertIn(f"[{s['SW.Sound']}]", sounds); self.assertLess(int(s['Money.Amount']), 0)
+        a, h = R[o['SW.Warhead']], R[w['SW.Warhead']]; ae = R[a['AttachEffect.AttachTypes']]
+        self.assertEqual(int(o['SW.Damage']), 0); self.assertLess(float(ae['ROFMultiplier']), 1); self.assertGreater(float(ae['SpeedMultiplier']), 1); self.assertIn(ae['Animation'], R['Animations'].values())
+        self.assertLess(int(w['SW.Damage']), -200); self.assertEqual(h['ApplyModifiersOnNegativeDamage'], 'yes'); self.assertNotIn('AttachEffect.AttachTypes', h)      # chi hoi mau, khong tang suc
+        for t in h['AttachEffect.RemoveTypes'].split(','): self.assertIn(t, R['AttachEffectTypes'].values())
+
     def test_strings(self):
         p = os.path.join(ROOT, 'assets', 'allied', 'stringtable50.csf'); self.assertEqual(open(p, 'rb').read(), csf(TEXT)); self.assertEqual(read(csf(TEXT)), TEXT)
         for k in ('LoadScreenText.Brief', 'MenuText.Status'): self.assertIn(R['Germans'][k], TEXT)

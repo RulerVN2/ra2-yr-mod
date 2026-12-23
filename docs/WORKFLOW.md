@@ -82,7 +82,7 @@ Học cách làm của Mental Omega (chỉ học cách dựng, hình tự vẽ):
 |---|---|---|
 | Quét, hé bản đồ | Một radar nhỏ giữa vùng, không gắn gì lên mục tiêu | `USSCAN` |
 | Đánh dấu | Vòng ngắm xoay chụm lại rồi tắt; mỗi mục tiêu một biểu tượng tĩnh | `USMRKI`, `USMARK` |
-| Tăng sức | Mỗi đơn vị một mũi tên tĩnh, công trình bị loại bằng `Verses` 0% | `USBUFF` |
+| Tăng sức | Mỗi đơn vị một mũi tên tĩnh, công trình bị loại bằng `Verses` 0% | `EUCOVI` |
 | Thả quân | Pháo khói màu ở điểm thả | `USFLAR` |
 
 - Hoạt ảnh chính: dưới 3.500 điểm ảnh mỗi khung, tổng dưới 60.000, `Layer=ground`; hình phẳng thêm `Flat=yes` để nhà che lên trên.

@@ -161,11 +161,6 @@ def bombdrop(k):                                                          # chot
     T = 1.0; f0 = k.j(1500, .05); t = t_(T); w = 2 * np.pi * np.cumsum(f0 * np.exp(-t * .75)) / SR; env = np.minimum(1, t / .12) * np.clip((T - t) / .5, 0, 1)
     whis = (np.sin(w) + .3 * np.sin(2.01 * w)) * env * (1 + .15 * np.sin(2 * np.pi * 9 * t)); air = k.sweep(T, lambda q, f: min(1, q / .1) * np.exp(-q / .5) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1300 * np.exp(-q * .8))) / .8)**2)); air /= np.abs(air).max()
     return weigh(k, add((metal(k, (310, 560, 940), .035, .2), 0, .55), (k.burst(.12, 120, 2400, lambda f: (250 / f)**.5, lambda f: .02), 0, .5), (whis, .06, .22), (air, .05, .75)), .30, .6, room=.14)
-def supply(k):                                                           # tieng du bung gio, thung cham dat, chot kim loai bat mo
-    gust = k.sweep(.85, lambda t, f: np.exp(-.5 * (np.log(np.maximum(f, 1) / (520 - 220 * min(1, t / .8))) / .55)**2) * (.35 + .65 * abs(np.sin(9 * t))) * min(1, t / .12) * max(0, 1 - t / .85)); gust /= np.abs(gust).max()
-    drop = lambda: add((tone(.3, k.j(150), k.j(58), .03, .075), 0, 1.), (k.burst(.16, 180, 2600, lambda f: (300 / f)**.5, lambda f: .03), 0, .28), (metal(k, (1850, 2700, 4100), .03), .012, .22))
-    latch = add((metal(k, (2300, 3400, 5200), .05, .2), 0, .5), (metal(k, (2900, 4300), .045, .2), .085, .42))
-    return k.reverb(add((gust, 0, .5), (drop(), .62, .95), (latch, .84, .8)), .5, .16)
 
 def scan(k):                                                             # nap nang luong tu quy dao roi xung "ping" quet ra
     t = t_(1.5); up = np.sin(2 * np.pi * (180 * t + 420 * t**2)) * np.clip(t / .35, 0, 1) * np.exp(-np.maximum(0, t - .35) / .03) * .5
@@ -180,6 +175,12 @@ def heal(k):                                                             # may h
     n = lambda f, T: tone(T, f, f, .02, T * .45) + .35 * tone(T, 2 * f, 2 * f, .03, T * .3) + .12 * tone(T, 3 * f, 3 * f, .03, T * .2)
     T = .62; t = t_(T); hum = (np.sin(2 * np.pi * 110 * t) + .5 * np.sin(2 * np.pi * 220.7 * t)) * np.sin(np.pi * t / T)**1.2 * (1 + .25 * np.sin(2 * np.pi * 11 * t))
     return k.reverb(np.tanh(add((hum, 0, .55), (n(440, .22), 0, .5), (n(554, .22), .09, .5), (n(659, .36), .18, .6), (k.burst(.4, 1500, 6000, lambda f: 1, lambda f: .12), 0, .04))), .5, .25, 4200)
+def rewind(k):                                                           # tieng hut nguoc dang len, roi ba not am di len
+    T = .75; t = t_(T); up = (t / T)**2.2; x = (np.sin(2 * np.pi * np.cumsum(180 + 720 * up) / SR) * .6 + .3 * np.sin(2 * np.pi * np.cumsum(361 + 1440 * up) / SR)) * up; n = lambda f, T: tone(T, f, f, .02, T * .45) + .3 * tone(T, 2 * f, 2 * f, .03, T * .3)
+    return k.reverb(np.tanh(add((x, 0, .7), (k.burst(.7, 900, 5000, lambda f: 1, lambda f: .3)[::-1], .02, .12), (n(523, .3), .74, .6), (n(659, .3), .83, .6), (n(784, .5), .92, .7))), .6, .28, 4200)
+def overdrive(k):                                                        # kim tich tac nhanh dan, roi mot cu day nang luong
+    ts = np.cumsum([0, .13, .11, .09, .07, .055, .045]); tick = lambda f: tone(.05, f, f * .8, .01, .012); T = .6; t = t_(T); hum = saw(2 * np.pi * np.cumsum(70 + 190 * (1 - np.exp(-t / .12))) / SR) * np.exp(-t / .22) * (1 + .3 * np.sin(2 * np.pi * 24 * t))
+    return k.reverb(np.tanh(1.4 * add(*[(tick(1900 + 130 * i), a, .35 + .05 * i) for i, a in enumerate(ts)], (hum, .54, .9), (tone(.35, 150, 55, .06, .12), .54, .9))), .4, .2, 3800)
 def skylaunch(k):                                                       # ray dien tu nap roi phong, dong co drone vut di
     t = t_(.42); hum = np.sin(2 * np.pi * (90 * t + 620 * t**2)) * np.clip(t / .3, 0, 1) * np.clip((.42 - t) / .02, 0, 1)
     return weigh(k, k.reverb(np.tanh(1.3 * add((hum, 0, .5), (metal(k, (410, 690, 1230), .05, .2), .40, .35), (tone(.3, 240, 60, .05, .1), .40, .8), (rocket(k, 1.0, 3000, 1.2, .8), .41, .9))), .6, .18, 3800), .32, .6, (.41,), 1.2)
@@ -241,7 +242,8 @@ SOUNDS = {
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
     'USMedicHeal':         (heal,     'umedh', 2, 38, 3, 3),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
-    'USResupply':          (supply,   'uarsd', 2, 74, 1, 2),
+    'EUChronoRewind':      (rewind,   'eurwd', 1, 72, 1, 1),
+    'EUChronoOverdrive':   (overdrive, 'euovd', 1, 74, 1, 1),
     'USLinebackerGun':    (aagun,    'ulbga', 4, 58, 4, 6),
     'USLinebackerRocket': (aarocket, 'ulbma', 3, 56, 4, 8),
     'USLinebackerLaser':  (laa,      'ulbla', 3, 60, 4, 5),

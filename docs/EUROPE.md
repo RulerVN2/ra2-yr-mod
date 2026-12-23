@@ -22,7 +22,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 - Chỉ số chưa đổi, trừ giới hạn số Grand Cannon.
 
 ## Công trình chung với America
-- **Armory** (ID `USARMY`): cùng hình, giá, hai chiêu Field Resupply và quà 2 Combat Medic khi xây lần đầu. Chi tiết ở `ALLIED_BUILDINGS.md`. Khác nhau ở lính mở khóa: America có Mortarman, Châu Âu có Prism Trooper. Cách chia này theo Arsenal Depot của Mental Omega, nơi mở Siege Cadre.
+- **Armory** (ID `USARMY`): cùng hình, giá và quà 2 Combat Medic khi xây lần đầu. Chi tiết ở `ALLIED_BUILDINGS.md`. Khác nhau ở lính mở khóa: America có Mortarman, Châu Âu có Prism Trooper. Cách chia này theo Arsenal Depot của Mental Omega, nơi mở Siege Cadre.
 - **Chrono Legionnaire** (ID `CLEG`): công nghệ chung của khối Đồng minh, mọi phe đều có (quyết định của tác giả mod, giống Mental Omega). Không khóa theo phe; hình mới nếu làm thì dùng chung.
 - **Air Force Command** (ID `GAAIRC`): dùng chung hình HQ 4x4 với America (`GAAFHQ`). Không có nâng cấp Drop Control và F-22; hai thứ đó vẫn của riêng America.
 
@@ -37,11 +37,21 @@ Công trình cuối trận, vai trò là mở khóa support power cấp cao củ
 | Lính ra lò cấp Veteran, giảm giá 10% | có | bỏ |
 | Tactical Chrono Shift | hồi 3,5 phút, lính lẫn xe (thiếu nửa sau nên không chạy) | hồi 5 phút, chỉ bộ binh của mình, vùng 3x3 ô |
 
+| Support power | Giá mỗi lần | Hồi | Tác dụng |
+|---|---|---|---|
+| Tactical Chrono Shift | miễn phí | 5 phút | Dịch chuyển bộ binh của mình, vùng 3x3 ô |
+| Chrono Overdrive | 800 | 6 phút | Lính và xe phe mình, đồng minh trong 4 ô: bắn nhanh hơn 30%, chạy nhanh hơn 40% trong 450 khung hình |
+| Chrono Rewind | 1.000 | 6 phút | Lính và xe phe mình, đồng minh trong 4 ô: hồi ngay 300 máu, xóa dấu quét, dấu ngắm và choáng |
+
+- **Mỗi chiêu một việc:** Overdrive không hồi máu, Rewind không tăng sức. Cả hai bỏ qua công trình và ngừng hồi khi thiếu điện.
+- Mức số tham khảo Mental Omega (chỉ học con số): chiêu tăng tốc của họ 800 / 7 phút / bán kính 4 / 450 khung / nhanh 1,5 lần; chiêu hồi sức 800 đến 1.000 / khoảng 5 phút / bán kính 2,5 và chỉ cho lính. Rewind lo cả xe nên hồi lâu hơn.
+- Hiệu ứng: một mặt đồng hồ nét mảnh nằm sát đất, đúng bán kính 4 ô. Overdrive màu vàng, kim quay xuôi, mỗi đơn vị một biểu tượng tĩnh. Rewind xanh lục, kim quay ngược, không gắn gì lên đơn vị. Bảng màu chung `euchfx.pal`.
+
 - **Chỉ bộ binh:** Chronosphere vẫn dịch chuyển xe và giết bộ binh. Nếu Warshop chuyển cả hai thì Chronosphere thành thừa. Mental Omega cũng chia mỗi chiêu thời không một loại mục tiêu.
 - Cách dùng: bấm nút, bấm chỗ toán lính, rồi bấm chỗ đáp. Đáp trúng ô bị chiếm thì game tự tìm ô trống gần đó. Đừng đáp xuống nước.
 - **Thẻ đúng của Ares** (đối chiếu mã nguồn): `Chronosphere.KillOrganic`. Dịch chuyển cần hai mục: `Type=ChronoSphere` rồi `Type=ChronoWarp`, nối bằng `SW.PostDependent`. Cả hai dùng `Action=Custom` để không lẫn với Chronosphere gốc.
 - Hình: con quay hai vòng, tinh thể và rãnh sáng dùng bảng màu riêng `eucwsp.pal`, vì bảng màu công trình của game gần như không có xanh ngọc. Hiệu ứng là một vòng lục giác mảnh, 14 khung.
-- Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> chrono`, lọc `ggcwsp.shp` và `ggcwspmk.shp` bằng `tools/vanilla_grade.py` (không lọc `ggcwsp_a.shp`), chép cùng `eucwsp.pal` vào `assets/allied`; hiệu ứng `python3 tools/make_chrono_fx.py assets/allied`; cameo `python3 tools/make_cameos.py <data.json> - warshop,shift`.
+- Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> chrono`, lọc `ggcwsp.shp` và `ggcwspmk.shp` bằng `tools/vanilla_grade.py` (không lọc `ggcwsp_a.shp`), chép cùng `eucwsp.pal` vào `assets/allied`; hiệu ứng `python3 tools/make_chrono_fx.py assets/allied`; cameo `python3 tools/make_cameos.py <data.json> - warshop,shift,overdrive,rewind`; âm thanh `EUChronoOverdrive`, `EUChronoRewind` trong `tools/make_sounds.py`.
 - Chưa thử trong game.
 
 ## Arbalest

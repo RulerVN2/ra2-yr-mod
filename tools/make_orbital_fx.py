@@ -75,11 +75,6 @@ def marked():
     back = [''.join('o' if any(0 <= j + b < 19 and 0 <= i + a < 19 and rows[j + b][i + a] != ' ' for a, b in ((-1, -1), (0, -1), (-1, 0))) and c == ' ' else c for i, c in enumerate(l)) for j, l in enumerate(rows)]
     return [stamp(back, 24, 64, 3, 11, {'#': 90, '+': 122, 'o': 65})]
 
-def boosted():
-    """1 khung: hai mui ten len o goc tren ben trai don vi"""
-    A = ['    #    ', '   ###   ', '  ## ##  ', ' ##o o## ', ' #o   o# ', '  o # o  ', '   ###   ', '  ## ##  ', ' ##o o## ', ' #o   o# ', '  o   o  ']
-    return [stamp(A, 48, 96, 9, 16, {'#': 58, 'o': 6})]
-
 def flare(N=72):
     """phao khoi xanh danh dau diem tha: loi sang nho, khoi bay len va lech sang phai"""
     W, H = 90, 160; x, y = grid(W, H); rng = np.random.default_rng(7); born = np.arange(0, N, 1.); jit = rng.uniform(-1, 1, (len(born), 3)); D = np.random.default_rng(3).uniform(0, 6, (H, W)); out = []
@@ -96,4 +91,4 @@ def flare(N=72):
 
 if __name__ == '__main__':
     o = sys.argv[1]; open(f'{o}/usorb.pal', 'wb').write((palette() / 255 * 63).round().astype(np.uint8).tobytes())
-    for n, f in (('usscan', scan), ('usmrki', strike), ('usmark', marked), ('usbuff', boosted), ('usflar', flare)): shp(f'{o}/{n}.shp', f())
+    for n, f in (('usscan', scan), ('usmrki', strike), ('usmark', marked), ('usflar', flare)): shp(f'{o}/{n}.shp', f())
