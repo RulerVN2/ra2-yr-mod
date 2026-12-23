@@ -101,5 +101,7 @@ Học cách làm của Mental Omega (chỉ học cách dựng, hình tự vẽ):
 
 `tests/test_targets.py` canh các quy tắc này.
 
+Lính súng trường yếu với xe tăng: xem `docs/BALANCE.md`.
+
 ## Vòng thử nhanh
 Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi mô tả, bấm Gói báo lỗi rồi gửi ZIP. Có bản mới thì bấm Cập nhật mod. Chi tiết: `docs/TEST_CLIENT.md`.

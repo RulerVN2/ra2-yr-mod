@@ -1,0 +1,34 @@
+"""Sung truong ban vao xe tang phai yeu, nhung van tu ban tra duoc. Bang so: docs/BALANCE.md."""
+import os, sys, unittest
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from veterancy_table import load
+R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini'))
+RIFLES = {'RifleWH': 'M60 M60E M1Carbine M1CarbineE CRM60 USM4 USM4E', 'RifleDepWH': 'Para ParaE', 'RifleBldWH': 'UCPara UCElitePara UCM1Carbine UCEliteM1Carbine', 'PTBuck': 'PTPump PTPumpE'}
+WARHEADS = set(RIFLES) | {'SAFlame', 'SSABFlame'}
+# sat thuong moi giay cua 10 linh, truoc khi nhan giap (so goc cua game: Damage / ROF x 15, trong nha x 1.44)
+RAW = {'RifleWH': 112.5, 'RifleDepWH': 250, 'RifleBldWH': 432, 'SAFlame': 250, 'SSABFlame': 907, 'PTBuck': 429}
+
+
+def verses(h): return [float(x.strip().rstrip('%')) for x in R[h]['Verses'].split(',')]
+
+
+class Balance(unittest.TestCase):
+    def test_rifles_use_their_own_warhead(self):
+        for h, ws in RIFLES.items():
+            self.assertIn(h, R['Warheads'].values())
+            for w in ws.split(): self.assertEqual(R[w]['Warhead'], h, w)
+
+    def test_shared_warheads_untouched(self):
+        """SA, SSA con dung cho lo cot, Sentry Gun, Gattling"""
+        for h in ('SA', 'SSA', 'SSAB'): self.assertNotIn(h, R)
+
+    def test_weak_against_tanks_but_still_fires(self):
+        for h in WARHEADS:
+            v = verses(h); self.assertEqual(len(v), 11, h); self.assertTrue(all(x > 2 for x in v), h); self.assertGreaterEqual(v[0], 100, h)
+            self.assertTrue(v[5] <= v[4] <= v[3] <= 40 and v[4] <= 15, h)
+
+    def test_ten_riflemen_need_seconds_not_moments(self):
+        for h, raw in RAW.items(): self.assertGreater(400 / (raw * verses(h)[5] / 100), 7, h)          # Rhino 400 mau
+
+
+if __name__ == '__main__': unittest.main()
