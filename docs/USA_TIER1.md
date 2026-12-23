@@ -107,7 +107,7 @@ Mọi chỉ số, 17 kiểu vũ khí và cách đổi tháp chép theo `[FV]` c�
 Xe nhẹ Tier 1: nhanh nhất trong các xe Mỹ mới, tầm nhìn 9 ô, dùng trinh sát và diệt bộ binh. Không chở quân, không cán lính.
 - Trạm súng .50 điều khiển từ trong xe (không có xạ thủ trên nóc): 26 sát thương, nhịp 20, tầm 5,5; Elite 32, nhịp 16, tầm 6. Đầu đạn `USHMGWH` mạnh với bộ binh và xe nhẹ, còn 20 đến 30% với giáp nặng.
 - Đủ bộ: VXL thân và tháp, cameo thường và Elite, tiếng súng `USHumveeAttack`, hai hoạt ảnh nổ `USHMVDIE`, `USHMVDI2`.
-- Dựng lại: `python3 tools/make_humvee.py`, cameo bằng `tools/make_drop_cameos.py`.
+- Dựng lại: `python3 tools/make_humvee.py`, cameo bằng `tools/make_cameos.py`.
 
 ## Bản sửa theo lần thử trong game (dáng chạy, màu, súng)
 - Ba lính Mỹ và PeaceTrooper đổi sang nhịp chạy 6 khung của lính gốc; các Sequence dời số khung theo (`FireUp=56`...). Vì vậy SHP và `artmod.ini` phải cập nhật cùng lúc.
@@ -125,6 +125,6 @@ Ba xe cũ bị lốm đốm khi thu về cỡ trong game, lệch hẳn với Lin
 - Bỏ sơn ô vuông của Humvee, cửa kính có viền tối. Bánh xe có rãnh và mâm riêng.
 - Điểm bắn: Bulldog và Humvee giữ nguyên; Bradley đổi theo tháp mới.
 - Dựng lại: `python3 tools/make_bulldog.py`, `tools/make_bradley.py`, `tools/make_humvee.py` với `<normals.json> assets/usa_t1`. Không chạy lại `calm_units.py` cho Bulldog và Bradley.
-- Hoạt ảnh nổ của ba xe dựng lại bằng `tools/make_wrecks.py` cho khớp mẫu mới. Cameo giữ nguyên.
+- Hoạt ảnh nổ của ba xe dựng lại bằng `tools/make_wrecks.py` cho khớp mẫu mới. Cameo dựng bằng `tools/make_cameos.py` (xem `WORKFLOW.md`).
 - Ranger: đứng dang chân, súng đưa ra xa người và dài hơn, điểm bắn `96,10,135`.
 - Chưa thử trong game.

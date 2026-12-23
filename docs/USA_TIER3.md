@@ -68,7 +68,7 @@ Xe công thành phóng drone, dựng theo ý tưởng gói `Athena Drone Cannon 
 - Khác gói gốc: bỏ tháp xoay (cả thân xe quay như V3) để đổi hình được khi drone rời bệ, thêm `usskyhwo.vxl`; bỏ `Selectable=no` trên drone; đưa `LaserTrailTypes` sang art; dùng bảng màu chung của game thay cho bảng màu riêng.
 - Cân bằng: sát thương 260 xuống 220, nạp lại 60 lên 150 khung hình, bỏ EMP.
 - Số lần đánh trúng để phá: Battle Lab, Tesla Coil và nhà máy điện 2; War Factory, Construction Yard 3.
-- Cameo đang dùng kiểu ảnh chụp: `usskyic.pcx`, `usskyel.pcx` (`tools/make_hero_cameo.py`); bản SHP cũ giữ làm dự phòng.
+- Cameo đang dùng: `usskyic.pcx`, `usskyel.pcx` (`tools/make_cameos.py`); bản SHP cũ giữ làm dự phòng.
 - Mã dựng: `tools/make_skyhammer.py`, cameo `tools/make_skyhammer_cameo.py`, âm thanh `USSkyLaunch`, `USSkyBombAttack`.
 - AI chưa biết sản xuất. Chưa thử trong game.
 

@@ -48,7 +48,7 @@ Máy bay chính của Mỹ, thay Harrier (ID `ORCA`). Các nước Đồng minh 
 ## Robot Tank của America (ID `USROBO`, laser `USROBOL`)
 - Cần War Factory và Air Force Command. Không cần Robot Control Center để mua hay vận hành; America cũng không còn xây trạm đó (ID `GAROBO`). Các nước Đồng Minh khác giữ hệ thống gốc.
 - Chỉ số thân xe theo Robot Tank gốc. Hình dựng mới từ đầu bằng `tools/make_robot_tank.py`, giữ ý tưởng của mẫu gốc: ba chân vuốt lơ lửng mũi màu phe, cổ quay, nòng dài, ăng ten. Bản pháo mắt xanh, bản laser mắt đỏ và nòng có vòng từ.
-- Cameo `urobic` (`tools/make_robot_cameo.py`), hai hoạt ảnh nổ `USROBDIE`, `USROBDI2`.
+- Cameo `urobic` (PCX `usrobic`, `tools/make_cameos.py`), hai hoạt ảnh nổ `USROBDIE`, `USROBDI2`.
 - Có Laser Tech Center: pháo chính đổi thành laser, 60 sát thương, nhịp 50, tầm 6 (pháo cũ 65, nhịp 60, tầm 5), trúng tức thì, đánh được xe, lính và công trình.
 - AI Mỹ không còn ra Robot Tank vì `aimd.ini` gốc gọi ID cũ.
 

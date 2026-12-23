@@ -61,15 +61,19 @@ Hiệu ứng: xem mục "Hiệu ứng support power phải nhẹ". Cân bằng: 
 - Công trình dựng xong phải qua `tools/vanilla_grade.py` (chỉ chạy một lần trên bản chưa lọc). Thêm `--pad` cho hình có sẵn nền vuông sạch.
 - Trước khi giao: ghép sprite vào ảnh chụp trong game, đặt cạnh nhà và lính gốc.
 
-## Cameo kiểu ảnh chụp
-Phong cách chung cho đơn vị của Mỹ: góc máy thấp và sát, xe choán gần hết khung, nắng thật, trời xanh, dải chữ trong suốt. Ảnh PCX 256 màu, 60x48.
+## Cameo
+Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script dựng, chung khung, chung kiểu chữ. PCX 256 màu, 60x48.
 
-    python3 tools/make_hero_cameo.py <data.json> <thu_muc_ra> <don_vi> [anh_lon.png]
+    python3 tools/make_cameos.py <data.json có nn và pal> - [tên,tên,...] [thư_mục_ảnh_lớn]
 
-- `don_vi` nằm trong bảng `UNITS` của script; thêm xe mới chỉ cần một dòng (file VXL, góc quay, bề rộng, màu đất).
-- Trong art: `CameoPCX=`, `AltCameoPCX=` (Elite). Cameo SHP cũ vẫn giữ; muốn quay lại thì xóa hai dòng này.
-- Bộ binh: `python3 tools/make_infantry_cameo.py <thu_muc_ra>`, dùng tranh nửa người trong `tools/cameo_src` (cắt từ gói V5 và gói PeaceTrooper), cùng khung và kiểu chữ.
-- Bộ binh, bản tự dựng bằng khối 3D (dự trữ, chưa dùng): `python3 tools/make_sculpt_cameo.py <thu_muc_ra> <ranger|hunter|mortar|peace>`, kết quả ở `mod/reserve/cameo_tu_dung`. Cùng tên file với bản đang dùng, chép đè vào `assets` là đổi.
+- Dấu `-` là ghi thẳng vào `assets`; thay bằng một thư mục để xem thử. Bỏ trống tên là làm cả bộ (khoảng một phút).
+- **Xe:** nặn lại từ chính script của xe ở độ nét gấp ba, nên sửa model xong chỉ cần chạy lại là cameo khớp. Abrams, Apache, F-22, Stingray lấy từ VXL và bo tròn bớt voxel.
+- **Mỗi xe một cảnh đúng vai trò:** xe tăng đang bắn, Bradley phóng tên lửa, Linebacker bắn lên trời chiều, Mirage cạnh cây ảo ảnh, Prism chiếu tia trong đêm. Nền chỉ vài mảng màu lớn, sáng tối đơn giản để đọc được ở cỡ thật.
+- **Bộ binh:** giữ tranh của người chơi trong `tools/cameo_src`, chỉ chỉnh sáng và lên khung chung.
+- Thêm đơn vị: một hàm dựng cảnh và một dòng trong bảng `UNITS`.
+- Trong art: `CameoPCX=`, `AltCameoPCX=` (Elite, ba vạch vàng). Cameo SHP cũ vẫn giữ làm dự phòng; muốn quay lại thì xóa hai dòng này.
+- Các nút thử mod (`mod/dev`): `tools/make_client_art.py`, `tools/make_cheat_cameo.py`, cùng khung qua `power()`.
+- Bản bộ binh tự dựng bằng khối 3D (dự trữ, chưa dùng): `tools/make_sculpt_cameo.py`, kết quả ở `mod/reserve/cameo_tu_dung`.
 
 ## Hiệu ứng support power phải nhẹ
 Học cách làm của Mental Omega (chỉ học cách dựng, hình tự vẽ):

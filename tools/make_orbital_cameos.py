@@ -56,21 +56,9 @@ def power_mark():
     m = ((abs(d - 14.5) < .75) | (u < .6) & (v > 10) & (v < 18.5) | (v < .6) & (u > 10) & (u < 21) | (d < 1.1)).astype(float); glow(a, m, (190, 0, 0), .9); return np.where(m[..., None] > 0, (255, 46, 38), a)
 
 def power(a, s, p):
-    """nut support power: khung kinh vat sang, goc bo tron, luu PCX 256 mau voi bang mau rieng (Ares yeu cau 256 mau)"""
-    a = np.array(Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((60, 48), Image.LANCZOS), float); a = ((a - 90) * 1.1 + 92).clip(0, 255)
-    for j in range(38, 48): a[j] *= max(.22, 1 - (j - 37) / 4)
-    y, x = np.mgrid[0:48, 0:60]; tint = np.array((150, 178, 205.))
-    for m, k in ((y == 0, .62), (y == 1, .36), (y == 2, .16), (x == 59, .5), (x == 58, .28), (x == 0, .22), (y == 47, .0)): a[m] = a[m] * (1 - k) + tint * k
-    a += (np.exp(-np.hypot(x - 2, y - 1.5)**2 / 7) * 190)[..., None]
-    w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; px = (60 - w) // 2; pts = []
-    for c in s:
-        if c == ' ': px += 3; continue
-        g = G[c].split(','); pts += [(41 + j, px + i, j) for j, l in enumerate(g) for i, b in enumerate(l) if b == '1']; px += len(g[0]) + 1
-    for j, i, _ in pts: a[j + 1, min(59, i + 1)] = a[j + 1, min(59, i + 1)] * .2
-    for j, i, r in pts: a[j, i] = 255 - 13 * r
-    a = a.clip(0, 255); 
-    for j, i in ((0, 0), (0, 59), (47, 0), (47, 59), (0, 58), (1, 59), (46, 59), (47, 58), (0, 1), (1, 0), (46, 0), (47, 1)): a[j, i] = (0, 0, 0)
-    Image.fromarray(a.astype(np.uint8)).quantize(255, method=Image.MEDIANCUT, dither=0).save(p)
+    """nut support power, chung khung va kieu chu voi ca bo cameo"""
+    import make_cameos as C
+    C.finish(np.array(Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((C.W, C.H), Image.LANCZOS), np.float32), s, p)
 
 def finish(a, lines, ks, cs, hdr, p):
     a = np.array(Image.fromarray(a.clip(0, 255).astype(np.uint8)).resize((60, 48), Image.LANCZOS), float); a = np.clip((a - 100) * 1.12 + 100, 0, 255); y0 = 48 - 7 * len(lines)

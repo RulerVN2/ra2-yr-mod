@@ -1,6 +1,6 @@
 # Mirage Tank và Prism Tank mẫu mới
 
-Hai xe Tier 3 của các nước Đồng minh ngoài America. Model tạc từ đầu, không dùng khối của game gốc. Chỉ số, vũ khí, tiếng và cameo giữ nguyên.
+Hai xe Tier 3 của các nước Đồng minh ngoài America. Model tạc từ đầu, không dùng khối của game gốc. Chỉ số, vũ khí, và tiếng giữ nguyên.
 
 | | Mirage Tank (ID `MGTK`) | Prism Tank (ID `SREF`) |
 |---|---|---|

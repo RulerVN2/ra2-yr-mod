@@ -37,8 +37,9 @@ def icon(level):
     lo, hi = (((14, 28, 58), (40, 74, 122)), ((58, 34, 8), (150, 98, 26)))[level]; a = cloudy(lo, hi, 5 + level, 30); g = ((60, 130, 230), (255, 170, 40))[level]
     glow(a, np.exp(-.5 * (((xx - 24) / 14)**2 + ((yy - 21) / 11)**2)), g, 1.2)
     for i in range(12): th = np.arctan2(yy - 21, xx - 24); a += ((np.abs(((th + i * np.pi / 6 + .2) % (2 * np.pi)) - np.pi) < .09) * 26.)[..., None] * np.array(g) / 255
-    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); B = Image.new('RGBA', (62 * 4, 74 * 4)); crate(ImageDraw.Draw(B), 31, 58, 1.28, True, 0)
-    B = B.crop(B.getbbox()); h = 37; B = B.resize((int(B.width * h * Z / B.height), h * Z), Image.LANCZOS); im.paste(B, (int(24 * Z - B.width / 2), int(2 * Z)), B)
+    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im); B = Image.new('RGBA', (62 * 4, 74 * 4)); crate(ImageDraw.Draw(B), 31, 58, 1.28, False, 0)
+    from make_drop_cameos import chute
+    a, _ = chute(a, 22, 11, 11.5, [(236, 238, 244), (150, 158, 178)] * 3 + [(236, 238, 244)], sag=.72); B = B.crop(B.getbbox()); h = 14; B = B.resize((int(B.width * h * Z / B.height), h * Z), Image.LANCZOS); im.paste(B, (int(22 * Z - B.width / 2), int(26 * Z)), B)
     c = ((150, 215, 255, 255), (255, 226, 96, 255))[level]; e = ((16, 50, 110, 255), (110, 54, 0, 255))[level]
     for n in range(2 + level):
         y0 = 26 - n * 8 + 3 * level; pts = [(48, y0 - 7), (56, y0 + 1), (56, y0 + 5.5), (48, y0 - 2), (40, y0 + 5.5), (40, y0 + 1)]
