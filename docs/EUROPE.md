@@ -68,31 +68,34 @@ Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu
 - Dựng lại: `python3 tools/make_arbalest.py <normals.json> assets/allied <thu_muc_tam>`, `tools/make_wrecks.py <data.json> <thu_muc_tam> assets/die acarb`, `tools/make_cameos.py <pal.json> - arbalest`.
 
 ## Chrono Tank
-Xe khống chế bậc 3: khóa cứng một mục tiêu để đồng đội xử lý, tự bắn hạ thì chậm. Ý tưởng và dáng xe từ gói của tác giả mod; hình, hiệu ứng, tiếng và luật dựng lại.
+Xe khống chế bậc 3, **không gây sát thương**: khóa cứng một mục tiêu cho đồng đội xử lý; có Chrono Warshop thì xóa hẳn mục tiêu khỏi thời gian, theo cách của Charon Tank trong Mental Omega. Ý tưởng và dáng xe từ gói của tác giả mod; hình, hiệu ứng, tiếng và luật dựng lại.
 
 | | Gói gốc | Đang dùng |
 |---|---|---|
 | Giá / máu / giáp / tốc độ | 1800 / 520 / nặng / 6 | như gói (sau Warshop 560 máu, như gói) |
 | Điều kiện | War Factory, Battle Lab | như gói |
-| Tia đóng băng | 35 sát thương, nhịp 65, tầm 7,5 | 45, nhịp 60, tầm 7,5 (tinh nhuệ 55, 52, 8) |
+| Tia đóng băng | 35 sát thương, nhịp 65, tầm 7,5 | không sát thương, nhịp 60, tầm 7,5 (tinh nhuệ 52, 8) |
 | Cách đóng băng | EMP, không ăn bộ binh thường | hiệu ứng riêng 75 khung hình, khóa cả lính lẫn xe; công trình, kể cả phòng thủ, không bị đóng băng |
 | Nâng cấp | ba loại xe, bấm D đổi chế độ, một nút support power | có Chrono Warshop là mọi Chrono Tank tự đổi (`EUCHUpgradeSW`, như M1 Abrams của Mỹ) |
 | Xóa sổ | chỉ là sát thương, vẫn nổ và để xác | vũ khí `Temporal` thật: mục tiêu biến mất, không nổ, không xác |
-| Hồi máu | cố định mỗi phát, bắn đất cũng hồi | chỉ khi xóa sổ, theo lượng máu đã rút |
+| Hồi máu | cố định mỗi phát, bắn đất cũng hồi | chỉ trong lúc xóa sổ, theo máu mục tiêu bị xóa |
 
 **Sau Chrono Warshop (`EUCHTL`):**
-1. Mỗi phát trúng tích một nấc năng lượng trên xe (tối đa 10 nấc, 240 khung hình không bắn thì mất).
-2. Lính, xe địch còn từ 60% máu trở xuống thì bị đánh dấu ở phát kế tiếp, rồi xe tự chuyển sang tia xóa sổ.
-3. Tia xóa sổ vừa bắn thì mọi nấc bung ra: mỗi nấc hồi 27 máu cho lính, xe phe mình và đồng minh trong 3 ô, gồm cả chính xe.
+1. Kẻ chưa bị đóng băng ăn tia đóng băng trước.
+2. Kẻ đang bị đóng băng (do xe này hay xe khác) ăn tia xóa sổ. Thời gian xóa tính bằng khung hình là 10 × máu còn lại / 20 (tinh nhuệ 27): xe 400 máu mất 200 khung hình, còn nửa máu thì mất một nửa.
+3. Suốt lúc xóa, cứ 32 khung hình (tinh nhuệ 24) một đợt máu được hút từ mục tiêu về xe theo một tia mảnh màu ngọc, hồi 21 máu cho mỗi lính, xe phe mình và đồng minh trong 3 ô quanh xe, gồm cả chính nó.
 
-- Với xe, tổng hồi mỗi đơn vị vào khoảng một phần ba máu mục tiêu: xóa xe 400 máu (sau 5 phát trúng) hồi 135, xe 800 máu (sau 9 phát) hồi 243. `tests/test_chrono_tank.py` mô phỏng từng phát.
-- Công trình chỉ mất máu: không bị đóng băng, không bị xóa. Muốn vậy phần đóng băng nằm ở đầu nổ phụ `EUCHFreezeWH` (0% với ba loại giáp công trình), đi kèm mỗi phát qua `ExtraWarheads`. Ngoại lệ: Slave Miner của Yuri lúc cắm xuống vẫn mang giáp xe nên vẫn bị giữ.
-- Nấc vẫn tích khi bắn đất hoặc công trình, vì Phobos không phân biệt được; muốn hồi vẫn phải xóa một lính hoặc xe địch.
+- Mỗi đợt ứng với khoảng 64 máu bị xóa nên tổng hồi vào khoảng một phần ba máu mục tiêu: xóa xe đầy 400 máu hồi 126, xe 800 máu hồi 252. Mục tiêu ít máu hồi ít hơn do làm tròn theo đợt. `tests/test_chrono_tank.py` tính lại các con số này.
+- Xe bị phá, đi chỗ khác hay đổi mục tiêu thì mục tiêu được thả ra với đúng số máu cũ, và việc hồi máu dừng theo.
+- Nhiều xe cùng xóa một mục tiêu thì nhanh hơn, nhưng chỉ chiếc bắn đầu tiên nhận máu nên tổng hồi ít hơn.
+- Trong lúc bị xóa, mục tiêu không nhận sát thương từ ai khác. Đây là luật Temporal của game, giống Chrono Legionnaire.
+- Không nhắm được công trình, nên công trình phòng thủ là khắc tinh của xe này.
+- Vì không hạ ai nên bản chưa nâng cấp không lên cấp được; bản có Warshop lên cấp nhờ xóa mục tiêu.
 - Mất Warshop: xe đã đổi giữ nguyên, xe mới ra là bản thường. Giống Laser Tech Center.
-- **Học Mental Omega** (chỉ học cách làm và con số): Blizzard Tank bắn một laser xanh mảnh tắt sau 8 đến 12 khung hình, chớp nhỏ ở hai đầu; Charon Tank dùng vũ khí `Temporal` thật nên mục tiêu biến mất gọn; Time Freeze của Paradox Engine bọc mỗi đơn vị trong một vòng sáng mờ, khép lại, gợn nhẹ khi giữ rồi mở ra. Vòng của mod tự vẽ, khép theo chiều kim đồng hồ và cùng tông xanh với tia.
+- **Học Mental Omega** (chỉ học cách làm và con số): Blizzard Tank bắn một laser xanh mảnh tắt sau 8 đến 12 khung hình, chớp nhỏ ở hai đầu; Charon Tank dùng vũ khí `Temporal` thật, không trừ máu, mục tiêu yếu thì xóa nhanh hơn (`Temporal.HealthFactor=1.0`); Time Freeze của Paradox Engine bọc mỗi đơn vị trong một vòng sáng mờ, khép lại, gợn nhẹ khi giữ rồi mở ra. Vòng của mod tự vẽ, khép theo chiều kim đồng hồ và cùng tông xanh với tia.
 - Hai tia khác nhau về hình: đóng băng là laser mảnh, xóa sổ là tia lượn sóng. Một vũ khí chỉ vẽ được một kiểu tia vì game xét `IsLaser` trước `IsRadBeam`.
 - Bản sau Warshop có hai vòng con quay ôm vòm (cùng kiểu với Chrono Warshop), ba vuốt mở rộng, lõi sáng hơn. Dùng chung cameo.
-- Hiệu ứng: `EUCHMZ` đầu nòng, `EUCHHT` chỗ trúng, `EUCHFZ` vòng thời gian quanh kẻ bị đóng băng, `EUCHFE` vòng mở ra khi hết giờ, `EUCHER` và `EUCHEI` biến mất, `EUCHHL` sóng hồi máu, `EUCHHS` đốm sáng trên đơn vị được hồi.
+- Hiệu ứng: `EUCHMZ` đầu nòng, `EUCHHT` chỗ trúng, `EUCHFZ` vòng thời gian quanh kẻ bị đóng băng, `EUCHFE` vòng mở ra khi hết giờ, `EUCHDR` và `EUCHDRE` vòng giữ lúc đang xóa (kiêm đồng hồ nhịp hút máu), `EUCHER` biến mất, `EUCHHL` sóng hồi máu, `EUCHHS` đốm sáng trên đơn vị được hồi.
 - Giọng nói tạm dùng của Prism Tank. AI chưa biết đóng xe này.
 - Dựng lại: `python3 tools/make_chrono_tank.py <normals.json> assets/allied`, `tools/make_chrono_tank_fx.py assets/allied`, `tools/make_wrecks.py <data.json> assets/allied assets/die euchr`, `tools/make_cameos.py <pal.json> - chronotank`.
 - Chưa thử trong game.

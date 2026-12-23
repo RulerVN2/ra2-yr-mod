@@ -7,7 +7,7 @@ AIR_ONLY = {'USLBK', 'USLBKL'}                                          # Lineba
 VANILLA = {'SA', 'AP', 'HE', 'SSA', 'Special'}                          # dau dan goc, danh duoc ca ba nhom (Special: Skyhammer phong drone)
 GAME_AIR = {'Invisible4', 'AAHeatSeeker'}                                               # dan goc cua game, AG=no
 GROUPS = {'infantry': slice(0, 3), 'units': slice(3, 6), 'buildings': slice(6, 9)}
-SUPPORT = {'USCMAidWH', 'USCMTickWH', 'USCMHealWH', 'EUOverdriveWH', 'EURewindWH', 'USScanWH', 'USMarkWH', 'M1NullWH', 'EUCHRiftWH', 'EUCHChargeWH', 'EUCHReleaseWH', 'EUCHMendWH'}
+SUPPORT = {'USCMAidWH', 'USCMTickWH', 'USCMHealWH', 'EUOverdriveWH', 'EURewindWH', 'USScanWH', 'USMarkWH', 'M1NullWH', 'EUCHBeamWH', 'EUCHRiftWH', 'EUCHRiftEWH', 'EUCHPulseWH', 'EUCHMendWH', 'EUCHWaveWH'}
 
 
 def hits(w):
@@ -20,7 +20,7 @@ def hits(w):
 
 
 class TargetTests(unittest.TestCase):
-    units = [u for u, d in R.items() if (u.startswith('US') or u.startswith('EUCHT')) and 'Primary' in d and 'Strength' in d]
+    units = [u for u, d in R.items() if u.startswith('US') and 'Primary' in d and 'Strength' in d]
 
     def test_every_unit_hits_everything(self):
         self.assertGreater(len(self.units), 12)
@@ -45,8 +45,7 @@ class TargetTests(unittest.TestCase):
     def test_ground_fire(self):
         """Ctrl ban xuong dat va vao tuong: sung chinh phai nhan o trong"""
         for u in self.units:
-            ct = R.get(R[u]['Secondary' if u == 'EUCHTL' else 'Primary'], {}).get('CanTarget', 'all'); self.assertTrue(          # EUCHTL: Primary chi xoa so, tia thuong la Secondary
-                ct == 'all' or 'empty' in ct, (u, ct))
+            ct = R.get(R[u]['Primary'], {}).get('CanTarget', 'all'); self.assertTrue(ct == 'all' or 'empty' in ct, (u, ct))
 
     def test_warheads_registered(self):
         """Ares doc SW.Warhead truoc khi gap muc dau dan, nen dau dan phai co trong [Warheads]"""

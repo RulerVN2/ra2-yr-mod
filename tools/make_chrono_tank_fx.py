@@ -1,5 +1,5 @@
 """Hieu ung cua Chrono Tank. Hoc cach lam cua Mental Omega (hinh tu ve): tia manh, chop dau nong nho, chop trung nho, khong phu nen.
-euchmz chop dau nong; euchht cho trung: manh bang vo ra; euchfz vong thoi gian quanh ke dang dung im (khep lai roi lap); euchfe vong mo ra khi het gio; eucher muc tieu bi rut khoi thoi gian: vong sap vao trong (euchei: ban nho cho linh);
+euchmz chop dau nong; euchht cho trung: manh bang vo ra; euchfz vong thoi gian quanh ke dang dung im (khep lai roi lap); euchfe vong mo ra khi het gio; eucher muc tieu bi rut khoi thoi gian: vong sap vao trong;
 euchhl song hoi mau quanh xe (3 o); euchhs dom sang bay len tu quan duoc hoi mau (khong dung dau cong).
 Bang mau: euprfx.pal 1..31 (xanh bang) cho dong bang va xoa so; euchfx.pal 1..31 (ngoc bac, nhu Chrono Rewind) cho hoi mau.
 Chay: python3 tools/make_chrono_tank_fx.py assets/allied
@@ -89,10 +89,6 @@ def erase(N=18):
         o.append(k.out())
     return o
 
-def small():
-    """ban cho bo binh chet vi tia: cung hinh, bang nua"""
-    return [(lambda q: np.where((q > 0).reshape(50, 2, 52, 2).mean((1, 3)) >= .5, q.reshape(50, 2, 52, 2).max((1, 3)), 0).astype(np.uint8))(f) for f in erase()]
-
 def wave(N=16, R=3.):
     """song mong loang ra 3 o: mep truoc sang, sau lung tan thanh soi nhu mat nuoc; ngoc bac"""
     from make_chrono_fx import field
@@ -116,4 +112,4 @@ def mend(N=14):
     return o
 
 if __name__ == '__main__':
-    for n, f in (('euchmz', muzzle), ('euchht', hit), ('euchfz', freeze), ('euchfe', thaw), ('eucher', erase), ('euchei', small), ('euchhl', wave), ('euchhs', mend)): F = f(); shp(f'{sys.argv[1]}/{n}.shp', F); print(n, len(F), F[0].shape)
+    for n, f in (('euchmz', muzzle), ('euchht', hit), ('euchfz', freeze), ('euchfe', thaw), ('eucher', erase), ('euchhl', wave), ('euchhs', mend)): F = f(); shp(f'{sys.argv[1]}/{n}.shp', F); print(n, len(F), F[0].shape)
