@@ -63,6 +63,7 @@ def m_groza(): return m_allied(lambda M: [__import__('make_groza').hull(), __imp
 def m_apoc(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_apocalypse').hull(), __import__('make_apocalypse').turret())])      # doi ben y: trong game +y la ben trai xe, khong thi bua liem nguoc
 def m_v3(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_v3').launcher(TH=.50, top=58),)])
 def m_demo(n): return lambda: m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (getattr(__import__('make_demo_trucks'), n)(),)])
+def m_morzh(): return m_allied(lambda M: [__import__('make_morzh').body()])
 def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
@@ -272,6 +273,19 @@ def u_demo(pal):
 def u_warhead(pal):
     def fx(im, pj): x, y = pj((-9.6, 0, 25)); halo(im, (x, y), 9, (60, 110, 24), .55)
     return render(pal, m_demo('carrier')(), scene(19, (34, 52, 54), (150, 178, 120), (92, 98, 80), 27, cloud=(.46, (190, 208, 160), .7), far=('hill', (74, 92, 78), 9, 10), near=('tree', (46, 58, 44), 6, 5)), 38, 30, 47, 30.5, 22, sunx=-.8, team=(206, 26, 22), key=(1.02, .98, .78), over=fx, tone=.98, steel=1.)
+def jet(im, p, d, L, r0, r1, seed):
+    """luong lua: cum lua noi nhau to dan, trang o goc, cam roi do o ngon"""
+    g = np.random.default_rng(seed); d = np.array(d, float) / np.hypot(*d); n = np.array((-d[1], d[0])); m = np.zeros((H, W), np.float32); h = np.zeros((H, W), np.float32)
+    for t in np.linspace(0, 1, 26):
+        r = (r0 + (r1 - r0) * t**.8) * S * g.uniform(.8, 1.15); q = np.array(p) + d * L * S * t + n * g.normal(0, .28) * r; k = np.clip(1 - np.hypot(xx - q[0], yy - q[1]) / r, 0, 1); m = np.maximum(m, k); h = np.maximum(h, k * (1.35 - 1.0 * t))
+    z = noise((H, W), seed + 5, 15, 11); a = np.clip(m * 3.2 - .3 + (z - .5) * 1.5, 0, 1) * (m > .02); v = np.clip(h * 1.15 + (z - .45) * .9, 0, 1)[..., None]; c = np.where(v < .5, np.array((176, 38, 10)) + (np.array((255, 146, 34)) - np.array((176, 38, 10))) * v * 2, np.array((255, 146, 34)) + (np.array((255, 250, 214)) - np.array((255, 146, 34))) * (v - .5) * 2)
+    add(im, soft(a, 60) * .5, (190, 80, 16)); im[:] = mix(im, c, a)
+def u_morzh(pal):
+    def fx(im, pj):
+        for y, s in ((-11.6, 3), (11.6, 8)): p, d = dirn(pj, (41.5, y, 16.2), (68, y, 10.6)); jet(im, p, d, 19, 1., 5.2, s)
+    def un(im, pj):                                                          # nuoc ban trang quanh xich khi xe leo len bo
+        x, y = xx / S, yy / S; w = noise((H, W), 12, 26, 9); m = np.clip((y - 27) / 3, 0, 1); im[:] = mix(im, (46, 92, 112), m * .8); im[:] = mix(im, (150, 196, 206), m * np.clip((w - .62) * 6, 0, 1) * .8); dust(im, (30 * S, 33.5 * S), 23, (236, 246, 250), 7, 1.1)
+    return render(pal, m_morzh(), scene(27, (48, 74, 112), (240, 184, 132), (70, 96, 108), 53, cloud=(.45, (255, 218, 180), .75), far=('hill', (96, 96, 112), 9, 9)), 34, 17, 70, 34.5, 21, sunx=-.8, team=(206, 26, 22), key=(1.24, 1.12, 1.), under=un, over=fx, tone=.96)
 def u_blastrun(pal):
     def fx(im, pj):
         for x, y, r in ((10, 13, 3.4), (15, 9.6, 2.6)): halo(im, (x * S, y * S), r * 1.6, (190, 90, 24), .6)
@@ -404,7 +418,7 @@ def man(n):
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
-    'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
+    'morzh': ('MORZH', 'assets/soviet/', 'svmrz', u_morzh), 'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
     'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
     'flaktrack': ('FLAK TRACK', 'assets/soviet/', 'svflt', u_flaktrack),
     'groza': ('TESLA GROZA', 'assets/soviet/', 'svgrz', u_groza),

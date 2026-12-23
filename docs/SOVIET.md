@@ -117,6 +117,17 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Hai phe Eastern Bloc và Latin Union theo thiết kế sẽ dùng chung xe này; khi tách phe có thể sơn riêng.
 - Kiểm tra: `tests/test_flaktrack.py`. Chưa thử trong game.
 
+## Morzh (ID `SVMRZ`, `SVMRZL`; hình `SVMRZ`, dưới nước `SVMRZW`; mọi nước Soviet)
+Tên tiếng Nga nghĩa là hải mã. Xe lội nước bọc thép chở lính và phun lửa, đối xứng với Borillo của Mental Omega.
+
+- 1000$, 700 máu, giáp nặng, tốc độ 6, chở 6 lính (không chở xe), cần War Factory và Radar. Thấy được tàu ngầm và đơn vị tàng hình trong 7 ô. Cán được lính.
+- Vũ khí: hai ống phun lửa ở mũi, mỗi loạt 2 x 12 sát thương, nhịp 18 khung hình, tầm 5, lan 1,5 ô. Tổng gần bằng Mental Omega (45 mỗi 35 khung hình). Lính ăn 125 đến 150%, nhà 50%, phòng thủ 65%, xe chỉ 20%. Không bắn được máy bay.
+- **Bản Latin Union** (tạm: Cuba): sát thương mỗi loạt thấp hơn một chút (2 x 11) nhưng để lại vết xăng cháy trên đất, dùng chung `SVNapalmRad` và `SVFireSpreadWH` với Blast Runner.
+- Xe không có tháp, phải quay mũi về phía địch. Điểm yếu là pháo chống tăng tầm xa và máy bay.
+- Đi dưới nước theo kiểu Robot Tank (`SpeedType=Hover`, `MovementZone=AmphibiousDestroyer`), chạy bằng cơ chế xe xích. `WaterImage=SVMRZW` (Ares) đổi hình khi ở dưới nước: thân chìm đến vây thép, tấm chắn sóng dựng lên, ống thở kéo cao, có bọt sóng.
+- Hình tự tạc (`tools/make_morzh.py`): thân thuyền ôm hai xích, hai ống phun lửa như cặp ngà, hai cửa nóc dài cho lính. Xác xe: thêm `xac` vào lệnh để tách buồng lái cho `make_wrecks.py`. Âm thanh `SVMorzhAttack`, `SVMorzhMove`.
+- Giọng nói mượn giọng xe Soviet chung. Máy tính chưa biết dùng xe này. Kiểm tra: `tests/test_morzh.py`. Chưa thử trong game.
+
 ## V3 Launcher (ID `V3`, hình `SVV3`; mọi nước Soviet)
 - Vẫn là xe xích phóng một quả tên lửa đặt nghiêng trên lưng như bản gốc. Hình tự tạc (`tools/make_v3.py`): hai ca bin trước, giàn nâng, thùng dụng cụ; sau khi phóng xe còn lại giàn trống (`SVV3WO`).
 - Tên lửa sơn tối màu thép súng, mũi và cánh màu phe đã dịu lại; dùng chung cho lúc nằm trên xe và lúc bay (`SVV3R`).

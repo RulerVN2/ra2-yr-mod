@@ -191,6 +191,8 @@ def napalmblast(k):                                                      # Blast
 def flamejet(k):                                                         # sung phun lua: tieng phut gio am, khong dam, lach tach nhe; ngan de noi lien thanh luong
     z = k.sweep(.62, lambda t, f: min(1, t / .035) * np.exp(-max(0, t - .22) / .12) * (np.exp(-.5 * (np.log2(np.maximum(f, 20) / (420 + 500 * np.exp(-t / .1))) / 1.1)**2) + .22 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 3200) / .8)**2))); c = add(*[(k.burst(.02, 1600, 7000, lambda f: 1, lambda f: .003), .06 + .055 * i + k.r.uniform(0, .03), k.r.uniform(.04, .1)) for i in range(7)])
     return weigh(k, add((z / np.abs(z).max(), 0, 1), (c, 0, 1)), .3, .7, room=.12, drive=1.3)
+def morzhfire(k):                                                        # phun lua doi tren xe: nhu flamejet nhung tram va day hon
+    a = flamejet(k); return weigh(k, add((a, 0, 1), (tone(.5, 92, 60, .12, .16, saw), .01, .5), (k.burst(.5, 90, 700, lambda f: 1, lambda f: .16), .01, .6)), .5, .8, size=1.2, room=.14, drive=1.35)
 def volt(k):                                                             # thuong Tesla: tach gat, tieng set hai nhip (tia chinh roi tia nhay), u dien ngan
     T = .42; t = t_(T); gate = np.repeat(k.r.random(int(T * 210) + 2) > .42, SR // 210)[:len(t)]; z = k.sweep(T, lambda q, f: min(1, q / .002) * np.exp(-q / .1) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1300 + 4200 * np.exp(-q / .06))) / .75)**2)); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.3 + .7 * gate[:n]); hum = tone(T, 240, 120, .05, .11, saw)
     return weigh(k, np.tanh(1.6 * add((crack(.001), 0, 1.), (z, 0, 1.), (z, .085, .45), (hum, .002, .38), (shot(k, 260, .3, .2, 2.2, .1), 0, .4))), .36, .52, room=.18, drive=1.5)
@@ -274,6 +276,7 @@ def m_apoc(k): return engine(k, 15, 29, 3.2, tracks=1.0, rough=.7, dark=460)    
 def m_miner(k): return engine(k, 16, 27, 2.9, tracks=.8, rough=.5, dark=480)             # xe dao quang: may to chay cham, thung rong rung
 def m_groza(k): return engine(k, 17, 34, whine=(260, 720, .34), tracks=.5, rough=.3, dark=620)                                                     # may dau keo may phat, mo to dien hu len
 def m_medved(k): return engine(k, 24, 50, 2.6, tracks=.4, rough=.6, dark=760)               # may dau xe tai quan su, xich nhe hon xe tang
+def m_morzh(k): return engine(k, 21, 44, 2.9, tracks=.55, rough=.55, dark=560)               # may lon, xich nang, tram hon Medved
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
 def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
 def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
@@ -314,6 +317,7 @@ SOUNDS = {
     'SVDemoBlast':         (demoblast,   'sdmbl', 3, 92, 2, 9, 'Range=20'),
     'SVNukeBlast':         (nukeblast,   'snkbl', 2, 94, 2, 6, 'Range=24'),
     'SVNapalmBlast':       (napalmblast, 'snpbl', 3, 84, 3, 9, 'Range=16'),
+    'SVMorzhAttack':       (morzhfire, 'smrzf', 4, 62, 4, 6),
     'SVFlameAttack':       (flamejet, 'sflam', 4, 52, 4, 6),
     'SVVoltAttack':        (volt,     'svolt', 4, 66, 4, 6),
     'SVBunkerDrop':        (bunkerdrop, 'sbdrp', 2, 80, 2, 5, 'Range=14'),
@@ -351,6 +355,7 @@ SOUNDS = {
     'SVGrozaMove':         (m_groza,     'sgrzm', 2, 44, 2, 8, MOVE),
     'SVApocalypseMove':    (m_apoc,      'sapcm', 2, 48, 2, 7, MOVE),
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
+    'SVMorzhMove':         (m_morzh,     'smrzm', 2, 46, 2, 8, MOVE),
     'SVMedvedMove':        (m_medved,    'smdvm', 2, 44, 2, 8, MOVE),
     'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),
     'USHumveeMove':        (m_humvee,    'uhmvm', 2, 42, 2, 8, MOVE),
