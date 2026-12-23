@@ -14,7 +14,7 @@ def copy(a, b): os.makedirs(os.path.dirname(b), exist_ok=True); shutil.copyfile(
 
 def wanted(p, maps=True):
     d = p.split('/')
-    if d[0] in SKIP or d[0] in ('Map Editor', 'Map Renderer') or (d[0] == 'Maps' and not maps): return False
+    if d[0] in SKIP or d[0] in ('Map Editor', 'Map Renderer', 'Client') or (d[0] == 'Maps' and not maps): return False
     if d[0] == 'Resources' and (d[1] in SKIP_RES or d[1:3] in (['Binaries', 'arm64'], ['Compatibility', 'Unix'], ['Translations', 'ru'])): return False
     if p.startswith('INI/Game Options/') and d[-1] in ('NavalCombat.ini', 'NoSpawnPreview.ini', 'StolenTech.ini'): return False
     return not d[-1].endswith(SKIP_ANY[0]) and not d[-1].endswith('.dylib') and not (d[-1].endswith(SKIP_ANY[1]) and d[-1] not in KEEP_ICON)
