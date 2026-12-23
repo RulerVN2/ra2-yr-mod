@@ -21,6 +21,7 @@ Lớp con (Ares `[ArmorTypes]`) chép số từ lớp gốc, chỉ khác ở đ�
 |---|---|---|
 | `jetpack` | `flak` | Rocketeer: tên lửa Guardian GI trúng 75% thay vì 20% |
 | `insulated` | `heavy` | Tesla Groza cách điện: vũ khí Tesla chỉ còn 45 đến 55% |
+| `bomb` | `light` | Ba xe cảm tử Xô Viết: vụ nổ của nhau chỉ còn 25%, không nổ dây chuyền |
 | `defense` | `steel` | công trình phòng thủ: lính chống tăng phá được (65 đến 70%), nhà thường thì không |
 | `aircraft`, `airship` | `light`, `medium` | máy bay, Kirov: tách khỏi xe để sau này chỉnh riêng |
 | `ship`, `frigate`, `boat` | `heavy`, `medium`, `light` | tàu chiến lớn; Aegis, Sea Scorpion, tàu vận tải; cá heo và mực |

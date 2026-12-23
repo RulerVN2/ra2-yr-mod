@@ -180,6 +180,14 @@ def v3launch(k):                                                         # dong 
     return weigh(k, add((r / np.abs(r).max(), 0, 1), (z / np.abs(z).max(), .03, .9), (cannon(k, .7, .5), 0, .45)), .62, 1.3, size=1.5, room=.22, drive=1.5)
 def v3blast(k):                                                          # dau no 250: cu dam tram, manh vo va vong am lon, to hon phao Apocalypse
     return weigh(k, add((cannon(k, 1.7, 1.7, 3.0), 0, 1), (cannon(k, 1.1, .9), .07, .5), (metal(k, (240, 390, 610), .07, .5), .1, .10)), .66, 1.5, size=1.7, room=.34, drive=1.9)
+def demoblast(k):                                                        # Demolition Truck: qua bom nang, hai cu dam lien, thep thung xe vang bay
+    return weigh(k, add((cannon(k, 1.9, 2.0, 3.2), 0, 1), (cannon(k, 1.3, 1.1), .09, .55), (metal(k, (210, 340, 560, 900), .10, .7), .14, .10)), .68, 1.9, (0, .09), size=1.9, room=.36, drive=2.0)
+def nukeblast(k):                                                        # Warhead Carrier: hut hoi mot nhip, dam tram nhat trong ba xe, roi gio gam cuon len theo cot nam
+    z = k.sweep(2.6, lambda t, f: min(1, t / .5) * np.exp(-max(0, t - .5) / .8) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (120 + 160 * np.exp(-t / .6))) / 1.2)**2)); s = k.sweep(.12, lambda t, f: (t / .12)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 900) / 1.2)**2))
+    return weigh(k, add((s / np.abs(s).max(), 0, .22), (cannon(k, 2.2, 2.2, 3.2), .11, 1), (z / np.abs(z).max(), .16, .7)), .72, 2.5, (.11,), size=2.2, room=.42, drive=1.9)
+def napalmblast(k):                                                      # Blast Runner: tieng phut xang chay, it dam, nhieu gio, lach tach ve cuoi
+    z = k.sweep(1.7, lambda t, f: min(1, t / .06) * np.exp(-max(0, t - .1) / .5) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 900 * np.exp(-t / .22))) / 1.25)**2)); c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .5 + .085 * i + k.r.uniform(0, .05), k.r.uniform(.05, .16)) for i in range(12)])
+    return weigh(k, add((cannon(k, 1.15, 1.0, 2.4), 0, .8), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .5, 1.3, size=1.3, room=.24, drive=1.6)
 def sentry(k): return weigh(k, add((shot(k, 470, .50, .15, 2.4, .12), 0, 1), (shot(k, 520, .47, .15, 2.4, .12), .055, .85), (shot(k, 490, .48, .15, 2.4, .12), .11, .8)), .34, .42, (0, .055, .11))      # cap dai lien doi: ba phat gat, khan
 def helion(k):                                                           # Helion Rifle: lo phan ung hit mot nhip, tia sang gat, duoi hai not lech nhau nghe la tai
     t = t_(.06); up = np.sin(2 * np.pi * (900 * t + 9000 * t**2)) * (t / .06)**1.4; b = lbody(k, laser(k, 2950, 520, .42, .045, .11, .6, .30), .30, .46, body=.6)
@@ -295,6 +303,9 @@ SOUNDS = {
     'SVMedvedAttack':      (kpv,      'smdva', 4, 60, 4, 6),
     'SVV3Launch':          (v3launch, 'sv3la', 3, 78, 3, 7, 'Range=15'),
     'SVV3Impact':          (v3blast,  'sv3im', 3, 90, 3, 9, 'Range=18'),
+    'SVDemoBlast':         (demoblast,   'sdmbl', 3, 92, 2, 9, 'Range=20'),
+    'SVNukeBlast':         (nukeblast,   'snkbl', 2, 94, 2, 6, 'Range=24'),
+    'SVNapalmBlast':       (napalmblast, 'snpbl', 3, 84, 3, 9, 'Range=16'),
     'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
     'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),
     'USLaserHit':          (lhit,     'ulhit', 4, 34, 3, 10),

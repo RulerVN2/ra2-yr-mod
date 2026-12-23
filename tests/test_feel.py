@@ -3,7 +3,7 @@ import os, re, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from veterancy_table import load
 R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini'))
-SOVIET = 'APOC HTNK HTK SVMDV TTNK V3 HARV SMCV'.split(); WEST = 'USBDG USBRD USM1 USM1L EUCHT EUCHTL USHMV USROBO USROBOL USSKYH USLBK USLBKL TNKD SREF MGTK MTNK FV CMIN AMCV LTNK'.split()
+SOVIET = 'APOC HTNK HTK SVMDV TTNK V3 HARV SMCV DTRUCK SVWHC SVBRN'.split(); WEST = 'USBDG USBRD USM1 USM1L EUCHT EUCHTL USHMV USROBO USROBOL USSKYH USLBK USLBKL TNKD SREF MGTK MTNK FV CMIN AMCV LTNK'.split()
 
 
 class Feel(unittest.TestCase):

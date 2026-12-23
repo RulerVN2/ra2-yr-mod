@@ -105,6 +105,26 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Âm thanh riêng: `SVV3Launch`, `SVV3Impact`. Có xác nổ hai kiểu. Cameo `svv3ic.pcx`, `svv3el.pcx`.
 - Kiểm tra: `tests/test_v3_sentry_tanya.py`. Chưa thử trong game.
 
+## Ba xe cảm tử: Demolition Truck, Warhead Carrier, Blast Runner
+Mỗi nước Soviet một bản. Eastern Bloc và Latin Union chưa tách thành nước riêng nên **tạm** đặt vào chỗ của Libya, Iraq và Cuba; không có ý gắn các nước đó với hai khối này.
+
+| | Bản gốc | Demolition Truck | Warhead Carrier | Blast Runner |
+|---|---|---|---|---|
+| ID, hình | `DTRUCK` | `DTRUCK`, `SVDMT` | `SVWHC` | `SVBRN` |
+| Phe | Libya | Nga | Eastern Bloc (tạm: Libya, Iraq) | Latin Union (tạm: Cuba) |
+| Giá, máu, tốc độ | 1500, 150, 5 | 1300, 350, 6 | 1600, 480, 5 | 800, 200, 9 |
+| Sát thương ở tâm, bán kính | 300, 8 ô | 180, 8 ô | 210, 8 ô | 130, 5 ô |
+| Lính ăn | 100% | 15 đến 20% | 20 đến 25% | 40 đến 55% |
+| Để lại | phóng xạ 100 | không | phóng xạ 200 | xăng cháy, bán kính 5 ô |
+
+- **Hạ sức theo Mental Omega:** Demolition Truck dùng đúng sát thương, độ lan và hệ số giáp của bản đó (180; 20/20/15/100/90/80/110/140/40; phòng thủ 160%). Một xe không diệt nổi một xe tăng lành: Rhino mất 35%, Abrams 27%, Apocalypse 14%. Vai chính là phá phòng thủ và nhà.
+- **Không nổ dây chuyền:** lớp giáp riêng `bomb` chỉ ăn 25% ba vụ nổ này (bản gốc một xe nổ là cả đoàn nổ theo).
+- **Phím triển khai** cho nổ tại chỗ (`Deployer`, `DeployFire`, `DeployFireWeapon=0`). Bị bắn hỏng cũng nổ như vậy. Không tự lao vào địch khi chưa có lệnh. `Size=6` nên không lên được xe chở quân.
+- Vùng xăng cháy của Blast Runner dùng cơ chế phóng xạ tùy biến của Phobos (`[RadiationTypes] SVNapalmRad`, màu cam, đầu đạn `SVNapalmWH`), chỉ hại lính và xe nhẹ, không hại công trình. Bảy vệt lửa là hình (`SVFireSpreadWH` qua `ExtraWarheads`).
+- Hình tự tạc (`tools/make_demo_trucks.py`): xe tải mũi dài chở quả bom có cánh đuôi thò ra sau; xe tám bánh mang thùng chì đứng, khe sáng xanh, nắp vẽ dấu phóng xạ; xe khung ống bốn bánh buộc thùng xăng và thuốc nổ. Vụ nổ `tools/make_demo_fx.py`: quả lửa, nấm hạt nhân nhỏ, lửa xăng. Âm thanh `SVDemoBlast`, `SVNukeBlast`, `SVNapalmBlast`.
+- Máy tính: đội cảm tử của Libya chuyển sang Warhead Carrier. Máy chơi Nga, Iraq, Cuba chưa biết dùng xe mới.
+- Kiểm tra: `tests/test_demo_trucks.py`. Chưa thử trong game.
+
 ## Sentry Gun (ID `NALASR`, hình `NASSNT`, tháp `NASSNL`)
 - Lô cốt gạch thép tròn thấp, tháp nhỏ quay 32 hướng với cặp đại liên nằm ngang. Dùng chung vật liệu với Flak Cannon nhưng khác dáng: Flak Cannon bốn chân, nòng chếch lên trời.
 - Vũ khí riêng `SVSentryGun`: mỗi loạt 2 viên x 25, nhịp 22 khung hình, tầm 6. Mạnh hơn bản gốc 18%, vẫn yếu trước xe tăng (đầu đạn `SA`).

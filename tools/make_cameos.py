@@ -62,6 +62,7 @@ def m_flaktrack():
 def m_groza(): return m_allied(lambda M: [__import__('make_groza').hull(), __import__('make_groza').turret()])
 def m_apoc(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_apocalypse').hull(), __import__('make_apocalypse').turret())])      # doi ben y: trong game +y la ben trai xe, khong thi bua liem nguoc
 def m_v3(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_v3').launcher(TH=.50, top=58),)])
+def m_demo(n): return lambda: m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (getattr(__import__('make_demo_trucks'), n)(),)])
 def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
@@ -265,6 +266,17 @@ def u_v3(pal):
         for x, y, x2, y2, k in ((47, 19, 55, 6, .8),):                                                          # mot qua da phong bay cao phia xa
             smoke(im, (x * S, y * S), (x2 * S, y2 * S), 1.7 * k, .8 * k, (240, 226, 214), int(x), .8, 9); d = np.array((x2 - x, y2 - y)) / np.hypot(x2 - x, y2 - y); rocket(im, (x2 * S, y2 * S), at((x2 * S, y2 * S), d, 4.6 * k), 1. * k, 4 * k, (150, 26, 22), (112, 116, 124))
     return render(pal, m_v3(), scene(17, (48, 66, 108), (236, 176, 126), (122, 100, 78), 71, cloud=(.46, (255, 208, 170), .8), far=('hill', (112, 96, 104), 8, 9), near=('tree', (62, 62, 52), 6, 5)), 64, 13, 49, 27, 22, sunx=-.8, team=(206, 26, 22), key=(1.36, 1.2, 1.), over=fx, tone=1.0, steel=.95, dist=150)
+def u_demo(pal):
+    def un(im, pj): dust(im, (38 * S, 33 * S), 16, (206, 184, 150), 6)
+    return render(pal, m_demo('truck')(), scene(19, (54, 70, 108), (240, 180, 124), (126, 106, 82), 33, cloud=(.44, (255, 212, 170), .75), far=('hill', (118, 100, 100), 8, 9), near=('city', (78, 66, 74), 7, 6)), 42, 17, 47, 30.5, 22.5, sunx=-.8, team=(206, 26, 22), key=(1.34, 1.2, 1.), under=un, tone=1., steel=1.05)
+def u_warhead(pal):
+    def fx(im, pj): x, y = pj((-9.6, 0, 25)); halo(im, (x, y), 9, (60, 110, 24), .55)
+    return render(pal, m_demo('carrier')(), scene(19, (34, 52, 54), (150, 178, 120), (92, 98, 80), 27, cloud=(.46, (190, 208, 160), .7), far=('hill', (74, 92, 78), 9, 10), near=('tree', (46, 58, 44), 6, 5)), 38, 30, 47, 30.5, 22, sunx=-.8, team=(206, 26, 22), key=(1.02, .98, .78), over=fx, tone=.98, steel=1.)
+def u_blastrun(pal):
+    def fx(im, pj):
+        for x, y, r in ((10, 13, 3.4), (15, 9.6, 2.6)): halo(im, (x * S, y * S), r * 1.6, (190, 90, 24), .6)
+    def un(im, pj): dust(im, (22 * S, 32 * S), 14, (214, 180, 130), 9)
+    return render(pal, m_demo('runner')(), scene(17, (72, 108, 140), (250, 196, 118), (156, 126, 84), 41, cloud=(.4, (255, 226, 180), .7), far=('hill', (146, 112, 92), 9, 14), near=('tree', (84, 80, 52), 7, 4)), 40, 17, 46, 31, 22.5, sunx=-.8, team=(206, 26, 22), key=(1.36, 1.22, 1.), under=un, over=fx, tone=1., steel=1.05)
 def u_linebacker(pal):
     def fx(im, pj):
         for y in (-11.4, 11.4):
@@ -384,6 +396,7 @@ UNITS = {
     'flaktrack': ('FLAK TRACK', 'assets/soviet/', 'svflt', u_flaktrack),
     'groza': ('TESLA GROZA', 'assets/soviet/', 'svgrz', u_groza),
     'apoc': ('APOCALYPSE', 'assets/soviet/', 'svapx', u_apoc),
+    'demo': ('DEMO TRUCK', 'assets/soviet/', 'svdmt', u_demo), 'warhead': ('WARHEAD', 'assets/soviet/', 'svwhc', u_warhead), 'blastrun': ('BLAST RUNNER', 'assets/soviet/', 'svbrn', u_blastrun),
     'v3': ('V3 LAUNCHER', 'assets/soviet/', 'svv3', u_v3), 'sentry': ('SENTRY GUN', 'assets/soviet/', 'svsnt', b_sentry, False),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
