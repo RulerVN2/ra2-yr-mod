@@ -23,8 +23,9 @@ def lamps(put, f, y, z, F, w, h):
         q = (abs(y - s * w) < 1.6) & (f > F - 5) & (f < F) & (abs(z - h) < 1.6); put(q, 57); put(q & (f > F - 1) & (abs(y - s * w) < 1) & (abs(z - h) < 1), 33)
 
 # ---------------------------------------------------------------- Mirage
-GZ, GF = 20.4, 37.5                                                     # do cao va dau sung
-PA, PZ, PF, TL = 15.2, 25.4, -12.5, np.radians(38)                      # tam tam chieu hinh: ngang, cao, doc; do nga
+GZ, GF = 21.6, 43.6                                                     # do cao va dau sung
+K = 1.07                                               # ti le ca xe Mirage
+PA, PZ, PF, TL = 16.4, 26.4, -12.5, np.radians(38)                      # tam tam chieu hinh: ngang, cao, doc; do nga
 
 def pod(put, f, a, z, fc, L, a0, a1, H, ks):
     """cum xich roi hai dau vat"""
@@ -40,7 +41,7 @@ def cowl(put, f, a, z, f0, f1, a0, a1, z0, z1, nose, tail):
     put(m, 91); put(o & (z > z0 + 3), 90); put(o & (z <= z0 + 3), 93); put(o & (abs(z - z0 - 3) < .5), 88); put(rf, 89); put(rf & (z < z1 - 1), 91); put(o & (z < z0 + .8), 95); return m, o, rf
 
 def mirage(part='all'):
-    f, y, z = grid(31, 38.5, 22, 0, 36); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
+    g_ = grid(33.4, 53, 26, 0, 42.6); f, y, z = (q / K for q in g_); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
     if part != 'gun':
         # bon cum xich roi: sau to va rong, truoc nho va khep vao
         pod(put, f, a, z, -14.5, 15, 12.4, 20, 11, (-6.6, 0, 6.6)); pod(put, f, a, z, 18.6, 10.4, 9.6, 16, 8.6, (-3.2, 3.2))
@@ -59,12 +60,17 @@ def mirage(part='all'):
         for s in (-1, 1):
             lp = (abs(y - s * 12.6) < 1.7) & (f > 25.8) & (f < 30.2) & (abs(z - 8) < 1.3); put(lp, 57); put(lp & (f > 29.2) & (abs(y - s * 12.6) < 1.1) & (abs(z - 8) < .8), 33)
             tl = (abs(y - s * 16.4) < 2) & (f < -28.6) & (f > -30.4) & (abs(z - 10.8) < 1.1); put(tl, 57); put(tl & (f < -29.6) & (abs(y - s * 16.4) < 1.4) & (abs(z - 10.8) < .7), 200)
+        # mui huc: hai ngam giap truoc giua
+        pr = (f > 25) & (f < 32.4 - a * .34) & (a < 7.6) & (z > 5 + np.clip(f - 28, 0, 9) * .5) & (z < 11.4 - np.clip(f - 25, 0, 9) * .5); put(pr, 91); put(pr & (z > 10.2 - np.clip(f - 25, 0, 9) * .5), 89); put(pr & (z < 6.4), 95); put(pr & (abs(a - 3.6) < .45), 57); put(pr & (a < 2.4) & (z > 8), 19)
+        # hai ong xa dung sau ham sung
+        for s in (-1, 1):
+            q = np.hypot(f + 22.6, y - s * 8.6); ex = (q < 2.2) & (z > 14) & (z < 21.4 - (f + 22.6) * .6); put(ex, 60); put(ex & (z > 20.2 - (f + 22.6) * .6), 57); put(ex & (abs(z - 17.4) < .6), 92); put((q < 1.4) & (z > 19.4) & (z < 21.2 - (f + 22.6) * .6), 184)
         # duoi: hai ong xa phang, vach canh bao
         rr = h & (f < -27); put(rr & (a < 9.4) & (z > 7.6) & (z < 11.8), 57); put(rr & (a < 8.8) & (z > 8.2) & (z < 10.4) & (np.floor((y + 30) * .8) % 2 == 0), 61); put(rr & (a < 8.8) & (z > 10.8) & (z < 11.8) & (np.floor((y + 30) / 1.6) % 2 == 0), 184)
         dk = rf & (f < -15.4) & (f > -25.4) & (a < 7.4) & (a > .7); put(dk, 60); put(dk & (np.floor((f + a * .5) * .8) % 2 == 0), 57)
         # hai tam chieu hinh nga theo mai: khung luc giac dai, kinh toi, cac o luc giac phat sang
-        n = (a - PA) * np.cos(TL) + (z - PZ) * np.sin(TL); t = -(a - PA) * np.sin(TL) + (z - PZ) * np.cos(TL); u = f - PF; hx = np.maximum(abs(t) / 9, abs(u) / 12.6 * .72 + abs(t) / 9 * .42)
-        pn = (abs(n) < 1.7) & (hx < 1) & (z > 13); put(pn, 92); put(pn & (n > .6), 89); put(pn & (n < -.6), 95); put(pn & (n > -.2) & (abs(u) > 11.4) & (hx < 1), 19); gs = pn & (n > .2) & (hx < .84); put(gs, 57)
+        n = (a - PA) * np.cos(TL) + (z - PZ) * np.sin(TL); t = -(a - PA) * np.sin(TL) + (z - PZ) * np.cos(TL); u = f - PF; hx = np.maximum(abs(t) / 9.8, abs(u) / 13.8 * .72 + abs(t) / 9.8 * .42)
+        pn = (abs(n) < 2.2) & (hx < 1) & (z > 13); put(pn, 92); put(pn & (n > .6), 89); put(pn & (n < -.6), 95); put(pn & (n > -.2) & (abs(u) > 12.2) & (hx < 1), 19); put(pn & (n > 1.2) & (hx > .86) & (abs(u) < 12.2), 88); gs = pn & (n > .4) & (hx < .84); put(gs, 57)
         q = 6.6; best = np.full(f.shape, 9.); cid = np.zeros(f.shape, np.int8)
         for c, (cu, ct) in enumerate([(0, 0), (q, 0), (-q, 0), (q / 2, q * .866), (-q / 2, q * .866), (q / 2, -q * .866), (-q / 2, -q * .866), (1.5 * q, q * .866), (-1.5 * q, q * .866), (1.5 * q, -q * .866), (-1.5 * q, -q * .866)]):
             du, dt = abs(u - cu), abs(t - ct); d = np.maximum(du, du * .5 + dt * .866); k = d < best; best[k] = d[k]; cid[k] = c
@@ -73,65 +79,78 @@ def mirage(part='all'):
         for k in (-6, 6): put((abs(u - k) < .9) & (n < -1) & (n > -7) & (abs(t + n * .5 + 3.4) < 1) & (z > 14), 57)                                                         # chan do
         put((np.hypot(f + 25.4, y - 5.4) < .55) & (z > 15) & (z < 34), 57); put((np.hypot(f + 25.4, y - 5.4) < 1) & (z > 15) & (z < 19), 60); put((np.hypot(f + 25.4, y + 5.4) < .55) & (z > 15) & (z < 28), 57); put((np.hypot(f + 25.4, y + 5.4) < 1) & (z > 26.6) & (z < 28.4), 19)
     if part != 'hull':
-        # ham sung: mai nhon nhieu mat, chup kinh ngam
-        k = z - 15; tp = I(f, [-13, -8, 0, 12], [4, 9.4, 9.4, 7]); hw = I(f, [-13, -8, 2, 12], [5, 8.8, 8.6, 4.4]) - np.where(k > 4, (k - 4) * .7, (4 - k) * .12)
-        m = (k > 0) & (k < tp) & (a < hw) & (f > -13) & (f < 12); rf = m & (k > tp - .8); sd = m & (a > hw - 1.2); put(m, 92); put(sd & (f > 2), 93); put(sd & (f <= 2), 91); put(sd & (k < 1.4), 95); put(rf, 89); put(rf & (f > 1), 91); put(m & (abs(f - 2) < .4), 57); put(rf & (abs(a - 3.4) < 1.1) & (f > 3.4) & (f < 9.4), 19)
-        hc = np.hypot(f + 5, y - 2.4); put((hc < 2.7) & (k > 9) & (k < 10.6), 93); put((hc < 1.7) & (k > 9.8) & (k < 11), 57)
-        si = (abs(f + 1) < 2) & (abs(y + 3) < 1.7) & (k > 8.4) & (k < 12.2); put(si, 91); put(si & (k > 11.4), 89); put((f > .4) & (f < 1.4) & (abs(y + 3) < 1.2) & (k > 9.8) & (k < 11.4), 182)
-        # phao nhiet nong dai: be khoa, hai ray manh om loi, vong giu, mieng loe
-        w = z - GZ; core = np.hypot(y, w); bs = (f > 9) & (f < 17) & (a < 3.8 - np.clip(f - 13, 0, 9) * .2) & (abs(w) < 3.2 - np.clip(f - 13, 0, 9) * .25); put(bs, 94); put(bs & (w > 1.6), 91); put(bs & (abs(f - 13) < .4), 57)
-        put((f > 16) & (f < GF - 1.4) & (core < 1), 187); put((f > 16) & (f < GF - 1.4) & (core < 1.05) & (np.floor(f * .6) % 2 == 0), 182)
-        r = (f > 16) & (f < GF) & (a > .9) & (a < 2.3) & (abs(w) < 1.5); put(r, 57); put(r & (w > .8), 54); put((f > 16) & (f < GF) & (a < 1.4) & (w < -.8) & (w > -1.7), 57)
-        for q in (17.6, 24, 30): c = (abs(f - q) < .9) & (a < 2.9) & (abs(w) < 2.2); put(c, 92); put(c & (w > 1.3), 89)
-        put((f > 19) & (f < 22.6) & (a < 2.5) & (abs(w) < 1.7) & ((a > .9) | (w < 0)), 19)
-        mz = (f > GF - 3.4) & (f < GF) & (a < 3) & (abs(w) < 2.3); put(mz & (core > 1.1), 57); put(mz & (abs(f - GF + 2.8) < .5), 60); put((f > GF - 1.6) & (f < GF - .6) & (core < 1.2), 179)
-    return C, (f, y), 0.
+        # ham sung: khoi giap ba tang mui nhon, ma nghieng day; to hon han xe thuong
+        k = z - 14.6; tp = I(f, [-14.6, -9, 1, 14.4], [5, 11.4, 11.4, 7.4]); hw = I(f, [-14.6, -9, 3, 14.4], [5.6, 9.8, 9.8, 5]) - np.where(k > 5, (k - 5) * .75, (5 - k) * .10)
+        m = (k > 0) & (k < tp) & (a < hw) & (f > -14.6) & (f < 14.4); rf = m & (k > tp - .8); sd = m & (a > hw - 1.2); put(m, 92); put(sd & (f > 3), 93); put(sd & (f <= 3), 91); put(sd & (k < 1.4), 95); put(sd & (abs(k - 5) < .45), 88); put(rf, 89); put(rf & (f > 1), 91); put(m & (abs(f - 3) < .4), 57); put(rf & (abs(a - 3.8) < 1.3) & (f > 4.4) & (f < 11), 19)
+        ch = (f > 1) & (f < 13) & (a > hw - .4) & (a < hw + 1.3 - np.clip(f - 9, 0, 9) * .3) & (k > 1) & (k < 7.4 - np.clip(f - 8, 0, 9) * .4) & (z > 13); put(ch, 90); put(ch & (k < 1.8), 94); put(ch & (k > 6.6 - np.clip(f - 8, 0, 9) * .4), 88); put(ch & (abs(f - 6.6) < .4), 57)      # giap ma rieng
+        hc = np.hypot(f + 5.4, y - 2.8); put((hc < 3) & (k > 11) & (k < 12.8), 93); put((hc < 2) & (k > 12) & (k < 13.3), 57)
+        si = (abs(f - .4) < 2.3) & (abs(y + 3.2) < 2) & (k > 10) & (k < 14.8); put(si, 91); put(si & (k > 13.9), 89); put((f > 2.1) & (f < 3.2) & (abs(y + 3.2) < 1.4) & (k > 11.6) & (k < 13.8), 182)
+        # phao nhiet co lon: be khoa hop, hai ray giap om loi nung do, bon vong giu, mieng loe hai buong
+        w = z - GZ; core = np.hypot(y, w); bs = (f > 10) & (f < 20.4) & (a < 5 - np.clip(f - 15, 0, 9) * .22) & (abs(w) < 4.2 - np.clip(f - 15, 0, 9) * .25); put(bs, 94); put(bs & (w > 2.2), 90); put(bs & (abs(f - 15) < .5), 57); put(bs & (f > 15.8) & (f < 19) & (a > 2.4), 19); put(bs & (f > 15.8) & (f < 19) & (w > 1.8) & (a > 1.4), 19)
+        cr = (f > 20) & (f < GF - 2) & (core < 1.7); put(cr, 184); put(cr & (np.floor(f * .5) % 2 == 0), 180)
+        r = (f > 20) & (f < GF) & (a > 1.3) & (a < 3.1) & (abs(w) < 2.1); put(r, 57); put(r & (w > 1.2), 54); put(r & (a > 2.3) & (abs(w) < .6), 60); put((f > 20) & (f < GF) & (a < 1.8) & (w < -1.2) & (w > -2.4), 57)
+        for q in (21.4, 27.4, 33.4): c = (abs(f - q) < 1.2) & (a < 3.8) & (abs(w) < 3); put(c, 92); put(c & (w > 2), 89); put(c & (abs(f - q) < .4) & (w <= 2), 94)
+        mz = (f > GF - 6.4) & (f < GF) & (a < 4.2 - np.clip(abs(w) - 1.8, 0, 9) * .7) & (abs(w) < 3.2); put(mz & (core > 1.5), 57); put(mz & (w > 2.4), 54); put(mz & (core > 1.5) & ((abs(f - GF + 4.6) < .6) | (abs(f - GF + 2.2) < .6)) & (a > 2.4), 184); put((f > GF - 6.4) & (f < GF - .8) & (core < 1.5), 179)
+    return C, g_[:2], 0.
 
 # ---------------------------------------------------------------- Prism
 def prism_body():
-    g_ = grid(32.4, 31.8, 19.4, 0, 21); f, y, z = g_[0] / 1.08, g_[1] / 1.06, g_[2] / 1.04; a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C); tracks(put, f, a, z, 28, (-17.5, -10.5, -3.5, 3.5, 10.5, 17.5))
-    top = I(f, [-28.4, -25, 22, 28.2], [11.6, 12.8, 12.8, 10.2]); b = np.clip(a - 15.6, 0, 9) * .8; sk = (f > -28.4) & (f < 28.2) & (a > 10) & (a < 17.6) & (z > 6.6 + np.clip(f - 21, 0, 9) * .25) & (z < top - b); o = sk & (a > 16.7)
-    put(sk, 91); put(sk & (z > top - .8 - b), 89); put(o & (z < 7.6), 95)
-    for l, r in ((-26, -15.2), (-4.2, 6.6), (17.6, 25.4)): put(o & (f > l) & (f < r) & (z > 8.4) & (z < 10.8), 19)
-    for k in (-14.6, -4.8, 7.2, 17): put(sk & (abs(f - k) < .4), 57)
-    # than: mui dai co khoang lai, san phang
-    top = I(f, [-28, -26.5, 11, 19, 28.6], [13, 14.6, 14.6, 12.6, 7.8]); low = I(f, [-28, 21, 28.6], [3.8, 3.4, 6]); hw = 12 - np.clip(z - 12, 0, 9) * .7 - np.clip(f - 22, 0, 9) * .25
-    h = (f > -28) & (f < 28.6) & (a < hw) & (z < top) & (z > low); rf = h & (z > top - .9); put(h, 92); put(rf, 90); put(h & (z < 5.6), 95); gl = rf & (f > 11.4); put(gl, 91)
-    put(gl & (abs(a - 7) < 1.4) & (f > 13.4) & (f < 25.4), 19); put(gl & (abs(f - 19) < .4), 57); put(gl & (abs(f - 26) < .4), 57); put(gl & (abs(a - 4.9) < .35) & (f < 26), 57)
-    v = gl & (f > 13.4) & (f < 16) & (a < 3.8); put(v, 57); put(v & (f > 13.9) & (a < 3.4), 198); put(v & (f > 15) & (a < 3.4), 194); lamps(put, f, y, z, 28, 9.4, 9)
-    for s in (-1, 1): put((np.hypot(f - 28.2, z - 7) < 1.1) & (abs(y - s * 4.8) < .7), 57); put((f < -27.4) & (f > -28.8) & (abs(y - s * 11) < 1.1) & (abs(z - 10.6) < 1), 200)
-    # san sau: luoi tan nhiet, hop nang luong thap co hai khe sang, thung do hai ben
-    dk = rf & (f < -13.6) & (f > -25.4) & (a < 9.4); put(dk, 60); put(dk & (np.floor(f * .85) % 2 == 0), 57)
-    g = (f > -24.4) & (f < -14.4) & (a < 5.4 - np.clip(z - 15.6, 0, 9) * .9) & (z > 13) & (z < 17.4 - np.clip(-20.6 - f, 0, 9) * .6); put(g, 92); put(g & (z > 16.6 - np.clip(-20.6 - f, 0, 9) * .6), 90)
-    for q in (-20.6, -17.6): put(g & (abs(f - q) < .55) & (a < 4) & (z > 15.6), 193)
-    for s in (-1, 1): bx = (f > -12.6) & (f < -4) & (abs(y - s * 13.4) < 2.6) & (z > 11.4) & (z < 15); put(bx, 93); put(bx & (z > 14.2), 90); put(bx & (abs(f + 8.3) < .35), 57)
-    rr = h & (f < -27.2); put(rr & (a < 8.4) & (z > 6.4) & (z < 11.4), 60); put(rr & (a < 8.4) & (z > 6.4) & (z < 11.4) & (np.floor(z * .9) % 2 == 0), 57)
-    ring = np.hypot(f, y); put((ring < 10.8) & (z > 14) & (z < 15.4), 57); return C, g_[:2], 0.
+    """than thuyen theo mau co dien: hai man giap dai om kin nua tren xich, mui che doi, mat doc giua thap hon"""
+    f, y, z = grid(32, 34, 19.6, 0, 22); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
+    pod(put, f, a, z, -.5, 25.6, 9.6, 16.2, 9, (-17.6, -10.6, -3.6, 3.4, 10.4, 17.4))
+    # long than va mat doc giua
+    top = I(f, [-30, -28, 9, 27.4], [12, 14.4, 14.4, 7.4]); h = (f > -29.6) & (f < 27.4) & (a < 10.4) & (z > I(f, [-30, -24, 20, 27.4], [8, 4, 4, 6])) & (z < top); rf = h & (z > top - .9); gl = rf & (f > 9)
+    put(h, 93); put(h & (z < 6), 95); put(rf, 90); put(gl, 91)
+    for q in (9.6, 18.6): put(rf & (abs(f - q) < .45), 57)
+    put(gl & (a > 3) & (a < 5.4) & (f > 10.6) & (f < 17.6), 19); v = gl & (f > 19.8) & (f < 22.2) & (a < 3.6); put(v, 57); put(v & (a < 3) & (f > 20.3) & (f < 21.8), 196); put(h & (f > 26.4) & (a < 5.6) & (np.floor((y + 30) / 1.4) % 2 == 0), 57)
+    # hai man giap
+    zt = I(f, [-31.6, -29, -26, 12, 25, 33.4], [12.6, 15.2, 16.4, 16.4, 14.4, 10.4]); zl = I(f, [-31.6, -22, 19, 33.4], [10.6, 5.6, 5.6, 9]); wo = 18.4 - np.where(z > 11.6, (z - 11.6) * .72, (11.6 - z) * .30) - np.clip(f - 26, 0, 9) * .32 - np.clip(-27 - f, 0, 9) * .3
+    m = (f > -31.6) & (f < 33.4) & (a > 9.2 - np.clip(z - 14.4, 0, 9) * 0) & (a < wo) & (z > zl) & (z < zt); o = m & (a > wo - 1.1); r2 = m & (z > zt - .9); up = o & (z >= 11.6); lw = o & (z < 11.6)
+    put(m, 92); put(up, 90); put(lw, 93); put(o & (abs(z - 11.6) < .5), 88); put(r2, 89); put(r2 & (f > 13), 90); put(lw & (z < zl + .9), 95); put(m & (a < 10) & (z > 12), 94)
+    for q in (-20, -7, 6, 18.6): put((o | r2) & (abs(f - q) < .45), 57)
+    put(lw & (z > 7.4) & (z < 10.2) & (f > -18.4) & (f < -8.6), 19); put(lw & (z > 7.4) & (z < 10.2) & (f > 7.6) & (f < 17), 19)
+    for q in (-3.6, .4): put(lw & (abs(f - q) < 1.2) & (z > 8) & (z < 9.8), 57)
+    cap = (o | r2) & (f > 24.4) & (f < 30.8) & (z > 10.6); put(cap, 19); put(cap & (abs(f - 24.8) < .5), 57)                                          # mui mau phe
+    cap = (o | r2) & (f < -23.4) & (z > 12.2); put(cap, 19); put(cap & (f > -24.3), 57)
+    lv = r2 & (a > 11) & (a < 14.4) & (f > 8.4) & (f < 16.4); put(lv, 94); put(lv & (np.floor(f * .8) % 2 == 0), 57); lv = r2 & (a > 10.6) & (a < 14.4) & (f > -18) & (f < -10); put(lv, 57); put(lv & (np.floor(f * .7) % 2 == 0), 61)
+    for s in (-1, 1):
+        lp = (abs(y - s * 13) < 2.2) & (f > 29.6) & (f < 34) & (abs(z - 9.9) < 1.2); put(lp, 57); put(lp & (abs(y - s * 13) < 1.6) & (abs(z - 9.9) < .8), 33); tl = (abs(y - s * 14) < 2) & (f < -30.8) & (abs(z - 11.7) < 1); put(tl, 57); put(tl & (abs(y - s * 14) < 1.5) & (abs(z - 11.7) < .7), 200)
+    # duoi: luoi tan nhiet, vach canh bao; hai hop tu tren san sau
+    rr = h & (f < -28.6); put(rr & (a < 8) & (z > 8.4) & (z < 11.4), 57); put(rr & (a < 7.4) & (z > 8.8) & (z < 11) & (np.floor((y + 30) * .8) % 2 == 0), 61); put(rr & (a < 6.4) & (z > 12) & (np.floor((y + 30) / 1.6) % 2 == 0), 184)
+    b = (f > -27) & (f < -15.4) & (a > 1) & (a < 7.4) & (z > 13) & (z < 18.4 - np.clip(-24 - f, 0, 9) * .8 - np.clip(a - 5.8, 0, 9) * .8); put(b, 92); put(b & (z > 17.4 - np.clip(-24 - f, 0, 9) * .8), 90); put(b & (abs(f + 21) < .5), 57)
+    for q in (-24, -18.2): put(b & (abs(f - q) < .8) & (z > 14), 193)
+    ring = np.hypot(f, y); put((ring < 11.4) & (z > 13) & (z < 15.6), 57); put((ring < 10.6) & (z > 13) & (z < 16.4), 94); return C, (f, y), 0.
 
-CU, CW, TH, TZ, RH, RW = .5, 31.6, np.radians(7), 15.4, 9.8, 8.8        # tam dau phat, goc ngua, chan thap, nua cao va nua rong mat guong
+CU, CW, TZ = 1.6, 34.4, 15.8                            # truc quay dau phat, chan thap
 def prism_turret(st):
-    """thap thap co dien, dau phat la mot khoi dac: mat truoc guong phang vat canh, lung bo giap; st 0: sac day, 3: vua ban xong"""
-    f, y, z = grid(18, 17, 14, TZ, 43); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C); k = z - TZ
-    face = ([15, 80, 192, 193], [80, 192, 193, 194], [193, 194, 195, 196], [195, 196, 197, 198])[st]                                                   # tu tam ra vien
-    ring = np.hypot(f, y); put((ring < 10.6) & (k < 1.4), 57); put((ring < 9.8) & (k < 2), 93)
-    # than thap: thap, mui vat, duoi dai
-    tp = I(f, [-15, -11, 3, 10], [4.4, 6.6, 6.6, 3.4]); hw = I(f, [-15, -9, 3, 10], [6.8, 9.6, 9.6, 5]) - np.where(k > 3.4, (k - 3.4) * .7, 0); m = (k > .8) & (k < tp) & (a < hw) & (f > -15) & (f < 10); rf = m & (k > tp - .8); sd = m & (a > hw - 1.1)
-    put(m, 92); put(sd, 91); put(sd & (k < 1.8), 95); put(rf, 90); put(rf & (f > 4), 91); put(sd & (f > 4), 93); put(sd & (k > 2) & (k < 5) & (f > -8) & (f < 1.4), 19)
-    for q in (-9.6, 3.4): put(m & (abs(f - q) < .4) & (k > 1.6), 57)
-    v = m & (f > 5) & (f < 8.6) & (k > tp - 1.4) & (a < 1.8); put(v, 57); put(v & (a < 1.3) & (f > 5.6) & (f < 8), 182)
-    put(m & (f < -14.2) & (a < 5) & (k > 1.4) & (k < 3.8), 57); hc = np.hypot(f + 11, y); put(rf & (hc < 2.4), 93); put(rf & (hc < 2.4) & (hc > 1.8), 57)
-    # co ngan, vung, hai tai do
-    put((np.hypot(f, y) < 5) & (k > 5.4) & (k < 7.6), 93); put((np.hypot(f, y) < 3.6) & (k > 7) & (z < CW), 57)
-    u = (f - CU) * np.cos(TH) + (z - CW) * np.sin(TH); w = -(f - CU) * np.sin(TH) + (z - CW) * np.cos(TH)
-    for s in (-1, 1): e = (abs(f) < 2.6 - np.clip(k - 8, 0, 9) * .1) & (abs(y - s * 9.6) < 1.2) & (k > 5) & (z < CW + 1.6); put(e, 91); put(e & (z > CW + .8), 89); 
-    # dau phat: tam giac bat giac thuon ve sau, mat truoc dung phang
-    oc = np.maximum.reduce([a / RW, abs(w) / RH, (a / RW + abs(w) / RH) / 1.42]); Rs = np.sqrt(np.clip(1 - (np.clip(4.6 - u, 0, 99) / 13)**2, 0, 1)); hd = (oc < Rs) & (u > -8.4) & (u < 6.4)
-    put(hd, 91); put(hd & (w > RH * .6 * Rs), 90); put(hd & (w < -RH * .5 * Rs), 94); put(hd & (u < -7.2), 57)
-    put(hd & (a < 1.5) & (w > 0) & (u < 3.4) & (u > -7.2), 19)                                                                                       # song mau phe chay doc dinh dau
-    put(hd & (abs(u + 1.4) < 1.5), 57); put(hd & (abs(u + 1.4) < .8) & (abs(w) < RH * .9), face[2]); put(hd & (abs(u + 1.4) < .8) & (a < 1.9) & (w > 0), 57)     # mot dai sang vong than: nhin tu sau van biet muc sac
-    bz = hd & (u > 3.4); put(bz, 92); put(bz & (w > RH * .3), 89); put(bz & (oc < .92) & (u > 5), 57)
-    gl = (oc < .86) & (u > 3.6) & (u < 6 + 3 * (1 - oc / .86)); se = np.floor(np.arctan2(y, w) / (np.pi / 4) + .5).astype(int) % 2 == 0      # kinh vat tam canh nhu kim cuong
-    put(gl, face[3]); put(gl & se, face[2]); put(gl & (oc < .5), face[2]); put(gl & (oc < .5) & ~se, face[1]); put(gl & (oc < .22), face[0])
+    """dau phat co dien: vay ban nguyet mong, mat truoc la lang kinh dung; nang cap thanh ba vay va lang kinh vat canh. Luoi liem mau phe sau lung dung dan len khi sac (st 0: sac day, 3: vua ban xong)"""
+    f, y, z = grid(20, 20, 15, TZ, 50.6); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C); k = z - TZ
+    br, md, dk = ((15, 80, 192), (80, 192, 193), (193, 194, 195), (196, 197, 198))[st]
+    # thap thap tron, ma mau phe, hai hop tu hai ben
+    r = np.hypot(f * .92, y); put((r < 10.4) & (k < 1.6), 57); R = 10.2 - np.clip(k - 3, 0, 9) * .95 - np.clip(1.4 - k, 0, 2) * .5; m = (r < R) & (k > .6) & (k < 7.4); sd = m & (r > R - 1.1); rf = m & (k > 6.4); fr = f > a * 1.05
+    put(m, 92); put(sd, 91); put(sd & (k < 2), 95); put(sd & fr, 90); put(rf, 89); ck = sd & ~fr & (f > -3.4) & (k > 1.8); put(ck, 19)
+    for t in (.8, 1.96): put((sd | rf) & (abs(np.arctan2(a, f) - t) < .06), 57)
+    for q in (-2.9, 2.9): e = m & (r > R - .9) & fr & (abs(y - q) < .9) & (k > 3) & (k < 4.8); put(e, 182)
+    bx = (f > -12.6) & (f < 3.6) & (a > 8.4) & (a < 13.2 - np.clip(k - 4, 0, 9) * .7) & (k > .6) & (k < 6); o = bx & (a > 12.1 - np.clip(k - 4, 0, 9) * .7); put(bx, 92); put(bx & (k > 5.1), 90); put(o, 19); put(bx & (abs(f + 4.6) < .5), 57)
+    for q in (-10, -7.2, -2, .8): put(o & (abs(f - q) < .8) & (k > 1.8) & (k < 4), md)                                                                # o den bao sac
+    bk = (f < -7) & (f > -14.4) & (a < 5.4) & (k > .8) & (k < 5.4 - np.clip(-11 - f, 0, 9) * .8); put(bk, 93); put(bk & (k > 4.4 - np.clip(-11 - f, 0, 9) * .8), 90); put(bk & (f < -13.6) & (a < 4.4), 57); put(bk & (f < -13.6) & (a < 4) & (np.floor((y + 30) / 1.5) % 2 == 0), 184)
+    # co
+    nk = (abs(f - .6) < 3.4 - k * .06) & (a < 3) & (k > 6) & (z < CW - 3); put(nk, 57); put(nk & (np.floor(k * .55) % 2 == 0), 60)
+    u, w = f - CU, z - CW; F0 = 5.2
+    def fin(R1, H1, a0, a1, ub, glow):
+        """vay: mat truoc phang, lung cong; bac vien, ranh sang chay theo lung"""
+        v = ub - u; q = np.hypot(v / R1, (w + .6) / H1); t = np.clip(q, 0, 1); hw = a1 - (a1 - a0) * .45 * t**3; c = (a > a0 if a0 > 1 else a >= 0) & (a < hw) & (v > 0) & (q < 1); rim = c & (q > .86); put(c, 92); put(c & (a > hw - .9), 91); put(rim, 89); put(rim & (w < -2), 94); put(c & (a > hw - .8) & (q > .62) & (q < .74) & (v > 1.4), glow); put(c & (v < 1), 57); return c
+    fin(13.4, 11.6, 0, 2.5, F0, md)
+    fin(8.4, 7, 3.9, 5.5, F0 - 3.4, dk)
+    pv = np.hypot(u + 1.6, w + 1); put((pv < 2.6) & (a < 6.6), 57); put((pv < 2.6) & (a > 5.6) & (a < 6.6), 93); put((pv < 1.4) & (a > 5.6) & (a < 7), 89)              # truc noi ba vay
+    # lang kinh: thanh pha le mong mui nhon chay doc mat truoc, vat cheo hai dau; vay phu chi co khe sang
+    cr = (abs(w + .3) < 10.2 - np.clip(u - F0, 0, 9) * 1.5) & (a < 1.9) & (u > F0 - 1.2) & (u < F0 + .6 + (1.9 - a) * 1.2); put(cr, md); put(cr & (a < .8), br); put(cr & (abs(w + .3) > 8), dk)
+    put((abs(w + .6) < 4.6) & (abs(a - 4.7) < .6) & (u > F0 - 5) & (u < F0 - 3.1), md)
+    for s in (-1, 1): put((abs(w + .3 - s * 10.6) < .8) & (a < 1.8) & (u > F0 - 2.4) & (u < F0 + 1), 57)
+    # luoi liem mau phe om sat lung vay
+    U, q0 = u - 2.4, w + .8; th = np.degrees(np.arctan2(q0, U)) % 360; rr = np.hypot(U, q0); c0 = (92, 112, 134, 156)[st]; L = 74; e = np.clip((th - c0) / L, .04, .96); hw = np.sin(e * np.pi)**.6
+    cs = (th > c0) & (th < c0 + L) & (rr > 13) & (rr < 13.4 + 2.8 * hw) & (a < .8 + 1.8 * hw); put(cs, 19); put(cs & (rr < 13.8), 57); put(cs & (rr > 12.6 + 2.8 * hw) & (a < .5), 21)
+    tm = np.radians(c0 + L * .5); ln = seg((U, y, q0), None, (-3, 0, 0), (13.4 * np.cos(tm), 0, 13.4 * np.sin(tm)), .9); put(ln & (C == 0), 57)
     return C, (f, y), TZ
 
 if __name__ == '__main__':
@@ -139,4 +158,4 @@ if __name__ == '__main__':
     J = [(out, 'acmir', mirage()), (out, 'acprs', prism_body())] + [(out, 'acprstur' + (str(i) if i else ''), prism_turret(i)) for i in range(4)]
     if len(sys.argv) > 3: w = sys.argv[3]; J += [(w, 'acmir', mirage('hull')), (w, 'acmirtur', mirage('gun')), (w, 'acprs', prism_body()), (w, 'acprstur', prism_turret(0))]
     for o, n, (C, fy, z0) in J: emit(o, nn, n, C, fy, z0)
-    print('FLH Mirage', *(round(6.034 * v) for v in (GF, 0, GZ)), sep=','); u = 9; print('FLH Prism', *(round(6.034 * v) for v in (CU + u * np.cos(TH), 0, CW + u * np.sin(TH))), sep=',')
+    print('FLH Mirage', *(round(6.034 * v) for v in (GF * K, 0, GZ * K)), sep=','); print('FLH Prism', *(round(6.034 * v) for v in (CU + 8.4, 0, CW)), sep=',')
