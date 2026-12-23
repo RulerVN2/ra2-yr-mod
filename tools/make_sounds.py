@@ -178,9 +178,10 @@ def heal(k):                                                             # may h
 def rewind(k):                                                           # tieng hut nguoc dang len, roi ba not am di len
     T = .75; t = t_(T); up = (t / T)**2.2; x = (np.sin(2 * np.pi * np.cumsum(180 + 720 * up) / SR) * .6 + .3 * np.sin(2 * np.pi * np.cumsum(361 + 1440 * up) / SR)) * up; n = lambda f, T: tone(T, f, f, .02, T * .45) + .3 * tone(T, 2 * f, 2 * f, .03, T * .3)
     return k.reverb(np.tanh(add((x, 0, .7), (k.burst(.7, 900, 5000, lambda f: 1, lambda f: .3)[::-1], .02, .12), (n(523, .3), .74, .6), (n(659, .3), .83, .6), (n(784, .5), .92, .7))), .6, .28, 4200)
-def overdrive(k):                                                        # kim tich tac nhanh dan, roi mot cu day nang luong
-    ts = np.cumsum([0, .13, .11, .09, .07, .055, .045]); tick = lambda f: tone(.05, f, f * .8, .01, .012); T = .6; t = t_(T); hum = saw(2 * np.pi * np.cumsum(70 + 190 * (1 - np.exp(-t / .12))) / SR) * np.exp(-t / .22) * (1 + .3 * np.sin(2 * np.pi * 24 * t))
-    return k.reverb(np.tanh(1.4 * add(*[(tick(1900 + 130 * i), a, .35 + .05 * i) for i, a in enumerate(ts)], (hum, .54, .9), (tone(.35, 150, 55, .06, .12), .54, .9))), .4, .2, 3800)
+def overdrive(k):                                                        # dong co rong hai nhip len so roi vut di: khong co tieng dong ho, de tai phan biet voi rewind
+    def rev(T, f0, f1): t = t_(T); p = 2 * np.pi * np.cumsum(f0 + (f1 - f0) * (t / T)**.7) / SR; return (saw(p) + .6 * saw(p * 1.505) + .5 * np.sin(p * .5)) * np.minimum(1, t / .02) * np.minimum(1, (T - t) / .04) * (1 + .25 * np.sin(2 * np.pi * 31 * t))
+    whoosh = k.burst(.7, 500, 3800, lambda f: 1, lambda f: .28)
+    return k.reverb(np.tanh(1.3 * add((rev(.24, 58, 150), 0, .6), (rev(.5, 84, 250), .25, .75), (tone(.3, 130, 48, .05, .1), .25, .9), (whoosh, .42, .5))), .45, .2, 3400)
 def skylaunch(k):                                                       # ray dien tu nap roi phong, dong co drone vut di
     t = t_(.42); hum = np.sin(2 * np.pi * (90 * t + 620 * t**2)) * np.clip(t / .3, 0, 1) * np.clip((.42 - t) / .02, 0, 1)
     return weigh(k, k.reverb(np.tanh(1.3 * add((hum, 0, .5), (metal(k, (410, 690, 1230), .05, .2), .40, .35), (tone(.3, 240, 60, .05, .1), .40, .8), (rocket(k, 1.0, 3000, 1.2, .8), .41, .9))), .6, .18, 3800), .32, .6, (.41,), 1.2)

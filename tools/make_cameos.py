@@ -280,21 +280,26 @@ def p_shift(pal):
         q.ellipse([(px - 1.5 * k) * S, (py - 16.4 * k) * S, (px + 1.5 * k) * S, (py - 13 * k) * S], fill=255); P([(-2.9, -12.8), (2.9, -12.8), (2.1, -6.6), (-2.1, -6.6)]); P([(-2.2, -7), (-.1, -7), (-1, 0), (-3, 0)]); P([(.1, -7), (2.2, -7), (3.2, 0), (1.2, 0)]); P([(-3, -12.4), (-1.9, -12), (-2.6, -7.4), (-3.9, -7.8)]); P([(-3.6, -9.2), (6.6, -11.4), (6.7, -10.4), (-3.4, -7.8)])
         m = np.array(o, np.float32) / 255; e = np.clip(soft(m, 5) * 2 - m, 0, 1) * (1 - m); add(img, e, (90, 210, 235)); img[:] = mix(img, (8, 26, 48), m * np.clip((y - py + 17 * k) / (9 * k), .35, 1))
     man(20.5, 31.5, 1.02); man(40., 31.5, 1.02); man(30, 34.5, 1.3); return img
-def p_dial(turn):
-    """mat dong ho lon: Rewind xanh luc, mui ten vong nguoc; Overdrive vang, mui ten chay toi va vet toc do"""
-    def fn(pal):
-        lo, hi, c, w = (((4, 26, 34), (16, 92, 84), (30, 190, 140), (214, 255, 234)), ((40, 20, 6), (150, 84, 18), (240, 150, 30), (255, 246, 206)))[turn > 0]
-        img = scene(48, lo, hi, lo, 21 + turn, cloud=(.5, tuple(v * .7 for v in c), .5)); cx, cy = 30 * S, 19.5 * S; r = np.hypot(xx - cx, yy - cy) / S; th = np.arctan2(yy - cy, xx - cx); add(img, np.exp(-(r / 17)**2) * .55, c)
-        for i in range(24): add(img, (abs((th - i * np.pi / 12 + np.pi) % (2 * np.pi) - np.pi) < .035) * np.clip((r - 14) / 12, 0, 1) * .28, c)
-        o = Image.new('L', (W, H)); d = ImageDraw.Draw(o); P = lambda pts: d.polygon([(x * S, y * S) for x, y in pts], fill=255); pol = lambda a, q: (30 + q * np.cos(a), 19.5 + q * np.sin(a)); up = -np.pi / 2
-        for i in range(12): a = i * np.pi / 6; e = .55 if i % 3 else .95; u, v = np.cos(a + np.pi / 2) * e, np.sin(a + np.pi / 2) * e; (x0, y0), (x1, y1) = pol(a, 8.2 if i % 3 else 7.2), pol(a, 10); P([(x0 + u, y0 + v), (x1 + u, y1 + v), (x1 - u, y1 - v), (x0 - u, y0 - v)])
-        for a, q, e in ((up, 6.8, .9), (up + turn * 1.9, 5., 1.1)): u, v = np.cos(a + np.pi / 2) * e, np.sin(a + np.pi / 2) * e; (x1, y1) = pol(a, q); P([(30 + u, 19.5 + v), (x1 + u * .4, y1 + v * .4), (x1 - u * .4, y1 - v * .4), (30 - u, 19.5 - v)])
-        d.ellipse([28.3 * S, 17.8 * S, 31.7 * S, 21.2 * S], fill=255); A = np.linspace(up + turn * .55, up + turn * 5.35, 60); P([pol(a, 15.6) for a in A] + [pol(a, 12.) for a in A[::-1]]); a = A[-1]; n = a + turn * .62; P([pol(a, 18.4), pol(a, 9.2), pol(n, 13.8)])
-        m = np.array(o, np.float32) / 255
-        if turn > 0:
-            for x0, x1, y0 in ((0, 11, 9.5), (2, 9, 14.5), (0, 12, 25), (3, 10, 30), (49, 60, 11), (51, 58, 27)): m = np.maximum(m, np.exp(-((yy / S - y0) / .5)**2) * np.clip(np.minimum(xx / S - x0, x1 - xx / S) / 3, 0, 1) * .8)
-        add(img, soft(m, 12) * .9, c); img *= (1 - .55 * soft(m, 4) * (1 - m))[..., None]; k = np.clip(1.15 - .5 * yy / (38 * S), .5, 1)[..., None]; return img * (1 - m[..., None]) + (V3(*w) * k + V3(*c) * (1 - k)) * m[..., None]
-    return fn
+def p_rewind(pal):
+    """mat dong ho lon, mui ten vong nguoc"""
+    turn = -1; lo, hi, c, w = (4, 26, 34), (16, 92, 84), (30, 190, 140), (214, 255, 234)
+    img = scene(48, lo, hi, lo, 21 + turn, cloud=(.5, tuple(v * .7 for v in c), .5)); cx, cy = 30 * S, 19.5 * S; r = np.hypot(xx - cx, yy - cy) / S; th = np.arctan2(yy - cy, xx - cx); add(img, np.exp(-(r / 17)**2) * .55, c)
+    for i in range(24): add(img, (abs((th - i * np.pi / 12 + np.pi) % (2 * np.pi) - np.pi) < .035) * np.clip((r - 14) / 12, 0, 1) * .28, c)
+    o = Image.new('L', (W, H)); d = ImageDraw.Draw(o); P = lambda pts: d.polygon([(x * S, y * S) for x, y in pts], fill=255); pol = lambda a, q: (30 + q * np.cos(a), 19.5 + q * np.sin(a)); up = -np.pi / 2
+    for i in range(12): a = i * np.pi / 6; e = .55 if i % 3 else .95; u, v = np.cos(a + np.pi / 2) * e, np.sin(a + np.pi / 2) * e; (x0, y0), (x1, y1) = pol(a, 8.2 if i % 3 else 7.2), pol(a, 10); P([(x0 + u, y0 + v), (x1 + u, y1 + v), (x1 - u, y1 - v), (x0 - u, y0 - v)])
+    for a, q, e in ((up, 6.8, .9), (up + turn * 1.9, 5., 1.1)): u, v = np.cos(a + np.pi / 2) * e, np.sin(a + np.pi / 2) * e; (x1, y1) = pol(a, q); P([(30 + u, 19.5 + v), (x1 + u * .4, y1 + v * .4), (x1 - u * .4, y1 - v * .4), (30 - u, 19.5 - v)])
+    d.ellipse([28.3 * S, 17.8 * S, 31.7 * S, 21.2 * S], fill=255); A = np.linspace(up + turn * .55, up + turn * 5.35, 60); P([pol(a, 15.6) for a in A] + [pol(a, 12.) for a in A[::-1]]); a = A[-1]; n = a + turn * .62; P([pol(a, 18.4), pol(a, 9.2), pol(n, 13.8)])
+    m = np.array(o, np.float32) / 255
+    add(img, soft(m, 12) * .9, c); img *= (1 - .55 * soft(m, 4) * (1 - m))[..., None]; k = np.clip(1.15 - .5 * yy / (38 * S), .5, 1)[..., None]; return img * (1 - m[..., None]) + (V3(*w) * k + V3(*c) * (1 - k)) * m[..., None]
+def p_overdrive(pal):
+    """ba mui ten lon lao sang phai, cai sau sang hon cai truoc, vet gio ngang: trung voi mui ten luot tren dat va bieu tuong tren don vi"""
+    x, y = xx / S, yy / S; img = scene(48, (46, 12, 6), (190, 74, 14), (40, 14, 8), 31, cloud=(.5, (230, 110, 24), .5)); g = np.random.default_rng(8); c = (255, 140, 20); add(img, np.exp(-((x - 44) / 20)**2 - ((y - 19) / 13)**2) * .7, c)
+    for i in range(34): px, py, l, w = g.uniform(-10, 46), g.uniform(3, 37), g.uniform(10, 28), g.uniform(.14, .42); add(img, np.exp(-((y - py) / w)**2) * np.clip((x - px) / l, 0, 1) * (x < px + l), (170, 104, 40))
+    for x0, k in ((10, .42), (24.5, .72), (39, 1.)):
+        o = Image.new('L', (W, H)); ImageDraw.Draw(o).polygon([(p * S, q * S) for p, q in ((x0 - 4, 6), (x0 + 5, 6), (x0 + 16, 19.5), (x0 + 5, 33), (x0 - 4, 33), (x0 + 7, 19.5))], fill=255); m = np.array(o, np.float32) / 255
+        t = np.clip((x - x0 + 12 + abs(y - 19.5) * .8) / 12, 0, 1); trail = np.clip(1 - (x0 + 7 - abs(y - 19.5) * .82 - x) / 9, 0, 1) * (x < x0 + 7 - abs(y - 19.5) * .82) * (abs(y - 19.5) < 13.5); add(img, trail * k * .5, c)
+        add(img, soft(m, 12) * k, c); img *= (1 - .6 * soft(m, 4) * (1 - m))[..., None]; e = np.clip(1.12 - (y - 6) / 48, 0, 1); col = (V3(255, 246, 206) * e[..., None] + V3(255, 150, 30) * (1 - e[..., None])) * k**.5 * (V3(1, 1, 1) * k + V3(1, .66, .22) * (1 - k)); img = img * (1 - m[..., None]) + col * m[..., None]
+    return img
 def p_airborne(pal): return drops(scene(44, (36, 92, 168), (176, 210, 232), (96, 112, 84), 4, cloud=(.42, (246, 249, 252), .85), far=('hill', (92, 124, 140), 7, 5)), ((49, 8, 5.4, 5, 1), (10, 13, 6.4, 5, 1), (29, 9, 10.5, 7, 1)), WB)
 def p_vehicle(pal):
     sky = scene(44, (126, 110, 128), (250, 206, 146), (120, 96, 76), 12, cloud=(.42, (255, 226, 186), .8), far=('hill', (156, 120, 108), 7, 5)); return render(pal, m_humvee(), drops(sky, ((19, 8, 9, 5, 0), (41, 8, 9, 5, 0), (30, 8.5, 10, 7, 0)), TN), 38, 9, 29, 30, 27.5, sunx=-.8, shade=0, glass=(30, 46, 84), tone=.9)
@@ -312,7 +317,7 @@ UNITS = {
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),
-    'warshop': ('WARSHOP', 'assets/allied/', 'eucws', b_warshop, False), 'shift': ('CHRONO SHIFT', 'assets/allied/', 'eucsh', p_shift, False), 'rewind': ('REWIND', 'assets/allied/', 'eucrw', p_dial(-1), False), 'overdrive': ('OVERDRIVE', 'assets/allied/', 'eucov', p_dial(1), False),
+    'warshop': ('WARSHOP', 'assets/allied/', 'eucws', b_warshop, False), 'shift': ('CHRONO SHIFT', 'assets/allied/', 'eucsh', p_shift, False), 'rewind': ('REWIND', 'assets/allied/', 'eucrw', p_rewind, False), 'overdrive': ('OVERDRIVE', 'assets/allied/', 'eucov', p_overdrive, False),
     'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),
     'airborne': ('AIRBORNE', 'assets/allied/', 'usab', p_airborne, False), 'vehdrop': ('VEHICLE DROP', 'assets/allied/', 'usvd', p_vehicle, False), 'scan': ('ORBITAL SCAN', T2, 'ussc', p_old('make_orbital_cameos', 'power_scan'), False), 'mark': ('TARGET MARK', T2, 'usmk', p_old('make_orbital_cameos', 'power_mark'), False),
 }
