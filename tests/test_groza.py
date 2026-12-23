@@ -15,7 +15,7 @@ class Groza(unittest.TestCase):
     def test_volley_keeps_the_damage(self):
         for w, d in (('TankBolt', 120), ('TankBoltE', 150)):
             w = R[w]; self.assertEqual(w['Burst'], '2'); self.assertLessEqual(abs(2 * int(w['Damage']) - d), 1); self.assertFalse({'ROF', 'IsElectricBolt'} & set(w)); self.assertEqual(w['Range'], '6.5'); self.assertIn(w['Warhead'], R['Warheads'].values())
-            self.assertEqual(R[w['Warhead']]['Verses'], '100%,100%,100%,85%,100%,100%,50%,50%,50%,200%,100%'); self.assertNotIn('CellSpread', R[w['Warhead']])
+            self.assertEqual(R[w['Warhead']]['Verses'], '115%,105%,100%,85%,95%,105%,30%,30%,25%,200%,100%'); self.assertNotIn('CellSpread', R[w['Warhead']])
             for a in (w['Anim'], R[w['Warhead']]['AnimList']): self.assertIn(a, R['Animations'].values()); b = open(os.path.join(SV, a.lower() + '.shp'), 'rb').read(8); self.assertEqual(struct.unpack('<4H', b)[3], int(A[a]['End']) + 1)
             self.assertIn(w['Report'], W)
         self.assertEqual(R['SVGrozaBounce']['ShrapnelCount'], '1', 'hai tia moi loat, goc tach 2')

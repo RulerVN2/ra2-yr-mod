@@ -45,6 +45,15 @@ class Armor(unittest.TestCase):
         for h in ('Electric', 'Shock', 'SVGrozaWH', 'SVRhinoTeslaWH'): self.assertLess(f(h, 'insulated'), .6 * f(h, 'heavy') + .01, h)
         for h in ('GUARDWH', 'USATWH'): self.assertGreater(f(h, 'defense'), 3 * f(h, 'steel'), 'linh chong tang pha phong thu, khong pha nha')
 
+    def test_warhead_roles(self):
+        """moi dau dan mot vai: dan nho khong pha duoc nha, phao va chong tang yeu voi linh, chi vu khi cong thanh moi an nha"""
+        f = lambda h, a: damage_factor(R, h, a); H = 'wood steel concrete'.split()
+        for h in 'RifleWH RifleDepWH RifleBldWH SAFlame SSABFlame SA SSA HARVWH GattWH SVMedvedWH USHMGWH RocketeerWH PTBuck'.split():
+            self.assertLessEqual(max(f(h, a) for a in H), .25, h); self.assertTrue(f(h, 'none') >= f(h, 'flak') >= f(h, 'plate') > f(h, 'light') >= f(h, 'medium') >= f(h, 'heavy') > 0, h)
+        for h in 'AP GUARDWH USATWH FlakTWH MirageWH'.split(): self.assertLessEqual(max(f(h, a) for a in ('none', 'flak', 'plate')), .4, h); self.assertGreaterEqual(f(h, 'medium'), .6, h)
+        for h in ('CometWH', 'EUPrismWH'): self.assertGreater(min(f(h, a) for a in H), 1.7 * f(h, 'light'), h)
+        for h in ('Electric', 'Shock', 'SVGrozaWH', 'M1ArmorWH'): self.assertTrue(f(h, 'heavy') > f(h, 'medium') > f(h, 'light'), 'diet xe nang: ' + h)
+
     def test_ranks(self):
         """cuu binh trau hon, tinh nhue moi manh hon; khong con quai vat"""
         g = R['General']; self.assertEqual([float(g[k]) for k in ('VeteranRatio', 'VeteranArmor', 'VeteranCombat')], [4.5, 1.4, 1.4])

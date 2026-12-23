@@ -27,6 +27,26 @@ Lớp con (Ares `[ArmorTypes]`) chép số từ lớp gốc, chỉ khác ở đ�
 
 Pháo tăng lên `light` / `medium` / `heavy`: 100 / 90 / 80%.
 
+## Hệ số sát thương theo vai (từ bản 65)
+Công thức của game không đổi và giống Mental Omega: sát thương vũ khí × hệ số đầu đạn lên lớp giáp, giảm dần theo bán kính nổ. Cái cần học là **bảng hệ số**: mỗi đầu đạn một vai, không vũ khí nào giỏi mọi thứ.
+
+| Vai | Lính `none/flak/plate` | Xe `light/medium/heavy` | Nhà `wood/steel/concrete` |
+|---|---|---|---|
+| Súng trường | 100 / 80 / 60 | 40 / 15 / 12 | 20 / 10 / 10 (cũ 75 / 50 / 25) |
+| Đại liên xe, lô cốt | 100 / 80 / 60 | 45 / 22 / 20 | 20 / 10 / 10 (cũ 75 / 50 / 25) |
+| Shotgun PeaceTrooper | 140 / 130 / 120 | 8 / 5 / 5 | 5 / 5 / 5 |
+| Pháo tăng | 25 / 25 / 20 | 100 / 90 / 80 | 60 / 35 / 55 |
+| Lính chống tăng | 20 / 20 / 20 | 100 / 90 / 80 | 35 / 20 / 18, phòng thủ 70 |
+| Flak Trooper bắn đất | 15 / 15 / 10 (cũ 150 / 125 / 100) | 75 / 60 / 50 (cũ 60 / 10 / 10) | 20 / 20 / 10, phòng thủ 40 |
+| Tên lửa IFV, Bradley | 50 / 45 / 30 (cũ 100) | 60 / 45 / 30 | 40 / 20 / 10, máy bay 80 |
+| Tesla | 115 / 105 / 100 | 85 / 95 / 105: xe càng nặng càng đau | 30 / 30 / 25 (cũ 50) |
+| Pháo Abrams | 0 | 75 / 95 / 100 | 85 / 75 / 65 |
+| Mirage | 40 / 35 / 30 (cũ 100) | 100 / 100 / 100 | 20 / 15 / 12 |
+| Prism Tank | 100 / 95 / 90 | 40 / 30 / 25 (cũ 75 / 50 / 50) | 200 / 200 / 190 |
+| Grand Cannon | 40 / 40 / 35 (cũ 100) | 110 / 105 / 75 | 20 / 20 / 20 |
+
+Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lính; Arbalest chỉ săn xe; Krechet bắn được cả xe lẫn nhà; đầu đạn của tàu chiến giữ gần như bản gốc.
+
 ## Máu và giá
 | Đơn vị | Máu cũ → mới | Giá |
 |---|---|---|
@@ -62,12 +82,12 @@ Số giây để vũ khí ở hàng hạ mục tiêu ở cột, một chọi m�
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Rhino | 25 | 32 | 60 | 15 | 13 | 15 | 18 | 62 | 24 | 46 | 124 |
 | Bulldog | 27 | 36 | 67 | 17 | 14 | 17 | 20 | 69 | - | - | 138 |
-| Abrams | 15 | 19 | 35 | 11 | 10 | 11 | 11 | 38 | - | - | 40 |
-| Apocalypse | 11 | 14 | 26 | 10 | 8 | 10 | 8 | 28 | 12 | 18 | 22 |
-| Tesla Groza | 19 | 22 | 42 | 15 | 13 | 15 | 14 | 48 | 5 | 8 | 75 |
-| Flak Track | 82 | 144 | 267 | 28 | 23 | 28 | 60 | 204 | 7 | 13 | 240 |
-| Tank Hunter | 24 | 31 | 58 | 15 | 13 | 15 | 18 | 60 | 51 | 78 | 89 |
-| GI | 273 | 400 | 741 | 69 | 58 | 69 | 201 | 681 | 14 | 21 | 160 |
+| Abrams | 16 | 18 | 33 | 14 | 12 | 14 | 12 | 40 | - | - | 40 |
+| Apocalypse | 11 | 14 | 26 | 10 | 8 | 10 | 8 | 28 | 7 | 12 | 22 |
+| Tesla Groza | 20 | 21 | 40 | 15 | 13 | 15 | 15 | 50 | 5 | 8 | 125 |
+| Flak Track | 98 | 160 | 296 | 33 | 28 | 33 | 73 | 245 | 8 | 14 | 320 |
+| Tank Hunter | 24 | 31 | 58 | 15 | 13 | 15 | 18 | 60 | 41 | 63 | 68 |
+| GI | 273 | 400 | 741 | 69 | 58 | 69 | 201 | 681 | 14 | 28 | 800 |
 
 ## Nhịp xây và AI
 - Mọi thứ xây nhanh gần gấp đôi: `BuildSpeed` 0,7 → 0,6 và `BuildTime` 1,0 → 0,6. Thu nhập từ quặng không đổi, nên tiền là thứ giới hạn. Thấy nhanh quá thì chỉnh `BuildTime` ở `[Easy]`, `[Normal]`, `[Difficult]`.

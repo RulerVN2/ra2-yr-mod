@@ -13,7 +13,7 @@ def points(n): t, V = vxl(os.path.join(SV, n))[1][0]; mn, mx = np.array(struct.u
 class Apocalypse(unittest.TestCase):
     def test_strength_is_unchanged(self):
         self.assertFalse({'Speed', 'Weight', 'Owner'} & set(U)); self.assertEqual((U['Strength'], U['Armor'], U['Cost']), ('1000', 'heavy', '2000'))
-        for w, b, v in (('SVApocGun', '2', '25%,25%,25%,75%,100%,95%,100%,100%,70%,60%,100%'), ('SVApocGunE', '4', '50%,50%,45%,75%,100%,95%,100%,100%,70%,60%,100%')):
+        for w, b, v in (('SVApocGun', '2', '50%,45%,40%,75%,100%,95%,100%,100%,70%,60%,100%'), ('SVApocGunE', '4', '75%,65%,55%,75%,100%,95%,100%,100%,70%,60%,100%')):
             g = R[w]; h = R[g['Warhead']]; self.assertEqual((g['Damage'], g['ROF'], g['Range'], g['Burst']), ({'2': '110', '4': '82'}[b], '80', '7.5', b)); self.assertEqual((h['Verses'], h['CellSpread'], h['PercentAtMax'], h['InfDeath']), (v, '.3', '.5', '3'))
         a = R['SVApocAir']; self.assertEqual((a['Damage'], a['ROF'], a['Range'], a['Burst'], a['Speed'], a['Warhead']), ('50', '80', '8', '2', '20', 'HE')); self.assertIn(U['MoveSound'], W)
 

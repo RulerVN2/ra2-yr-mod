@@ -18,9 +18,9 @@ class Balance(unittest.TestCase):
             self.assertIn(h, R['Warheads'].values())
             for w in ws.split(): self.assertEqual(R[w]['Warhead'], h, w)
 
-    def test_shared_warheads_untouched(self):
-        """SA, SSA con dung cho lo cot, Sentry Gun, Gattling"""
-        for h in ('SA', 'SSA', 'SSAB'): self.assertNotIn(h, R)
+    def test_bunker_guns_stay_ahead_of_rifles(self):
+        """SA, SSA dung cho lo cot, Sentry Gun, Gattling: van an xe tot hon sung truong"""
+        for h in ('SA', 'SSA'): self.assertTrue(all(a >= b for a, b in zip(verses(h)[3:6], verses('RifleWH')[3:6])), h)
 
     def test_weak_against_tanks_but_still_fires(self):
         for h in WARHEADS:

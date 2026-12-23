@@ -52,7 +52,7 @@ class TargetTests(unittest.TestCase):
         s = open(os.path.join(ROOT, 'mod', 'rulesmod.ini'), encoding='utf-8').read()
         reg = {x for b in re.findall(r'(?ms)^\[Warheads\]\n(.*?)^\[', s) for x in re.findall(r'(?m)^\+=(\S+)', b)}
         need = {d[k] for d in R.values() for k in ('Warhead', 'SW.Warhead') if d.get(k) in R and 'Verses' in R[d[k]]}
-        self.assertEqual(need - reg - {'AP', 'HE', 'RHINAPE', 'GRIZAPE', 'UltraAP', 'UltraAPE', 'Electric', 'Shock', 'HollowPoint', 'FlakTWH', 'Smashing', 'GUARDWH'}, set())    # may dau dan sau la cua game, da dang ky san
+        self.assertEqual(need - reg - {'AP', 'HE', 'RHINAPE', 'GRIZAPE', 'UltraAP', 'UltraAPE', 'Electric', 'Shock', 'HollowPoint', 'FlakTWH', 'Smashing', 'GUARDWH', 'HARVWH'}, set())    # may dau dan sau la cua game, da dang ky san
 
 
 if __name__ == '__main__': unittest.main()
