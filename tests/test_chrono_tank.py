@@ -36,19 +36,20 @@ class ChronoTank(unittest.TestCase):
                 if k not in R[u]: continue
                 w = R[R[u][k]]; rift = 'Rift' in R[u][k]; self.assertEqual([x for x in ('IsLaser', 'IsRadBeam') if x in w], ['IsRadBeam' if rift else 'IsLaser'], 'game chi ve mot kieu tia'); self.assertEqual((w['Bright'], w.get('LaserOuterSpread')), ('no', None if rift else '0,0,0')); self.assertNotIn('LaserThickness', w)
                 self.assertEqual((w['CanTarget'], w['CanTargetHouses']), ('infantry,units', 'enemies')); self.assertIn(f"[{w['Report']}]", SOUNDS); self.assertIn(w['Warhead'], R['Warheads'].values())
-        for x in ('Freeze', 'Drain', 'DrainE', 'Glow'): self.assertIn(f'EUCH{x}AE', R['AttachEffectTypes'].values())
+        for x in ('Freeze', 'Weak', 'Drain', 'DrainE', 'Glow'): self.assertIn(f'EUCH{x}AE', R['AttachEffectTypes'].values())
 
     def test_no_damage(self):
         """xe khong tru mau: tia dong bang lam tron ve 0 ke ca khi len cap, tia xoa so la Temporal"""
         up = float(R['General']['VeteranCombat']) ** 2
-        for w in ('EUCHBeam', 'EUCHBeamE', 'EUCHBeamL', 'EUCHBeamLE'): self.assertEqual(R[w]['Warhead'], 'EUCHBeamWH'); self.assertEqual({int(float(R[w]['Damage']) * up * v) for v in V('EUCHBeamWH')}, {0})
+        for w in ('EUCHBeam', 'EUCHBeamE', 'EUCHBeamL', 'EUCHBeamLE'): h = R[w]['Warhead']; self.assertEqual(h, 'EUCHBeamLWH' if 'BeamL' in w else 'EUCHBeamWH'); self.assertEqual({int(float(R[w]['Damage']) * up * v) for v in V(h)}, {0}); self.assertNotIn('Crit.ExtraDamage', R[h])
         for w in ('EUCHRiftWH', 'EUCHRiftEWH'): self.assertEqual(R[w]['Temporal'], 'yes')
-        for w in ('EUCHPulseWH', 'EUCHWaveWH'): self.assertEqual(set(V(w)), {0})
+        for w in ('EUCHPulseWH', 'EUCHWaveWH', 'EUCHMarkWH'): self.assertEqual(set(V(w)), {0})
 
     def test_freeze_skips_buildings(self):
         """cong trinh, nhat la phong thu, khong bi dong bang va khong bi xoa"""
-        w = R['EUCHBeamWH']; self.assertEqual((w['AttachEffect.AttachTypes'], w['EffectsRequireVerses']), ('EUCHFreezeAE', 'yes')); self.assertEqual([k for k, d in R.items() if 'EUCHFreezeAE' in d.get('AttachEffect.AttachTypes', '')], ['EUCHBeamWH'])
-        for h in ('EUCHBeamWH', 'EUCHRiftWH', 'EUCHRiftEWH'): v = V(h); self.assertEqual(v[6:9], [0, 0, 0]); self.assertTrue(all(x > 0 for x in v[:6] + v[9:10])); self.assertEqual((R[h]['AffectsOwner'], R[h]['AffectsAllies']), ('no', 'no'))
+        self.assertEqual([k for k, d in R.items() if 'EUCHFreezeAE' in d.get('AttachEffect.AttachTypes', '')], ['EUCHBeamWH', 'EUCHBeamLWH'])
+        for h in ('EUCHBeamWH', 'EUCHBeamLWH'): self.assertEqual(R[h]['EffectsRequireVerses'], 'yes')
+        for h in ('EUCHBeamWH', 'EUCHBeamLWH', 'EUCHRiftWH', 'EUCHRiftEWH'): v = V(h); self.assertEqual(v[6:9], [0, 0, 0]); self.assertTrue(all(x > 0 for x in v[:6] + v[9:10])); self.assertEqual((R[h]['AffectsOwner'], R[h]['AffectsAllies']), ('no', 'no'))
         z = R['EUCHFreezeAE']; self.assertEqual((float(z['SpeedMultiplier']), z['DisableWeapons']), (0, 'yes'))
         for w in ('EUCHBeam', 'EUCHBeamE', 'EUCHBeamL', 'EUCHBeamLE'): self.assertGreater(int(z['Duration']), int(R[w]['ROF']), 'ban lien tuc thi khong duoc roi bang')
         self.assertEqual((z['Animation'], z['ExpireWeapon'], z['ExpireWeapon.TriggerOn'], R[R['EUCHThaw']['Warhead']]['AnimList']), ('EUCHFZ', 'EUCHThaw', 'expire', 'EUCHFE'))
@@ -60,10 +61,11 @@ class ChronoTank(unittest.TestCase):
         t = R['EUCHTL']
         for a, b, ae, an in (('Primary', 'Secondary', 'EUCHDrainAE', 'EUCHDR'), ('ElitePrimary', 'EliteSecondary', 'EUCHDrainEAE', 'EUCHDRE')):
             p, s = R[t[a]], R[t[b]]; h = R[p['Warhead']]; self.assertEqual((h.get('Temporal'), h['Temporal.HealthFactor'], h['AttachEffect.AttachTypes']), ('yes', '1.0', ae), 'xoa so phai la Primary: game dem gio theo Primary'); self.assertNotIn('Temporal', R[s['Warhead']])
-            self.assertEqual((p['AttachEffect.RequiredTypes'], s['AttachEffect.DisallowedTypes']), ('EUCHFreezeAE',) * 2); self.assertEqual(p['Range'], s['Range'])
+            self.assertEqual((p['AttachEffect.RequiredTypes'], s['AttachEffect.DisallowedTypes']), ('EUCHWeakAE',) * 2); self.assertGreater(int(R['EUCHWeakAE']['Duration']), int(s['ROF'])); self.assertGreater(int(R['EUCHFreezeAE']['Duration']), int(s['ROF']))
+            c = R[s['Warhead']]; self.assertEqual((c['Crit.AffectBelowPercent'], c['Crit.Affects'], c['Crit.AffectsHouses'], R[c['Crit.Warhead']]['AttachEffect.AttachTypes']), ('50%', 'infantry,units', 'enemies', 'EUCHWeakAE'), 'chi xoa muc tieu da yeu'); self.assertEqual(p['Range'], s['Range'])
             z = R[ae]; self.assertEqual((z['Animation'], z['Animation.TemporalAction'], z['Animation.UseInvokerAsOwner']), (an, 'None', 'yes')); self.assertEqual((A[an]['Weapon'], A[an]['Damage'], A[an]['Damage.DealtByInvoker'], A[an]['Normalized']), ('EUCHPulse', '1', 'yes', 'no')); self.assertIn(an, R['Animations'].values())
             self.assertLess(int(z['Duration']), 2 * int(A[an]['Damage.Delay']), 'tia bi cat thi khong duoc hut them dot nao')
-        self.assertNotIn('AttachEffect.DisallowedTypes', R['EUCHBeam']); self.assertNotIn('FeedbackWeapon', R['EUCHBeam'])                 # chua co Warshop thi khong xoa, khong hoi mau
+        self.assertNotIn('AttachEffect.DisallowedTypes', R['EUCHBeam']); self.assertNotIn('Crit.Chance', R['EUCHBeamWH'])                 # chua co Warshop thi khong xoa, khong hoi mau
         self.assertEqual(R[R['EUCHPulse']['Projectile']]['ReturnWeapon'], 'EUCHMend')
         for w in ('EUCHPulse', 'EUCHMend', 'EUCHThaw', 'EUCHWave'): self.assertIn(w, R['WeaponTypes'].values())                       # khong xe nao cam truc tiep nen phai khai bao thi game moi doc
         h = R['EUCHMendWH']; self.assertEqual((h['AffectsEnemies'], h['AffectsOwner'], h['AffectsAllies'], h['AllowDamageOnSelf'], h['ApplyModifiersOnNegativeDamage']), ('no', 'yes', 'yes', 'yes', 'yes')); self.assertEqual(V('EUCHMendWH')[6:], [0] * 5)
@@ -72,9 +74,8 @@ class ChronoTank(unittest.TestCase):
         """thoi gian xoa = 10 x mau / Damage; moi dot hut hoi mot luong co dinh, nen tong hoi ti le voi mau bi xoa"""
         mend = -int(R['EUCHMend']['Damage'])
         for w, an in (('EUCHRift', 'EUCHDR'), ('EUCHRiftE', 'EUCHDRE')):
-            step = int(A[an]['Damage.Delay']) * 900 // int(A[an]['Rate']); hp = step * int(R[w]['Damage']) / 10; self.assertTrue(.3 <= mend / hp <= .36, (w, mend / hp))
-            for left in (300, 400, 800): q = 10 * left / int(R[w]['Damage']) // step * mend / left; self.assertTrue(.2 <= q <= .36, (w, left, q))
-            self.assertGreater(10 * 400 / int(R[w]['Damage']), 120, 'xe 400 mau khong duoc bien mat qua nhanh')
+            step = int(A[an]['Damage.Delay']) * 900 // int(A[an]['Rate']); hp = step * int(R[w]['Damage']) / 10; self.assertTrue(.45 <= mend / hp <= .55, (w, mend / hp))
+            for left in (50, 62, 150, 200, 400): q = 10 * left / int(R[w]['Damage']) // step * mend / left; self.assertTrue(.24 <= q <= .55, (w, left, q))
 
     def test_effects(self):
         for n, pal in (('EUCHMZ', 'euprfx'), ('EUCHHT', 'euprfx'), ('EUCHFZ', 'euprfx'), ('EUCHFE', 'euprfx'), ('EUCHER', 'euprfx'), ('EUCHHL', 'euchfx'), ('EUCHHS', 'euchfx')):

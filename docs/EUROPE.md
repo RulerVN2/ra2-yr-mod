@@ -68,7 +68,7 @@ Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu
 - Dựng lại: `python3 tools/make_arbalest.py <normals.json> assets/allied <thu_muc_tam>`, `tools/make_wrecks.py <data.json> <thu_muc_tam> assets/die acarb`, `tools/make_cameos.py <pal.json> - arbalest`.
 
 ## Chrono Tank
-Xe khống chế bậc 3, **không gây sát thương**: khóa cứng một mục tiêu cho đồng đội xử lý; có Chrono Warshop thì xóa hẳn mục tiêu khỏi thời gian, theo cách của Charon Tank trong Mental Omega. Ý tưởng và dáng xe từ gói của tác giả mod; hình, hiệu ứng, tiếng và luật dựng lại.
+Xe khống chế bậc 3, **không gây sát thương**: khóa cứng một mục tiêu cho đơn vị khác kết liễu; có Chrono Warshop thì mục tiêu bị đồng đội bắn xuống còn nửa máu sẽ bị xóa hẳn khỏi thời gian. Ý tưởng và dáng xe từ gói của tác giả mod; hình, hiệu ứng, tiếng và luật dựng lại.
 
 | | Gói gốc | Đang dùng |
 |---|---|---|
@@ -81,11 +81,13 @@ Xe khống chế bậc 3, **không gây sát thương**: khóa cứng một mụ
 | Hồi máu | cố định mỗi phát, bắn đất cũng hồi | chỉ trong lúc xóa sổ, theo máu mục tiêu bị xóa |
 
 **Sau Chrono Warshop (`EUCHTL`):**
-1. Kẻ chưa bị đóng băng ăn tia đóng băng trước.
-2. Kẻ đang bị đóng băng (do xe này hay xe khác) ăn tia xóa sổ. Thời gian xóa tính bằng khung hình là 10 × máu còn lại / 20 (tinh nhuệ 27): xe 400 máu mất 200 khung hình, còn nửa máu thì mất một nửa.
-3. Suốt lúc xóa, cứ 32 khung hình (tinh nhuệ 24) một đợt máu được hút từ mục tiêu về xe theo một tia mảnh màu ngọc, hồi 21 máu cho mỗi lính, xe phe mình và đồng minh trong 3 ô quanh xe, gồm cả chính nó.
+1. Tia đóng băng vẫn giữ mục tiêu như trước (nhịp 45, tinh nhuệ 40), và mỗi phát xét máu một lần.
+2. Mục tiêu còn từ 50% máu trở xuống, tức thanh máu đã vàng, thì phát kế tiếp là tia xóa sổ. Trên mức đó xe không xóa được, phải nhờ đơn vị khác bắn xuống.
+3. Thời gian xóa tính bằng khung hình là 10 × máu còn lại / 20 (tinh nhuệ 27): còn 200 máu mất 100 khung hình.
+4. Suốt lúc xóa, cứ 16 khung hình (tinh nhuệ 12) một đợt máu được hút từ mục tiêu về xe theo một tia mảnh màu ngọc, hồi 16 máu cho mỗi lính, xe phe mình và đồng minh trong 3 ô quanh xe, gồm cả chính nó.
 
-- Mỗi đợt ứng với khoảng 64 máu bị xóa nên tổng hồi vào khoảng một phần ba máu mục tiêu: xóa xe đầy 400 máu hồi 126, xe 800 máu hồi 252. Mục tiêu ít máu hồi ít hơn do làm tròn theo đợt. `tests/test_chrono_tank.py` tính lại các con số này.
+- Mỗi đợt ứng với khoảng 32 máu bị xóa nên tổng hồi vào khoảng một nửa số máu mục tiêu còn lại lúc bị xóa: xe 400 máu bị xóa ở mức 200 thì hồi 96, xe 800 máu bị xóa ở mức 400 thì hồi 192. Mục tiêu ít máu hồi ít hơn do làm tròn theo đợt. `tests/test_chrono_tank.py` tính lại các con số này.
+- Đi một mình thì xe chỉ giữ chân được chứ không hạ được mục tiêu còn nhiều máu.
 - Xe bị phá, đi chỗ khác hay đổi mục tiêu thì mục tiêu được thả ra với đúng số máu cũ, và việc hồi máu dừng theo.
 - Nhiều xe cùng xóa một mục tiêu thì nhanh hơn, nhưng chỉ chiếc bắn đầu tiên nhận máu nên tổng hồi ít hơn.
 - Trong lúc bị xóa, mục tiêu không nhận sát thương từ ai khác. Đây là luật Temporal của game, giống Chrono Legionnaire.
