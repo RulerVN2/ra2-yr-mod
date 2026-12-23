@@ -20,6 +20,7 @@ Lớp con (Ares `[ArmorTypes]`) chép số từ lớp gốc, chỉ khác ở đ�
 | Lớp con | Gốc | Khác ở đâu |
 |---|---|---|
 | `jetpack` | `flak` | Rocketeer: tên lửa Guardian GI trúng 75% thay vì 20% |
+| `flame` | `flak` | Flame Trooper, Firebrand: chỉ ăn 5% từ lửa của mod, không chết vì vết cháy của mình |
 | `insulated` | `heavy` | Tesla Groza cách điện: vũ khí Tesla chỉ còn 45 đến 55% |
 | `bomb` | `light` | Ba xe cảm tử Xô Viết: vụ nổ của nhau chỉ còn 25%, không nổ dây chuyền |
 | `defense` | `steel` | công trình phòng thủ: lính chống tăng phá được (65 đến 70%), nhà thường thì không |

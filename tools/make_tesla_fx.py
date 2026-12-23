@@ -1,7 +1,7 @@
 """Hieu ung dan Tesla cua Rhino Tank. Hoc cach lam cua Mental Omega (hinh tu ve): KHONG co tia set noi hai xe. Lua nong va duong dan y het phat thuong,
 chi cho trung doi thanh chop dien xanh co vai tia ngan, roi khoi xam tan di nhu cu no dan phao binh thuong.
 svtht cho trung; svthte ban tinh nhue, to hon; svtst vai tia lua nho nhay tren ke dang choang.
-svgzm chop o qua cau cua Tesla Groza khi phong dien; svgzh cho trung cua no: chop va tia bo lan sat dat, it khoi, khong no nhu dan phao.
+svgzm chop o qua cau cua Tesla Groza khi phong dien; svgzh cho trung cua no: chop va tia bo lan sat dat, it khoi, khong no nhu dan phao. svvth ban nho cho Volt Trooper.
 Bang mau svtfx.pal: 1..31 cham, xanh dien, trang; 33..63 khoi xam tu toi den sang.
 Chay: python3 tools/make_tesla_fx.py assets/soviet
 """
@@ -84,7 +84,7 @@ def ground(z=1., N=11, seed=31):
     return o
 
 if __name__ == '__main__':
-    for n, F in (('svgzm', corona()), ('svgzh', ground(1.3)), ('svgzhe', ground(1.65, 12, 43)), ('svtht', hit()), ('svthte', hit(1.4, 17, 11)), ('svtst', stun())): shp(f'{sys.argv[1]}/{n}.shp', F)
+    for n, F in (('svgzm', corona()), ('svgzh', ground(1.3)), ('svgzhe', ground(1.65, 12, 43)), ('svvth', ground(.8, 9, 57)), ('svtht', hit()), ('svthte', hit(1.4, 17, 11)), ('svtst', stun())): shp(f'{sys.argv[1]}/{n}.shp', F)
     v = np.linspace(0, 1, 31)[:, None]; pal = np.zeros((256, 3)); lo, mid, hi = np.array([(26, 34, 130), (84, 132, 255), (240, 248, 255)], float)
     pal[1:32] = np.where(v < .55, lo + (mid - lo) * v / .55, mid + (hi - mid) * (v - .55) / .45); pal[33:64] = np.array((44, 44, 52.)) + (np.array((206, 206, 212.)) - (44, 44, 52)) * v
     open(sys.argv[1] + '/svtfx.pal', 'wb').write((pal / 4).astype(np.uint8).tobytes())

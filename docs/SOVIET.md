@@ -6,9 +6,9 @@
 Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu. Vai trò theo Field Bureau của Mental Omega, bỏ phần nhà tù và nghiên cứu ngược.
 
 - 800$, 1000 máu, giáp `wood`, tốn 50 điện, cần Construction Yard và Barracks, chỉ xây một.
-- **Mở khóa:** Tesla Trooper, Battle Bunker, lính riêng của từng phe và chiêu Field Bunker. Tesla Trooper và Battle Bunker vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
-- **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper), Latin Union có Firebrand (tạm: Cuba). Eastern Bloc chưa có, chờ chốt ý tưởng; trong lúc đó vẫn dùng Tesla Trooper.
-- Máy tính tự xây (`AIBuildThis=yes`). Có thêm hai đội lính cho máy: Nga gọi Volt Trooper, Cuba gọi Firebrand. Các đội cũ có Tesla Trooper của máy chơi Nga sẽ thiếu phần lính đó.
+- **Mở khóa:** Tesla Trooper, lính riêng của từng phe và chiêu Field Bunker. Tesla Trooper vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
+- **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper) và Flame Trooper; Eastern Bloc có Tesla Trooper và Flame Trooper; Latin Union có Tesla Trooper và Firebrand.
+- Máy tính tự xây (`AIBuildThis=yes`). Có thêm đội lính riêng cho máy từng phe. Các đội cũ có Tesla Trooper của máy chơi Nga sẽ thiếu phần lính đó.
 - Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> commissariat`, lọc bằng `vanilla_grade.py --warm` (trừ `ngscom_a`). Cờ bay, đèn pha quét, đèn báo nháy. Khi hỏng: cờ rách, cột loa gãy, đèn tắt.
 
 ### Field Bunker (chiêu `SVFieldBunkerSW`, công trình `SVBNKF`, hình `NASBNK`)
@@ -16,18 +16,29 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Hầm mạnh bằng Battle Bunker (950 máu, giáp `defense`, 5 chỗ). Không xây được từ thanh bên (`TechLevel=11`).
 - Bốn khung thân: trống, hỏng, có lính, có lính và hỏng; game chọn khung 2, 3 khi có lính. `MuzzleFlash` đo từ hình.
 
-### Volt Trooper (ID `SVVOLT`, chỉ Nga) và Firebrand (ID `SVBRAND`, Latin Union)
-| | Tesla Trooper | Volt Trooper | Firebrand |
-|---|---|---|---|
-| Giá, máu, tốc độ | 500, 250, 4 | 600, 300, 4 | 400, 225, 6 |
-| Vũ khí | tia 50 mỗi 60 khung hình, tầm 5 | tia 75 mỗi 75 khung hình, tầm 5,5, nhảy sang một mục tiêu gần (20) | lửa 20 mỗi 20 khung hình, tầm 5, lan 1 ô |
-| Mạnh với | xe | xe, và đám đông nhờ tia nhảy | lính (125 đến 150%), nhà (55%) |
-| Yếu với | nhà | nhà | xe (20%) |
+### Lính riêng từng phe
+| | Tesla Trooper | Volt Trooper (`SVVOLT`) | Flame Trooper (`SVFLMT`) | Firebrand (`SVBRAND`) |
+|---|---|---|---|---|
+| Phe | Eastern Bloc, Latin Union | chỉ Nga | Nga, Eastern Bloc | chỉ Latin Union |
+| Giá, máu, tốc độ | 500, 250, 4 | 550, 300, 4 | 350, 225, 5 | 400, 200, 6 |
+| Vũ khí | tia 50 mỗi 60 khung hình, tầm 5 | tia 80 mỗi 75 khung hình, tầm 5,5, nhảy sang một mục tiêu gần (20) | lửa 20 mỗi 20 khung hình, tầm 5, lan 1 ô | lửa 18 mỗi 20 khung hình, để lại vết cháy trên đất |
+| Mạnh với | xe | xe, và đám đông nhờ tia nhảy | lính (125 đến 150%), nhà (55%) | lính đứng yên, chặn đường, đánh úp |
+| Yếu với | nhà | nhà | xe (20%) | xe (20%) |
 
-- Volt Trooper vẫn nạp điện được cho Tesla Coil (`AssaultBolt`) và không bị xe cán. Tinh nhuệ: tia nhảy sang hai mục tiêu.
-- Hình tự dựng (`tools/make_soviet_troops.py`): giáp thép có hai cuộn Tesla sau vai và thương Tesla; áo choàng, mặt nạ phòng độc, hai bình nhiên liệu và súng phun lửa.
+- **Volt Trooper** theo Shock Trooper của Mental Omega: đắt hơn Tesla Trooper 50$, thêm 50 máu, hạ Rhino nhanh hơn khoảng 25%, có đầu đạn riêng `SVVoltWH` mạnh với xe hơn và yếu với lính hơn, thấy tàu ngầm và đơn vị tàng hình trong 7 ô. Vẫn nạp điện được cho Tesla Coil và không bị xe cán. Tinh nhuệ: tia nhảy sang hai mục tiêu.
+- **Flame Trooper** theo Pyro của Mental Omega. **Firebrand** nhanh hơn, mỏng hơn, vết cháy dùng chung `SVNapalmRad` và `SVFireSpreadWH` với Blast Runner và Morzh bản Latin.
+- Giáp `flame` (con của `flak`): lính phun lửa chỉ ăn 5% sát thương từ lửa của mod, nên không chết vì vết cháy của chính mình.
+- Hình tự dựng (`tools/make_soviet_troops.py`). Volt: mũ tròn màu phe, khe nhìn sáng, giáp ngực và ủng thép trên đồ ô liu, cáp điện, thương hai chấu. Flame Trooper: áo choàng, mặt nạ phòng độc, hai bình sáng. Firebrand: mũ nồi và khăn màu phe, tay trần, một thùng napalm tròn màu cam. So với hình của MO chỉ để học độ tương phản, không dùng file của MO.
+- Chỗ trúng của Volt: `SVVTH` (`tools/make_tesla_fx.py`).
+- Máy tính: thêm một đội Flame Trooper cho Libya và Iraq, cạnh đội Volt của Nga và đội Firebrand của Cuba.
+
+### Battle Bunker và Flak Trooper
+- Battle Bunker mở khóa như bản gốc, chỉ cần Construction Yard, không cần Commissariat.
+- Flak Trooper vào được Battle Bunker và Field Bunker (`Occupier=yes`). Cờ này của game áp dụng cho mọi nhà chiếm được, nên Flak Trooper cũng vào được nhà dân, giống Mental Omega.
+- Ở trong nhà dùng `SVUCFlak`: 36 mỗi 25 khung hình như khi đứng ngoài, tầm 6, chỉ bắn mặt đất.
+
 - Luồng lửa (`tools/make_flame_fx.py`): hạt lửa nhỏ kéo theo cụm lửa `SVFPF` mỗi khung hình, mỗi khung một hình riêng để luồng không lặp hoa văn; trúng đích dùng `SVFHX`.
-- Cameo bộ binh đang mượn tạm của Tesla Trooper và Desolator, giọng nói mượn của Tesla Trooper và Conscript.
+- Cameo bộ binh đang mượn tạm của Tesla Trooper (Volt), Initiate (Flame Trooper) và Desolator (Firebrand), giọng nói mượn của Tesla Trooper và Conscript.
 - Kiểm tra: `tests/test_commissariat.py`. Chưa thử trong game.
 
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
