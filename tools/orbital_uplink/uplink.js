@@ -137,4 +137,4 @@ function match(r,g,b){
  return lut[key]=i0
 }
 // scene(fn): dang ky canh dung
-module.exports={render,W,T,pal,sz,scene(f){build=ph=>f({phase:ph,step,df,cutZ},g=>group=g)},kit:{face,loft,tile,box,bevel,circ,cyl,ring,rod,pipe,fan,slab,concrete,clamp,TAU}}
+module.exports={dump(stage,bad,k){faces=[];df=bad;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/(SC.grow||.76)):1e9;build(stage);return {cutZ,faces:faces.map(([c,,p,g])=>[c,g,p.map(q=>q.map(v=>+v.toFixed(3)))])}},render,W,T,pal,sz,scene(f){build=ph=>f({phase:ph,step,df,cutZ},g=>group=g)},kit:{face,loft,tile,box,bevel,circ,cyl,ring,rod,pipe,fan,slab,concrete,clamp,TAU}}
