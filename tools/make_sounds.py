@@ -157,6 +157,14 @@ def prismlance(k):                                                      # tinh t
     t = t_(.10); up = np.sin(2 * np.pi * (520 * t + 5200 * t**2)) * (t / .10)**1.5
     ring = add(*[(tone(.55, k.j(f, .01), k.j(f, .01), .3, .15 / (1 + i * .5), att=.001), 0, .5 / (1 + i)) for i, f in enumerate((1318, 1976, 2637, 3951))])
     b = lbody(k, laser(k, 2100, 420, .5, .05, .12, .5, .26), .30, .5, body=.55); return add((up, 0, .16), (b / np.abs(b).max(), .085, 1), (ring, .095, .20))
+def chronobeam(k):                                                      # tia lanh: tieng rit trong nhu thuy tinh cang, duoi vo thanh bang vun
+    ice = [(tone(.09, k.j(f, .12), k.j(f, .12) * .97, .02, .028, att=.0006), .10 + i * .021 + k.r.uniform(0, .012), .5 / (1 + i * .16)) for i, f in enumerate((3300, 4150, 2850, 4700, 3700, 5200, 4300))]
+    b = lbody(k, laser(k, 2500, 640, .42, .09, .13, .3, .42), .26, .48, body=.5); return add((b / np.abs(b).max(), 0, 1), *[(x, d, g * .34) for x, d, g in ice])
+def chronoerase(k):                                                     # nang luong bi hut nguoc vao, nghen lai roi "bup" bien mat
+    T = .62; t = t_(T); u = t / T; hum = (np.sin(2 * np.pi * np.cumsum(110 + 760 * u**2.4) / SR) + .45 * np.sin(2 * np.pi * np.cumsum(166 + 1150 * u**2.4) / SR)) * u**1.3 * (.7 + .3 * np.sin(2 * np.pi * np.cumsum(9 + 30 * u) / SR)); air = k.burst(T, 700, 5200, lambda f: 1, lambda f: .2)[::-1]
+    pop = add((tone(.4, 420, 44, .035, .11), 0, 1), (tone(.5, 1240, 1236, .02, .16), .01, .16)); return weigh(k, k.reverb(np.tanh(1.2 * add((hum, 0, .55), (air / np.abs(air).max(), 0, .4), (pop, T - .01, 1))), .45, .22, 4200), .30, .5, (T,))
+def chronomend(k):                                                      # hai not am trong tho nhe, nho hon tieng sung
+    n = lambda f, d: (tone(.6, f, f, .02, .2, att=.012) + .25 * tone(.6, 2 * f, 2 * f, .02, .12, att=.012), d, .7); return k.reverb(add(n(587, 0), n(880, .09), (k.burst(.4, 2500, 7000, lambda f: 1, lambda f: .14), .02, .06)), .5, .3, 4600)
 def bombdrop(k):                                                          # chot nha bom, roi tieng rit tut dan theo qua bom
     T = 1.0; f0 = k.j(1500, .05); t = t_(T); w = 2 * np.pi * np.cumsum(f0 * np.exp(-t * .75)) / SR; env = np.minimum(1, t / .12) * np.clip((T - t) / .5, 0, 1)
     whis = (np.sin(w) + .3 * np.sin(2.01 * w)) * env * (1 + .15 * np.sin(2 * np.pi * 9 * t)); air = k.sweep(T, lambda q, f: min(1, q / .1) * np.exp(-q / .5) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1300 * np.exp(-q * .8))) / .8)**2)); air /= np.abs(air).max()
@@ -233,6 +241,9 @@ SOUNDS = {
     'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
+    'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),
+    'EUChronoTankErase':   (chronoerase, 'ectke', 3, 74, 3, 4),
+    'EUChronoTankMend':    (chronomend, 'ectkm', 2, 46, 2, 3),
     'USAbramsGunAttack':   (coax,     'um1ga', 4, 48, 4, 6),
     'USAbramsLaserAttack': (lheavy,   'um1la', 3, 68, 4, 5),
     'USRobotLaserAttack':  (lrobot,   'urbla', 3, 68, 4, 5),

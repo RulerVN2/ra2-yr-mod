@@ -15,7 +15,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | 2 | Sniper (ID `SNIPE`), Arbalest (tên cũ Tank Destroyer, ID `TNKD`) | Air Force Command |
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
-| 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`) | Battle Lab |
+| 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`), Chrono Tank (ID `EUCHT`) | Battle Lab |
 | 3 | Công trình Chrono Warshop (ID `GACWSP`), tối đa 1 | Battle Lab |
 
 - Máy bay vẫn là Harrier. Battle Fortress và Black Eagle tạm để cho Hàn Quốc; Hàn Quốc không còn Mirage và Prism.
@@ -66,6 +66,36 @@ Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu
 - Tiếng súng riêng `EUArbalestAttack`, lửa đầu nòng cỡ lớn (`TKFH`, xem `TANK_SHOTS.md`), xác xe `ACARBDIE`, `ACARBDI2`, cameo riêng. Vũ khí `SABOT`, `SABOTE` chỉ xe này dùng.
 - Chỉ số giữ nguyên: máu 400, sát thương 150, tầm 5, giá 900.
 - Dựng lại: `python3 tools/make_arbalest.py <normals.json> assets/allied <thu_muc_tam>`, `tools/make_wrecks.py <data.json> <thu_muc_tam> assets/die acarb`, `tools/make_cameos.py <pal.json> - arbalest`.
+
+## Chrono Tank
+Xe khống chế bậc 3: khóa cứng một mục tiêu để đồng đội xử lý, tự bắn hạ thì chậm. Ý tưởng và dáng xe từ gói của tác giả mod; hình, hiệu ứng, tiếng và luật dựng lại.
+
+| | Gói gốc | Đang dùng |
+|---|---|---|
+| Giá / máu / giáp / tốc độ | 1800 / 520 / nặng / 6 | như gói (sau Warshop 560 máu, như gói) |
+| Điều kiện | War Factory, Battle Lab | như gói |
+| Tia đóng băng | 35 sát thương, nhịp 65, tầm 7,5 | 45, nhịp 60, tầm 7,5 (tinh nhuệ 55, 52, 8) |
+| Cách đóng băng | EMP, không ăn bộ binh thường | hiệu ứng riêng 75 khung hình, khóa cả lính, xe và công trình phòng thủ |
+| Nâng cấp | ba loại xe, bấm D đổi chế độ, một nút support power | có Chrono Warshop là mọi Chrono Tank tự đổi (`EUCHUpgradeSW`, như M1 Abrams của Mỹ) |
+| Xóa sổ | chỉ là sát thương, vẫn nổ và để xác | vũ khí `Temporal` thật: mục tiêu biến mất, không nổ, không xác |
+| Hồi máu | cố định mỗi phát, bắn đất cũng hồi | chỉ khi xóa sổ, theo lượng máu đã rút |
+
+**Sau Chrono Warshop (`EUCHTL`):**
+1. Mỗi phát trúng tích một nấc năng lượng trên xe (tối đa 10 nấc, 240 khung hình không bắn thì mất).
+2. Lính, xe địch còn từ 60% máu trở xuống thì bị đánh dấu ở phát kế tiếp, rồi xe tự chuyển sang tia xóa sổ.
+3. Tia xóa sổ vừa bắn thì mọi nấc bung ra: mỗi nấc hồi 27 máu cho lính, xe phe mình và đồng minh trong 3 ô, gồm cả chính xe.
+
+- Với xe, tổng hồi mỗi đơn vị vào khoảng một phần ba máu mục tiêu: xóa xe 400 máu (sau 5 phát trúng) hồi 135, xe 800 máu (sau 9 phát) hồi 243. `tests/test_chrono_tank.py` mô phỏng từng phát.
+- Công trình bị đóng băng và mất máu nhưng không bị xóa.
+- Nấc vẫn tích khi bắn đất hoặc công trình, vì Phobos không phân biệt được; muốn hồi vẫn phải xóa một lính hoặc xe địch.
+- Mất Warshop: xe đã đổi giữ nguyên, xe mới ra là bản thường. Giống Laser Tech Center.
+- **Học Mental Omega** (chỉ học cách làm và con số): Blizzard Tank bắn một laser xanh mảnh tắt sau 8 đến 12 khung hình, chớp nhỏ ở hai đầu; Charon Tank dùng vũ khí `Temporal` thật nên mục tiêu biến mất gọn.
+- Hai tia khác nhau về hình: đóng băng là laser mảnh, xóa sổ là tia lượn sóng. Một vũ khí chỉ vẽ được một kiểu tia vì game xét `IsLaser` trước `IsRadBeam`.
+- Bản sau Warshop có hai vòng con quay ôm vòm (cùng kiểu với Chrono Warshop), ba vuốt mở rộng, lõi sáng hơn. Dùng chung cameo.
+- Hiệu ứng: `EUCHMZ` đầu nòng, `EUCHHT` chỗ trúng, `EUCHFZ` vành băng quanh chân, `EUCHER` và `EUCHEI` biến mất, `EUCHHL` sóng hồi máu, `EUCHHS` đốm sáng trên đơn vị được hồi.
+- Giọng nói tạm dùng của Prism Tank. AI chưa biết đóng xe này.
+- Dựng lại: `python3 tools/make_chrono_tank.py <normals.json> assets/allied`, `tools/make_chrono_tank_fx.py assets/allied`, `tools/make_wrecks.py <data.json> assets/allied assets/die euchr`, `tools/make_cameos.py <pal.json> - chronotank`.
+- Chưa thử trong game.
 
 ## Prism Trooper
 Bộ binh công thành tầm xa, vai trò như Siege Cadre của Mental Omega: đứng ngoài tầm phòng thủ mà bắn phá, nhưng mỏng và dễ bị áp sát. Ý tưởng, tên và tranh cameo từ gói của tác giả mod; sprite dựng lại theo tranh.

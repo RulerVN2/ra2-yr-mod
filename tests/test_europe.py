@@ -16,7 +16,7 @@ class Europe(unittest.TestCase):
         a, b, c = ({k: v for k, v in R[x].items() if k not in ('ListIndex', 'RandomSelectionWeight')} for x in ('Germans', 'French', 'British')); self.assertEqual(a, b); self.assertEqual(a, c)
 
     def test_locks(self):
-        for u in ('MGTK', 'SREF', 'TNKD', 'SNIPE', 'GTGCAN', 'EUPRT'): self.assertEqual(H(u, 'RequiredHouses'), EU, u); self.assertNotIn('ForbiddenHouses', R[u])
+        for u in ('MGTK', 'SREF', 'TNKD', 'SNIPE', 'GTGCAN', 'EUPRT', 'EUCHT', 'EUCHTL'): self.assertEqual(H(u, 'RequiredHouses'), EU, u); self.assertNotIn('ForbiddenHouses', R[u])
         for u, v in R.items():                                              # khong duoc ghi thieu nuoc: ca ba hoac khong nuoc nao
             for k in ('RequiredHouses', 'ForbiddenHouses', 'SW.RequiredHouses'):
                 if k in v: self.assertIn(H(u, k) & EU, (set(), EU), (u, k))
@@ -57,8 +57,8 @@ class Europe(unittest.TestCase):
 
     def test_overdrive_and_rewind(self):
         """hai chieu vung cua Chrono Warshop: chi phe minh, chi linh va xe, moi chieu mot viec"""
-        A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); b = R['GACWSP']; F = lambda n: os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)); o, w = R[b['SuperWeapon2']], R[b['SuperWeapons']]; sounds = open(os.path.join(ROOT, 'mod', 'soundmod.ini'), encoding='utf-8').read()
-        for n in (b['SuperWeapon2'], b['SuperWeapons']):
+        A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); b = R['GACWSP']; F = lambda n: os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)); o, w = R[b['SuperWeapon2']], R[b['SuperWeapons'].split(',')[0]]; sounds = open(os.path.join(ROOT, 'mod', 'soundmod.ini'), encoding='utf-8').read()
+        for n in (b['SuperWeapon2'], b['SuperWeapons'].split(',')[0]):
             s = R[n]; wh = R[s['SW.Warhead']]; an = s['SW.Animation']; self.assertIn(n, R['SuperWeaponTypes'].values()); self.assertIn(s['SW.Warhead'], R['Warheads'].values()); self.assertIn(an, R['Animations'].values())
             self.assertEqual((wh['AffectsEnemies'], wh['AffectsOwner'], wh['CellSpread']), ('no', 'yes', s['Range'])); v = [x.strip() for x in wh['Verses'].split(';')[0].split(',')]; self.assertEqual((v[:6], v[6:]), (['100%'] * 6, ['0%'] * 5))
             self.assertTrue(F(s['SidebarPCX'])); self.assertTrue(F(an.lower() + '.shp')); self.assertTrue(F(A[an]['CustomPalette'])); self.assertIn(f"[{s['SW.Sound']}]", sounds); self.assertLess(int(s['Money.Amount']), 0)
