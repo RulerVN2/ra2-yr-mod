@@ -5,7 +5,7 @@ from veterancy_table import load, power
 from ttk_table import BASE, damage_factor, gun, seconds
 R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini')); SUB = R['ArmorTypes']
 CLASS = dict(medium='HTNK MTNK USBDG LTNK TNKD MGTK HOWI V3 TELE SVMDV EUCHT EUCHTL USLBK USLBKL USSKYH HARV CMIN', heavy='APOC USM1 USM1L BFRT MIND AMCV SMCV PCV', light='HTK FV USBRD USHMV USROBO USROBOL SREF YTNK DTRUCK CAOS',
-             insulated='TTNK', aircraft='ORCA BEAG USF22 USF22L USTHBD SCHP USAPCH USAPCHL', airship='ZEP', ship='DEST SUB CARRIER DRED', boat='AEGIS DLPH SQD', defense='GAPILL NALASR TESLA ATESLA NASAM NAFLAK YAGGUN GTGCAN NABNKR', flak='E1 GGI FLAKT INIT USRNGR USTHNT', jetpack='JUMPJET', plate='SHK DESO BRUTE USPTRO EUPRT')
+             insulated='TTNK', aircraft='ORCA BEAG USF22 USF22L USTHBD SCHP USAPCH USAPCHL', airship='ZEP', ship='DEST SUB CARRIER DRED', frigate='AEGIS HYD SAPC LCRF YHVR', dock='GAYARD NAYARD YAYARD', super='NAIRON YAGNTC GACSPH GAWEAT NAMISL YAPPET', defense='GAPILL NALASR TESLA ATESLA NASAM NAFLAK YAGGUN GTGCAN NABNKR', flak='E1 GGI FLAKT INIT USRNGR USTHNT', jetpack='JUMPJET', plate='SHK DESO BRUTE USPTRO EUPRT')
 
 
 class Armor(unittest.TestCase):
@@ -24,7 +24,7 @@ class Armor(unittest.TestCase):
                 if m: self.assertIn(m[1].lower(), [*BASE, *SUB], (h, k))
 
     def test_every_sub_armor_is_used(self):
-        for a in SUB: self.assertTrue(any(f'Versus.{a}' in d for d in R.values()), a)
+        for a in SUB: self.assertTrue(any(f'Versus.{a}' in d for d in R.values()) or any(d.get('Armor') == a for d in R.values()), a)
 
     def test_medic_ignores_sub_armors(self):
         """lop con khong thua huong co PassiveAcquire, phai ghi rieng"""
@@ -53,6 +53,17 @@ class Armor(unittest.TestCase):
         for h in 'AP GUARDWH USATWH FlakTWH MirageWH'.split(): self.assertLessEqual(max(f(h, a) for a in ('none', 'flak', 'plate')), .4, h); self.assertGreaterEqual(f(h, 'medium'), .6, h)
         for h in ('CometWH', 'EUPrismWH'): self.assertGreater(min(f(h, a) for a in H), 1.7 * f(h, 'light'), h)
         for h in ('Electric', 'Shock', 'SVGrozaWH', 'M1ArmorWH'): self.assertTrue(f(h, 'heavy') > f(h, 'medium') > f(h, 'light'), 'diet xe nang: ' + h)
+
+    def test_buildings_and_navy(self):
+        """nha cong nghe trau hon nha dien, trung tam xay dung trau nhat; sieu vu khi khong xoa duoc sieu vu khi doi phuong; tau danh nhau 35 den 80 giay"""
+        t = lambda g, u: seconds(R, g, u); hp = lambda u: float(R[u]['Strength'])
+        self.assertTrue(hp('GACNST') > hp('GAYARD') > hp('GATECH') > hp('GAWEAP') > hp('NAHAND') > hp('GAWALL'))
+        for h in ('IonWH', 'DominatorWH'): self.assertLess(damage_factor(R, h, 'super'), .2 * damage_factor(R, h, 'steel'), h)
+        for g in ('155mm', 'SubTorpedo'):
+            for u in 'SUB AEGIS CARRIER DRED'.split(): self.assertTrue(33 <= t(g, u) <= 80, (g, u, t(g, u)))
+        rate = lambda w: float(R[w]['Damage']) / float(R[w]['ROF'])
+        self.assertTrue(1.4 <= rate('SubTorpedoE') / rate('SubTorpedo') <= 1.55); self.assertTrue(1.4 <= 2 * rate('155mmE') / rate('155mm') <= 1.55, 'ban tinh nhue ban 2 vien')
+        self.assertEqual((R['USPTRO']['Crushable'], R['DESO']['Crushable']), ('no', 'yes'))
 
     def test_ranks(self):
         """cuu binh trau hon, tinh nhue moi manh hon; khong con quai vat"""

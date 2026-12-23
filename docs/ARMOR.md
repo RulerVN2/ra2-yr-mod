@@ -21,9 +21,11 @@ Lớp con (Ares `[ArmorTypes]`) chép số từ lớp gốc, chỉ khác ở đ�
 |---|---|---|
 | `jetpack` | `flak` | Rocketeer: tên lửa Guardian GI trúng 75% thay vì 20% |
 | `insulated` | `heavy` | Tesla Groza cách điện: vũ khí Tesla chỉ còn 45 đến 55% |
-| `defense` | `steel` | công trình phòng thủ: lính chống tăng phá được (50%), nhà thường thì không |
+| `defense` | `steel` | công trình phòng thủ: lính chống tăng phá được (65 đến 70%), nhà thường thì không |
 | `aircraft`, `airship` | `light`, `medium` | máy bay, Kirov: tách khỏi xe để sau này chỉnh riêng |
-| `ship`, `boat` | `heavy`, `light` | tàu: giữ như bản gốc dù pháo tăng đã đổi |
+| `ship`, `frigate`, `boat` | `heavy`, `medium`, `light` | tàu chiến lớn; Aegis, Sea Scorpion, tàu vận tải; cá heo và mực |
+| `dock` | `concrete` | xưởng tàu: siêu vũ khí trúng 150% |
+| `super` | `concrete` | công trình siêu vũ khí: Lightning Storm chỉ còn 15%, Psychic Dominator 10% |
 
 Pháo tăng lên `light` / `medium` / `heavy`: 100 / 90 / 80%.
 
@@ -45,7 +47,7 @@ Công thức của game không đổi và giống Mental Omega: sát thương v�
 | Prism Tank | 100 / 95 / 90 | 40 / 30 / 25 (cũ 75 / 50 / 50) | 200 / 200 / 190 |
 | Grand Cannon | 40 / 40 / 35 (cũ 100) | 110 / 105 / 75 | 20 / 20 / 20 |
 
-Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lính; Arbalest chỉ săn xe; Krechet bắn được cả xe lẫn nhà; đầu đạn của tàu chiến giữ gần như bản gốc.
+Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lính; Arbalest chỉ săn xe; Krechet bắn được cả xe lẫn nhà.
 
 ## Máu và giá
 | Đơn vị | Máu cũ → mới | Giá |
@@ -65,12 +67,35 @@ Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lín
 | Skyhammer / Linebacker | 340 / 380 → 360 / 400 | như cũ |
 | Battle Fortress / MCV | 600 / 1000 → 1150 / 2000 | như cũ |
 | War Miner / Chrono Miner | 1000 → 1150 / 1050 | như cũ |
-| Tesla Trooper / Brute / Desolator | 130 / 200 / 150 → 190 / 260 / 190 | như cũ |
+| Tesla Trooper / Brute / Desolator | 130 / 200 / 150 → 250 / 290 / 190 | như cũ |
 | Pillbox, Sentry Gun | 400 → 550 | như cũ |
 | Tesla Coil, Prism Tower | 600 → 900 | như cũ |
 | Grand Cannon | 900 → 1700 | như cũ |
 
 Abrams giảm máu vì trước đây vừa trâu nhất vừa xa nhất; nay tầm 7,5, mỗi phát vẫn đau nhất bậc.
+
+## Công trình, hải quân, siêu vũ khí (từ bản 66)
+MO có hơn 20 lớp giáp nhà, nhưng với vũ khí thường chúng cho kết quả y hệt `wood` / `steel` / `concrete`. Chỉ bom và siêu vũ khí phân biệt, nên mod chỉ cần `dock` và `super`; phần còn lại nằm ở máu.
+
+| Công trình | Máu cũ → mới |
+|---|---|
+| Construction Yard | 1400 → 2500 |
+| Battle Lab | 850 → 1500 |
+| AFC HQ, sân bay | 600 → 1300 |
+| War Factory, Radar | 1000 → 1200 |
+| Barracks | 500 → 900 |
+| Nhà máy lọc quặng | 1000, đổi sang bê tông |
+| Xưởng tàu | 1500 → 2000 |
+| Công trình siêu vũ khí | 750 đến 1000 → 1150 đến 1350 |
+| Lò phản ứng hạt nhân | 1000 → 1400 |
+
+- **Bom hạt nhân** lan tới rìa vẫn còn 20% (cũ 2%), tâm nổ 600 (cũ 1000). **Lightning Storm** lan 2,6 ô, đánh được bê tông 25% (cũ 2%). **Psychic Dominator** lan 9 ô.
+- **Iron Curtain** 600 khung hình (cũ 750), hồi 6,5 phút (cũ 5). **Force Shield** 450 (cũ 500), mất điện 450 (cũ 1000), hồi 6 phút.
+- **Hải quân:** Destroyer 90 mỗi 75 khung hình, tàu ngầm bắn 2 ngư lôi 55 mỗi 100 khung hình, Aegis 42 (cũ 100). Tàu vận tải 300 → 900 máu.
+- **Tên lửa tầm xa:** V3 250 (cũ 200) và 120% lên thép, tên lửa tàu ngầm Boomer 300 (cũ 200), Dreadnought tinh nhuệ 400 (cũ 600).
+- **Tự hồi máu** như MO: MCV, Abrams, Battle Fortress, Groza, Krechet, tàu lớn, mọi máy bay.
+- **Cán:** PeaceTrooper không bị cán, Desolator bị cán khi chưa triển khai. Apocalypse, Robot Tank, Magnetron, Mastermind và tàu vận tải không bị Battle Fortress cán.
+- **Khác:** Crazy Ivan 420 lan 2 ô, Mastermind quá tải nhẹ hơn, sát thương khi rơi nhân 0,1 (cũ 1,0), nhà và xe bốc khói từ 67% máu (cũ 50%), cầu 2500 máu, đĩa bay hút 20 mỗi 25 khung hình.
 
 ## Tầm bắn
 Xe tăng thường 6 ô, Arbalest 6,5, Tesla Groza 6,5 (cũ 4), Abrams và Apocalypse 7,5. GI, Conscript, Tesla Trooper 5 (cũ 4 và 3). Tesla Coil 8, Prism Trooper 9 để vẫn đứng ngoài tầm Tesla Coil.
@@ -80,14 +105,14 @@ Số giây để vũ khí ở hàng hạ mục tiêu ở cột, một chọi m�
 
 | | Rhino | Abrams | Apocalypse | Flak Track | IFV | Prism Tank | V3 | War Miner | GI | Tesla Trooper | Tesla Coil |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Rhino | 25 | 32 | 60 | 15 | 13 | 15 | 18 | 62 | 24 | 46 | 124 |
+| Rhino | 25 | 32 | 60 | 15 | 13 | 15 | 18 | 62 | 24 | 60 | 124 |
 | Bulldog | 27 | 36 | 67 | 17 | 14 | 17 | 20 | 69 | - | - | 138 |
 | Abrams | 16 | 18 | 33 | 14 | 12 | 14 | 12 | 40 | - | - | 40 |
-| Apocalypse | 11 | 14 | 26 | 10 | 8 | 10 | 8 | 28 | 7 | 12 | 22 |
-| Tesla Groza | 20 | 21 | 40 | 15 | 13 | 15 | 15 | 50 | 5 | 8 | 125 |
-| Flak Track | 98 | 160 | 296 | 33 | 28 | 33 | 73 | 245 | 8 | 14 | 320 |
-| Tank Hunter | 24 | 31 | 58 | 15 | 13 | 15 | 18 | 60 | 41 | 63 | 68 |
-| GI | 273 | 400 | 741 | 69 | 58 | 69 | 201 | 681 | 14 | 28 | 800 |
+| Apocalypse | 11 | 14 | 26 | 10 | 8 | 10 | 8 | 28 | 7 | 15 | 22 |
+| Tesla Groza | 20 | 21 | 40 | 15 | 13 | 15 | 15 | 50 | 5 | 10 | 125 |
+| Flak Track | 98 | 160 | 296 | 33 | 28 | 33 | 73 | 245 | 8 | 19 | 320 |
+| Tank Hunter | 24 | 31 | 58 | 15 | 13 | 15 | 18 | 60 | 41 | 82 | 68 |
+| GI | 273 | 400 | 741 | 69 | 58 | 69 | 201 | 681 | 14 | 37 | 800 |
 
 ## Nhịp xây và AI
 - Mọi thứ xây nhanh gần gấp đôi: `BuildSpeed` 0,7 → 0,6 và `BuildTime` 1,0 → 0,6. Thu nhập từ quặng không đổi, nên tiền là thứ giới hạn. Thấy nhanh quá thì chỉnh `BuildTime` ở `[Easy]`, `[Normal]`, `[Difficult]`.

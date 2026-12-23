@@ -22,6 +22,9 @@ Máu, giá, tốc độ, sát thương không đổi.
 ## Đã xem và không lấy
 - Quân hàm "riêng" của MO phần lớn là file rỗng để ẩn, không phải hình mới.
 - Khói đuôi của máy bay trúng đạn: Ares đã tự bật, MO còn tắt đi.
+- Cờ `PassiveAcquire` có ở 93% đầu đạn MO, nhưng chỉ cho lớp ngụy trang riêng của họ.
+- Hơn 200 lớp giáp con: phần lớn cho anh hùng và đơn vị riêng, hoặc cho kết quả y hệt lớp gốc.
+- `UnitDeathWeapon`: chỉ là hiệu ứng nổ, mod đã có hiệu ứng xác xe riêng.
 - `Bounty`, `VehicleThief`, `CanBeReversed`, `EMP.Threshold`: cho cơ chế riêng của MO.
 - `ExtraUnitLight` 0,08 (mod 0,2): màu xe của mình pha theo ánh sáng gốc.
 
