@@ -121,6 +121,22 @@ Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi
 - Hai cuộn Tesla của Groza cũng thu còn 74%, giữ nguyên chiều dài và điểm phóng điện. Cuộn không quá 23% bề ngang thân xe.
 - Không áp dụng cho đầu lăng kính của Prism Tank và súng phòng không nhiều nòng.
 
+## Đợt soi toàn bộ với Mental Omega (bản 87)
+
+Đo 30 xe, máy bay, 12 công trình, 12 lính cạnh món cùng vai trò của MO, cùng bảng màu, cùng góc nhìn.
+
+| | Mod bản 86 | MO | Mod bản 87 |
+|---|---|---|---|
+| Xe: sáng trung bình (đa số) | 69–96, drone 127 | 78–114 | 78–101 |
+| Xe: độ chi tiết (chênh sáng giữa hai điểm cạnh nhau) | 13–27 | 14–29 | 15–28 |
+| Nhà: màu phe trên bề mặt | 3–8,5% | 5–15%, vài món 30% | 5–8,5% |
+| Nhà: độ chi tiết | 21–27 | 24–32 | 25–30 |
+
+- **Xe:** `fit_units.py` thêm bước khối: gờ giáp bắt sáng, khe và hốc tối đi, tính theo phần đặc quanh từng voxel. Bảng `DIM` hạ riêng món nào sáng hơn MO (drone Skyhammer, Chrono Miner).
+- **Nhà:** diềm mái là màu phe, viền sáng ở trên (`hull` trong `mat.js`); `vanilla_grade.py` tăng tương phản cục bộ (`net`).
+- **Bộ binh giữ nguyên:** cao 28 điểm ảnh, bằng lính gốc của game (28); độ sáng nằm giữa lính gốc và MO. Khi đo phải bỏ màu 12 (bóng đen liền thân), nếu không số đo sẽ tối và to giả.
+- Không đuổi theo MO ở chỗ nào làm hình chói hơn: người dùng đã chê bản 84 quá sáng.
+
 ## Cỡ và độ sáng của xe (bản 85)
 - Ảnh chụp trong game cho thấy xe Mỹ nhỏ và nhạt hơn hẳn nền cát. Mốc cỡ (đơn vị voxel, dài x rộng): xe nhẹ 50 x 30, xe tăng chính 61 x 40, tăng nặng 80 x 43, xe phóng drone 84 x 45, máy bay 79 trở lên.
 - `tools/fit_units.py` làm một lượt: phóng khung `.vxl` và `.hva`, nhân tọa độ nòng trong `mod/artmod.ini`, hạ xám sáng và màu phe nhạt. Dấu vân tay ở `tools/fit_units.json` nên chạy lại không bị nhân chồng. **Chạy nó sau mỗi lần dựng lại xe bằng `make_*.py`,** rồi dựng lại xác xe bằng `tools/make_wrecks.py`.

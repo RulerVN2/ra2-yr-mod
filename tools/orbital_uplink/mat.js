@@ -12,7 +12,7 @@ const {CL,CM,CD,SM,SD,INK,HAZ,BONE,T1}=M
 function hull(x,y,z0,z1,a0,b0,a1,b1,r,c=CM,roof=CD){
  loft(tile(x,y,z0,a0+2.4,b0+2.4,r+1),tile(x,y,z0+3.4,a0+2,b0+2,r+1),CD,CM)
  loft(tile(x,y,z0+3.4,a0-.6,b0-.6,r),tile(x,y,z1-3,a1+.6,b1+.6,r-1),c)
- loft(tile(x,y,z1-3,a1+2.8,b1+2.8,r),tile(x,y,z1,a1+2.8,b1+2.8,r),CL,CL)
+ loft(tile(x,y,z1-4,a1+2.8,b1+2.8,r),tile(x,y,z1-1,a1+2.8,b1+2.8,r),T1,T1);loft(tile(x,y,z1-1,a1+3.1,b1+3.1,r),tile(x,y,z1,a1+2.9,b1+2.9,r),CL,CL)      // diem mai mau phe, vien sang (MO: mau phe chiem 6-12% nha)
  loft(tile(x,y,z1,a1+2.8,b1+2.8,r),tile(x,y,z1+1.2,a1+1.2,b1+1.2,r-.6),BONE,CM)
  loft(tile(x,y,z1+1.2,a1-1.6,b1-1.6,r-1.4),tile(x,y,z1+1.3,a1-1.6,b1-1.6,r-1.4),roof,roof)
 }

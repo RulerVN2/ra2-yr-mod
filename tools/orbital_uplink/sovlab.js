@@ -31,7 +31,7 @@ function bunker(){
  {let P=wall(BX,BY,DG,DD);courses(P,-17,17,10,33,2.9)}
  // co thep va dai mau phe, mep tuong day
  let R=(z0,z1,e,c,cap,k=0)=>loft(tile(BX,BY,z0,W0(ZT)+e,W0(ZT)+e,CH+e*.6),tile(BX,BY,z1,W0(ZT)+e-k,W0(ZT)+e-k,CH+(e-k)*.6),c,cap)
- R(30.8,34,1.6,T1,T2);R(34,36.6,3.2,IM,IL);R(36.6,37.4,.2,SD,PD)
+ R(29.4,34,1.6,T1,T2);R(34,36.6,3.2,IM,IL);R(36.6,37.4,.2,SD,PD)
  for(let ax of FX){let P=side(BX,BY,ax,W0(ZT)+2.4);for(let i=0;i<5;i++){let u=-24.6+i*9.4;rib(P,u,3.3,36.6,41.4,.4,-.4,BM,BL);quad(INK,P,u-1.3,u+1.3,38.2,39,.35)}}                 // u chan tren mep
  {let P=wall(BX,BY,DG,(2*(W0(ZT)+2.4)-CH-1.4)*Q);for(let s of [-1,1])rib(P,s*13,3.4,36.6,41.4,.4,-.4,BM,BL)}
 }
@@ -49,13 +49,13 @@ function gate(){                                                                
 // Thap giua: hai tang thep vat, tren la be lo phan ung
 const TX=-14,TY=-14
 function keep(){
- let d=z=>27-.24*(z-37),c=10;loft(tile(TX,TY,37,d(37),d(37),c),tile(TX,TY,53,d(53),d(53),c),SM,SD);loft(tile(TX,TY,37,28.4,28.4,c+.6),tile(TX,TY,40,27.6,27.6,c+.4),PD,PV)
+ let d=z=>27-.24*(z-37),c=10;loft(tile(TX,TY,37,d(37),d(37),c),tile(TX,TY,53,d(53),d(53),c),SM,SD);loft(tile(TX,TY,37,28.4,28.4,c+.6),tile(TX,TY,40,27.6,27.6,c+.4),T1,PV)
  for(let ax of FX){let P=side(TX,TY,ax,d);courses(P,-d(45)+c,d(45)-c,41,52,2.9);for(let u of [-15.4,-5.1,5.1,15.4])rib(P,u,1.9,40,51,3.4,1.2,BM,BL);[-10.2,0,10.2].forEach((u,i)=>slit(P,u,44.6,2.5,2.4,df?i===1&&ax:i!==(ax?0:2)))}
  {let P=wall(TX,TY,DG,z=>(2*d(z)-c)*Q);plate(P,-5.6,5.6,40.4,50.4,1.2,ID);quad(T1,P,-3.6,3.6,42,49,1.6);for(let i=0;i<2;i++)quad(ID,P,-3.6,3.6,44+i*2.6,44.7+i*2.6,1.8)}
  band(TX,TY,51,d(53)+1.2,d(53)+1.2,c,2.2,T1,T2);band(TX,TY,53.2,d(53)+2.4,d(53)+2.4,c+.8,1.8,IM,IL);band(TX,TY,55,d(53)-.4,d(53)-.4,c-.4,.3,PD,PD)
- let oct=(z,r)=>circ(TX,TY,z,r,8,PI/8),z1=55,z2=77,rr=z=>20.4-2.6*(z-58)/19;loft(oct(z1,22.4),oct(58,21.8),PD,PV);loft(oct(58,rr(58)),oct(z2,rr(z2)),SM,SD)
+ let oct=(z,r)=>circ(TX,TY,z,r,8,PI/8),z1=55,z2=77,rr=z=>20.4-2.6*(z-58)/19;loft(oct(z1,22.4),oct(58,21.8),T1,PV);loft(oct(58,rr(58)),oct(z2,rr(z2)),SM,SD)
  for(let i=0;i<8;i++){let a=i*PI/4,P=wall(TX,TY,a,z=>rr(z)*C(PI/8)),e=a+PI/8;if(C(e-DG)>-.4)loft(tile(TX+21.4*C(e),TY+21.4*S(e),58,3.4,2.6,.6,e),tile(TX+18.4*C(e),TY+18.4*S(e),z2,2.4,2,.5,e),BM,BL);if(C(a-DG)<-.2)continue
-  courses(P,-6,6,59.5,76,2.9);plate(P,-5.4,5.4,59,63,.9,ID);slit(P,0,66.4,3,5,!df||i===2);quad(BM,P,-.35,.35,66.4,71.4,1.4)}
+  courses(P,-6,6,59.5,76,2.9);plate(P,-5.4,5.4,59,63,.9,ID);slit(P,0,66.4,3,5,!df||i===2);quad(BM,P,-.35,.35,66.4,71.4,1.4);for(let u of [-5.4,3.4])quad(T1,P,u,u+2,64.4,75,.9)}
  loft(oct(z2-.8,19.4),oct(z2+2.6,20.2),T1,T2);loft(oct(z2+2.6,21.6),oct(z2+5,21.6),IM,IL)
  cyl(TX,TY,z2+5,16.6,2.6,ID,28,IM,15.6);for(let i=0;i<14;i++){let a=i*TAU/14;box(TX+18.2*C(a),TY+18.2*S(a),z2+5,2,2.6,2.8,i%2?BM:IM,.3,a,i%2?BL:IL)}
  // chen thep dinh tan om nua duoi vom

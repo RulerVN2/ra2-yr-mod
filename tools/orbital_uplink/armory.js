@@ -21,7 +21,7 @@ const wy=z=>HY+B0-(B0-B1)*(z-Z0)/(Z1-Z0),wx=z=>HX+A0-(A0-A1)*(z-Z0)/(Z1-Z0)
 function hull(){
  loft(tile(HX,HY,Z0,A0+2.5,B0+2.5,11),tile(HX,HY,6.4,A0+2,B0+2,11),CD,CM)                    // chan de
  loft(tile(HX,HY,6.4,A0-1,B0-1,10),tile(HX,HY,Z1-3,A1+.8,B1+.8,9),CM)
- loft(tile(HX,HY,Z1-3,A1+3,B1+3,10),tile(HX,HY,Z1,A1+3,B1+3,10),CL,CL)                       // mai hat
+ loft(tile(HX,HY,Z1-4,A1+3,B1+3,10),tile(HX,HY,Z1-1,A1+3,B1+3,10),T1,T1);loft(tile(HX,HY,Z1-1,A1+3.3,B1+3.3,10),tile(HX,HY,Z1,A1+3.1,B1+3.1,10),CL,CL)                       // mai hat
  loft(tile(HX,HY,Z1,A1+3,B1+3,10),tile(HX,HY,Z1+1.2,A1+1.4,B1+1.4,9),BONE,CM)
  loft(tile(HX,HY,Z1+1.2,A1-1.5,B1-1.5,8),tile(HX,HY,Z1+1.3,A1-1.5,B1-1.5,8),CD,CD)            // mat noc trung xuong
  for(let [a,b] of [[-40,-22],[13,28]]){let y=HY+B1+3.05;quad(T1,[a,y,17.4],[b,y,17.4],[b,y,19.6],[a,y,19.6])}

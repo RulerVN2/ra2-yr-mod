@@ -29,6 +29,15 @@ class Looks(unittest.TestCase):
     def test_purifier_hull_above_cut(self):
         b = shp(find('ggpurf')); self.assertFalse((b[:2, b.shape[1] // 2 + 58:] > 0).any())
 
+    def test_building_colour_and_detail(self):
+        """chuan ban 87 theo MO: mau phe tu 5% be mat nha, tong 80-112, net khong mem hon 22"""
+        pal = json.load(open(os.path.join(ROOT, 'tests', 'unit_luma.json'))); L = np.array(pal, float)
+        for n in NHA + ['ggafhq']:
+            b, a = shp(find(n)), shp(find(n + '_a')); f = np.where(a[0] > 0, a[0], b[0])
+            if n == 'ggpurf': f = np.where(f > 0, f, shp(find('ggpurfbb'))[0])
+            m = f > 0; t = (f >= 16) & (f < 32); l = L[f]; self.assertGreater(t.sum() / m.sum(), .048, n); self.assertTrue(80 < l[m & ~t].mean() < 112, n)
+            d = (np.abs(np.diff(l, axis=1))[m[:, 1:] & m[:, :-1]].mean() + np.abs(np.diff(l, axis=0))[m[1:] & m[:-1]].mean()) / 2; self.assertGreater(d, 22, n)
+
     def test_units_fitted(self):
         so = json.load(open(U.SO))['vxl']
         for p in glob.glob(os.path.join(ROOT, 'assets', '*', '*.vxl')):

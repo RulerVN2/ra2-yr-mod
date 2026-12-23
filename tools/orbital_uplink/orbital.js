@@ -43,7 +43,7 @@ function pod(){
  for(let i=0;i<9;i++){let a=-.62+i*.355,x=GX+15.8*C(a),y=GY+15.8*S(a);box(x,y,6,1.6,2,8.8,CL,0,a)}
  for(let i=0;i<8;i++){let a=-.62+(i+.5)*.355,f=(t,z,r=15.7)=>[GX+(r-(z-6)*.13)*C(t),GY+(r-(z-6)*.13)*S(t),z]
   face(INK,f(a-.13,8),f(a+.13,8),f(a+.13,13.4),f(a-.13,13.4));face(df?(i%3?INK:CYD):i%3===1?CYA:CYD,f(a-.1,9,15.95),f(a+.1,9,15.95),f(a+.1,12.6,15.95),f(a-.1,12.6,15.95))}
- cyl(GX,GY,14.8,17,2.6,CL,36,CL);cyl(GX,GY,17.4,17,1.2,BONE,36,CM,15.6)
+ cyl(GX,GY,14.8,17,2.6,T1,36,CL);cyl(GX,GY,17.4,17,1.2,BONE,36,CM,15.6)
  for(let i=0;i<5;i++){let a=-.3+i*.54,f=(t,z)=>[GX+17.15*C(t),GY+17.15*S(t),z];if(i%2===0)face(T1,f(a-.15,15.2),f(a+.15,15.2),f(a+.15,17),f(a-.15,17))}
  ring(GX,GY,18.6,12.4,9.4,1.5,SM,SL,INK,32);cyl(GX,GY,18.6,9.4,.3,INK,28);ring(GX,GY,18.8,8,6,.8,df?SD:CYA,df?SD:CYA,INK,24);cyl(GX,GY,18.8,3.4,1.2,df?SD:SEB,16)
  for(let i=0;i<4;i++){let a=i*PI/2+.3;rod([GX+11*C(a),GY+11*S(a),19.8],[GX+9.4*C(a),GY+9.4*S(a),24],1.1,SL,6)}

@@ -49,6 +49,7 @@ def smooth(h, w, sy, sx, seed):
     return (a(0, 0) * (1 - fy) + a(1, 0) * fy) * (1 - fx) + (a(0, 1) * (1 - fy) + a(1, 1) * fy) * fx
 
 class Grade:
+    net = .55
     def __init__(s, pal, h, w, pad=False, warm=False):
         s.P = np.array(pal, float); s.pad = pad; P = s.P
         s.ok = np.array([i for i in range(32, 200) if not 96 <= i < 112 and not 144 <= i < 162 and not 168 <= i < 176 and not 192 <= i])
@@ -76,6 +77,8 @@ class Grade:
         gray = L[..., None]; metal = body & (c[..., 2] >= c[..., 0])
         c = np.where(metal[..., None], gray + (c - gray) * .72, c)                                   # bot anh tim
         k = 255 * (np.clip(c, 0, 255) / 255) ** 1.2 * .95
+        B = np.where(body, L, 0.); N = body.astype(float); bl = lambda a: sum(np.roll(a, (i, j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)); net = L - bl(B) / np.maximum(bl(N), 1)   # net: go sang them, khe toi them, cho chi tiet ro nhu nha cua MO
+        k = k * np.clip(1 + s.net * net / np.maximum(L, 24), .55, 1.4)[..., None]
         dirt = 1 + .17 * s.blot + .085 * s.streak + .05 * s.grain; k = k * dirt[..., None]
         r = np.clip(s.rust - .25, 0, 1) * .5 * metal; k = k * (1 - r[..., None]) + (k.mean(2)[..., None] * np.array([1.08, 1.0, .74])) * r[..., None]   # o ban nga vang
         k = np.where(edge[..., None], k * .52, k)
