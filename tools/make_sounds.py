@@ -157,6 +157,10 @@ def prismlance(k):                                                      # tinh t
     t = t_(.10); up = np.sin(2 * np.pi * (520 * t + 5200 * t**2)) * (t / .10)**1.5
     ring = add(*[(tone(.55, k.j(f, .01), k.j(f, .01), .3, .15 / (1 + i * .5), att=.001), 0, .5 / (1 + i)) for i, f in enumerate((1318, 1976, 2637, 3951))])
     b = lbody(k, laser(k, 2100, 420, .5, .05, .12, .5, .26), .30, .5, body=.55); return add((up, 0, .16), (b / np.abs(b).max(), .085, 1), (ring, .095, .20))
+def bombdrop(k):                                                          # chot nha bom, roi tieng rit tut dan theo qua bom
+    T = 1.0; f0 = k.j(1500, .05); t = t_(T); w = 2 * np.pi * np.cumsum(f0 * np.exp(-t * .75)) / SR; env = np.minimum(1, t / .12) * np.clip((T - t) / .5, 0, 1)
+    whis = (np.sin(w) + .3 * np.sin(2.01 * w)) * env * (1 + .15 * np.sin(2 * np.pi * 9 * t)); air = k.sweep(T, lambda q, f: min(1, q / .1) * np.exp(-q / .5) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1300 * np.exp(-q * .8))) / .8)**2)); air /= np.abs(air).max()
+    return weigh(k, add((metal(k, (310, 560, 940), .035, .2), 0, .55), (k.burst(.12, 120, 2400, lambda f: (250 / f)**.5, lambda f: .02), 0, .5), (whis, .06, .22), (air, .05, .75)), .30, .6, room=.14)
 def supply(k):                                                           # tieng du bung gio, thung cham dat, chot kim loai bat mo
     gust = k.sweep(.85, lambda t, f: np.exp(-.5 * (np.log(np.maximum(f, 1) / (520 - 220 * min(1, t / .8))) / .55)**2) * (.35 + .65 * abs(np.sin(9 * t))) * min(1, t / .12) * max(0, 1 - t / .85)); gust /= np.abs(gust).max()
     drop = lambda: add((tone(.3, k.j(150), k.j(58), .03, .075), 0, 1.), (k.burst(.16, 180, 2600, lambda f: (300 / f)**.5, lambda f: .03), 0, .28), (metal(k, (1850, 2700, 4100), .03), .012, .22))
@@ -233,6 +237,7 @@ SOUNDS = {
     'USPeaceAttack':       (shotgun,  'uptra', 4, 84, 4, 8),
     'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 8),
     'USRaptorLaserAttack': (lraptor,  'uf2la', 4, 60, 5, 5),
+    'USBombDrop':          (bombdrop, 'utbdr', 3, 62, 3, 7),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
     'USMedicHeal':         (heal,     'umedh', 2, 38, 3, 3),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),

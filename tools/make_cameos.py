@@ -61,6 +61,7 @@ def m_skyhammer(): import make_skyhammer as M; M.VOX = 6; return [dense(M.truck(
 def m_raptor(): return coarse([(T2 + 'usf22.vxl', 0.)])
 def m_abrams(): return coarse([(T3 + 'usm1.vxl', 0.), (T3 + 'usm1tur.vxl', .06)], 5, 2)
 def m_apache(): return coarse([(T2 + 'usapch.vxl', 0.)], 5, 1)
+def m_thunderbird(): return coarse([(T3 + 'usthbd.vxl', 0.)], 4, 1)
 def m_stingray(): return coarse([('assets/yuri/yustry.vxl', 0.), ('assets/yuri/yustrytur.vxl', .06)], 5, 2)
 
 # ---------- phong canh ----------
@@ -226,6 +227,13 @@ def u_raptor(pal):
     def un(im, pj):
         for y in (-3.4, 3.4): p, d = dirn(pj, (-26, y, 5), (-60, y, 5)); beam(im, p, at(p, d, 17), (255, 176, 90), 1.4, .2)
     return render(pal, m_raptor(), scene(90, (22, 74, 156), (150, 200, 236), None, 71, cloud=(.50, (250, 252, 255), .95)), -48, 27, 54, 31, 20.5, under=un, shade=0, lamps=(182, 33), tone=.80)
+def u_thunderbird(pal):
+    def fx(im, pj):                                      # hai qua bom vua roi khoi bung, chuc mui xuong thanh pho luc hoang hon
+        for x, y, k in ((22, 29, 1.15), (32, 31.5, 1.)):
+            p, q = np.array((x, y)) * S, np.array((x + 2.6 * k, y + 5.6 * k)) * S; d = (q - p) / np.hypot(*(q - p)); n = np.array((-d[1], d[0]))
+            for sg in (-1, 1): m, _ = line(p - d * 1.2 * S + n * sg * 1.3 * k * S, p + d * 1.4 * S, .35 * k); im[:] = mix(im, (150, 154, 166), m)
+            m, t = line(p, q, 1.15 * k, 1.15 * k); u = (xx - p[0]) * n[0] + (yy - p[1]) * n[1]; im[:] = mix(im, (62, 66, 78), m); im[:] = mix(im, (150, 156, 172), m * (u > .3 * S * k)); im[:] = mix(im, (255, 206, 64), m * (abs(t - .74) < .1)); m, _ = line(q, q + d * 1.9 * k * S, 1.1 * k, .15); im[:] = mix(im, (52, 54, 64), m)
+    return render(pal, m_thunderbird(), scene(39, (58, 66, 128), (255, 176, 104), (58, 48, 58), 41, cloud=(.44, (255, 206, 160), .7), far=('city', (150, 92, 92), 9, 8), near=('city', (72, 50, 68), 6, 21), glow=(46, 34, 15, (110, 60, 10))), -34, 38, 57, 30.5, 16.5, dist=230, sunx=.8, over=fx, shade=0, lamps=(185, 200), steel=.50, key=(1.42, 1.22, 1.0), rim=(196, 176, 170), glass=(96, 150, 220), brush=4)
 def u_stingray(pal):
     def fx(im, pj):
         p, d = dirn(pj, (36, 0, 19.6), (60, 0, 19.6)); g = np.random.default_rng(11)
@@ -273,7 +281,7 @@ def man(n):
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
-    'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),
+    'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),
     'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),
     'airborne': ('AIRBORNE', 'assets/allied/', 'usab', p_airborne, False), 'vehdrop': ('VEHICLE DROP', 'assets/allied/', 'usvd', p_vehicle, False), 'scan': ('ORBITAL SCAN', T2, 'ussc', p_old('make_orbital_cameos', 'power_scan'), False), 'mark': ('TARGET MARK', T2, 'usmk', p_old('make_orbital_cameos', 'power_mark'), False),

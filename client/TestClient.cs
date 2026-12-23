@@ -449,7 +449,7 @@ namespace RA2TestClient
             string e = Eu ? "EU." : ""; ownEu = Eu;
             own = Ui.Box(this, Eu ? L.S("Quân mình: Châu Âu", "My forces: Europe") : L.S("Quân mình: Mỹ", "My forces: America"), 326, 98, 500, 490); Group(own, e + "Buildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 42, 215, true); Group(own, e + "Infantry", L.S("BỘ BINH", "INFANTRY"), 258, 42, 226, false); Group(own, e + "Vehicles", L.S("XE", "VEHICLES"), 258, 216, 226, false); rangeOnly.Add(own);
             int y = 348; Ui.Label(own, L.S("TRONG TRẬN", "IN THE MATCH"), 16, y, 200, Ui.B, Ui.Amber);
-            foreach (string t in new[] { Eu ? L.S("Harrier: xây tại Air Force Command.", "Harrier: build it at Air Force Command.") : L.S("F-22: xây tại Air Force Command.", "F-22: build it at Air Force Command."), L.S("Thêm quân: nút Base, US Army,", "More units: Base, US Army,"), L.S("EU Army, Targets ở thanh bên.", "EU Army and Targets on the sidebar.") }) Ui.Label(own, t, 16, y += 24, 236, Ui.F, Ui.Dim);
+            foreach (string t in new[] { Eu ? L.S("Harrier: xây tại Air Force Command.", "Harrier: build it at Air Force Command.") : L.S("F-22, Thunderbird: Air Force Command.", "F-22, Thunderbird: Air Force Command."), L.S("Thêm quân: nút Base, US Army,", "More units: Base, US Army,"), L.S("EU Army, Targets ở thanh bên.", "EU Army and Targets on the sidebar.") }) Ui.Label(own, t, 16, y += 24, 236, Ui.F, Ui.Dim);
         }
         void Footer()
         {

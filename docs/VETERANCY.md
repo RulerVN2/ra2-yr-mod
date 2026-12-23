@@ -55,5 +55,6 @@ Quy tắc chống nhân chồng: vũ khí tinh nhuệ mạnh từ 1,6 lần tr�
 | Linebacker (Laser) (`USLBKL`) | 1200 | 4 / 8 | 36 / 72 | x1.49 | x2.32 |
 | F-22 Raptor (`USF22`) | 1400 | 5 / 10 | 42 / 84 | x1.49 | x1.99 |
 | F-22 Raptor (Laser) (`USF22L`) | 1400 | 5 / 10 | 42 / 84 | x1.49 | x1.99 |
+| Thunderbird (`USTHBD`) | 2000 | 7 / 14 | 60 / 120 | x1.49 | x1.79 |
 
 Chưa thử trong game.

@@ -54,6 +54,28 @@ Bộ binh Tier 3 đầu tiên: giáp nặng, shotgun chống bộ binh. Cần Al
 - Mã dựng: `node tools/peacetrooper/build.js assets/usa_t3`.
 - Chưa thử trong game.
 
+## Thunderbird (ID `USTHBD`)
+Oanh tạc cơ cánh bay, chỉ chuyên phá công trình. Dáng theo B-2 thật; tên lấy từ chim sấm trong truyền thuyết của người bản địa Bắc Mỹ, đặt theo lối của Mental Omega (Barracuda, Black Eagle, Stormchild). Model, cameo, tiếng tự làm.
+
+| Mục | Giá trị |
+|---|---|
+| Mở khóa | Air Force Command + Allied Battle Lab, chỉ America |
+| Giá / máu / giáp / tốc độ | 2.000 / 260 / light / 12 (F-22: 1.400 / 170 / light / 14) |
+| Một lượt bay | 5 bom x 170, tinh nhuệ 6 bom, tốn 1 đạn; nạp lại lâu hơn F-22 khoảng 1,7 lần |
+| Công trình gỗ / thép / bê tông | 100 / 110 / 45% |
+| Bộ binh / xe nhẹ / xe vừa và nặng | 30 / 25 / 20% |
+| Tàng hình | Không hiện trên radar địch (`RadarInvisible`); vẫn nhìn thấy và bắn được |
+
+Số máy bay cần cho một lượt, khi mọi bom đều trúng: nhà máy điện, Battle Lab, Barracks, Tesla Coil 1; War Factory, lò quặng, Iron Curtain, Chronosphere 2; Construction Yard, Nuclear Silo, Weather Controller 3.
+
+- So với Barracuda của MO: cùng điều kiện, cùng giá. MO bắn tên lửa; Thunderbird thả bom rơi tự do như Stratofortress và Lionheart, phải bay qua đầu mục tiêu nên dễ ăn đạn phòng không hơn.
+- **Vết bom:** bom giữ đà bay của máy bay. Độ cao 1500, trọng lực 6: rơi khoảng 22 khung hình, trôi khoảng 2,7 ô. `Range=4` đặt để giữa vết bom rơi đúng giữa mục tiêu. Nếu trong game bom rơi trước mục tiêu thì giảm `Range`, rơi quá thì tăng, mỗi lần 0.5. `tests/test_thunderbird.py` tính lại điều này.
+- Lên cấp không có `FASTER`, vì bay nhanh hơn thì vết bom lệch.
+- Phải có tên trong `PadAircraft`, nếu không máy bay không đậu sân.
+- Sải cánh 105 đơn vị (F-22 dài 70). Đậu đủ 4 chiếc trên một sân vẫn vừa.
+- Dựng lại: `python3 tools/make_thunderbird.py <normals.json> assets/usa_t3`; cameo `make_cameos.py ... - thunderbird`; tiếng `USBombDrop`.
+- Giọng nói mượn của F-22. AI chưa biết sản xuất. Chưa thử trong game.
+
 ## Skyhammer (ID `USSKYH`)
 Xe công thành phóng drone, dựng theo ý tưởng gói `Athena Drone Cannon V2`. Đổi tên vì Mental Omega đã có Athena Cannon.
 
