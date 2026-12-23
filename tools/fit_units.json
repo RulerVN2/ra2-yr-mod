@@ -36,147 +36,147 @@
 },
 "vxl": {
 "acarb": [
-"aa705ea1fcda41ac",
+"f75ac81f3cd360e2",
 1
 ],
 "acmir": [
-"cfb68982d19946ff",
+"de161678ff24a21b",
 1
 ],
 "acprs": [
-"c84bde21222a00d1",
+"cfa5132231a94199",
 1
 ],
 "acprstur": [
-"9233fb706fa13dc3",
+"506a9efee6723ec4",
 1
 ],
 "acprstur1": [
-"bab7f751a0f0cc2d",
+"3c1cbd276cfc9a61",
 1
 ],
 "acprstur2": [
-"ba98b0129599632e",
+"fa18f9efffd1c2b6",
 1
 ],
 "acprstur3": [
-"d2a2e6b9815d7aee",
+"fe1ba96a1f97b645",
 1
 ],
 "alcmn": [
-"c94520515f26d592",
+"a6db7e9e25047e88",
 1
 ],
 "alcmnu": [
-"4a093a93d1c2f6f5",
+"fe15286b454a947d",
 1
 ],
 "euchr": [
-"aff7fd7755e4eb3d",
+"9545933a8ff3c0c8",
 1
 ],
 "euchrl": [
-"19e8b305ce40f6e5",
+"c0c0b6186c9029cb",
 1
 ],
 "euchrltur": [
-"5ff83fa17eb3c42b",
+"6c35b02b4d9e7dd7",
 1
 ],
 "euchrtur": [
-"75a5566eb6d464dd",
+"13212d1ccf3776a5",
 1
 ],
 "eupgs": [
-"6f3e4ac95be13486",
+"3cf46fc162ef3e1e",
 1.22
 ],
 "eupgstur": [
-"98d3c71233407d6f",
+"e5577cdb787f1037",
 1.22
 ],
 "svapx": [
-"feed25ff2bdf2f26",
+"8746631aac8d79ce",
 1
 ],
 "svapxtur": [
-"fb9a3e9c42135b95",
+"11d5e802b7941ad8",
 1
 ],
 "svbrn": [
-"7482bbaf89bac1db",
+"e40a952545fc25dd",
 1.15
 ],
 "svdmt": [
-"215d73aa1c913541",
+"9f3b6a7c5fee8e1c",
 1
 ],
 "svflt": [
-"bb61cbf244d12166",
+"8f10df36e17b94d9",
 1
 ],
 "svflttur": [
-"c74bdbfe4398611d",
+"8c94146057065e27",
 1
 ],
 "svgrz": [
-"3f030d025d6e8467",
+"e295594110dc9602",
 1
 ],
 "svgrztur": [
-"c35a4243976404d6",
+"53bb03f7b42d3126",
 1
 ],
 "svhrv": [
-"bf2dbc8b774ca386",
+"e088e8601291a044",
 1
 ],
 "svhrvtur": [
-"df4f34da7b263a1c",
+"a66fa1ff931c952b",
 1
 ],
 "svhrvu": [
-"dd75a2d8e1baf152",
+"f442e16a73fd2e14",
 1
 ],
 "svkrc": [
-"fadf97aa5ea99b0d",
+"5e3e3fa6c8d88d86",
 1
 ],
 "svkrd": [
-"76542607f4105b69",
+"97067cc9592e3f23",
 1
 ],
 "svkrdtur": [
-"362a50d73c62c9b8",
+"37d4f611f7f30c3f",
 1
 ],
 "svmdv": [
-"664fc664f37f9181",
+"918bfddd5f0a1e2b",
 1
 ],
 "svmdvtur": [
-"41ac349f9a1286e4",
+"219a446006c3e573",
 1
 ],
 "svmrz": [
-"639299265a29a9c5",
+"257afe0fda3f67ae",
 1
 ],
 "svmrzw": [
-"b1e921768d7b7e12",
+"5d2988fe717763d1",
 1
 ],
 "svrhn": [
-"b7ea2685677a6c73",
+"fdeb27fa5e92879e",
 1
 ],
 "svrhntur": [
-"242c6ed9001ae6a2",
+"73b667d49581cae1",
 1
 ],
 "svv3": [
-"358c76fd3884c113",
+"d7e705536abb23a6",
 1
 ],
 "svv3r": [
@@ -184,115 +184,115 @@
 1
 ],
 "svv3wo": [
-"d4da6946044937cd",
+"58dd7e8bd2d502a9",
 1
 ],
 "svwhc": [
-"7bee3cfb32585276",
+"0333d448a76ebe62",
 1
 ],
 "usapch": [
-"0028040acaa2de66",
+"eb14c59466f4ec72",
 1
 ],
 "usapchl": [
-"751288454e483723",
+"320034fd741c6945",
 1
 ],
 "usbdg": [
-"4be9f3259c4f01cc",
+"3579c83639d81012",
 1.12
 ],
 "usbdgtur": [
-"fa4e2142e04c68d2",
+"ef9338d8fe0b9c28",
 1.12
 ],
 "usbrd": [
-"de5ffc0852c4e077",
+"ce178513f7473199",
 1.18
 ],
 "usbrdtur": [
-"a6c28728b6f134da",
+"560abf5373ec04ff",
 1.18
 ],
 "usbrdtur1": [
-"5d7ccfac2f91dc30",
+"5bf68b1a8ebc794d",
 1.18
 ],
 "usbrdtur2": [
-"971740b54e0c43d7",
+"a3f397cc6c00a56c",
 1.18
 ],
 "usbrdtur3": [
-"3744edf9a7dd8c71",
+"4f95ed62121efaeb",
 1.18
 ],
 "usbrdtur4": [
-"23168836fd9dac82",
+"f0c527c7c37458be",
 1.18
 ],
 "usf22": [
-"908791d41505ad39",
+"cd00b5d82c08f467",
 1.12
 ],
 "usf22l": [
-"6726aac75f92d57a",
+"ec29e0e7d0a2e4a6",
 1.12
 ],
 "ushmv": [
-"51a6462d0dfff37d",
+"398e2e018e39c485",
 1.25
 ],
 "ushmvtur": [
-"0d656f016d1415c1",
+"03618a04c28afe3c",
 1.25
 ],
 "uslbk": [
-"01822b8ef649273e",
+"b0d363efe952dd9a",
 1.12
 ],
 "uslbkl": [
-"40e933fee39c6c74",
+"8536e7a3f9b7218d",
 1.12
 ],
 "uslbkltur": [
-"cb35c5aefa87e4b1",
+"91367b97661510d9",
 1.12
 ],
 "uslbktur": [
-"33f389b22750a244",
+"247de065ac907b0e",
 1.12
 ],
 "usm1": [
-"3c3a549e18122894",
+"31791a13d55e952d",
 1.08
 ],
 "usm1l": [
-"3c3a549e18122894",
+"a866c7dc757ecc51",
 1.08
 ],
 "usm1ltur": [
-"dd8c4aa6f6f4fdb1",
+"e2669b1f79609d63",
 1.08
 ],
 "usm1tur": [
-"fed416f86d3007e3",
+"b7fc800b7c363e13",
 1.08
 ],
 "usrob": [
-"49f6117b4ccb3389",
+"b4381403529175a9",
 1.08
 ],
 "usrobl": [
-"49f6117b4ccb3389",
+"91f8cfac99d076cf",
 1.08
 ],
 "usrobltur": [
-"f8554e36c4234276",
+"567e6d49f25f6c19",
 1.08
 ],
 "usrobtur": [
-"922e86f38a636bb8",
+"62f7b9ab7a29a72d",
 1.08
 ],
 "usskyb": [
@@ -300,15 +300,15 @@
 1.3
 ],
 "usskyd": [
-"a1424e8e605f29e5",
+"375457497969f00e",
 1.5
 ],
 "usskyh": [
-"ece1d237f2a6ed71",
+"722ccb8636dfde62",
 1.45
 ],
 "usskyhwo": [
-"22d17aab0f9109cb",
+"b12b49962ae83bf4",
 1.45
 ],
 "ustbmb": [
@@ -316,7 +316,7 @@
 1
 ],
 "usthbd": [
-"98a4d423eeea2a90",
+"7d8273557cb08d8c",
 1.25
 ]
 }

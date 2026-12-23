@@ -177,9 +177,13 @@ Sửa cảnh JS thì phải chạy lại cả ba bước; chạy thẳng `build.
 
 **Xe**: có hai cách, chọn theo ảnh ở **đúng cỡ trong game**, không theo ảnh phóng to.
 
-- `tools/blender/to_khoi.py`: giữ nguyên dáng voxel, chỉ tô lại (khe tối, gờ sáng, pháp tuyến mượt, chọn màu theo độ sáng nhìn thấy sau `voxels.vpl`). Mặc định cho cả dàn xe. Tông thép Đồng Minh đo theo MO: mặt trên xanh lam đậm, hông xám sáng. Xe Xô Viết: mặt trên ô liu tối, hông sáng.
+- `tools/blender/to_khoi.py`: giữ nguyên dáng voxel, chỉ tô lại. Mặc định cho cả dàn xe, kể cả Rhino. Chuẩn từ bản 95, đo trên 30 xe của MO:
+  - **Hông sáng gấp đôi mặt trên**: mặt trên khoảng 66, hông 134 (Đồng Minh) hoặc 124 (Xô Viết), đo bằng độ sáng nhìn thấy, trung bình 8 hướng quay. Bản 93 làm hai mặt gần bằng nhau (80 và 90) nên xe bị chìm. Công cụ tự đo và tự chỉnh từng xe.
+  - **Ba dải màu sạch**: thép 80–95, rêu 64–79, xám 48–63. Để máy chọn tự do cả bảng màu thì ra bẩn, hồng, vàng lẫn. Hông không dùng ô sáng hơn 88 (thép), 72 (rêu): đèn chiếu vào là trắng bệch.
+  - Lọc hạt trên mảng giáp; xích, lốp, khe tối hẳn; kính xanh tối thành đen; cánh quạt tối đều.
+  - Tham số độ sáng: .95 cho cả dàn, .89 Abrams, .88 F-22, .82 Apache, .78 Thunderbird.
 - `tools/blender/luoi_xe.py` + một tệp cho mỗi xe (`rhino.py`): dựng lưới thật từ đầu. Đáng làm khi dáng cũ yếu. Đã thử với Bulldog: chi tiết nhỏ hơn một điểm ảnh biến thành hạt nhiễu, thua bản tô lại, nên không dùng.
 
-Các tệp `make_<xe>.py` vẫn dựng dáng; chạy xong phải qua `to_khoi.py` rồi mới chép vào `assets/`. Không chạy `to_khoi.py` chồng lên tệp đã tô. Tháp phụ (`usbrdtur1..4`, `acprstur1..3`) tô bằng hệ số `k...` của xe chính để không lệch màu. Rhino hiện dùng `tools/blender/rhino.py`, `make_rhino.py` là bản cũ.
+Các tệp `make_<xe>.py` vẫn dựng dáng; chạy xong phải qua `to_khoi.py` rồi mới chép vào `assets/`. Không chạy `to_khoi.py` chồng lên tệp đã tô. Tháp phụ (`usbrdtur1..4`, `acprstur1..3`) tô chung một lệnh với thân xe (`<thân> <tháp phụ>`), rồi chỉ lấy tệp tháp. Dáng Rhino dựng bằng `tools/blender/rhino.py`, `make_rhino.py` là bản cũ.
 
 Đổi voxel xong: làm lại xác xe bằng `make_wrecks.py` và cập nhật dấu trong `tools/fit_units.json`. Bảng VPL lấy từ tệp của game nên không đưa vào repo.
