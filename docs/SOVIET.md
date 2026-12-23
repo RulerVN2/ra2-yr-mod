@@ -14,7 +14,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 ### Bunker Drop (chiêu `SVFieldBunkerSW`, công trình `SVBNKF`)
 - 800$ mỗi lần, hồi 5,5 phút, thả một Battle Bunker kèm hai Conscript. Chỉ đặt được trong 9 ô quanh Commissariat hoặc Construction Yard, trên đất liền. Mất điện thì không dùng được. Máy tính không dùng.
 - Hầm thả xuống là Battle Bunker gốc: cùng tên, hình, cảnh dựng, hiệu ứng nổ, 950 máu, giáp `defense`, 5 chỗ. Tách ID chỉ để có sẵn lính bên trong. Không xây được từ thanh bên (`TechLevel=11`).
-- Từ bản 77 bỏ hầm bê tông riêng của mod (Field Bunker) theo ý tác giả. Cameo vẽ từ `tools/cameo_src/bunkerdrop.shp` (`node tools/orbital_uplink/build.js <thư mục tạm> bunkerdrop`, lọc `vanilla_grade.py --warm`), tự dựng theo dáng hầm gốc.
+- Từ bản 77 bỏ hầm bê tông riêng của mod (Field Bunker) theo ý tác giả. Cameo của chiêu là cameo Battle Bunker gốc của game (`SidebarImage=BNKRICON`).
 
 ### Lính riêng từng phe
 | | Tesla Trooper | Volt Trooper (`SVVOLT`) | Flame Trooper (`SVFLMT`) | Firebrand (`SVBRAND`) |

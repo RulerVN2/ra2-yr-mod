@@ -7,7 +7,7 @@ SV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 's
 
 class SovietCameos(unittest.TestCase):
     def test_pale_grey_sky(self):
-        F = sorted(glob.glob(os.path.join(SV, '*ic.pcx'))); self.assertGreaterEqual(len(F), 20)
+        F = sorted(glob.glob(os.path.join(SV, '*ic.pcx'))); self.assertGreaterEqual(len(F), 19)
         for p in F:
             a = np.array(Image.open(p).convert('RGB'), float); self.assertEqual(a.shape, (48, 60, 3)); s = np.concatenate([a[2:14, 3:57].reshape(-1, 3)]); g = s[(s.mean(1) > 165) & (np.ptp(s, axis=1) < 32)]
             self.assertGreater(len(g) / len(s), .25, (os.path.basename(p), 'troi phai xam trang')); self.assertLess(np.ptp(np.median(g, 0)), 16, os.path.basename(p))

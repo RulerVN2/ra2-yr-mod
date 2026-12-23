@@ -51,7 +51,7 @@ class BunkerDrop(unittest.TestCase):
     def test_dropped_bunker_is_the_original(self):
         """tac gia mod muon hinh va ten Battle Bunker goc, khong con ham rieng"""
         self.assertEqual((B['Image'], B['UIName']), ('NABNKR', 'Name:NABNKR')); self.assertNotIn('Image', R['NABNKR']); self.assertNotIn('NABNKR', A); self.assertNotIn('NASBNK', A); self.assertEqual(P['Name'], 'Bunker Drop')
-        self.assertFalse([f for f in os.listdir(SV) if f.startswith('ngsbnk')]); self.assertTrue(os.path.isfile(os.path.join(SV, P['SidebarPCX'])))
+        self.assertFalse([f for f in os.listdir(SV) if f.startswith('ngsbnk')]); self.assertEqual(P['SidebarImage'], 'BNKRICON'); self.assertNotIn('SidebarPCX', P)
 
 
 class Troops(unittest.TestCase):
@@ -76,7 +76,7 @@ class Troops(unittest.TestCase):
         for w in ('SVVoltBolt', 'SVVoltBoltE', 'SVVoltArc', 'SVFlameJet', 'SVFlameJetE', 'SVNapalmJet', 'SVNapalmJetE'): self.assertIn(w, R['WeaponTypes'].values())
         for s in ('SVVoltAttack', 'SVFlameAttack', 'SVBunkerDrop'):
             for w in re.findall(r's\w+\d', SND[s]['Sounds']): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'sound', w + '.wav')), w)
-        for f in (A['NASCOM']['CameoPCX'], P['SidebarPCX']): self.assertTrue(os.path.isfile(os.path.join(SV, f)), f)
+        for f in (A['NASCOM']['CameoPCX'],): self.assertTrue(os.path.isfile(os.path.join(SV, f)), f)
 
     def test_dev_buttons(self):
         for s in ('SVTestBaseSW', 'SVTestArmySW'): self.assertIn(s, DEV['SuperWeaponTypes'].values()); self.assertEqual(set(DEV[s]['SW.RequiredHouses'].split(',')), SOV); self.assertTrue(os.path.isfile(os.path.join(ROOT, 'mod', 'dev', DEV[s]['SidebarPCX'])))
