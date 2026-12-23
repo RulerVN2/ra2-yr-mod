@@ -45,7 +45,7 @@ class Europe(unittest.TestCase):
     def test_chrono_warshop(self):
         A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); b = R['GACWSP']; F = lambda n: os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)); self.assertIn('GACWSP', R['BuildingTypes'].values())
         self.assertEqual((H('GACWSP', 'RequiredHouses'), H('GACWSP', 'Owner')), (EU, EU)); self.assertIn('GATECH', H('GACWSP', 'Prerequisite'))
-        for n in (A['GACWSP']['CameoPCX'], 'eucwfx.shp', 'eucwsp.pal', 'ggcwsp.shp', 'ggcwsp_a.shp', 'ggcwspmk.shp'): self.assertTrue(F(n), n)
+        for n in (A['GACWSP']['CameoPCX'], 'eucwfx.shp', 'ggcwsp.shp', 'ggcwsp_a.shp', 'ggcwspmk.shp'): self.assertTrue(F(n), n)
         for k in b: self.assertFalse(k.startswith('Academy') or k.startswith('Cost') and k != 'Cost', 'nha nay chi mo support power')
         # Dich chuyen can du cap ChronoSphere + ChronoWarp, noi bang SW.PostDependent; chi bo binh va khong giet ho
         a = R[b['SuperWeapon']]; w = R[a['SW.PostDependent']]; self.assertEqual((a['Type'], w['Type']), ('ChronoSphere', 'ChronoWarp'))
@@ -53,7 +53,7 @@ class Europe(unittest.TestCase):
         self.assertEqual((a['SW.AffectsTarget'], a['Chronosphere.KillOrganic'], a['SW.AffectsHouse']), ('infantry', 'no', 'owner')); self.assertTrue(F(a['SidebarPCX']))
         for n in (b['SuperWeapon'], a['SW.PostDependent']): self.assertIn(n, R['SuperWeaponTypes'].values())
         for n in (a['Chronosphere.BlastSrc'], a['Chronosphere.BlastDest']): self.assertIn(n, R['Animations'].values()); c = struct.unpack_from('<4H', open(os.path.join(ROOT, 'assets', 'allied', A[n]['Image'].lower() + '.shp'), 'rb').read())[3]; self.assertEqual(int(A[n]['End']), c - 1)
-        for n in ('GACWSP_A', 'GACWSP_AD'): self.assertEqual(A[n]['CustomPalette'], 'eucwsp.pal')
+        for n in ('GACWSP_A', 'GACWSP_AD'): self.assertNotIn('CustomPalette', A[n])
 
     def test_overdrive_and_rewind(self):
         """hai chieu vung cua Chrono Warshop: chi phe minh, chi linh va xe, moi chieu mot viec"""

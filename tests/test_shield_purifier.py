@@ -43,7 +43,7 @@ class Purifier(unittest.TestCase):
     def test_files(self):
         for s in ('GASHLD', 'GAPURF'):
             self.assertTrue(F(A[s]['CameoPCX']))
-            for k in ('ActiveAnim', 'ActiveAnimDamaged'): self.assertIn(A[s][k], R['Animations'].values()); self.assertTrue(F(A[A[s][k]]['CustomPalette']))
+            for k in ('ActiveAnim', 'ActiveAnimDamaged'): self.assertIn(A[s][k], R['Animations'].values()); self.assertNotIn('CustomPalette', A[A[s][k]])
 
 
 if __name__ == '__main__': unittest.main()

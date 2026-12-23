@@ -12,6 +12,15 @@ TEXT = {
     'STT:EasternBloc': 'Eastern Bloc: Bombardier, Liquidator, Flame Trooper, nuclear truck.',
     'LoadBrief:LatinUnion': 'Cheap, fast and hard to pin down. Firebrands burn garrisons out, light trucks race in to explode, and Terrorists wait where nobody looks.',
     'STT:LatinUnion': 'Latin Union: Firebrand, Desolator, Terrorist, light demolition truck.',
+    # de len chuoi tieng Trung va dong nhac do cua bo INI nen; Ares lay tep so lon hon
+    'TXT_RELEASE_NOTE': 'RA2 YR Mod - test build',
+    'TXT_QUICKSAVE': 'Quick Save', 'TXT_QUICKSAVE_DESC': 'Save the current single player mission.', 'TXT_QUICKSAVE_SUFFIX': '[Quick Save]', 'MSG:NotAvailableInMultiplayer': 'Quick save is not available in multiplayer.',
+    'TXT_SAVING_GAME': 'Saving game...', 'TXT_GAME_WAS_SAVED': 'Game saved.', 'TXT_ERROR_SAVING_GAME': 'Error saving game!',
+    'TXT_NEXT_IDLE_HARVESTER': 'Next Idle Harvester', 'TXT_NEXT_IDLE_HARVESTER_DESC': 'Select and centre the next idle harvester.',
+    'TXT_DUMP_OBJECT_INFO': 'Dump Object Info', 'TXT_DUMP_OBJECT_INFO_DESC': 'Show the state of the selected object.',
+    'TXT_DISPLAY_DAMAGE': 'Toggle Damage Numbers', 'TXT_DISPLAY_DAMAGE_DESC': 'Show the damage dealt to units and buildings.',
+    'TXT_DIGITAL_DISPLAY': 'Toggle Digital Display', 'TXT_DIGITAL_DISPLAY_DESC': 'Show health and other values as numbers.',
+    'TXT_TOGGLE_SW_SIDEBAR': 'Toggle Support Power Bar', 'TXT_TOGGLE_SW_SIDEBAR_DESC': 'Show or hide the support power bar.',
 }
 
 def csf(d):

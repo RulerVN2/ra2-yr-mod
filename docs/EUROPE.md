@@ -73,8 +73,8 @@ Công trình cuối trận, vai trò là mở khóa support power cấp cao củ
 - **Chỉ bộ binh:** Chronosphere vẫn dịch chuyển xe và giết bộ binh. Nếu Warshop chuyển cả hai thì Chronosphere thành thừa. Mental Omega cũng chia mỗi chiêu thời không một loại mục tiêu.
 - Cách dùng: bấm nút, bấm chỗ toán lính, rồi bấm chỗ đáp. Đáp trúng ô bị chiếm thì game tự tìm ô trống gần đó. Đừng đáp xuống nước.
 - **Thẻ đúng của Ares** (đối chiếu mã nguồn): `Chronosphere.KillOrganic`. Dịch chuyển cần hai mục: `Type=ChronoSphere` rồi `Type=ChronoWarp`, nối bằng `SW.PostDependent`. Cả hai dùng `Action=Custom` để không lẫn với Chronosphere gốc.
-- Hình: con quay hai vòng, tinh thể và rãnh sáng dùng bảng màu riêng `eucwsp.pal`, vì bảng màu công trình của game gần như không có xanh ngọc. Hiệu ứng là một vòng lục giác mảnh, 14 khung.
-- Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> chrono`, lọc `ggcwsp.shp` và `ggcwspmk.shp` bằng `tools/vanilla_grade.py` (không lọc `ggcwsp_a.shp`), chép cùng `eucwsp.pal` vào `assets/allied`; hiệu ứng `python3 tools/make_chrono_fx.py assets/allied`; cameo `python3 tools/make_cameos.py <data.json> - warshop,shift,overdrive,rewind`; âm thanh `EUChronoOverdrive`, `EUChronoRewind` trong `tools/make_sounds.py`.
+- Hình: con quay hai vòng, tinh thể và rãnh sáng dùng màu gần nhất trong bảng màu đơn vị (bảng riêng cũ bị game bỏ qua nên ra nhiễu màu, bỏ từ bản 85). Hiệu ứng là một vòng lục giác mảnh, 14 khung.
+- Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> chrono`, lọc `ggcwsp.shp` và `ggcwspmk.shp` bằng `tools/vanilla_grade.py` (không lọc `ggcwsp_a.shp`), rồi chạy `tools/fix_building_anims.py` kèm thư mục có `eucwsp.pal` vừa dựng vào `assets/allied`; hiệu ứng `python3 tools/make_chrono_fx.py assets/allied`; cameo `python3 tools/make_cameos.py <data.json> - warshop,shift,overdrive,rewind`; âm thanh `EUChronoOverdrive`, `EUChronoRewind` trong `tools/make_sounds.py`.
 - Chưa thử trong game.
 
 ## Arbalest

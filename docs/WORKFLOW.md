@@ -116,3 +116,14 @@ Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi
 - Khi tạc xe mới: loa nòng không quá 15% bề ngang thân xe, thân nòng không quá 10%. `tests/test_barrels.py` kiểm tra; thêm xe mới vào bảng `TANKS`.
 - Hai cuộn Tesla của Groza cũng thu còn 74%, giữ nguyên chiều dài và điểm phóng điện. Cuộn không quá 23% bề ngang thân xe.
 - Không áp dụng cho đầu lăng kính của Prism Tank và súng phòng không nhiều nòng.
+
+## Cỡ và độ sáng của xe (bản 85)
+- Ảnh chụp trong game cho thấy xe Mỹ nhỏ và nhạt hơn hẳn nền cát. Mốc cỡ (đơn vị voxel, dài x rộng): xe nhẹ 50 x 30, xe tăng chính 61 x 40, tăng nặng 80 x 43, xe phóng drone 84 x 45, máy bay 79 trở lên.
+- `tools/fit_units.py` làm một lượt: phóng khung `.vxl` và `.hva`, nhân tọa độ nòng trong `mod/artmod.ini`, hạ xám sáng và màu phe nhạt. Dấu vân tay ở `tools/fit_units.json` nên chạy lại không bị nhân chồng. **Chạy nó sau mỗi lần dựng lại xe bằng `make_*.py`,** rồi dựng lại xác xe bằng `tools/make_wrecks.py`.
+- `ExtraUnitLight`, `ExtraInfantryLight`, `ExtraAircraftLight` trong `[AudioVisual]` là 0,08 thay cho 0,2.
+
+## Hoạt cảnh gắn trên nhà (bản 85)
+- Game vẽ `ActiveAnim`, `SpecialAnim` của nhà bằng **bảng màu của nhà** và bỏ qua `CustomPalette`: dùng bảng riêng thì ra nhiễu màu (Ore Purifier). Chỉ dùng màu trong bảng đơn vị.
+- Thân nhà che mất hoạt cảnh nằm trước nó. `tools/fix_building_anims.py` khoét thân nhà đúng vùng đó và đưa phần nền vào khung hoạt cảnh. Chạy sau mỗi lần dựng lại nhà.
+- `BibShape` phải trỏ tên có chữ `GG`, có khối riêng trong art (`Layer=ground`, `NewTheater=no`) và có tên trong `[Animations]`.
+- `tests/test_in_game_looks.py` canh các quy tắc này.

@@ -91,6 +91,8 @@ Xe công thành phóng drone, dựng theo ý tưởng gói `Athena Drone Cannon 
 
 - Khác gói gốc: bỏ tháp xoay (cả thân xe quay như V3) để đổi hình được khi drone rời bệ, thêm `usskyhwo.vxl`; bỏ `Selectable=no` trên drone; đưa `LaserTrailTypes` sang art; dùng bảng màu chung của game thay cho bảng màu riêng.
 - Cân bằng: sát thương 260 xuống 220, nạp lại 60 lên 150 khung hình, bỏ EMP.
+- **Bản 85, sửa drone đánh nhầm nhà ở xa** (thấy trên bản chạy thật): bỏ `Spawner.LimitRange` vì Phobos xóa mục tiêu của drone khi vượt tầm, drone mất mục tiêu rồi tự tìm nhà khác trong `GuardRange` 30 ô. Drone nay không tự tìm mục tiêu, không đánh trả, `GuardRange` 2, bay thấp 600 (trước là mặc định 1.500), nhanh hơn (18) và ngoặt gọn hơn (7). Bom có dẫn hướng (`ROT` 14) nên rơi đúng công trình được chỉ. Cách bay tham khảo xe phóng drone của Mental Omega, thông số là của mình. Nguyên nhân suy từ mã nguồn, chưa thử lại trong game.
+- Xe to hơn 35%, drone to hơn 50% (`tools/fit_units.py`).
 - Số lần đánh trúng để phá: Battle Lab, Tesla Coil và nhà máy điện 2; War Factory, Construction Yard 3.
 - Cameo đang dùng: `usskyic.pcx`, `usskyel.pcx` (`tools/make_cameos.py`); bản SHP cũ giữ làm dự phòng.
 - Mã dựng: `tools/make_skyhammer.py`, cameo `tools/make_skyhammer_cameo.py`, âm thanh `USSkyLaunch`, `USSkyBombAttack`.

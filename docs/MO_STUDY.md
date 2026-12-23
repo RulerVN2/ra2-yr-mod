@@ -26,7 +26,7 @@ Máu, giá, tốc độ, sát thương không đổi.
 - Hơn 200 lớp giáp con: phần lớn cho anh hùng và đơn vị riêng, hoặc cho kết quả y hệt lớp gốc.
 - `UnitDeathWeapon`: chỉ là hiệu ứng nổ, mod đã có hiệu ứng xác xe riêng.
 - `Bounty`, `VehicleThief`, `CanBeReversed`, `EMP.Threshold`: cho cơ chế riêng của MO.
-- `ExtraUnitLight` 0,08 (mod 0,2): màu xe của mình pha theo ánh sáng gốc.
+- `ExtraUnitLight` 0,08 (mod 0,2, từ bản 85 cũng 0,08): màu xe của mình pha theo ánh sáng gốc.
 
 ## Nhịp giao tranh
 Đã đưa về ngang Mental Omega ở bản 64, cùng hệ giáp, cấp bậc và AI. Xem `ARMOR.md` và `VETERANCY.md`.

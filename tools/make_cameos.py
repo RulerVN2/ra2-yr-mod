@@ -362,17 +362,17 @@ def house(pal, shp, bg, w, x, y, glow, live=True, k=3, own=None, im=None, **kw):
     img = bg.copy(); add(img, soft(a, 40) * .55, glow); img = img * (1 - .35 * soft(a, 10)[..., None]); c = L[..., :3] * 1.22 + 8; t = (yy / H)[..., None]; c = c * (1.10 - .22 * t); return img * (1 - a[..., None]) + c * a[..., None]
 def b_armory(pal): return house(pal, 'assets/usa_t1/ggarmy.shp', scene(22, *DAY, (150, 142, 108), 6, far=('hill', (124, 142, 154), 8, 5)), 58, 1, -1, (60, 70, 80))
 def b_laser(pal): return house(pal, 'assets/usa_t3/gglrtc.shp', scene(24, (16, 24, 64), (92, 112, 170), (70, 78, 104), 9, cloud=(.45, (120, 140, 200), .5), far=('hill', (50, 62, 108), 9, 3)), 58, 1, 0, (40, 110, 190))
-def b_warshop(pal): return house(pal, 'assets/allied/ggcwsp.shp', scene(25, (8, 14, 46), (56, 96, 150), (48, 60, 86), 9, cloud=(.45, (100, 140, 196), .5), far=('hill', (32, 52, 94), 9, 3)), 58, 1, 0, (30, 130, 190), own='assets/allied/eucwsp.pal')
-def b_shield(pal): return house(pal, 'assets/allied/ggshld.shp', scene(25, (10, 22, 58), (74, 120, 176), (54, 66, 88), 11, cloud=(.45, (130, 170, 214), .6), far=('hill', (40, 62, 104), 9, 3)), 58, 1, 0, (40, 120, 230), own='assets/allied/eushld.pal')
+def b_warshop(pal): return house(pal, 'assets/allied/ggcwsp.shp', scene(25, (8, 14, 46), (56, 96, 150), (48, 60, 86), 9, cloud=(.45, (100, 140, 196), .5), far=('hill', (32, 52, 94), 9, 3)), 58, 1, 0, (30, 130, 190))
+def b_shield(pal): return house(pal, 'assets/allied/ggshld.shp', scene(25, (10, 22, 58), (74, 120, 176), (54, 66, 88), 11, cloud=(.45, (130, 170, 214), .6), far=('hill', (40, 62, 104), 9, 3)), 58, 1, 0, (40, 120, 230))
 def b_purifier(pal):
     from make_orbital_cameos import sprite
-    im = sprite(pal, 'assets/allied/ggpurfbb.shp', False, 0); im.alpha_composite(sprite(pal, 'assets/allied/ggpurf.shp', True, 3, 'assets/allied/gapurf.pal')); im = im.crop((18, 24, 262, 240))
+    im = sprite(pal, 'assets/allied/ggpurfbb.shp', False, 0); im.alpha_composite(sprite(pal, 'assets/allied/ggpurf.shp', True, 3)); im = im.crop((18, 24, 262, 240))
     return house(pal, None, scene(23, (74, 62, 66), (226, 160, 92), (112, 96, 74), 13, cloud=(.45, (250, 206, 150), .7), far=('hill', (112, 84, 78), 8, 5)), 60, 0, -1, (150, 96, 30), im=im)
 def p_force(pal):
     """vom khien to ong trum len boong-ke va nha: nha that cua mod nam duoi vom"""
     from make_orbital_cameos import sprite
     from make_shield_fx import dome
-    img = house(pal, None, scene(24, (6, 14, 44), (40, 86, 150), (34, 48, 78), 19, cloud=(.45, (90, 140, 200), .5), far=('hill', (22, 44, 86), 9, 5)), 33, 13.5, 6, (20, 80, 170), im=sprite(pal, 'assets/allied/ggshld.shp', True, 9, 'assets/allied/eushld.pal'))
+    img = house(pal, None, scene(24, (6, 14, 44), (40, 86, 150), (34, 48, 78), 19, cloud=(.45, (90, 140, 200), .5), far=('hill', (22, 44, 86), 9, 5)), 33, 13.5, 6, (20, 80, 170), im=sprite(pal, 'assets/allied/ggshld.shp', True, 9))
     m, cell, e, z, rim = dome((xx / S - 30) * 6.6, (yy / S - 28.6) * 6.6, 169.7, .86, 3); r = np.random.default_rng(5).random(cell.max() + 1)[cell]; ln = np.exp(-(e / .10)**2) * m; add(img, soft(ln, 6) * (.5 + .5 * rim), (30, 130, 235)); img[:] = mix(img, (96, 180, 255), m * (.05 + .16 * rim + .20 * (r > .86))); img[:] = mix(img, (214, 242, 255), ln * (.45 + .5 * rim))
     d = np.hypot(xx / S - 30, (yy / S - 28.6) * 2); f = np.exp(-((d - 25.7) / .9)**2) * (yy / S > 28); add(img, soft(f, 8), (40, 150, 240)); return mix(img, (226, 246, 255), f * .8)
 def b_uplink(pal): return house(pal, 'assets/usa_t2/ggorbt.shp', scene(24, (10, 14, 46), (84, 84, 150), (70, 72, 100), 4, cloud=(.48, (130, 120, 190), .5), far=('hill', (46, 48, 92), 8, 8)), 56, 2, 0, (50, 100, 190))

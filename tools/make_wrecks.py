@@ -8,13 +8,13 @@ from polish_abrams import load
 
 N = 72                                          # so khung (them N khung bong)
 UNITS = {                                       # ten: file ra, co canvas, kieu thap, huong than, thong so
-    'usbdg':  dict(out='usbdgdie', W=150, H=150, kind='pop', up=5.2, to=(-14, 27), spin=(5.4, .9), a=.62, fire=1.0),
-    'usbrd':  dict(out='usbrddie', W=216, H=190, kind='pop', up=6.2, to=(20, 24), spin=(7.6, 1.6), a=.62, fire=.95, rockets=6),
-    'ushmv':  dict(out='ushmvdie', W=150, H=150, kind='pop', up=5.6, to=(16, 22), spin=(6.6, 1.2), a=.62, fire=.78),
-    'usrob':  dict(out='usrobdie', W=160, H=160, kind='pop', up=5.8, to=(-18, 24), spin=(6.0, 1.4), a=.62, fire=.85),
-    'uslbk':  dict(out='uslbkdie', W=180, H=180, kind='pop', up=5.4, to=(-20, 26), spin=(4.6, 1.1), a=.62, fire=1.15, rockets=6),
-    'usskyh': dict(out='usskhdie', W=200, H=190, kind='pop', up=4.6, to=(22, 26), spin=(3.6, .8), a=.62, fire=1.2),   # lay than va be phong tach roi, xem make_skyhammer.py
-    'usm1':   dict(out='usm1die', W=180, H=180, kind='jet', a=.62, fire=1.25),
+    'usbdg':  dict(out='usbdgdie', W=168, H=168, kind='pop', up=5.2, to=(-14, 27), spin=(5.4, .9), a=.62, fire=1.0),
+    'usbrd':  dict(out='usbrddie', W=250, H=216, kind='pop', up=6.2, to=(20, 24), spin=(7.6, 1.6), a=.62, fire=.95, rockets=6),
+    'ushmv':  dict(out='ushmvdie', W=180, H=176, kind='pop', up=5.6, to=(16, 22), spin=(6.6, 1.2), a=.62, fire=.78),
+    'usrob':  dict(out='usrobdie', W=172, H=172, kind='pop', up=5.8, to=(-18, 24), spin=(6.0, 1.4), a=.62, fire=.85),
+    'uslbk':  dict(out='uslbkdie', W=202, H=200, kind='pop', up=5.4, to=(-20, 26), spin=(4.6, 1.1), a=.62, fire=1.15, rockets=6),
+    'usskyh': dict(out='usskhdie', W=262, H=250, kind='pop', up=4.6, to=(22, 26), spin=(3.6, .8), a=.62, fire=1.2),   # lay than va be phong tach roi, xem make_skyhammer.py
+    'usm1':   dict(out='usm1die', W=196, H=196, kind='jet', a=.62, fire=1.25),
     'acmir':  dict(out='acmirdie', W=210, H=196, kind='pop', up=4.8, to=(-20, 26), spin=(4.8, 1.2), a=.62, fire=1.1),   # ham sung tach roi, xem make_allied_tanks.py
     'acprs':  dict(out='acprsdie', W=190, H=190, kind='pop', up=5.6, to=(20, 26), spin=(4.4, -1.3), a=.62, fire=1.2),
     'acarb':  dict(out='acarbdie', W=220, H=200, kind='pop', up=4.4, to=(18, 26), spin=(3.8, -1.0), a=.62, fire=1.2),   # ham phao tach roi, xem make_arbalest.py
