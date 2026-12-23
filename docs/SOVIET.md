@@ -89,6 +89,29 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Hai phe Eastern Bloc và Latin Union theo thiết kế sẽ dùng chung xe này; khi tách phe có thể sơn riêng.
 - Kiểm tra: `tests/test_flaktrack.py`. Chưa thử trong game.
 
+## V3 Launcher (ID `V3`, hình `SVV3`; mọi nước Soviet)
+- Vẫn là xe xích phóng một quả tên lửa đặt nghiêng trên lưng như bản gốc. Hình tự tạc (`tools/make_v3.py`): hai ca bin trước, giàn nâng, thùng dụng cụ; sau khi phóng xe còn lại giàn trống (`SVV3WO`).
+- Tên lửa sơn tối màu thép súng, mũi và cánh màu phe đã dịu lại; dùng chung cho lúc nằm trên xe và lúc bay (`SVV3R`).
+
+| | Bản trước | Bản này |
+|---|---|---|
+| Tên lửa: tốc độ, máu | 15, 50 | 22, 120 |
+| Thời gian nạp quả mới | 400 khung hình | 340 |
+| Tầm | 5 đến 18 | 6 đến 18 |
+| Đường bay | nâng mũi 60 khung hình, trần 768 | nâng mũi 24 khung hình, tăng tốc gấp 5, trần 1024 |
+
+- Sát thương mỗi quả (250), giá và máu xe giữ như bản 66. Mental Omega cho tên lửa nhanh hơn nữa (26, máu 220); ở đây để thấp hơn để phòng không vẫn kịp bắn hạ.
+- Thông số đường bay nằm trong `[General] V3Rocket*`, chỉ tác động tới V3. Khói phóng và vệt khói đặt bằng `Missile.TakeOffAnim`, `Missile.TrailerAnim` của Ares. Hiệu ứng vẽ bằng `tools/make_v3_fx.py`.
+- Âm thanh riêng: `SVV3Launch`, `SVV3Impact`. Có xác nổ hai kiểu. Cameo `svv3ic.pcx`, `svv3el.pcx`.
+- Kiểm tra: `tests/test_v3_sentry_tanya.py`. Chưa thử trong game.
+
+## Sentry Gun (ID `NALASR`, hình `NASSNT`, tháp `NASSNL`)
+- Lô cốt gạch thép tròn thấp, tháp nhỏ quay 32 hướng với cặp đại liên nằm ngang. Dùng chung vật liệu với Flak Cannon nhưng khác dáng: Flak Cannon bốn chân, nòng chếch lên trời.
+- Vũ khí riêng `SVSentryGun`: mỗi loạt 2 viên x 25, nhịp 22 khung hình, tầm 6. Mạnh hơn bản gốc 18%, vẫn yếu trước xe tăng (đầu đạn `SA`).
+- Không cần điện: mất điện vẫn bắn, giống Mental Omega và Pillbox. Tháp quay 16 (cũ 10). Giá 500, máu 550 giữ nguyên.
+- Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> sentry` rồi `vanilla_grade.py --warm`. Âm thanh `SVSentryAttack`. Cameo `svsntic.pcx`.
+- Kiểm tra: `tests/test_v3_sentry_tanya.py`. Chưa thử trong game.
+
 ## Krechet (ID `SCHP`, trước là Siege Chopper; mọi nước Soviet)
 Hai chế độ tách hẳn nhau: đang bay chỉ bắn máy bay, hạ xuống chỉ bắn mặt đất.
 

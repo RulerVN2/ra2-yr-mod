@@ -1,4 +1,4 @@
-// node build.js <thu_muc_ra> <orbital|armory|laser|chrono|sovlab|flak|patriot>
+// node build.js <thu_muc_ra> <orbital|armory|laser|chrono|sovlab|flak|sentry|patriot>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const SCENES={
  orbital:{name:'ggorbt',W:200,T:200,CY:30,top:70,ss:4,ao:.05,glow:G,burn:[[-26,8,10,9],[22,2,10,9],[2,36,10,7],[34,28,8,7],[-34,-14,6,8]]},
@@ -7,6 +7,7 @@ const SCENES={
  chrono:{name:'ggcwsp',loop:24,W:268,T:284,CY:45,top:112,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-52,21,12,10],[-24,7,10,9],[-2,55,12,9],[36,37,12,8],[-26,-39,8,10],[62,1,8,9]],own:'eucwsp'},      // 3x3 o, phan chuyen dong dung bang mau rieng
  sovlab:{name:'ngslab',loop:16,W:268,T:270,CY:45,top:130,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-46,30,13,11],[30,40,12,10],[-4,2,10,12],[-20,-46,9,11],[58,10,10,9],[2,66,12,8]]},      // 3x3 o
  flak:{name:'ngsflk',W:130,T:130,CY:15,top:17,ss:5,ao:.05,warm:true,grow:.5,turret:'ngsflt',burn:[[-14,18,9,7],[12,10,8,7],[2,30,8,6]]},      // 1x1 o, thap phao xoay la file rieng
+ sentry:{name:'ngssnt',W:130,T:130,CY:15,top:15,ss:5,ao:.05,warm:true,grow:.5,turret:'ngssnl',burn:[[-14,16,9,7],[12,10,8,7],[2,28,8,6]]},      // 1x1 o, thap sung xoay la file rieng
  patriot:{name:'ggptrt',W:130,T:140,CY:15,top:16,ss:5,ao:.05,turret:'ggptrl',grow:.5,burn:[[-14,18,9,6],[13,10,8,6],[2,29,8,5]]}}
 const scene=process.argv[3]||'orbital',SC=global.SCENE=SCENES[scene],NAME=SC.name,LOOP=SC.loop||24
 require('./'+scene)

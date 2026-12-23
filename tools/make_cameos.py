@@ -61,6 +61,7 @@ def m_flaktrack():
     return m_allied(f)
 def m_groza(): return m_allied(lambda M: [__import__('make_groza').hull(), __import__('make_groza').turret()])
 def m_apoc(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_apocalypse').hull(), __import__('make_apocalypse').turret())])      # doi ben y: trong game +y la ben trai xe, khong thi bua liem nguoc
+def m_v3(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_v3').launcher(TH=.50, top=58),)])
 def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
@@ -109,9 +110,9 @@ def smoke(img, p, q, r0, r1, c, seed, dens=1., n=16):
     for t in np.linspace(0, 1, n):
         r = (r0 + (r1 - r0) * t) * S; o = p + (q - p) * t + g.normal(0, .22, 2) * r; k = np.clip(1.25 - np.hypot(xx - o[0], yy - o[1]) / r, 0, 1); k = np.clip(k * 2.4, 0, 1); s = .80 + .32 * np.clip(-(yy - o[1]) / r, -1, 1) + .10 * np.clip(-(xx - o[0]) / r, -1, 1); l = np.where(k > .4, s, l); m = np.maximum(m, k * (1 - .35 * t))
     img[:] = img * (1 - (m * dens)[..., None]) + V3(*c) * np.where(l == 0, .8, l)[..., None] * (m * dens)[..., None]
-def rocket(img, p, q, w=1.1, flame=5, band=(52, 100, 206)):
+def rocket(img, p, q, w=1.1, flame=5, band=(52, 100, 206), body=(212, 216, 224)):
     p, q = np.array(p, float), np.array(q, float); d = (q - p) / np.hypot(*(q - p)); e = p - d * flame * S; halo(img, p, 4, (170, 100, 30), .9); m, _ = line(p, e, w * 1.1, .1); img[:] = mix(img, (255, 190, 80), soft(m, 2)); m, _ = line(p, p - d * flame * S * .5, w * .7, .1); img[:] = mix(img, (255, 252, 230), soft(m, 1.5))
-    m, t = line(p, q, w, w); img[:] = mix(img, (212, 216, 224), m); u = (-(xx - p[0]) * d[1] + (yy - p[1]) * d[0]); img[:] = mix(img, (92, 100, 118), m * (u > 1.5)); img[:] = mix(img, band, m * (t > .72)); m, _ = line(q, q + d * 2.2 * S, w, .1); img[:] = mix(img, (236, 238, 244), m)
+    m, t = line(p, q, w, w); img[:] = mix(img, body, m); u = (-(xx - p[0]) * d[1] + (yy - p[1]) * d[0]); img[:] = mix(img, tuple(v * .45 for v in body), m * (u > 1.5)); img[:] = mix(img, band, m * (t > .72)); m, _ = line(q, q + d * 2.2 * S, w, .1); img[:] = mix(img, (236, 238, 244), m)
 def tracer(img, p, q, c=(255, 206, 96), w=.38):
     m, t = line(p, q, w, w * .6); add(img, soft(m, 7) * 1.5, tuple(v * .5 for v in c)); img[:] = mix(img, c, soft(m, 1.2)); m, _ = line(p, q, w * .45, w * .2); img[:] = mix(img, (255, 252, 234), soft(m, 1))
 def beam(img, p, q, c, w0, w1):
@@ -259,6 +260,11 @@ def u_flaktrack(pal):
         for x, y, r in ((9, 9, 3.4), (17, 5.4, 2.6), (6, 17, 2.2)): halo(im, (x * S, y * S), r * 1.5, (150, 92, 40), .8); smoke(im, (x * S, y * S), (x * S + 6, y * S - 8), r * .8, r, (84, 78, 80), 7 + int(x), .85, 5)      # cum dan flak no tren troi
     def un(im, pj): dust(im, (38 * S, 33 * S), 16, (196, 176, 140), 6)
     return render(pal, m_flaktrack(), scene(18, (74, 108, 128), (226, 206, 160), (150, 134, 96), 53, cloud=(.42, (244, 232, 204), .75), far=('hill', (120, 128, 112), 9, 14), near=('tree', (74, 88, 56), 7, 4)), 38, 15, 50, 31, 24, sunx=-.8, team=(206, 26, 22), key=(1.3, 1.18, .98), under=un, over=fx, tone=.95)
+def u_v3(pal):
+    def fx(im, pj):
+        for x, y, x2, y2, k in ((47, 19, 55, 6, .8),):                                                          # mot qua da phong bay cao phia xa
+            smoke(im, (x * S, y * S), (x2 * S, y2 * S), 1.7 * k, .8 * k, (240, 226, 214), int(x), .8, 9); d = np.array((x2 - x, y2 - y)) / np.hypot(x2 - x, y2 - y); rocket(im, (x2 * S, y2 * S), at((x2 * S, y2 * S), d, 4.6 * k), 1. * k, 4 * k, (150, 26, 22), (112, 116, 124))
+    return render(pal, m_v3(), scene(17, (48, 66, 108), (236, 176, 126), (122, 100, 78), 71, cloud=(.46, (255, 208, 170), .8), far=('hill', (112, 96, 104), 8, 9), near=('tree', (62, 62, 52), 6, 5)), 64, 13, 49, 27, 22, sunx=-.8, team=(206, 26, 22), key=(1.36, 1.2, 1.), over=fx, tone=1.0, steel=.95, dist=150)
 def u_linebacker(pal):
     def fx(im, pj):
         for y in (-11.4, 11.4):
@@ -315,6 +321,13 @@ def b_flak(pal):
         for _ in range(9): a, b = r.normal(0, q * .6, 2); m = np.exp(-(((xx / S - x - a) / q)**2 + ((yy / S - y - b) / q)**2)**1.6); bg = mix(bg, (52, 44, 46), m * .32)
         add(bg, np.exp(-(((xx / S - x) / (q * .32))**2 + ((yy / S - y) / (q * .32))**2)), (200, 110, 40))
     return house(pal, None, bg, 40, 13, 0, (90, 70, 50), im=im)
+def b_sentry(pal):
+    from make_orbital_cameos import sprite
+    im = sprite(pal, 'assets/soviet/ngssnt.shp', False, 0, team=RED); im.alpha_composite(sprite(pal, 'assets/soviet/ngssnl.shp', False, 22, team=RED))
+    bg = scene(27, (74, 92, 118), (226, 184, 140), (112, 98, 72), 9, cloud=(.45, (240, 206, 170), .6), far=('hill', (118, 104, 96), 8, 6), near=('tree', (70, 72, 50), 5, 4))
+    im2 = house(pal, None, bg, 50, 0, 4, (90, 70, 50), im=im)
+    for dy in (0, 2.0): p = (45.2 * S, (16.6 + dy * 1.3) * S); q = (59 * S, (20.4 + dy * 1.3) * S); halo(im2, p, 2.6, (255, 190, 90), .9); tracer(im2, p, q)
+    return im2
 def b_patriot(pal):
     from make_orbital_cameos import sprite
     im = sprite(pal, 'assets/allied/ggptrt.shp', False, 0); im.alpha_composite(sprite(pal, 'assets/allied/ggptrl.shp', False, 21))
@@ -371,6 +384,7 @@ UNITS = {
     'flaktrack': ('FLAK TRACK', 'assets/soviet/', 'svflt', u_flaktrack),
     'groza': ('TESLA GROZA', 'assets/soviet/', 'svgrz', u_groza),
     'apoc': ('APOCALYPSE', 'assets/soviet/', 'svapx', u_apoc),
+    'v3': ('V3 LAUNCHER', 'assets/soviet/', 'svv3', u_v3), 'sentry': ('SENTRY GUN', 'assets/soviet/', 'svsnt', b_sentry, False),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),

@@ -18,7 +18,7 @@ class FlakTrack(unittest.TestCase):
         for a, b in (('Primary', 'SVMedvedGun'), ('ElitePrimary', 'SVMedvedGunE')): w = R[U[a]]; self.assertTrue(.75 < dps(U[a]) / dps(b) < .95, 'yeu hon Medved'); self.assertLess(float(w['Range']), float(R[b]['Range']) + .01); self.assertTrue(w['Anim'].startswith('MGUN-N,')); self.assertEqual(w['Warhead'], 'SVMedvedWH')
 
     def test_ai_teams_fit_inside(self):
-        self.assertEqual(U['Passengers'], '2'); ai = load(os.path.join(ROOT, 'mod', 'aimod.ini')); self.assertEqual(set(ai), {'0EC245EC-G', '08A2824C-G', '0A42EAEC-G'})
+        self.assertEqual(U['Passengers'], '2'); ai = load(os.path.join(ROOT, 'mod', 'aimod.ini')); ai.pop('AITriggerTypes'); self.assertEqual(set(ai), {'0EC245EC-G', '08A2824C-G', '0A42EAEC-G'})
         for k, v in ai.items(): self.assertEqual(v['1'].split(',')[0], U['Passengers'], k)
 
     def test_files(self):

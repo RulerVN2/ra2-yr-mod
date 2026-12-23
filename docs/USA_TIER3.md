@@ -113,3 +113,21 @@ Xe phòng không chuyên biệt. Tên lấy từ M6 Linebacker có thật của 
 - Mỗi nòng và mỗi ống phóng có điểm bắn riêng (`WeaponNFLH.BurstM` của Phobos), in ra từ `tools/make_linebacker.py`.
 - Có xác nổ hai kiểu, âm thanh riêng cho súng, tên lửa và laser.
 - Chưa thử trong game. AI chưa biết sản xuất.
+
+## Tanya (ID `TANY`, hình `USTANY`, chỉ Mỹ)
+Nữ biệt kích mang **Helion Rifle**, súng laser năng lượng lai công nghệ lạ. Hình, tên và âm thanh đều tự làm.
+
+| Mục | Giá trị |
+|---|---|
+| Phe | Chỉ America (`RequiredHouses=Americans`) |
+| Súng | 125 (Elite 170) mỗi 7 khung hình, tầm 8 (bản gốc 125 mỗi 5, tầm 6), trúng ngay |
+| Sức với mục tiêu | lính 130 đến 150%, xe nhẹ 45%, xe vừa 36%, xe nặng 24%, công trình 10 đến 15% |
+| Công trình, tàu | gài thuốc nổ C4 như bản gốc |
+| Tốc độ, tầm nhìn | 7, 9 (cũ 6, 8) |
+
+- Bắn được mọi mục tiêu mặt đất, kể cả xe tăng; không bắn máy bay. Với công trình, thuốc nổ nhanh hơn súng nhiều.
+- Tia màu xanh ngọc để phân biệt với laser đỏ của xe Mỹ và tia Prism xanh băng của châu Âu.
+- Lên xe: Bradley và IFV có vũ khí thứ 19 (`USHelionCar`, tầm 7,5).
+- Hình 395 khung tự vẽ (`tools/make_tanya.py`): đi, bắn, hai kiểu nghỉ (một kiểu quỳ kiểm tra khối C4), bơi, bắn dưới nước, chết trên cạn và dưới nước. Không bò, theo quy ước của mod.
+- Máy tính: năm kịch bản có Tanya trong `aimod.ini` chỉ còn dành cho máy chơi Mỹ, để máy phe khác không chờ một đơn vị không xây được.
+- Cameo vẫn là bản gốc, sẽ thay sau. Kiểm tra: `tests/test_v3_sentry_tanya.py`. Chưa thử trong game.

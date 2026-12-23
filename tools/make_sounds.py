@@ -175,6 +175,16 @@ def lair(k): return lbody(k, laser(k, 2700, 300, .45, .045, .11, .45, .33), .24,
 def lrobot(k): return lbody(k, laser(k, 1550, 230, .55, .065, .14, .6, .28), .34, .52, body=.6)
 def lraptor(k): return lbody(k, laser(k, 3700, 460, .32, .035, .07, .35, .28), .2, .4)
 
+def v3launch(k):                                                         # dong co ten lua lon: nut moi lua, gam tram dai, tieng gio xa dan
+    r = rocket(k, 1.9, 620, 1.5, 1.6); z = k.sweep(1.8, lambda t, f: np.minimum(1, t / .05) * np.exp(-t / .75) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (150 + 260 * np.exp(-t / .3))) / 1.3)**2))
+    return weigh(k, add((r / np.abs(r).max(), 0, 1), (z / np.abs(z).max(), .03, .9), (cannon(k, .7, .5), 0, .45)), .62, 1.3, size=1.5, room=.22, drive=1.5)
+def v3blast(k):                                                          # dau no 250: cu dam tram, manh vo va vong am lon, to hon phao Apocalypse
+    return weigh(k, add((cannon(k, 1.7, 1.7, 3.0), 0, 1), (cannon(k, 1.1, .9), .07, .5), (metal(k, (240, 390, 610), .07, .5), .1, .10)), .66, 1.5, size=1.7, room=.34, drive=1.9)
+def sentry(k): return weigh(k, add((shot(k, 470, .50, .15, 2.4, .12), 0, 1), (shot(k, 520, .47, .15, 2.4, .12), .055, .85), (shot(k, 490, .48, .15, 2.4, .12), .11, .8)), .34, .42, (0, .055, .11))      # cap dai lien doi: ba phat gat, khan
+def helion(k):                                                           # Helion Rifle: lo phan ung hit mot nhip, tia sang gat, duoi hai not lech nhau nghe la tai
+    t = t_(.06); up = np.sin(2 * np.pi * (900 * t + 9000 * t**2)) * (t / .06)**1.4; b = lbody(k, laser(k, 2950, 520, .42, .045, .11, .6, .30), .30, .46, body=.6)
+    odd = add(*[(tone(.34, k.j(f, .01), k.j(f * .82, .01), .12, .09, att=.001), 0, .5) for f in (740, 1047)]); return add((up, 0, .13), (b / np.abs(b).max(), .045, 1), (odd, .05, .22))
+
 def prismlance(k):                                                      # tinh the nap mot nhip roi phat tia manh; duoi la tieng ngan cua thuy tinh
     t = t_(.10); up = np.sin(2 * np.pi * (520 * t + 5200 * t**2)) * (t / .10)**1.5
     ring = add(*[(tone(.55, k.j(f, .01), k.j(f, .01), .3, .15 / (1 + i * .5), att=.001), 0, .5 / (1 + i)) for i, f in enumerate((1318, 1976, 2637, 3951))])
@@ -278,6 +288,10 @@ SOUNDS = {
     'SVKrechetAttackAir':  (krechetmsl, 'skrcm', 3, 62, 4, 8),
     'SVFlakTrackMGAttack': (dshk,     'sfltm', 4, 54, 4, 6),
     'SVMedvedAttack':      (kpv,      'smdva', 4, 60, 4, 6),
+    'SVV3Launch':          (v3launch, 'sv3la', 3, 78, 3, 7, 'Range=15'),
+    'SVV3Impact':          (v3blast,  'sv3im', 3, 90, 3, 9, 'Range=18'),
+    'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
+    'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
     'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),
     'EUChronoTankErase':   (chronoerase, 'ectke', 3, 74, 3, 4),

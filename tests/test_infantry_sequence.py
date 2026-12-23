@@ -7,7 +7,7 @@ class SequenceTest(unittest.TestCase):
     def test_frames(self):
         art = open(os.path.join(ROOT, 'mod/artmod.ini'), encoding='utf-8').read()
         sec = {m[1]: m[2] for m in re.finditer(r'(?ms)^\[(\w+)\]\n(.*?)(?=^\[|\Z)', art)}
-        for unit in ('USRNGR', 'USTHNT', 'USMTR', 'USPTRO', 'USCMED', 'EUPRT'):
+        for unit in ('USRNGR', 'USTHNT', 'USMTR', 'USPTRO', 'USCMED', 'EUPRT', 'USTANY'):
             path, = glob.glob(os.path.join(ROOT, 'assets/*/%s.shp' % unit.lower()))
             half = struct.unpack('<4H', open(path, 'rb').read(8))[3] // 2
             seq = sec[re.search(r'(?m)^Sequence=(\w+)', sec[unit])[1]]
