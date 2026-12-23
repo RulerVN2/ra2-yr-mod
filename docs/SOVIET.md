@@ -32,6 +32,26 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Chỗ trúng của Volt: `SVVTH` (`tools/make_tesla_fx.py`).
 - Máy tính: thêm một đội Flame Trooper cho Libya và Iraq, cạnh đội Volt của Nga và đội Firebrand của Cuba.
 
+### Desolator và Liquidator
+| | Desolator (`DESO`) | Liquidator (`SVLIQ`) |
+|---|---|---|
+| Phe | Nga, Latin Union | chỉ Eastern Bloc |
+| Điều kiện | Barracks, Battle Lab | Barracks, Battle Lab |
+| Giá, máu, tốc độ | 700, 190, 4 | 900, 240, 4 |
+| Tia phóng xạ | 125 mỗi 50 khung hình, tầm 6 | 125 mỗi 45 khung hình, tầm 6,5, mạnh với xe hơn một chút, để lại một ô nhiễm xạ nhỏ |
+| Tinh nhuệ | 160, tầm 7 | 170 mỗi 45, tầm 7,5 |
+| Triển khai (D) | mức 400, bán kính 9 ô | mức 500, bán kính 10 ô |
+| Xe cán | được, trừ khi đang triển khai | không |
+
+- Bản gốc: chỉ Iraq có Desolator, 600$, cần Radar, vùng triển khai mức 500 bán kính 10 ô, tinh nhuệ 200 sát thương tầm 8. Vì giờ hai phe lớn cùng có nên lùi về Battle Lab, đắt hơn 100$ và giảm sức, theo hướng Mental Omega làm với Desolator và Eradicator.
+- Ô nhiễm xạ (`SVFalloutRad`): tắt dần trong 225 khung hình, đứng yên từ đầu đến cuối mất dưới 60 máu, hại cả quân mình. Bắn dồn một chỗ thì mạnh dần tới mức 90 rồi dừng.
+- Màu xanh lá vàng (`170,255,40`) để phân biệt với xanh điện của Tesla và cam của napalm. Desolator giữ màu xanh lá gốc.
+- `IsDesolator=yes` của Ares bật kiểu triển khai vốn chỉ dành cho ID `DESO`; `ImmuneToRadiation=yes` khiến game chỉ phát lại khi vùng phóng xạ đã nguội (đọc từ `0x52138C`).
+- Hình tự dựng (`tools/make_liquidator.py`): giữ dáng vác máy trên vai và quỳ cắm máy của Desolator; đồ bảo hộ than, tạp dề chì, giáp vai màu phe, mặt nạ mắt xanh, lò phóng xạ sau lưng. Hiệu ứng `tools/make_liquidator_fx.py`, tiếng `SVLiquidatorAttack` và `SVLiquidatorField`.
+- Cameo tạm mượn của Desolator, chờ tranh. Giọng nói mượn của Desolator.
+- Máy tính: Nga và Cuba có thêm đội hai Desolator, Libya có đội hai Liquidator, đội Desolator cũ của Iraq đổi sang Liquidator.
+- Kiểm tra: `tests/test_liquidator.py`. Chưa thử trong game.
+
 ### Battle Bunker và Flak Trooper
 - Battle Bunker mở khóa như bản gốc, chỉ cần Construction Yard, không cần Commissariat.
 - Flak Trooper vào được Battle Bunker và Field Bunker (`Occupier=yes`). Cờ này của game áp dụng cho mọi nhà chiếm được, nên Flak Trooper cũng vào được nhà dân, giống Mental Omega.

@@ -290,6 +290,17 @@ def gunship(k):                                                          # lang 
     t = t_(.12); up = np.sin(2 * np.pi * (300 * t + 3600 * t**2)) * (t / .12)**1.6
     ring = add(*[(tone(.7, k.j(f, .01), k.j(f, .01), .3, .20 / (1 + i * .5), att=.001), 0, .5 / (1 + i)) for i, f in enumerate((880, 1318, 1976, 2637))])
     b = lbody(k, laser(k, 1700, 210, .62, .07, .18, .7, .30), .36, .62, body=.7); return add((up, 0, .13), (b / np.abs(b).max(), .10, 1), (ring, .12, .15))
+def geiger(k, T, rate):                                                 # tieng do phong xa: cu tach kho, roi rac ngau nhien, mat do doi theo thoi gian
+    n = int(T * SR); x = np.zeros(n + 900); i = 0; c = np.sin(2 * np.pi * 2900 * t_(.006)) * np.exp(-t_(.006) / .0009)
+    while i < n: x[i:i + len(c)] += c * k.r.uniform(.4, 1); i += 1 + int(k.r.exponential(1 / rate(i / SR)) * SR)
+    return x[:n]
+def liqbeam(k):                                                         # tia phong xa: nap tram, luong tia rung khan, do phong xa lach tach tat dan
+    T = .55; t = t_(T); wob = 1 + .35 * np.sin(2 * np.pi * k.j(31) * t); b = tone(T, k.j(330), 118, .10, .17, saw, .012) * wob; z = k.sweep(T, lambda q, f: min(1, q / .02) * np.exp(-q / .15) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (700 + 1900 * np.exp(-q / .09))) / .9)**2))
+    return weigh(k, np.tanh(1.5 * add((b, 0, .8), (z / np.abs(z).max(), 0, .75), (tone(T, 74, 58, .1, .2, att=.01), 0, .6), (geiger(k, .5, lambda q: 95 * np.exp(-q / .22) + 6), .05, .38))), .42, .62, room=.16, drive=1.4)
+def liqfield(k):                                                        # cam may xuong dat: tieng thep, u dien leo len, do phong xa dap don dap
+    T = 1.5; t = t_(T); e = np.minimum(1, t / .5) * np.exp(-np.maximum(0, t - .7) / .28); p = 2 * np.pi * np.cumsum(62 + 96 * np.minimum(1, t / .7)**1.6) / SR; h = (saw(p) + .5 * np.sin(p * 2.01)) * e * (1 + .3 * np.sin(2 * np.pi * 13 * t))
+    z = k.sweep(T, lambda q, f: np.sin(np.pi * min(1, q / 1.3))**1.5 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (500 + 1300 * min(1, q / .7))) / .8)**2))
+    return k.reverb(add((metal(k, (260, 470, 820, 1390), .06, .3), 0, .55), (tone(.2, 120, 60, .03, .06), 0, .8), (h, .04, .62), (z / np.abs(z).max(), .04, .4), (geiger(k, 1.3, lambda q: 14 + 150 * min(1, q / .6)**2 * np.exp(-max(0, q - .8) / .2)), .08, .42)), .5, .16, 3000)
 def refract(k):                                                          # man khuc xa mo ra: chum am pha le trai len, khong co tieng no
     o = [(tone(1.1, k.j(f, .004), k.j(f, .004), .3, .42, att=.02), .055 * i, .5) for i, f in enumerate((523, 784, 1046, 1568))]; s = k.sweep(1., lambda q, f: np.sin(np.pi * min(1, q / .9))**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (500 + 2600 * q)) / .45)**2))
     return k.reverb(add(*o, (s / np.abs(s).max(), 0, .5), (tone(.5, 150, 70, .08, .16, att=.01), 0, .5)), .5, .2, 4200)
@@ -333,6 +344,8 @@ SOUNDS = {
     'SVMorzhAttack':       (morzhfire, 'smrzf', 4, 62, 4, 6),
     'SVFlameAttack':       (flamejet, 'sflam', 4, 52, 4, 6),
     'SVVoltAttack':        (volt,     'svolt', 4, 66, 4, 6),
+    'SVLiquidatorAttack':  (liqbeam,  'sliqa', 4, 66, 4, 6),
+    'SVLiquidatorField':   (liqfield, 'sliqf', 2, 72, 3, 5, 'Range=14'),
     'SVBunkerDrop':        (bunkerdrop, 'sbdrp', 2, 80, 2, 5, 'Range=14'),
     'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
     'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),
