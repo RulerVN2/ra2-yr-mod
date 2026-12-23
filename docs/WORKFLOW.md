@@ -17,8 +17,12 @@
 ## Tiêu chuẩn chung: bám theo Mental Omega
 Áp dụng cho mọi thứ làm mới hoặc nâng cấp: công trình, đơn vị, cameo, hiệu ứng, cân bằng.
 
-1. Trước khi làm: mở món tương đương của Mental Omega ra soi và đo.
-2. Làm xong: đặt cạnh món đó để so, còn thua thì sửa tiếp rồi mới giao.
+1. **Bắt buộc, trước khi sửa bất cứ thứ gì:** mở món tương đương của Mental Omega, đo, rồi ghi bảng "MO / hiện tại / sẽ làm". Không có món tương đương thì nói rõ và chọn món gần nhất.
+   - *Hình:* cỡ thật (voxel hoặc điểm ảnh, dài x rộng x cao), độ sáng trung bình và vùng sáng nhất, tỉ lệ màu phe, tỉ lệ nòng.
+   - *Cách hiển thị:* ánh sáng cộng thêm, bảng màu, cách gắn hoạt cảnh, sàn và thứ tự che của nhà.
+   - *Logic:* tầm, tốc độ, cách bay và ngắm, cách mở khóa, giá, máu, giáp, các khóa Ares và Phobos đi kèm.
+   - *Hiệu ứng và âm thanh:* cỡ, thời lượng, độ to.
+2. Làm xong: đặt cạnh món đó ở cùng tỉ lệ để so, còn thua thì sửa tiếp rồi mới giao. Khi giao, nói ngắn gọn đã so với món nào và khác ở đâu.
 3. Chỉ học cách làm. Hình, tên, chữ, âm thanh đều tự làm; không đưa file của Mental Omega vào repo.
 
 Mốc cho công trình, đo trên `GADEPO` (Arsenal Depot), `GAPOWR`, `NAPRIS`, `YAVULT`:
