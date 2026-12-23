@@ -112,7 +112,7 @@ namespace RA2TestClient
         public int Side = 0, Color = 2, Credits = 100000, Speed = 1, Enemy = 0, EnemySide = 8, Rank = 0, Health = 256, Seed = 0;
         public bool FastBuild = true, FightBack = false; public Video Video = null;
         public Dictionary<string, List<Item>> Pick = new Dictionary<string, List<Item>>();
-        public static readonly int[] SideIds = { 0, 3, 1, 5, 6, 7, 8, 9 }; public const int Europe = 3;                                  // so thu tu nuoc trong rulesmd; Duc dai dien Chau Au, Phap va Anh bi an
+        public static readonly int[] SideIds = { 0, 3, 1, 8, 5, 7, 9 }; public const int Europe = 3;                                  // so thu tu nuoc trong rulesmd; moi khoi mot nuoc dai dien, Phap Anh Iraq bi an
         public string Sec(string g) { return Side == Europe && !g.StartsWith("Target") ? "EU." + g : g; }
         public List<Item> Of(string n) { string g = Sec(n); return Pick.ContainsKey(g) ? Pick[g].Where(i => i.Count > 0).ToList() : new List<Item>(); }
     }
@@ -442,7 +442,7 @@ namespace RA2TestClient
 
     class MainForm : Form
     {
-        static string[] Sides { get { return new[] { L.S("Mỹ (America)", "America"), L.S("Châu Âu (EU Coalition)", "European Coalition"), L.S("Hàn Quốc", "Korea"), "Libya", "Iraq", "Cuba", L.S("Nga", "Russia"), "Yuri" }; } }
+        static string[] Sides { get { return new[] { L.S("Mỹ (America)", "America"), L.S("Châu Âu (EU Coalition)", "European Coalition"), L.S("Thái Bình Dương (Pacific)", "Pacific Coalition"), L.S("Nga (Russia)", "Russia"), L.S("Đông Âu (Eastern Bloc)", "Eastern Bloc"), L.S("Mỹ Latinh (Latin Union)", "Latin Union"), "Yuri" }; } }
         static string[] Colors { get { return new[] { L.S("Vàng", "Yellow"), L.S("Đỏ", "Red"), L.S("Xanh dương", "Blue"), L.S("Xanh lá", "Green"), L.S("Cam", "Orange"), L.S("Xanh trời", "Sky blue"), L.S("Tím", "Purple"), L.S("Hồng", "Pink") }; } }
         static readonly int[] Money = { 10000, 30000, 100000, 500000 }, Hp = { 256, 110, 50 };
         readonly Game game; readonly Units units; readonly Dictionary<string, Control> inputs = new Dictionary<string, Control>(); readonly RadioButton[] modes = new RadioButton[3];
@@ -473,7 +473,7 @@ namespace RA2TestClient
             Ui.Button(a, L.S("Chọn...", "Browse..."), 212, 120, 74, 26, Ui.Field, (s, e) => { using (var d = new OpenFileDialog { Filter = L.S("Bản đồ RA2/YR", "RA2/YR maps") + "|*.map;*.yrm;*.mpr", InitialDirectory = game.Dir }) if (d.ShowDialog() == DialogResult.OK) { mapPath.Text = d.FileName; modes[2].Checked = true; } });
             var b = Ui.Box(this, L.S("Cài đặt trận", "Match settings"), 14, 268, 300, 320); int y = 40; Func<string, string[], int, ComboBox> row = (t, v, d) => { var l = Ui.Label(b, t, 16, y + 3, 100, Ui.F, Ui.Dim); var c = Ui.Combo(b, 118, y, 168, v, Math.Max(0, d)); y += 25; if (d < 0) rangeOnly.AddRange(new Control[] { l, c }); return c; };
             side = row(L.S("Phe mình", "Country"), Sides, 0); color = row(L.S("Màu", "Colour"), Colors, 2); money = row(L.S("Tiền", "Credits"), new[] { "10 000", "30 000", "100 000", "500 000" }, 2); speed = row(L.S("Tốc độ", "Speed"), new[] { L.S("Nhanh nhất", "Fastest"), L.S("Nhanh hơn", "Faster"), L.S("Nhanh", "Fast"), L.S("Vừa", "Medium"), L.S("Chậm", "Slow"), L.S("Chậm hơn", "Slower"), L.S("Chậm nhất", "Slowest") }, 2);
-            enemy = row(L.S("Địch", "Enemy"), new[] { L.S("Đứng yên", "Idle"), L.S("AI dễ", "Easy AI"), L.S("AI vừa", "Medium AI"), L.S("AI khó", "Hard AI") }, 0); enemySide = row(L.S("Phe địch", "Enemy country"), Sides, 6); rank = row(L.S("Cấp quân mình", "My veterancy"), new[] { L.S("Lính mới", "Rookie"), "Veteran", "Elite" }, -1); health = row(L.S("Máu", "Health"), new[] { L.S("Đầy", "Full"), L.S("Hư hại (vàng)", "Damaged (yellow)"), L.S("Nguy kịch (đỏ)", "Critical (red)") }, -1);
+            enemy = row(L.S("Địch", "Enemy"), new[] { L.S("Đứng yên", "Idle"), L.S("AI dễ", "Easy AI"), L.S("AI vừa", "Medium AI"), L.S("AI khó", "Hard AI") }, 0); enemySide = row(L.S("Phe địch", "Enemy country"), Sides, 3); rank = row(L.S("Cấp quân mình", "My veterancy"), new[] { L.S("Lính mới", "Rookie"), "Veteran", "Elite" }, -1); health = row(L.S("Máu", "Health"), new[] { L.S("Đầy", "Full"), L.S("Hư hại (vàng)", "Damaged (yellow)"), L.S("Nguy kịch (đỏ)", "Critical (red)") }, -1);
             view = row(L.S("Màn hình", "Display"), new[] { L.S("Toàn màn hình", "Full screen"), L.S("Cửa sổ phủ kín", "Borderless window"), L.S("Cửa sổ có viền", "Framed window") }, 0); zoom = row(L.S("Cỡ hình", "Picture size"), new[] { L.S("To", "Large"), L.S("Vừa", "Medium"), L.S("Nhỏ, nét nhất", "Small, sharpest"), L.S("Giữ như trong game", "Keep the game setting") }, 1); view.SelectedIndexChanged += (s, e) => zoom.Enabled = view.SelectedIndex != 1;
             fast = Ui.Check(b, L.S("Xây nhanh", "Fast build"), 16, y + 2, 110, true); fight = Ui.Check(b, L.S("Bia bắn trả", "Targets fire back"), 140, y + 2, 140, false); rangeOnly.Add(fight);
         }
@@ -560,7 +560,7 @@ namespace RA2TestClient
             was = on;
         }
         string Cfg { get { return game.P(Game.Home, "settings.ini"); } }
-        IEnumerable<KeyValuePair<string, ComboBox>> Combos() { return new[] { "country", "color", "money", "speed", "enemy", "enemyCountry", "rank", "health", "view", "zoom" }.Zip(new[] { side, color, money, speed, enemy, enemySide, rank, health, view, zoom }, (a, b) => new KeyValuePair<string, ComboBox>(a, b)); }
+        IEnumerable<KeyValuePair<string, ComboBox>> Combos() { return new[] { "bloc", "color", "money", "speed", "enemy", "enemyBloc", "rank", "health", "view", "zoom" }.Zip(new[] { side, color, money, speed, enemy, enemySide, rank, health, view, zoom }, (a, b) => new KeyValuePair<string, ComboBox>(a, b)); }
         void Save_()
         {
             try

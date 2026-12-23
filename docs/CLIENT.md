@@ -1,4 +1,4 @@
-# Client kiểu Mental Omega (ban 83)
+# Client kiểu Mental Omega (từ ban 83)
 
 Dựng trên **CnCNet client** (GPL-3), cùng loại client mà Mental Omega dùng. Kho mã này chỉ giữ phần của mod: cấu hình, giao diện tự vẽ, bản dịch, tuỳ chọn thử nghiệm (`launcher/`). File chạy và bản đồ lấy từ bộ gốc `Starkku/cncnet-client-mod-base` lúc đóng gói, không đưa lên kho.
 

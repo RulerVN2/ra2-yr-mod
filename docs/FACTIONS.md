@@ -17,5 +17,21 @@
 - **Việt Nam**: phòng thủ răn đe, bất đối xứng, khắc chế đối phương, quân đoàn cân bằng.
 - **Triều Tiên**: pháo binh, tên lửa tầm rất xa, xe rẻ.
 
-## Chỗ đặt tạm trong game
-Game chỉ có sẵn chín nước nên các phe mới tạm nằm ở chỗ nước cũ: Russia ở Russians, Eastern Bloc ở Libya và Iraq, Latin Union ở Cuba. Đây chỉ là cách đặt kỹ thuật, không có ý gắn các nước đó với hai khối này. Tên phe sẽ đổi khi tách thành nước riêng.
+## Phe trong game (ban 84)
+Mỗi khối là **một dòng** trong danh sách chọn phe, có tên, cờ và màn hình nạp riêng.
+
+| Phe | Chỗ mượn trong rules | Ẩn đi | Cờ, màn hình nạp |
+|---|---|---|---|
+| America | Americans | | gốc |
+| European Coalition | Germans | French, British | `eucoal` |
+| Pacific Coalition | Alliance | | `pacif` |
+| Russia | Russians | | gốc |
+| Eastern Bloc | Africans | Arabs | `ebloc` |
+| Latin Union | Confederation | | `latin` |
+| Yuri | YuriCountry | | gốc |
+
+- Game chỉ có sẵn mười nước nên phe mới phải mượn chỗ. Đây là cách đặt kỹ thuật, **không** có ý gắn các nước thật đó với khối nào.
+- Nước ẩn đi (`ListIndex=-1`, `RandomSelectionWeight=0`) vẫn giữ y hệt nước đại diện, vì AI gốc và bản đồ cũ còn gọi tới. Khoá đơn vị phải ghi đủ: `Germans,French,British` và `Africans,Arabs`.
+- Chưa tạo nước mới hẳn (`[Countries] 14=...`): client và bản đồ gọi nước theo số thứ tự, thêm vào giữa là lệch.
+- Cờ do chủ mod vẽ, bản gốc ở `tools/flags_src`. Vẽ lại mọi cỡ: `python3 tools/make_factions.py assets/factions --geo <world-atlas/countries-50m.json> --client launcher/Resources`.
+- Bản đồ trên màn hình nạp chỉ là chấm đất liền (Natural Earth, miền công cộng), không vẽ đường biên. Danh sách vùng sáng nằm trong bảng `F` của công cụ đó.

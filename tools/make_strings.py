@@ -6,6 +6,12 @@ import struct, sys
 TEXT = {
     'LoadBrief:EUCoalition': 'One command for all of Europe. Mirage Tanks ambush from cover while Prism Troopers, Prism Tanks and Grand Cannons strike from long range. Weak in the air.',
     'STT:EUCoalition': 'European Coalition: Prism Trooper, Mirage Tank, Prism Tank, Arbalest, Sniper, Grand Cannon.',
+    'LoadBrief:PCCoalition': 'Trade fleets and high technology from Korea to the southern seas. Black Eagles strike hard from the air, and Robot Tanks cross water with ease. More artillery and missiles are on the way.',
+    'STT:PCCoalition': 'Pacific Coalition: Black Eagle, Robot Tank. Work in progress.',
+    'LoadBrief:EasternBloc': 'Few soldiers, all of them well trained. Bombardiers break armor from behind a shield, Liquidators poison the ground, and a nuclear truck ends the argument.',
+    'STT:EasternBloc': 'Eastern Bloc: Bombardier, Liquidator, Flame Trooper, nuclear truck.',
+    'LoadBrief:LatinUnion': 'Cheap, fast and hard to pin down. Firebrands burn garrisons out, light trucks race in to explode, and Terrorists wait where nobody looks.',
+    'STT:LatinUnion': 'Latin Union: Firebrand, Desolator, Terrorist, light demolition truck.',
 }
 
 def csf(d):
