@@ -14,7 +14,7 @@
 
 - Nguồn: gói `USA_M1_Abrams_V2`, giữ nguyên thông số. Không dùng `USA_Full` của gói vì trong đó còn sprite bộ binh cũ.
 - Model gốc 16.668 voxel (bản laser 16.888); bản đang dùng 16.828 và 17.048. Điểm bắn trong gói lệch voxel đo được không quá 10 đơn vị (dưới 2 voxel).
-- **Bản laser (ID `USM1L`):** thay súng máy bằng hai tia đỏ, 2 x 45 sát thương, tầm 6,5. Không mua được trực tiếp; mở khi có Laser Tech Center; trước đây chờ trạm nghiên cứu.
+- **Bản laser (ID `USM1L`):** thay súng máy bằng hai tia đỏ, 2 x 32 sát thương, tầm 7,5; bắn cả xe và công trình trong lúc pháo nạp (`LASER.md`). Không mua được trực tiếp; mở khi có Laser Tech Center; trước đây chờ trạm nghiên cứu.
 - Cần Ares và Phobos (`CanTarget`, `Convert.From/To` trên superweapon).
 - Cân bằng cần để ý: tầm 7 và tốc độ 6 hơn Apocalypse (5,75 và 4), nên Abrams có thể vừa lùi vừa bắn.
 - Chưa thử trong game. AI chưa biết sản xuất (`aimd.ini` chưa sửa).
@@ -30,7 +30,7 @@
 - Cần Allied Construction Yard, Allied Battle Lab và Orbital Uplink. Giá 2.000, tốn 150 điện, 850 máu, 3 x 3 ô, mỗi người chơi một trạm.
 - Cấp `M1LaserUpgrade`, tự chạy theo chu kỳ, đổi xe của chủ trạm (đang có và mới sản xuất):
   - M1 Abrams thành `USM1L`: súng máy thành hai tia đỏ.
-  - Apache thành `USAPCHL`: súng máy mũi thành laser 2 x 42 (Elite 2 x 50), chỉ bắn bộ binh. Tên lửa giữ nguyên.
+  - Apache thành `USAPCHL`: súng máy mũi thành laser 2 x 28 (Elite 2 x 35), bắn mọi mục tiêu mặt đất, xen giữa hai loạt tên lửa. Tên lửa giữ nguyên.
   - Robot Tank thành `USROBOL`: pháo chính thành laser 80 sát thương.
   - Linebacker thành `USLBKL`: bốn nòng súng thành bốn tia laser phòng không.
 - Mất trạm: xe đã nâng cấp giữ laser, xe mới chờ xây lại. Thiếu điện không ảnh hưởng.

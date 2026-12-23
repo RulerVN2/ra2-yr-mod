@@ -51,4 +51,51 @@ class Laser(unittest.TestCase):
         for w in ('APLaser', 'F22Laser'): self.assertNotEqual(R[w]['Projectile'], 'USLaserP')
 
 
+def cycle(main, laser, wh, armor, delay=4, frames=6000):
+    """dien lai vong ban theo ma nguon Phobos: AE khoa vu khi chinh, ban loat cach nhau `delay` khung. Tra ve (nhip vu khi chinh, st chinh/khung, st laser/khung)"""
+    M, L = R[main], R[laser]; H = R[R[M['FeedbackWeapon']]['Warhead']]; dur, wait = int(H['AttachEffect.DurationOverrides']), int(H.get('AttachEffect.InitialDelays', 0))
+    v = lambda h: float(R[h]['Verses'].split(',')[armor].rstrip('%')) / 100
+    t = 0; on = off = -1; n = [0, 0]; first = []; k = 0; cur = None
+    while t < frames:
+        pick = 1 if on <= t < off else 0
+        if pick != cur: cur, k = pick, 0
+        w = (M, L)[pick]; n[pick] += 1
+        if pick == 0:
+            if k == 0: first.append(t); on = t + wait
+            off = max(t, on) + dur
+        k += 1; b = int(w.get('Burst', 1))
+        if k >= b: k = 0; t += int(w['ROF'])
+        else: t += delay
+    return (first[-1] - first[0]) / (len(first) - 1), n[0] * float(M['Damage']) * v(M['Warhead']) / t, n[1] * float(L['Damage']) * v(wh) / t
+
+
+class SideLaser(unittest.TestCase):
+    """Laser phu ban ca xe va cong trinh, xen giua hai phat cua vu khi chinh"""
+    SETS = [('M1120L', 'M1TwinLaser', 'M1BeamWH', 'M1120', 0), ('M1120LE', 'M1TwinLaserE', 'M1BeamWH', 'M1120E', 0), ('APSalvoL', 'APLaser', 'APBeamWH', 'APSalvo', 4), ('APSalvoLE', 'APLaserE', 'APBeamWH', 'APSalvoE', 4)]
+
+    def test_main_gun_keeps_its_pace_and_laser_adds(self):
+        for m, l, wh, old, extra in self.SETS:
+            for armor in range(3, 9):
+                for d in (3, 4, 5):
+                    beat, a, b = cycle(m, l, wh, armor, d); base = float(R[old]['ROF']) + (d if extra else 0); v = float(R[R[old]['Warhead']]['Verses'].split(',')[armor].rstrip('%')) / 100
+                    before = float(R[old]['Damage']) * int(R[old].get('Burst', 1)) * v / base
+                    self.assertGreater(a, before * .94, (m, armor, d, 'vu khi chinh khong duoc cham di')); self.assertLess(a, before * 1.08); self.assertTrue(.12 < b / before < .36, (m, armor, d, b / before))
+
+    def test_infantry_damage_unchanged(self):
+        for l, dmg, rof in (('M1TwinLaser', 45, 27), ('M1TwinLaserE', 55, 24), ('APLaser', 42, 32), ('APLaserE', 50, 30)):
+            w = R[l]; self.assertAlmostEqual(float(w['Damage']) / (int(w['ROF']) + 4), dmg / (rof + 4), delta=.06, msg=l)
+
+    def test_wiring(self):
+        for u, m, l in (('USM1L', 'M1120L', 'M1TwinLaser'), ('USAPCHL', 'APSalvoL', 'APLaser')):
+            for a, b in (('', ''), ('Elite', 'E')):
+                M, L = R[R[u][a + 'Primary']], R[R[u][a + 'Secondary']]; self.assertEqual((R[u][a + 'Primary'], R[u][a + 'Secondary']), (m + b, l + b)); self.assertEqual(M['Range'], L['Range'], 'khac tam thi xe phai tien lui giua hai phat')
+                self.assertNotIn('CanTarget', L); self.assertNotIn('infantry', M['CanTarget']); self.assertEqual((M['AttachEffect.DisallowedTypes'], M['AttachEffect.CheckOnFirer']), ('USLaserGapAE', 'yes')); self.assertIn(R[M['FeedbackWeapon']]['Warhead'], R['Warheads'].values())
+        self.assertIn('USLaserGapAE', R['AttachEffectTypes'].values()); self.assertGreaterEqual(int(R['APLaserGapWH']['AttachEffect.InitialDelays']), 6, 'loat hai ten lua phai phong het truoc khi khoa')
+        self.assertEqual(A['USAPCHL']['SecondaryFireFLH'], A['USAPCH']['PrimaryFireFLH']); self.assertEqual(A['USAPCHL']['PrimaryFireFLH.Burst1'], A['USAPCH']['SecondaryFireFLH.Burst1'])
+
+    def test_raptor_missile_carries_a_beam(self):
+        for m, l in (('F22MissileL', 'F22Laser'), ('F22MissileLE', 'F22LaserE')):
+            w = R[m]; self.assertEqual((w['IsLaser'], w['ExtraWarheads'], w['LaserInnerColor'], w['ExtraWarheads.DamageOverrides']), ('yes', 'F22BeamWH', R[l]['LaserInnerColor'], R[l]['Damage'])); self.assertIn('F22BeamWH', R['Warheads'].values())
+
+
 if __name__ == '__main__': unittest.main()

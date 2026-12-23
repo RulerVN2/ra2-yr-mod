@@ -23,14 +23,14 @@ class Missiles(unittest.TestCase):
         for p in SHARED: self.assertIn(R[p]['Image'].removesuffix('E') if R[p]['Image'].endswith('E') else R[p]['Image'], ART, p)
 
     def test_elite_weapons_leave_a_red_trail(self):
-        E = 'MissileLauncherE HoverMissileE USHoverE USATE USLBMissileE APSalvoE F22MissileE F22MissileLE MedusaE MaverickE Maverick2E Maverick3E SVKrechetMissileE'.split()
+        E = 'MissileLauncherE HoverMissileE USHoverE USATE USLBMissileE APSalvoE APSalvoLE F22MissileE F22MissileLE MedusaE MaverickE Maverick2E Maverick3E SVKrechetMissileE'.split()
         for w in E: self.assertEqual(A[R[R[w]['Projectile']]['Image']]['LineTrailColor'], RED, w)
 
     def test_launch_flash_and_smoke(self):
         for n, k in (('MSLSMA', 8), ('MSLSMS', 8), ('MSLFRA', 11), ('MSLFRS', 11)):
             self.assertIn(f'+={n}\n', open(os.path.join(ROOT, 'mod', 'rulesmod.ini'), encoding='utf8').read())
             f = shp(os.path.join(ROOT, 'assets', 'fx', n.lower() + '.shp')); self.assertEqual(len(f), k); area = [int((q > 0).sum()) for q in f]; self.assertTrue(all(area)); self.assertLess(area[-1], max(area) * .7, n); self.assertFalse(((f >= 16) & (f < 32)).any(), 'khong dung mau phe')
-        for w in ('HoverMissile', 'USHover', 'USLBMissile', 'RedEye2', 'Medusa', 'APSalvo'): self.assertEqual(R[w]['Anim'], 'MSLFRA')
+        for w in ('HoverMissile', 'USHover', 'USLBMissile', 'RedEye2', 'Medusa', 'APSalvo', 'APSalvoL'): self.assertEqual(R[w]['Anim'], 'MSLFRA')
         self.assertEqual((R['MammothTusk']['Anim'], R['MammothTusk']['Projectile']), ('MSLFRS', 'SVSeeker'))
 
     def test_only_looks_changed(self):

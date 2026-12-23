@@ -27,6 +27,19 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 - Đầu đạn: `AnimList` theo cỡ, `InfDeathAnim`, `CombatLightSize` 40 đến 60%, `CLDisable*` để tắt các màu không thuộc tia.
 - Súng mặt đất dùng `USLaserP` (vách đá chặn). Máy bay dùng `LLine` hoặc `F22Beam`.
 
+## Laser phụ bắn mọi mục tiêu mặt đất
+| Đơn vị | Cách bắn vào xe và công trình | Laser cộng thêm so với vũ khí chính |
+|---|---|---|
+| M1 Abrams (Laser) | pháo, hai loạt laser trong lúc nạp, rồi pháo tiếp | xe 21 đến 31%, công trình 17 đến 18% |
+| Apache (Laser) | hai tên lửa, hai loạt laser, rồi tên lửa tiếp | xe khoảng 20%, công trình 17 đến 19% |
+| F-22 Raptor (Laser) | mỗi tên lửa phóng kèm một tia | xe khoảng 21%, công trình 23 đến 24% |
+
+- Bắn lính vẫn chỉ dùng laser, sát thương mỗi giây như cũ (Abrams 2 x 32, Apache 2 x 28, nhịp nhanh hơn).
+- Abrams, Apache: bắn vũ khí chính xong thì `USLaserGapAE` được gắn lên chính xe, khóa vũ khí chính trong lúc nạp nên xe tự chuyển sang laser. Hết hiệu ứng thì vũ khí chính bắn tiếp, nhịp vẫn khoảng 58 đến 66 khung hình như trước. Đổi nhịp: sửa `AttachEffect.DurationOverrides` của `M1LaserGapWH`, `APLaserGapWH`.
+- MO làm Abrams bằng `Ammo` và `NoAmmoWeapon`. Ở đây không dùng, vì trong game gốc mỗi lần bắn là đồng hồ nạp đạn chạy lại từ đầu, và xe đổi từ bản súng máy sang bản laser có số đạn không khớp.
+- F-22: Phobos giữ nguyên một vũ khí suốt đợt tấn công, nên tia đi kèm ngay trên tên lửa (`IsLaser`, `ExtraWarheads=F22BeamWH`).
+- Tầm laser phải bằng tầm vũ khí chính: laser Abrams tăng từ 6,5 lên 7,5 cho bằng pháo, để xe không phải tiến lên lùi xuống giữa hai phát.
+
 ## Hiệu ứng
 `python3 tools/make_laser_fx.py <palette.json> assets/allied`. Hình vẽ theo chỉ số bảng màu nên một hình dùng cho nhiều loại tia, chỉ đổi file `.pal`.
 
@@ -42,7 +55,6 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 
 ## Không lấy
 - `SubjectToBuildings`: MO có đặt nhưng Ares chỉ xét công trình có khai báo chiều cao chắn đạn, mà không công trình nào của họ khai báo, nên không có tác dụng.
-- Laser phụ của MO làm trầy được xe. Ở mod này laser phụ của Abrams, Apache, F-22 để 0% với xe, vì con số đó quyết định lúc nào đơn vị chuyển sang pháo hoặc tên lửa.
 - Tường không chặn laser: laser của mod không phá được tường, để tường chặn thì xe đứng bắn tường mãi.
 
-Sát thương, tầm và nhịp bắn không đổi. Kiểm tra: `tests/test_laser.py`. Chưa thử trong game.
+Kiểm tra: `tests/test_laser.py`. Chưa thử trong game.
