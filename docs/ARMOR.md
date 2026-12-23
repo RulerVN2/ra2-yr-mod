@@ -10,7 +10,7 @@ Bản gốc xếp gần như mọi xe bọc thép vào `heavy`, từ Flak Track 
 |---|---|
 | `none` | dân, kỹ sư, chó, Crazy Ivan, Yuri |
 | `flak` | lính thường: GI, Conscript, Guardian GI, Ranger, Flak Trooper, Initiate, Tank Hunter |
-| `plate` | lính giáp nặng: Tesla Trooper, Desolator, Brute, PeaceTrooper, Prism Trooper |
+| `plate` | lính giáp nặng: Tesla Trooper, Desolator, Brute, PeaceTrooper, Prism Trooper, Volt Trooper, Liquidator, Bombardier |
 | `light` | xe nhẹ và hỗ trợ: Flak Track, IFV, Bradley, Humvee, Robot Tank, Prism Tank, Gattling Tank |
 | `medium` | xe tăng thường, pháo tự hành, xe đào quặng, Medved, Chrono Tank |
 | `heavy` | Apocalypse, Abrams, Battle Fortress, Mastermind, MCV |

@@ -182,6 +182,8 @@ def v3blast(k):                                                          # dau n
     return weigh(k, add((cannon(k, 1.7, 1.7, 3.0), 0, 1), (cannon(k, 1.1, .9), .07, .5), (metal(k, (240, 390, 610), .07, .5), .1, .10)), .66, 1.5, size=1.7, room=.34, drive=1.9)
 def demoblast(k):                                                        # Demolition Truck: qua bom nang, hai cu dam lien, thep thung xe vang bay
     return weigh(k, add((cannon(k, 1.9, 2.0, 3.2), 0, 1), (cannon(k, 1.3, 1.1), .09, .55), (metal(k, (210, 340, 560, 900), .10, .7), .14, .10)), .68, 1.9, (0, .09), size=1.9, room=.36, drive=2.0)
+def bombard(k):                                                          # Bombardier: phao khong giat, cu dam gon, hoi phut nguoc ra sau, khien thep rung
+    return weigh(k, add((cannon(k, .92, .8, 2.4), 0, 1), (k.burst(.42, 260, 5200, lambda f: (700 / f)**.5, lambda f: .10 * (400 / f)**.4), .015, .30), (metal(k, (365, 590, 1010), .05, .28), .01, .15)), .46, .66, size=1.12)
 def nukeblast(k):                                                        # Warhead Carrier: hut hoi mot nhip, dam tram nhat trong ba xe, roi gio gam cuon len theo cot nam
     z = k.sweep(2.6, lambda t, f: min(1, t / .5) * np.exp(-max(0, t - .5) / .8) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (120 + 160 * np.exp(-t / .6))) / 1.2)**2)); s = k.sweep(.12, lambda t, f: (t / .12)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 900) / 1.2)**2))
     return weigh(k, add((s / np.abs(s).max(), 0, .22), (cannon(k, 2.2, 2.2, 3.2), .11, 1), (z / np.abs(z).max(), .16, .7)), .72, 2.5, (.11,), size=2.2, room=.42, drive=1.9)
@@ -362,6 +364,7 @@ SOUNDS = {
     'SVVoltAttack':        (volt,     'svolt', 4, 66, 4, 6),
     'SVLiquidatorAttack':  (liqbeam,  'sliqa', 4, 66, 4, 6),
     'SVLiquidatorField':   (liqfield, 'sliqf', 2, 72, 3, 5, 'Range=14'),
+    'SVBombardierAttack':  (bombard,  'sbmba', 4, 78, 4, 9),
     'SVBunkerDrop':        (bunkerdrop, 'sbdrp', 2, 80, 2, 5, 'Range=14'),
     'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
     'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),

@@ -56,7 +56,7 @@ class PrismGunship(unittest.TestCase):
 
 class PaintedCameos(unittest.TestCase):
     def test_supplied_portraits(self):
-        for u, d, n in (('USTANY', 'usa_t3', 'ustny'), ('SVVOLT', 'soviet', 'svvlt'), ('SVFLMT', 'soviet', 'svflm'), ('SVBRAND', 'soviet', 'svfbr'), ('SVLIQ', 'soviet', 'svliq')):
+        for u, d, n in (('USTANY', 'usa_t3', 'ustny'), ('SVVOLT', 'soviet', 'svvlt'), ('SVFLMT', 'soviet', 'svflm'), ('SVBRAND', 'soviet', 'svfbr'), ('SVLIQ', 'soviet', 'svliq'), ('SVBMB', 'soviet', 'svbmb')):
             self.assertEqual((A[u]['CameoPCX'], A[u]['AltCameoPCX']), (n + 'ic.pcx', n + 'el.pcx'))
             for e in ('ic', 'el'): b = open(os.path.join(ROOT, 'assets', d, f'{n}{e}.pcx'), 'rb').read(); self.assertEqual(struct.unpack_from('<4H', b, 4), (0, 0, 59, 47)); self.assertEqual((b[3], b[65]), (8, 1), 'Ares can PCX 8 bit mot lop')
 

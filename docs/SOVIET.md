@@ -148,6 +148,25 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Hai phe Eastern Bloc và Latin Union theo thiết kế sẽ dùng chung xe này; khi tách phe có thể sơn riêng.
 - Kiểm tra: `tests/test_flaktrack.py`. Chưa thử trong game.
 
+## Bombardier (ID `SVBMB`; chỉ Eastern Bloc, tạm: Libya, Iraq)
+Bộ binh pháo nặng có khiên, tier 2. Mẫu gốc và tranh cameo do tác giả mod làm.
+
+- 650$, 260 máu, giáp `plate`, tốc độ 3, không bị xe cán, chiếm 2 chỗ trong xe chở quân. Cần Barracks và Radar.
+- Pháo không giật: 115 sát thương mỗi 72 khung hình, tầm 6 (tinh nhuệ 140 mỗi 64, tầm 6,8). Không bắn được máy bay.
+- **Khiên:** đứng yên thì chống khiên, giáp nhân 1,3 (bớt khoảng 23% sát thương). Bước đi là mất, đứng lại 30 khung hình thì có lại. Dùng `AttachEffect` của Phobos với `DiscardOn=move,entry`, không có vòng sáng hay biểu tượng.
+- **Vai theo bảng hệ số của mod:** xe 100 / 95 / 90%, công trình phòng thủ 95%, nhà thường 45 đến 60%, lính 25 đến 35%. Bản mẫu cho lính ăn 75 đến 85% và nhà 100 đến 125%, tức mạnh với mọi thứ, nên đã hạ.
+- Vào được nhà dân và Battle Bunker, nhưng dùng vũ khí riêng nhẹ hơn (80 sát thương) vì hầm chứa 5 người.
+
+| Giây để hạ (chưa lên cấp) | Rhino | Abrams | Apocalypse | Tesla Coil | GI |
+|---|---|---|---|---|---|
+| Bombardier (650$) | 20 | 25 | 46 | 40 | 17 |
+| Tank Hunter của Mỹ (400$) | 24 | 31 | 58 | 68 | 41 |
+| Volt Trooper của Nga (550$) | 29 | 32 | 60 | 161 | 10 |
+
+- Hình: `tools/make_bombardier.py`, 197 khung, không bò. Khi rảnh thì quỳ, chống khiên xuống đất và nạp đạn. Vụ nổ `svbmh`: `tools/make_bombardier_fx.py`. Âm thanh `SVBombardierAttack`. Cameo: `tools/cameo_src/bombardier.jpg`. Giọng nói mượn Conscript.
+- Máy tính: đội 3 Bombardier và 4 Conscript khi đã có Radar.
+- Kiểm tra: `tests/test_bombardier.py`. Chưa thử trong game.
+
 ## Morzh (ID `SVMRZ`, `SVMRZL`; hình `SVMRZ`, dưới nước `SVMRZW`; mọi nước Soviet)
 Tên tiếng Nga nghĩa là hải mã. Xe lội nước bọc thép chở lính và phun lửa, đối xứng với Borillo của Mental Omega.
 
