@@ -188,6 +188,14 @@ def nukeblast(k):                                                        # Warhe
 def napalmblast(k):                                                      # Blast Runner: tieng phut xang chay, it dam, nhieu gio, lach tach ve cuoi
     z = k.sweep(1.7, lambda t, f: min(1, t / .06) * np.exp(-max(0, t - .1) / .5) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 900 * np.exp(-t / .22))) / 1.25)**2)); c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .5 + .085 * i + k.r.uniform(0, .05), k.r.uniform(.05, .16)) for i in range(12)])
     return weigh(k, add((cannon(k, 1.15, 1.0, 2.4), 0, .8), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .5, 1.3, size=1.3, room=.24, drive=1.6)
+def flamejet(k):                                                         # sung phun lua: tieng phut gio am, khong dam, lach tach nhe; ngan de noi lien thanh luong
+    z = k.sweep(.62, lambda t, f: min(1, t / .035) * np.exp(-max(0, t - .22) / .12) * (np.exp(-.5 * (np.log2(np.maximum(f, 20) / (420 + 500 * np.exp(-t / .1))) / 1.1)**2) + .22 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 3200) / .8)**2))); c = add(*[(k.burst(.02, 1600, 7000, lambda f: 1, lambda f: .003), .06 + .055 * i + k.r.uniform(0, .03), k.r.uniform(.04, .1)) for i in range(7)])
+    return weigh(k, add((z / np.abs(z).max(), 0, 1), (c, 0, 1)), .3, .7, room=.12, drive=1.3)
+def volt(k):                                                             # thuong Tesla: tach gat, tieng set hai nhip (tia chinh roi tia nhay), u dien ngan
+    T = .42; t = t_(T); gate = np.repeat(k.r.random(int(T * 210) + 2) > .42, SR // 210)[:len(t)]; z = k.sweep(T, lambda q, f: min(1, q / .002) * np.exp(-q / .1) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1300 + 4200 * np.exp(-q / .06))) / .75)**2)); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.3 + .7 * gate[:n]); hum = tone(T, 240, 120, .05, .11, saw)
+    return weigh(k, np.tanh(1.6 * add((crack(.001), 0, 1.), (z, 0, 1.), (z, .085, .45), (hum, .002, .38), (shot(k, 260, .3, .2, 2.2, .1), 0, .4))), .36, .52, room=.18, drive=1.5)
+def bunkerdrop(k):                                                       # khoi be tong cham dat: cu dam tram ngan, xich thep rung, bui roi
+    return weigh(k, add((cannon(k, 1.25, .8, 1.8), 0, .9), (metal(k, (240, 410, 690, 1180), .09, .5), .03, .4), (metal(k, (520, 930, 1490), .05, .3), .19, .22), (k.burst(.4, 300, 2600, lambda f: 1, lambda f: .1), .05, .35)), .5, 1.0, size=1.3, room=.24, drive=1.5)
 def sentry(k): return weigh(k, add((shot(k, 470, .50, .15, 2.4, .12), 0, 1), (shot(k, 520, .47, .15, 2.4, .12), .055, .85), (shot(k, 490, .48, .15, 2.4, .12), .11, .8)), .34, .42, (0, .055, .11))      # cap dai lien doi: ba phat gat, khan
 def helion(k):                                                           # Helion Rifle: lo phan ung hit mot nhip, tia sang gat, duoi hai not lech nhau nghe la tai
     t = t_(.06); up = np.sin(2 * np.pi * (900 * t + 9000 * t**2)) * (t / .06)**1.4; b = lbody(k, laser(k, 2950, 520, .42, .045, .11, .6, .30), .30, .46, body=.6)
@@ -306,6 +314,9 @@ SOUNDS = {
     'SVDemoBlast':         (demoblast,   'sdmbl', 3, 92, 2, 9, 'Range=20'),
     'SVNukeBlast':         (nukeblast,   'snkbl', 2, 94, 2, 6, 'Range=24'),
     'SVNapalmBlast':       (napalmblast, 'snpbl', 3, 84, 3, 9, 'Range=16'),
+    'SVFlameAttack':       (flamejet, 'sflam', 4, 52, 4, 6),
+    'SVVoltAttack':        (volt,     'svolt', 4, 66, 4, 6),
+    'SVBunkerDrop':        (bunkerdrop, 'sbdrp', 2, 80, 2, 5, 'Range=14'),
     'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
     'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),
     'USLaserHit':          (lhit,     'ulhit', 4, 34, 3, 10),

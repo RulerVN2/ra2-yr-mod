@@ -31,6 +31,12 @@ a = eu(); glow(a, np.exp(-.5 * (((xx - 30) / 12)**2 + ((yy - 20) / 10)**2)), (40
 out(shape(a, q, (232, 238, 248, 255)), 'EU ARMY', 'eutarmy.pcx')
 def fort(q, c, d): q.polygon([((x + d) * Z, (v + d) * Z) for x, v in ((21, 28), (21, 13), (24, 13), (24, 16), (28.5, 16), (28.5, 13), (31.5, 13), (31.5, 16), (36, 16), (36, 13), (39, 13), (39, 28), (33, 28), (33, 23), (31.5, 21), (28.5, 21), (27, 23), (27, 28))], fill=c)
 a = eu(); glow(a, np.exp(-.5 * (((xx - 30) / 12)**2 + ((yy - 20) / 10)**2)), (40, 90, 200), 1); out(shape(shape(a, stars, (255, 208, 70, 255)), fort, (232, 238, 248, 255)), 'EU BASE', 'eutbase.pcx')
+# nut cua phe Xo Viet: sao vang tren nen do sam, kem ba vach (quan) hoac phao dai (can cu)
+def star(q, c, d): q.polygon([((x + r * np.sin(u) + d) * Z, (y - r * np.cos(u) + d) * Z) for x, y in ((30, 9.5),) for r, u in ((8.2 if i % 2 == 0 else 3.4, np.pi / 5 * i) for i in range(10))], fill=c)
+def bars(q, c, d): [q.polygon([((x + d) * Z, (v + d) * Z) for x, v in ((17, y), (43, y), (43, y + 3), (17, y + 3))], fill=c) for y in (19, 24, 29)]
+def keep(q, c, d): q.polygon([((x + d) * Z, (v + d) * Z) for x, v in ((17, 32), (17, 19), (21, 19), (21, 22), (28, 22), (28, 19), (32, 19), (32, 22), (39, 22), (39, 19), (43, 19), (43, 32), (33, 32), (33, 27), (27, 27), (27, 32))], fill=c)
+for f, t, n in ((bars, 'SOVIET ARMY', 'svtarmy.pcx'), (keep, 'SOVIET BASE', 'svtbase.pcx')):
+    a = cloudy((62, 10, 12), (120, 24, 20), 15, 26); glow(a, np.exp(-.5 * (((xx - 30) / 13)**2 + ((yy - 20) / 11)**2)), (190, 50, 30), .8); out(shape(shape(a, star, (255, 208, 70, 255)), f, (238, 232, 222, 255)), t, n)
 a = cloudy((52, 28, 22), (92, 54, 36), 12, 26); r = np.hypot(xx - 30, (yy - 20)); m = lambda lo, hi: ((r >= lo) & (r < hi))[..., None]
 for lo, hi, c in ((0, 4, (214, 40, 30)), (4, 8, (236, 232, 222)), (8, 12, (214, 40, 30)), (12, 16, (236, 232, 222)), (16, 17.2, (30, 14, 12))): a = np.where(m(lo, hi), np.array(c) * (1.06 - (xx + yy)[..., None] / 260), a)
 out(a, 'TARGETS', 'ustdumy.pcx')

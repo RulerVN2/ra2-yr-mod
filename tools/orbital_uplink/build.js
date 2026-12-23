@@ -1,4 +1,4 @@
-// node build.js <thu_muc_ra> <orbital|armory|laser|chrono|sovlab|flak|sentry|patriot>
+// node build.js <thu_muc_ra> <orbital|armory|laser|chrono|sovlab|commissariat|fieldbunker|flak|sentry|patriot>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const SCENES={
  orbital:{name:'ggorbt',W:200,T:200,CY:30,top:70,ss:4,ao:.05,glow:G,burn:[[-26,8,10,9],[22,2,10,9],[2,36,10,7],[34,28,8,7],[-34,-14,6,8]]},
@@ -6,6 +6,8 @@ const SCENES={
  laser:{name:'gglrtc',loop:12,W:268,T:292,CY:45,top:118,ss:3,ao:.05,glow:G,burn:[[-40,40,14,11],[38,34,12,10],[0,72,13,9],[-34,2,9,12],[30,-8,9,10],[62,58,9,8]]},      // 3x3 o
  chrono:{name:'ggcwsp',loop:24,W:268,T:284,CY:45,top:112,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-52,21,12,10],[-24,7,10,9],[-2,55,12,9],[36,37,12,8],[-26,-39,8,10],[62,1,8,9]],own:'eucwsp'},      // 3x3 o, phan chuyen dong dung bang mau rieng
  sovlab:{name:'ngslab',loop:16,W:268,T:270,CY:45,top:130,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-46,30,13,11],[30,40,12,10],[-4,2,10,12],[-20,-46,9,11],[58,10,10,9],[2,66,12,8]]},      // 3x3 o
+ commissariat:{name:'ngscom',loop:16,W:240,T:250,CX:15,CY:37.5,top:118,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-40,-4,11,10],[-8,14,10,9],[26,26,10,8],[-2,-34,9,11],[52,34,9,7]]},      // 3x2 o
+ fieldbunker:{name:'ngsbnk',W:170,T:150,CY:30,top:26,ss:5,ao:.05,warm:true,grow:.5,garrison:true,burn:[[-16,10,10,8],[14,18,10,8],[2,38,9,6]]},      // 2x2 o, bon trang thai cua cong trinh cho linh vao
  flak:{name:'ngsflk',W:130,T:130,CY:15,top:17,ss:5,ao:.05,warm:true,grow:.5,turret:'ngsflt',burn:[[-14,18,9,7],[12,10,8,7],[2,30,8,6]]},      // 1x1 o, thap phao xoay la file rieng
  sentry:{name:'ngssnt',W:130,T:130,CY:15,top:15,ss:5,ao:.05,warm:true,grow:.5,turret:'ngssnl',burn:[[-14,16,9,7],[12,10,8,7],[2,28,8,6]]},      // 1x1 o, thap sung xoay la file rieng
  patriot:{name:'ggptrt',W:130,T:140,CY:15,top:16,ss:5,ao:.05,turret:'ggptrl',grow:.5,burn:[[-14,18,9,6],[13,10,8,6],[2,29,8,5]]}}
@@ -61,6 +63,9 @@ if(SC.turret){                                                                  
  const pair=(b,k,p)=>render(1,b,k,p),q=[false,true].map(b=>pair(b,-1))
  save(NAME,[q[0],q[1],q[1]]);save(SC.turret,Array.from({length:32},(_,k)=>pair(false,k,'live')))
  save(NAME+'mk',Array.from({length:25},(_,i)=>render(Math.min(.999,(i+1)/25),false,-1)));process.exit(0)
+}
+if(SC.garrison){                                                                                     // khung 0 trong, 1 hong, 2 co linh, 3 co linh va hong
+ save(NAME,[[false,-1],[true,-1],[false,0],[true,0]].map(([b,k])=>render(1,b,k)));save(NAME+'mk',Array.from({length:25},(_,i)=>render(Math.min(.999,(i+1)/25),false,-1)));process.exit(0)
 }
 const empty=Buffer.alloc(sz),still=[],live=[]
 for(let bad of [false,true]){

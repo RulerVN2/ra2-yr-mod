@@ -59,8 +59,9 @@ class Tanya(Base):
 
     def test_america_only(self):
         self.assertEqual(self.U['RequiredHouses'], 'Americans')
-        for k, v in AI['AITriggerTypes'].items(): self.assertEqual((v.split(',')[2], len(v.split(','))), ('Americans', 18), k)
-        self.assertEqual(len(AI['AITriggerTypes']), 5)
+        T = {k: v for k, v in AI['AITriggerTypes'].items() if 'Tanya' in v or v.startswith('Allied')}
+        for k, v in T.items(): self.assertEqual((v.split(',')[2], len(v.split(','))), ('Americans', 18), k)
+        self.assertEqual(len(T), 5)
 
     def test_laser_hits_every_ground_target(self):
         for k in ('Primary', 'ElitePrimary'):
