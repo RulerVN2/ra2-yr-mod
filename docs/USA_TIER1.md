@@ -1,5 +1,7 @@
 # Americans (Đồng minh) – Tier 1, bản thử 02
 
+> Máu, giáp, giá và tầm bắn từ bản 64: xem `ARMOR.md`.
+
 Thay 4 lựa chọn cũ của nước **Americans** bằng 4 đơn vị mới. Các nước Đồng minh khác (British, French, Germans, ...) giữ đơn vị cũ.
 
 | Đơn vị mới (ID) | Thay cho | Giá | Máu | Tốc độ | Cần |

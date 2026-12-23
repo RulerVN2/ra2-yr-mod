@@ -11,8 +11,8 @@ force = lambda amp, d, w=W: (.04 - d * 2.5e-5) * amp / 100 / w           # cong 
 
 class Rhino(unittest.TestCase):
     def test_strength_is_unchanged(self):
-        for w, burst, wh in (('SVRhinoGun', None, 'AP'), ('SVRhinoGunE', '2', 'RHINAPE')): v = R[w]; self.assertEqual((v['Damage'], v['ROF'], v['Range'], v.get('Burst'), v['Warhead']), ('90', '65', '5.75', burst, wh))
-        for k in ('Strength', 'Speed', 'Cost', 'Armor', 'Weight'): self.assertNotIn(k, R['HTNK'])
+        for w, burst, wh in (('SVRhinoGun', None, 'AP'), ('SVRhinoGunE', '2', 'RHINAPE')): v = R[w]; self.assertEqual((v['Damage'], v['ROF'], v['Range'], v.get('Burst'), v['Warhead']), ('68' if burst else '90', '65', '6', burst, wh))
+        for k in ('Speed', 'Cost', 'Weight'): self.assertNotIn(k, R['HTNK'])
 
     def test_files(self):
         t = R['HTNK']; self.assertEqual(t['Image'], 'SVRHN'); a = A['SVRHN']
@@ -58,7 +58,7 @@ class Rhino(unittest.TestCase):
         for n in ('SVTHT', 'SVTHTE', 'SVTST'):
             a = A[n]; self.assertIn(n, R['Animations'].values()); b = open(os.path.join(SV, n.lower() + '.shp'), 'rb').read(); self.assertGreater(struct.unpack_from('<4H', b)[3], int(a['End'])); self.assertTrue(os.path.isfile(os.path.join(SV, a['CustomPalette'])))
         self.assertNotIn('AnimList', h)
-        for n, v, a in (('SVRhinoTeslaWH', '60%,60%,60%,75%,100%,100%,65%,45%,60%,60%,100%', 'SVTHT'), ('SVRhinoTeslaEWH', '100%,100%,100%,100%,100%,100%,65%,45%,60%,60%,100%', 'SVTHTE')):   # nhu AP va RHINAPE goc, chi manh hon voi linh
+        for n, v, a in (('SVRhinoTeslaWH', '60%,60%,60%,100%,95%,85%,60%,35%,55%,60%,100%', 'SVTHT'), ('SVRhinoTeslaEWH', '100%,100%,100%,100%,95%,85%,60%,35%,55%,60%,100%', 'SVTHTE')):   # nhu AP va RHINAPE goc, chi manh hon voi linh
             w = R[n]; self.assertIn(n, R['Warheads'].values()); self.assertEqual((w['Verses'], w['AnimList'], w['CellSpread'], w['PercentAtMax']), (v, a, '.6', '.5'))
 
     def test_hit(self):

@@ -1,5 +1,7 @@
 # Cân bằng: súng trường không còn hạ được xe tăng
 
+> Từ bản 64 máu, giáp và tầm bắn đã đổi, số mới ở `ARMOR.md`. Bảng dưới ghi lại lúc tách đầu đạn súng trường.
+
 Trong game gốc, GI hạ súng (deploy) và lính trong nhà bắn hỏng xe tăng rất nhanh. Mod tách súng của lính sang đầu đạn riêng, giảm sát thương lên xe. Hướng cân bằng tham khảo Mental Omega, con số là của mình.
 
 ## Trước và sau

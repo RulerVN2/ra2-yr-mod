@@ -1,5 +1,7 @@
 # America: Tier 2
 
+> Máu, giáp, giá và tầm bắn từ bản 64: xem `ARMOR.md`.
+
 ## Apache (ID `USAPCH`): model V2, cách bay V3
 | Mục | Giá trị |
 |---|---|

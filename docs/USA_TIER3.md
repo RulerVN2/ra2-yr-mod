@@ -1,5 +1,7 @@
 # America: Tier 3
 
+> Máu, giáp, giá và tầm bắn từ bản 64: xem `ARMOR.md`.
+
 ## M1 Abrams V2 (ID `USM1`)
 | Mục | Giá trị |
 |---|---|

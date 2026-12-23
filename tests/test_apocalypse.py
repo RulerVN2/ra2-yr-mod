@@ -12,9 +12,9 @@ def points(n): t, V = vxl(os.path.join(SV, n))[1][0]; mn, mx = np.array(struct.u
 
 class Apocalypse(unittest.TestCase):
     def test_strength_is_unchanged(self):
-        self.assertFalse({'Strength', 'Cost', 'Speed', 'Armor', 'Weight', 'Owner'} & set(U))
-        for w, b, v in (('SVApocGun', '2', '25%,25%,25%,75%,100%,100%,100%,100%,70%,60%,100%'), ('SVApocGunE', '4', '100%,100%,100%,75%,100%,100%,100%,100%,70%,60%,100%')):
-            g = R[w]; h = R[g['Warhead']]; self.assertEqual((g['Damage'], g['ROF'], g['Range'], g['Burst']), ('100', '80', '5.75', b)); self.assertEqual((h['Verses'], h['CellSpread'], h['PercentAtMax'], h['InfDeath']), (v, '.3', '.5', '3'))
+        self.assertFalse({'Speed', 'Weight', 'Owner'} & set(U)); self.assertEqual((U['Strength'], U['Armor'], U['Cost']), ('1000', 'heavy', '2000'))
+        for w, b, v in (('SVApocGun', '2', '25%,25%,25%,75%,100%,95%,100%,100%,70%,60%,100%'), ('SVApocGunE', '4', '50%,50%,45%,75%,100%,95%,100%,100%,70%,60%,100%')):
+            g = R[w]; h = R[g['Warhead']]; self.assertEqual((g['Damage'], g['ROF'], g['Range'], g['Burst']), ({'2': '110', '4': '82'}[b], '80', '7.5', b)); self.assertEqual((h['Verses'], h['CellSpread'], h['PercentAtMax'], h['InfDeath']), (v, '.3', '.5', '3'))
         a = R['SVApocAir']; self.assertEqual((a['Damage'], a['ROF'], a['Range'], a['Burst'], a['Speed'], a['Warhead']), ('50', '80', '8', '2', '20', 'HE')); self.assertIn(U['MoveSound'], W)
 
     def test_weapon_slots(self):
@@ -24,7 +24,7 @@ class Apocalypse(unittest.TestCase):
                 w = R[U[f'{e}Weapon{i}']]; b = R[w['Projectile']]; self.assertEqual((b['AG'], b['AA']), ('yes', 'no') if i % 2 else ('no', 'yes')); self.assertEqual(P[f'{e}Weapon{i}FLH'], P['PrimaryFireFLH' if i == 1 else 'SecondaryFireFLH'])
                 self.assertNotIn('Report', w, 'xe Gattling khong phat Report cua vu khi')
                 for q in w['Anim'].split(','): self.assertIn(A[q]['Report'], W)
-                if i % 2: self.assertEqual(w['Range'], '5.75', 'hai chang cung tam, xe khong phai nhich len')
+                if i % 2: self.assertEqual(w['Range'], '7.5', 'hai chang cung tam, xe khong phai nhich len')
 
     def play(self, elite, frames, gap=4):
         """choi lai dong ho cua game: +1 moi khung khi con muc tieu, het chang cuoi thi ve 0; moi loat cach vien `gap` khung"""
@@ -36,7 +36,7 @@ class Apocalypse(unittest.TestCase):
         return shots
 
     def test_rhythm_and_power(self):
-        for elite, base in ((0, 200), (1, 400)):
+        for elite, base in ((0, 209), (1, 311.6)):
             for gap in (3, 4, 5):
                 s = self.play(elite, 6000, gap); runs = []
                 for _, w in s: runs.append([w, 1]) if not runs or runs[-1][0] != w else runs[-1].__setitem__(1, runs[-1][1] + 1)

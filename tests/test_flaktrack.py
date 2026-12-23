@@ -10,7 +10,7 @@ R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini
 
 class FlakTrack(unittest.TestCase):
     def test_only_looks_and_ground_gun_changed(self):
-        self.assertLessEqual(set(U), {'Weight', 'Passengers', 'ForbiddenHouses', 'Image', 'DestroyAnim', 'DestroyAnim.Random', 'Primary', 'ElitePrimary', 'EliteAbilities', 'VeteranAbilities'} | {'ROT', 'TurretROT', 'OpportunityFire', 'DamageSmokeOffset', 'DamageSound'}); self.assertEqual((U['Image'], U['ForbiddenHouses']), ('SVFLT', 'Russians'))
+        self.assertLessEqual(set(U), {'Weight', 'Passengers', 'ForbiddenHouses', 'Image', 'DestroyAnim', 'DestroyAnim.Random', 'Primary', 'ElitePrimary', 'EliteAbilities', 'VeteranAbilities'} | {'ROT', 'TurretROT', 'OpportunityFire', 'DamageSmokeOffset', 'DamageSound', 'Strength', 'Armor', 'Cost', 'VeteranAbilities', 'EliteAbilities'}); self.assertEqual((U['Image'], U['ForbiddenHouses']), ('SVFLT', 'Russians'))
         for w in ('FlakTrackAAGun', 'FlakTrackAAGunE'): self.assertLessEqual(set(R.get(w, {})), {'Anim', 'Report'}, w)
 
     def test_machine_gun_is_self_defence(self):

@@ -5,7 +5,7 @@ from veterancy_table import load
 from polish_abrams import load as vxl
 
 R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini')); SV = os.path.join(ROOT, 'assets', 'soviet'); U, P = R['SVMDV'], A['SVMDV']
-HTK = dict(Cost=500, Strength=180, Passengers=int(R['HTK']['Passengers']), Speed=8)      # Flak Track: goc, tru suc cho
+HTK = dict(Cost=int(R['HTK']['Cost']), Strength=int(R['HTK']['Strength']), Passengers=int(R['HTK']['Passengers']), Speed=8)      # Flak Track: goc, tru suc cho
 
 
 class Medved(unittest.TestCase):

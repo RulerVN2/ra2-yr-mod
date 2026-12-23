@@ -5,8 +5,8 @@ from veterancy_table import load
 R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini'))
 RIFLES = {'RifleWH': 'M60 M60E M1Carbine M1CarbineE CRM60 USM4 USM4E', 'RifleDepWH': 'Para ParaE', 'RifleBldWH': 'UCPara UCElitePara UCM1Carbine UCEliteM1Carbine', 'PTBuck': 'PTPump PTPumpE'}
 WARHEADS = set(RIFLES) | {'SAFlame', 'SSABFlame'}
-# sat thuong moi giay cua 10 linh, truoc khi nhan giap (so goc cua game: Damage / ROF x 15, trong nha x 1.44)
-RAW = {'RifleWH': 112.5, 'RifleDepWH': 250, 'RifleBldWH': 432, 'SAFlame': 250, 'SSABFlame': 907, 'PTBuck': 429}
+# sat thuong moi giay cua 10 linh, truoc khi nhan giap (so goc cua game: Damage / ROF x 15, trong nha x 1.32)
+RAW = {'RifleWH': 112.5, 'RifleDepWH': 250, 'RifleBldWH': 396, 'SAFlame': 250, 'SSABFlame': 831, 'PTBuck': 429}
 
 
 def verses(h): return [float(x.strip().rstrip('%')) for x in R[h]['Verses'].split(',')]

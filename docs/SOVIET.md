@@ -1,5 +1,7 @@
 # Liên Xô
 
+> Máu, giáp, giá và tầm bắn từ bản 64: xem `ARMOR.md`.
+
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
 - Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Mọi phe có Apocalypse đều dùng bản này.
 - Hình tự tạc lại (`tools/make_apocalypse.py`) theo mẫu V9 của chủ mod: bốn cụm xích rời, tháp lớn có khối phóng tên lửa cao in búa liềm trên nóc, hai nòng dày có vành màu phe, hai quạt máy, thùng tròn ngang đuôi. Mẫu V9 gốc nằm ở commit `b83a53e`.

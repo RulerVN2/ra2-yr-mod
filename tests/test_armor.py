@@ -1,0 +1,57 @@
+"""He giap va nhip giao tranh theo cach Mental Omega (docs/ARMOR.md)."""
+import os, re, sys, unittest
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from veterancy_table import load, power
+from ttk_table import BASE, damage_factor, gun, seconds
+R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini')); SUB = R['ArmorTypes']
+CLASS = dict(medium='HTNK MTNK USBDG LTNK TNKD MGTK HOWI V3 TELE SVMDV EUCHT EUCHTL USLBK USLBKL USSKYH HARV CMIN', heavy='APOC USM1 USM1L BFRT MIND AMCV SMCV PCV', light='HTK FV USBRD USHMV USROBO USROBOL SREF YTNK DTRUCK CAOS',
+             insulated='TTNK', aircraft='ORCA BEAG USF22 USF22L USTHBD SCHP USAPCH USAPCHL', airship='ZEP', ship='DEST SUB CARRIER DRED', boat='AEGIS DLPH SQD', defense='GAPILL NALASR TESLA ATESLA NASAM NAFLAK YAGGUN GTGCAN NABNKR', flak='E1 GGI FLAKT INIT USRNGR USTHNT', jetpack='JUMPJET', plate='SHK DESO BRUTE USPTRO EUPRT')
+
+
+class Armor(unittest.TestCase):
+    def test_classes(self):
+        for a, us in CLASS.items():
+            for u in us.split(): self.assertEqual(R[u].get('Armor', 'chua khai').lower(), a, u)
+
+    def test_every_armor_exists(self):
+        """giap go sai ten thi Ares am tham coi la khong giap"""
+        for a, b in SUB.items(): self.assertIn(b, BASE, a); self.assertNotIn(a, BASE)
+        for u, d in R.items():
+            if 'Armor' in d and 'Strength' in d: self.assertIn(d['Armor'].lower(), [*BASE, *SUB], u)
+        for h, d in R.items():
+            for k in d:
+                m = re.match(r'Versus\.(\w+)', k)
+                if m: self.assertIn(m[1].lower(), [*BASE, *SUB], (h, k))
+
+    def test_every_sub_armor_is_used(self):
+        for a in SUB: self.assertTrue(any(f'Versus.{a}' in d for d in R.values()), a)
+
+    def test_medic_ignores_sub_armors(self):
+        """lop con khong thua huong co PassiveAcquire, phai ghi rieng"""
+        for a in SUB:
+            if SUB[a] not in ('none', 'flak', 'plate'): self.assertEqual(R['USCM9WH'][f'Versus.{a}.PassiveAcquire'], 'no', a)
+
+    def test_pace(self):
+        """giay de phao Rhino ha tung loai; xe tang thuong dau nhau 20 den 27 giay, xe nhe 11 den 16, xe nang tren 30"""
+        t = lambda u, g='SVRhinoGun': seconds(R, g, u)
+        for u in 'HTNK MTNK USBDG LTNK TNKD MGTK EUCHT'.split(): self.assertTrue(20 <= t(u) <= 28, (u, t(u)))
+        for u in 'HTK FV USBRD USHMV USROBO SREF YTNK'.split(): self.assertTrue(11 <= t(u) <= 16, (u, t(u)))
+        self.assertTrue(30 < t('USM1') < t('APOC') and t('APOC') < 65); self.assertGreater(t('SVMDV'), t('HTK') * 1.2)
+        for u in ('SVRhinoGun', 'US105', '105mm', 'ATGUN'): self.assertTrue(22 <= t('HTNK', u) <= 28, (u, t('HTNK', u)))
+
+    def test_counters(self):
+        f = lambda h, a: damage_factor(R, h, a)
+        self.assertTrue(f('AP', 'light') > f('AP', 'medium') > f('AP', 'heavy'), 'giap cang nang cang do phao'); self.assertEqual((f('AP', 'ship'), f('AP', 'aircraft')), (1., .75), 'tau va may bay giu nhu cu')
+        for h in ('Electric', 'Shock', 'SVGrozaWH', 'SVRhinoTeslaWH'): self.assertLess(f(h, 'insulated'), .6 * f(h, 'heavy') + .01, h)
+        for h in ('GUARDWH', 'USATWH'): self.assertGreater(f(h, 'defense'), 3 * f(h, 'steel'), 'linh chong tang pha phong thu, khong pha nha')
+
+    def test_ranks(self):
+        """cuu binh trau hon, tinh nhue moi manh hon; khong con quai vat"""
+        g = R['General']; self.assertEqual([float(g[k]) for k in ('VeteranRatio', 'VeteranArmor', 'VeteranCombat')], [4.5, 1.4, 1.4])
+        for u in 'HTNK APOC USBDG USM1 HTK USHMV USTHNT USRNGR SVMDV'.split(): v, e = power(R, u); self.assertAlmostEqual(v, 1.4); self.assertTrue(1.5 <= e <= 2.6, (u, e))
+
+    def test_ai_plays_fair(self):
+        for d in ('Easy', 'Normal', 'Difficult'): self.assertEqual((float(R[d]['Armor']), float(R[d]['ROF']), R[d]['BuildTime']), (1., 1., '.6'))
+
+
+if __name__ == '__main__': unittest.main()

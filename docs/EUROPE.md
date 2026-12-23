@@ -1,5 +1,7 @@
 # European Coalition
 
+> Máu, giáp, giá và tầm bắn từ bản 64: xem `ARMOR.md`.
+
 Germany, France và Great Britain gộp thành một phe chơi được. Đức (ID `Germans`) là nước đại diện trong danh sách chọn; Pháp và Anh bị ẩn nhưng vẫn còn, cùng tên và cùng quân, để map cũ không hỏng.
 
 ## Bản sắc

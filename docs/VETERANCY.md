@@ -7,21 +7,18 @@ Game không đếm số mạng mà cộng **giá tiền** của địch bị di�
 
 - Kinh nghiệm cộng thêm = giá địch / (giá đơn vị x `VeteranRatio`). Tổng đủ 1 là cựu binh, đủ 2 là tinh nhuệ.
 - Địch là cựu binh tính gấp 2, tinh nhuệ gấp 3. Đồng minh bị bắn nhầm không tính.
-- `VeteranRatio=3.0`: diệt lượng địch đáng giá **3 lần** giá mình thì lên cựu binh, **6 lần** thì lên tinh nhuệ.
+- `VeteranRatio=4.5`: diệt lượng địch đáng giá **4,5 lần** giá mình thì lên cựu binh, **9 lần** thì lên tinh nhuệ.
 - Chỉ người bắn phát cuối được tính.
 
-## Thưởng mỗi cấp
+## Thưởng mỗi cấp (từ bản 64, theo Mental Omega)
 | | Cựu binh | Tinh nhuệ |
 |---|---|---|
-| Độ bền | x1,3 | x1,3 |
-| Sát thương | x1,15 | x1,15 |
-| Tốc độ chạy | x1,15 | x1,15 |
-| Tốc độ bắn | như cũ | x1,25 |
-| Khác | | tự hồi máu, vũ khí tinh nhuệ |
+| Độ bền | x1,4 | giữ x1,4 |
+| Sát thương | như cũ | x1,4, hoặc vũ khí tinh nhuệ mạnh khoảng x1,5 |
+| Tốc độ chạy | như cũ | x1,25 |
+| Khác | nhìn xa hơn | tự hồi máu |
 
-Bản gốc: độ bền x1,5, sát thương x1,1, tốc độ bắn x1,67 có ngay ở cựu binh với bộ binh, nên cựu binh đã mạnh x2,75 và tinh nhuệ có đơn vị tới x17.
-
-Quy tắc chống nhân chồng: vũ khí tinh nhuệ mạnh từ 1,6 lần trở lên thì bỏ `ROF`; từ 2,3 lần thì bỏ cả `FIREPOWER`. Máy bay không hưởng tốc độ bắn vì bắn theo số đạn mang theo.
+Cựu binh **trâu hơn**, tinh nhuệ mới **mạnh hơn**. Vũ khí tinh nhuệ từ x1,3 trở lên thì không nhân thêm `FIREPOWER`. Vũ khí tinh nhuệ quá x1,6 đã hạ về x1,5 (Rhino, Grizzly, Lasher, Arbalest, Apocalypse, IFV, Bradley, Guardian GI, máy bay...). Không còn dùng thưởng tốc độ bắn. Tinh nhuệ giờ mạnh khoảng x2 lúc mới ra lò.
 
 ## Trường hợp riêng
 - **Skyhammer:** drone ném bom, xe mẹ lên cấp. Drone phải `Trainable=yes` thì Ares mới chuyển kinh nghiệm (`Experience.SpawnOwnerModifier=100%`); drone theo cấp của xe mẹ (`Promote.IncludeSpawns`). Trước đây xe này không bao giờ lên cấp.
@@ -36,25 +33,25 @@ Quy tắc chống nhân chồng: vũ khí tinh nhuệ mạnh từ 1,6 lần tr�
 
 | Đơn vị | Giá | Số Rhino cần diệt: cựu binh / tinh nhuệ | Số Conscript cần diệt: cựu binh / tinh nhuệ | Sức mạnh cựu binh | Sức mạnh tinh nhuệ |
 |---|---|---|---|---|---|
-| US Ranger (`USRNGR`) | 225 | 1 / 2 | 7 / 14 | x1.49 | x2.34 |
-| Tank Hunter (`USTHNT`) | 400 | 2 / 3 | 12 / 24 | x1.49 | x2.33 |
-| PeaceTrooper (`USPTRO`) | 600 | 2 / 4 | 18 / 36 | x1.49 | x2.55 |
-| US Combat Medic (`USCMED`) | 450 | 2 / 3 | 14 / 27 | x1.49 | x2.70 |
-| US Mortarman (`USMTR`) | 500 | 2 / 4 | 15 / 30 | x1.49 | x2.57 |
-| Bulldog Battle Tank (`USBDG`) | 750 | 3 / 5 | 23 / 45 | x1.49 | x2.29 |
-| Bradley IFV (`USBRD`) | 600 | 2 / 4 | 18 / 36 | x1.30 | x3.12 |
-| Apache (`USAPCH`) | 1350 | 5 / 9 | 41 / 81 | x1.49 | x2.27 |
-| M1 Abrams (`USM1`) | 1600 | 6 / 11 | 48 / 96 | x1.49 | x2.60 |
-| M1 Abrams (Laser) (`USM1L`) | 1600 | 6 / 11 | 48 / 96 | x1.49 | x2.57 |
-| Apache (Laser) (`USAPCHL`) | 1350 | 5 / 9 | 41 / 81 | x1.49 | x2.37 |
-| Humvee (`USHMV`) | 400 | 2 / 3 | 12 / 24 | x1.49 | x2.87 |
-| Robot Tank (`USROBO`) | 600 | 2 / 4 | 18 / 36 | x1.49 | x1.87 |
-| Robot Tank (Laser) (`USROBOL`) | 600 | 2 / 4 | 18 / 36 | x1.49 | x1.87 |
-| Skyhammer (`USSKYH`) | 1600 | 6 / 11 | 48 / 96 | x1.49 | x2.38 |
-| Linebacker (`USLBK`) | 1200 | 4 / 8 | 36 / 72 | x1.49 | x2.32 |
-| Linebacker (Laser) (`USLBKL`) | 1200 | 4 / 8 | 36 / 72 | x1.49 | x2.32 |
-| F-22 Raptor (`USF22`) | 1400 | 5 / 10 | 42 / 84 | x1.49 | x1.99 |
-| F-22 Raptor (Laser) (`USF22L`) | 1400 | 5 / 10 | 42 / 84 | x1.49 | x1.99 |
-| Thunderbird (`USTHBD`) | 2000 | 7 / 14 | 60 / 120 | x1.49 | x1.79 |
+| US Ranger (`USRNGR`) | 225 | 2 / 3 | 11 / 21 | x1.40 | x2.45 |
+| Tank Hunter (`USTHNT`) | 400 | 2 / 4 | 18 / 36 | x1.40 | x2.45 |
+| PeaceTrooper (`USPTRO`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x1.91 |
+| US Combat Medic (`USCMED`) | 450 | 3 / 5 | 21 / 41 | x1.40 | x2.02 |
+| US Mortarman (`USMTR`) | 500 | 3 / 5 | 23 / 45 | x1.40 | x1.93 |
+| Bulldog Battle Tank (`USBDG`) | 750 | 4 / 8 | 34 / 68 | x1.40 | x2.40 |
+| Bradley IFV (`USBRD`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x2.13 |
+| Apache (`USAPCH`) | 1350 | 7 / 14 | 61 / 122 | x1.40 | x2.38 |
+| M1 Abrams (`USM1`) | 1600 | 8 / 16 | 72 / 144 | x1.40 | x1.94 |
+| M1 Abrams (Laser) (`USM1L`) | 1600 | 8 / 16 | 72 / 144 | x1.40 | x1.92 |
+| Apache (Laser) (`USAPCHL`) | 1350 | 7 / 14 | 61 / 122 | x1.40 | x2.49 |
+| Humvee (`USHMV`) | 400 | 2 / 4 | 18 / 36 | x1.40 | x2.15 |
+| Robot Tank (`USROBO`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x1.96 |
+| Robot Tank (Laser) (`USROBOL`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x1.96 |
+| Skyhammer (`USSKYH`) | 1600 | 8 / 16 | 72 / 144 | x1.40 | x2.49 |
+| Linebacker (`USLBK`) | 1200 | 6 / 12 | 54 / 108 | x1.40 | x2.43 |
+| Linebacker (Laser) (`USLBKL`) | 1200 | 6 / 12 | 54 / 108 | x1.40 | x2.43 |
+| F-22 Raptor (`USF22`) | 1400 | 7 / 14 | 63 / 126 | x1.40 | x1.87 |
+| F-22 Raptor (Laser) (`USF22L`) | 1400 | 7 / 14 | 63 / 126 | x1.40 | x1.87 |
+| Thunderbird (`USTHBD`) | 2000 | 10 / 20 | 90 / 180 | x1.40 | x2.35 |
 
 Chưa thử trong game.

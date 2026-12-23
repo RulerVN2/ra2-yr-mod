@@ -34,7 +34,7 @@ class Missiles(unittest.TestCase):
         self.assertEqual((R['MammothTusk']['Anim'], R['MammothTusk']['Projectile']), ('MSLFRS', 'SVSeeker'))
 
     def test_only_looks_changed(self):
-        for w in ('HoverMissile', 'CRMissileLauncher', 'MissileLauncherE', 'Medusa', 'MaverickE', 'Maverick2E', 'Maverick3', 'Maverick3E', 'MammothTusk'): self.assertLessEqual(set(R[w]) - {'Report'}, {'Anim', 'Projectile', 'Image'}, w)
+        for w in ('HoverMissile', 'CRMissileLauncher', 'MissileLauncherE', 'Medusa', 'MaverickE', 'Maverick2E', 'Maverick3', 'Maverick3E', 'MammothTusk'): self.assertLessEqual(set(R[w]) - {'Report', 'Damage'}, {'Anim', 'Projectile', 'Image'}, w)
 
 
 if __name__ == '__main__':

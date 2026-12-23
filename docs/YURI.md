@@ -1,5 +1,7 @@
 # Yuri
 
+> Máu, giáp, giá và tầm bắn từ bản 64: xem `ARMOR.md`.
+
 ## Lasher Tank (ID `LTNK`): nâng cấp hình, tông tối
 - Sửa trên model gốc của game: thép tối ánh tím, cạnh sáng, đường nối giáp, tấm chắn xích, loa nòng, đèn trước. Chỉ số giữ nguyên.
 - Bản 2: phóng to 20%, thêm đinh tán, hộp dụng cụ, ống xả, lưới tản nhiệt phát sáng, ống phóng khói, súng máy trên nóc (chỉ trang trí), ăng-ten. Điểm bắn mới `236,0,164`.

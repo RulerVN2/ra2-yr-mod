@@ -25,26 +25,22 @@ Máu, giá, tốc độ, sát thương không đổi.
 - `Bounty`, `VehicleThief`, `CanBeReversed`, `EMP.Threshold`: cho cơ chế riêng của MO.
 - `ExtraUnitLight` 0,08 (mod 0,2): màu xe của mình pha theo ánh sáng gốc.
 
-## Nhịp giao tranh (tính trên giấy, một chọi một, giây để hạ mục tiêu)
+## Nhịp giao tranh
+Đã đưa về ngang Mental Omega ở bản 64, cùng hệ giáp, cấp bậc và AI. Xem `ARMOR.md` và `VETERANCY.md`.
 
-| Cặp | MO | Mod |
-|---|---|---|
-| Xe tăng thường bắn xe tăng thường | 21 đến 27 | 17 đến 25 |
-| Xe tăng thường bắn Flak Track | 14 đến 16 | 9 đến 11 |
-| Apocalypse bắn xe tăng thường | 16 đến 17 | 9 đến 11 |
-| Lính bắn lính | 10 đến 12 | 11 đến 17 |
+Sửa lại số của bản 63: bảng cũ ghi MO "lính bắn lính 10 đến 12 giây" là sai, vì công cụ đo chưa lần theo lớp giáp con. Đúng ra là 14 đến 19 giây.
 
-Xe tăng đấu nhau đã đúng nhịp. Lệch rõ nhất là xe nhẹ và xe hỗ trợ quá mỏng:
+| Rhino bắn | MO | Mod trước | Bản 64 |
+|---|---|---|---|
+| Rhino | 24 | 19 | 25 |
+| Flak Track | 15 | 9 | 15 |
+| Prism Tank | 15 | 10 | 15 |
+| Mirage Tank | 22 | 13 | 22 |
+| Tesla Groza (MO: Tesla Cruiser) | 31 | 14 | 31 |
+| Apocalypse | 60 | 39 | 60 |
+| Tesla Coil | 129 | 64 | 124 |
 
-| Xe | Máu MO | Máu mod |
-|---|---|---|
-| Flak Track | 330 | 180 |
-| IFV | 275 | 200 |
-| Prism Tank | 330 | 150 |
-| Mirage Tank | 440 | 200 |
-| V3 | 360 | 150 |
-
-## Chờ quyết định
-- Tăng máu xe nhẹ và xe hỗ trợ cho cả hai phe.
-- AI đánh dồn dập hơn: MO cho AI lập đội mỗi 200 / 1250 / 2500 khung hình (khó / vừa / dễ), mod 2000 / 2500 / 3500; trần đội 100 / 75 / 50 so với 30.
-- Lên cấp chậm hơn nhưng mạnh hơn: `VeteranRatio` 4,5 so với 3.
+## Vẫn khác MO, có chủ ý
+- AI không xây tường: dễ tự nhốt xe của mình với bộ kịch bản gốc.
+- Prism Tank tầm 10 (MO 13,5), V3 tầm 18 (MO 20).
+- Lính đi chậm hơn MO: đổi tốc độ phải làm lại nhịp bước chân.

@@ -10,11 +10,11 @@ R, A, W = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.
 
 class Groza(unittest.TestCase):
     def test_only_looks_changed(self):
-        self.assertEqual(set(U) - {'ROT', 'TurretROT', 'OpportunityFire', 'DamageSmokeOffset', 'DamageSound'}, {'UIName', 'Name', 'Image', 'MoveSound', 'DestroyAnim', 'DestroyAnim.Random'}); self.assertEqual(U['UIName'], 'NOSTR:Tesla Groza')
+        self.assertEqual(set(U) - {'ROT', 'TurretROT', 'OpportunityFire', 'DamageSmokeOffset', 'DamageSound', 'Strength', 'Armor', 'Cost', 'VeteranAbilities', 'EliteAbilities'}, {'UIName', 'Name', 'Image', 'MoveSound', 'DestroyAnim', 'DestroyAnim.Random'}); self.assertEqual(U['UIName'], 'NOSTR:Tesla Groza')
 
     def test_volley_keeps_the_damage(self):
-        for w, d in (('TankBolt', 135), ('TankBoltE', 150)):
-            w = R[w]; self.assertEqual(w['Burst'], '2'); self.assertLessEqual(abs(2 * int(w['Damage']) - d), 1); self.assertFalse({'ROF', 'Range', 'IsElectricBolt'} & set(w)); self.assertIn(w['Warhead'], R['Warheads'].values())
+        for w, d in (('TankBolt', 120), ('TankBoltE', 150)):
+            w = R[w]; self.assertEqual(w['Burst'], '2'); self.assertLessEqual(abs(2 * int(w['Damage']) - d), 1); self.assertFalse({'ROF', 'IsElectricBolt'} & set(w)); self.assertEqual(w['Range'], '6.5'); self.assertIn(w['Warhead'], R['Warheads'].values())
             self.assertEqual(R[w['Warhead']]['Verses'], '100%,100%,100%,85%,100%,100%,50%,50%,50%,200%,100%'); self.assertNotIn('CellSpread', R[w['Warhead']])
             for a in (w['Anim'], R[w['Warhead']]['AnimList']): self.assertIn(a, R['Animations'].values()); b = open(os.path.join(SV, a.lower() + '.shp'), 'rb').read(8); self.assertEqual(struct.unpack('<4H', b)[3], int(A[a]['End']) + 1)
             self.assertIn(w['Report'], W)
