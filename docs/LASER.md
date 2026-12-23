@@ -19,7 +19,7 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 |---|---|---|
 | Laser Mỹ | đỏ `212,10,6`, tinh nhuệ `255,24,16` | Abrams, Apache, F-22, Robot Tank, Linebacker (bản laser) |
 | Helion Rifle | xanh ngọc | Tanya, kể cả khi ngồi trong Bradley hoặc IFV |
-| Prism | xanh băng | Prism Trooper, Prism Tank, Prism Tower |
+| Prism | xanh băng | Prism Trooper, Prism Tank, Prism Tower; Prism Gunship dùng tia dày một màu |
 | Chrono | xanh lam | Chrono Tank |
 
 ## Cách đặt cho vũ khí mới

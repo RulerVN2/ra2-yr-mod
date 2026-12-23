@@ -130,4 +130,4 @@ Nữ biệt kích mang **Helion Rifle**, súng laser năng lượng lai công ng
 - Lên xe: Bradley và IFV có vũ khí thứ 19 (`USHelionCar`, tầm 7,5).
 - Hình 395 khung tự vẽ (`tools/make_tanya.py`): đi, bắn, hai kiểu nghỉ (một kiểu quỳ kiểm tra khối C4), bơi, bắn dưới nước, chết trên cạn và dưới nước. Không bò, theo quy ước của mod.
 - Máy tính: năm kịch bản có Tanya trong `aimod.ini` chỉ còn dành cho máy chơi Mỹ, để máy phe khác không chờ một đơn vị không xây được.
-- Cameo vẫn là bản gốc, sẽ thay sau. Kiểm tra: `tests/test_v3_sentry_tanya.py`. Chưa thử trong game.
+- Cameo từ tranh của tác giả mod (`tools/cameo_src/tanya.jpg`, `python3 tools/make_infantry_cameo.py assets/usa_t3 tanya`). Kiểm tra: `tests/test_v3_sentry_tanya.py`. Chưa thử trong game.

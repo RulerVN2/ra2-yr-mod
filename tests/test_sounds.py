@@ -11,7 +11,8 @@ class SoundTest(unittest.TestCase):
                 with wave.open(os.path.join(ROOT, "assets", "sound", f + ".wav")) as w:
                     self.assertEqual((w.getnchannels(), w.getframerate(), w.getsampwidth(), w.getcomptype()), (1, 22050, 2, "NONE"), f)
                     x = M.np.frombuffer(w.readframes(w.getnframes()), "<i2")
-                self.assertTrue(20000 < abs(x.astype(int)).max() < 32767, f); self.assertLess(abs(int(x[-1])), 200, f); self.assertLess(len(f), 9)
+                self.assertTrue(20000 < abs(x.astype(int)).max() < 32767, f); self.assertLess(abs(int(x[-1]) - (int(x[0]) if M.SOUNDS[n][-1] is M.LOOP else 0)), 700 if M.SOUNDS[n][-1] is M.LOOP else 200, f);         # tieng lap: cuoi noi vao dau
+                self.assertLess(len(f), 9)
 
     def test_ini(self):                          # INI khop bang am thanh, moi tieng deu duoc dung
         self.assertEqual(open(os.path.join(ROOT, "mod", "soundmod.ini")).read(), M.ini())

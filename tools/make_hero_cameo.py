@@ -88,6 +88,8 @@ def finish(img, s, p, elite=False):
         for y0 in (3, 6, 9):                                            # ba vach nho goc trai
             for i in range(-4, 5):
                 yk = y0 + (abs(i) + 1) // 2; a[yk + 2, 7 + i] = (30, 20, 0); a[yk, 7 + i] = (255, 230, 60); a[yk + 1, 7 + i] = (255, 200, 0)
+    G = dict(globals()['G']); wd = lambda: sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1
+    if wd() > 56: G.update(L='10,10,10,10,11', E='111,100,110,100,111', F='111,100,110,100,100', P='110,101,110,100,100', R='110,101,110,101,101')     # ten qua dai: chu hep lai de khong cham vien
     w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; px = (60 - w) // 2; P = []
     for c in s:
         if c == ' ': px += 3; continue

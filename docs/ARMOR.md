@@ -24,7 +24,7 @@ Lớp con (Ares `[ArmorTypes]`) chép số từ lớp gốc, chỉ khác ở đ�
 | `insulated` | `heavy` | Tesla Groza cách điện: vũ khí Tesla chỉ còn 45 đến 55% |
 | `bomb` | `light` | Ba xe cảm tử Xô Viết: vụ nổ của nhau chỉ còn 25%, không nổ dây chuyền |
 | `defense` | `steel` | công trình phòng thủ: lính chống tăng phá được (65 đến 70%), nhà thường thì không |
-| `aircraft`, `airship` | `light`, `medium` | máy bay, Kirov: tách khỏi xe để sau này chỉnh riêng |
+| `aircraft`, `airship` | `light`, `medium` | máy bay; Kirov và Prism Gunship: tách khỏi xe để sau này chỉnh riêng |
 | `ship`, `frigate`, `boat` | `heavy`, `medium`, `light` | tàu chiến lớn; Aegis, Sea Scorpion, tàu vận tải; cá heo và mực |
 | `dock` | `concrete` | xưởng tàu: siêu vũ khí trúng 150% |
 | `super` | `concrete` | công trình siêu vũ khí: Lightning Storm chỉ còn 15%, Psychic Dominator 10% |

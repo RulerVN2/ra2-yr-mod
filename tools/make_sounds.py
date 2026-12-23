@@ -281,6 +281,18 @@ def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
 def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
 def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
 def m_skyhammer(k): return engine(k, 20, 36, 3.1, (260, 520, .22), .42, .4, 520)        # xe nang, mo to dien nap may phong
+def m_gunship(k):
+    """hai dong co ong: on gio va tieng rit tua bin, lap khong moi noi (pho roi rac, moi tan so la boi cua 1 / do dai)"""
+    N = int(SR * 2.4); f = np.fft.rfftfreq(N, 1 / SR); w = (np.maximum(f, 20) / 160)**-1.05 / (1 + (f / 2600)**4)**.5 * (f > 38); w += .55 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 620) / .22)**2) + .28 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 1240) / .12)**2)
+    x = np.fft.irfft(w * np.exp(1j * k.r.uniform(0, 2 * np.pi, len(f))), N); x /= np.abs(x).max(); t = np.arange(N) / N; c = lambda h, a: a * np.sin(2 * np.pi * round(h * 2.4) * t + k.r.uniform(0, 6))
+    return x * (.86 + .14 * np.sin(2 * np.pi * 31 * t)) + c(58, .22) + c(61, .18) + c(622, .05) + c(634, .05) + c(1262, .025)
+def gunship(k):                                                          # lang kinh sac nhanh roi phat tia day: nang hon Prism Trooper, van ngan nhu thuy tinh
+    t = t_(.12); up = np.sin(2 * np.pi * (300 * t + 3600 * t**2)) * (t / .12)**1.6
+    ring = add(*[(tone(.7, k.j(f, .01), k.j(f, .01), .3, .20 / (1 + i * .5), att=.001), 0, .5 / (1 + i)) for i, f in enumerate((880, 1318, 1976, 2637))])
+    b = lbody(k, laser(k, 1700, 210, .62, .07, .18, .7, .30), .36, .62, body=.7); return add((up, 0, .13), (b / np.abs(b).max(), .10, 1), (ring, .12, .15))
+def refract(k):                                                          # man khuc xa mo ra: chum am pha le trai len, khong co tieng no
+    o = [(tone(1.1, k.j(f, .004), k.j(f, .004), .3, .42, att=.02), .055 * i, .5) for i, f in enumerate((523, 784, 1046, 1568))]; s = k.sweep(1., lambda q, f: np.sin(np.pi * min(1, q / .9))**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (500 + 2600 * q)) / .45)**2))
+    return k.reverb(add(*o, (s / np.abs(s).max(), 0, .5), (tone(.5, 150, 70, .08, .16, att=.01), 0, .5)), .5, .2, 4200)
 def hurt(k):                                                                             # xe trung dan nang: no duc, vo thep rung, manh vo roi
     x = add((np.tanh(2 * k.burst(.5, 70, 6000, lambda f: 1 / (1 + (np.log2(f / 260) / 1.6)**2), lambda f: .05 * (200 / f)**.5)), 0, 1), (metal(k, (180, 310, 545, 890, 1490), .09, .5), .01, .8), *[(metal(k, (900, 1700, 2900), .02), q, k.r.uniform(.08, .22)) for q in np.sort(k.r.uniform(.15, .7, 6))])
     return weigh(k, x, .42, .5)
@@ -288,6 +300,7 @@ def hurtsv(k):                                                                  
     x = add((np.tanh(2.3 * k.burst(.6, 55, 4200, lambda f: 1 / (1 + (np.log2(f / 190) / 1.5)**2), lambda f: .06 * (170 / f)**.5)), 0, 1), (metal(k, (120, 205, 365, 610, 1040), .15, .7), .012, .85), *[(metal(k, (640, 1210, 2050), .03), q, k.r.uniform(.07, .18)) for q in np.sort(k.r.uniform(.18, .8, 4))])
     return weigh(k, x, .46, .55)
 
+LOOP = 'Control=loop\nPriority=low'
 MOVE = 'Control=random predelay\nDelay=0 400\nPriority=low'
 #        ten trong INI           ham       file   so bien the, am luong INI, so tieng cung luc, lech cao do %, dong INI them
 SOUNDS = {
@@ -326,6 +339,9 @@ SOUNDS = {
     'USLaserHit':          (lhit,     'ulhit', 4, 34, 3, 10),
     'USLaserDeath':        (ldeath,   'uldth', 3, 46, 3, 8),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
+    'EUPrismGunshipAttack': (gunship,  'epgsa', 4, 76, 3, 5),
+    'EUPrismGunshipScreen': (refract,  'epgss', 2, 62, 2, 3),
+    'EUPrismGunshipMove':  (m_gunship, 'epgsm', 1, 40, 2, 4, LOOP),
     'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),
     'EUChronoTankErase':   (chronoerase, 'ectke', 3, 74, 3, 4),
     'EUChronoTankMend':    (chronomend, 'ectkm', 2, 46, 2, 3),
@@ -370,8 +386,12 @@ def finish(x):
     x = x / np.abs(x).max(); e = np.nonzero(np.convolve(x * x, np.ones(440) / 440, 'same') > db(-50)**2)[0][-1] + 1; x = x[:e].copy(); n = min(len(x), 1500); x[-n:] *= np.linspace(1, 0, n)**1.5
     return x * db(-1)
 
+def seamless(x):
+    """tieng lap: loc va giam tan so lay mau tren vong tron, khong lam mo hai dau"""
+    N = len(x) // 2 * 2; X = np.fft.rfft(x[:N]); f = np.fft.rfftfreq(N, 1 / SR); x = np.fft.irfft(X * hipass(f, 36) / (1 + (f / 9000)**12), N)[::2]; return x / np.abs(x).max() * db(-1)
+
 def make(name):
-    fn, _, n, *_ = SOUNDS[name]; return [finish(fn(Kit(zlib.crc32(f'{name}{i}'.encode())))) for i in range(n)]
+    fn, _, n, *_ = SOUNDS[name]; end = seamless if SOUNDS[name][-1] is LOOP else finish; return [end(fn(Kit(zlib.crc32(f'{name}{i}'.encode())))) for i in range(n)]
 
 def write(p, x):
     with wave.open(p, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR // 2); w.writeframes((x * 32767).round().astype('<i2').tobytes())

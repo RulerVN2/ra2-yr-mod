@@ -38,7 +38,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Ở trong nhà dùng `SVUCFlak`: 36 mỗi 25 khung hình như khi đứng ngoài, tầm 6, chỉ bắn mặt đất.
 
 - Luồng lửa (`tools/make_flame_fx.py`): hạt lửa nhỏ kéo theo cụm lửa `SVFPF` mỗi khung hình, mỗi khung một hình riêng để luồng không lặp hoa văn; trúng đích dùng `SVFHX`.
-- Cameo bộ binh đang mượn tạm của Tesla Trooper (Volt), Initiate (Flame Trooper) và Desolator (Firebrand), giọng nói mượn của Tesla Trooper và Conscript.
+- Cameo từ tranh của tác giả mod (`tools/cameo_src/volt.jpg`, `flame.jpg`, `firebrand.jpg`; `python3 tools/make_infantry_cameo.py assets/soviet volt flame firebrand`). Giọng nói mượn của Tesla Trooper và Conscript.
 - Kiểm tra: `tests/test_commissariat.py`. Chưa thử trong game.
 
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)

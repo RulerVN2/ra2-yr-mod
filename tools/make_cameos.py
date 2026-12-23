@@ -54,6 +54,7 @@ def m_prism(): return m_allied(lambda M: [M.prism_body(), M.prism_turret(0)])
 def m_arbalest(): return m_allied(lambda M: [__import__('make_arbalest').arbalest()])
 def m_chrono(): return m_allied(lambda M: [__import__('make_chrono_tank').hull(), __import__('make_chrono_tank').turret()])
 def m_medved(): return m_allied(lambda M: [__import__('make_medved').hull(), __import__('make_medved').turret()])
+def m_gunship(): return m_allied(lambda M: [__import__('make_prism_gunship').hull(), __import__('make_prism_gunship').turret()])
 def m_krechet():
     import make_linebacker as L; L.VOX = 5; import make_krechet as M; C, (f, y), z = M.rotor(); return [dense(M.body(), 5), dense((C, (f + M.MF, y), z + M.MZ), 5)]
 def m_flaktrack():
@@ -256,6 +257,10 @@ def u_krechet(pal):
     def fx(im, pj):
         p, d = dirn(pj, (12, 17.2, 9), (60, 17.2, 13)); smoke(im, at(p, d, 1), at(p, d, 13), 1.4, .8, (238, 230, 226), 7, .85, 8); rocket(im, at(p, d, 13), at(p, d, 20), 1.15, 5, (206, 30, 24))
     return render(pal, m_krechet(), scene(34, (52, 74, 122), (244, 178, 132), (92, 78, 74), 58, cloud=(.46, (255, 214, 184), .8), far=('hill', (120, 94, 108), 8, 9), near=('city', (70, 58, 78), 6, 5)), 40, 14, 57, 30, 21.5, dist=170, sunx=-.8, team=(206, 26, 22), key=(1.36, 1.2, 1.), over=fx, shade=0, tone=.96)
+def u_gunship(pal):
+    def fx(im, pj):                                      # tia khuc xa bo chuc xuong thanh pho, loi trang, vien xanh bang
+        p, d = dirn(pj, (31.6, 0, 25), (80, 0, 14)); beam(im, p, at(p, d, 46), (120, 206, 255), 1.25, 1.35); halo(im, p, 5.5, (90, 180, 250), .9); halo(im, p, 2, (236, 250, 255), 1.)
+    return render(pal, m_gunship(), scene(38, (36, 48, 96), (236, 168, 140), (58, 60, 78), 63, cloud=(.45, (244, 206, 196), .75), far=('city', (112, 92, 118), 8, 8), near=('city', (56, 56, 82), 6, 23)), 38, 20, 53, 31, 21, dist=190, sunx=-.8, key=(1.02, .95, .90), sky=(.42, .50, .72), over=fx, shade=0, tone=.80, glass=(40, 70, 130))
 def u_flaktrack(pal):
     def fx(im, pj):
         p, d = dirn(pj, (10, 0, 34.4), (30, 0, 43)); muzzle(im, p, d, 9, 5)
@@ -419,7 +424,7 @@ UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
     'morzh': ('MORZH', 'assets/soviet/', 'svmrz', u_morzh), 'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
-    'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
+    'gunship': ('PRISM GUNSHIP', 'assets/allied/', 'eupgs', u_gunship), 'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
     'flaktrack': ('FLAK TRACK', 'assets/soviet/', 'svflt', u_flaktrack),
     'groza': ('TESLA GROZA', 'assets/soviet/', 'svgrz', u_groza),
     'apoc': ('APOCALYPSE', 'assets/soviet/', 'svapx', u_apoc),
@@ -431,7 +436,7 @@ UNITS = {
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),
     'patriot': ('PATRIOT', 'assets/allied/', 'alptr', b_patriot, False), 'sovlab': ('CITADEL', 'assets/soviet/', 'svlab', b_sovlab, False), 'commissar': ('COMMISSARIAT', 'assets/soviet/', 'svcom', b_commissar, False), 'fieldbunker': ('FIELD BUNKER', 'assets/soviet/', 'svfbk', p_bunker, False), 'flak': ('FLAK CANNON', 'assets/soviet/', 'svflk', b_flak, False),
     'warshop': ('WARSHOP', 'assets/allied/', 'eucws', b_warshop, False), 'shift': ('CHRONO SHIFT', 'assets/allied/', 'eucsh', p_shift, False), 'rewind': ('REWIND', 'assets/allied/', 'eucrw', p_chrono('rewind'), False), 'overdrive': ('OVERDRIVE', 'assets/allied/', 'eucov', p_chrono('overdrive'), False),
-    'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),
+    'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'tanya': ('TANYA', T3, 'ustny', man('tanya')), 'volt': ('VOLT TROOPER', 'assets/soviet/', 'svvlt', man('volt')), 'flame': ('FLAME TROOPER', 'assets/soviet/', 'svflm', man('flame')), 'firebrand': ('FIREBRAND', 'assets/soviet/', 'svfbr', man('firebrand')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),
     'airborne': ('AIRBORNE', 'assets/allied/', 'usab', p_airborne, False), 'vehdrop': ('VEHICLE DROP', 'assets/allied/', 'usvd', p_vehicle, False), 'scan': ('ORBITAL SCAN', T2, 'ussc', p_old('make_orbital_cameos', 'power_scan'), False), 'mark': ('TARGET MARK', T2, 'usmk', p_old('make_orbital_cameos', 'power_mark'), False),
 }
 

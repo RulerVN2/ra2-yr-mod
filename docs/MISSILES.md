@@ -16,7 +16,7 @@ Theo cách Mental Omega làm: mỗi phe một họ tên lửa thống nhất, v�
 - Vụ nổ: `EXPLOSML` cho Guardian GI, Tank Hunter và tên lửa phòng không, thay cho danh sách nổ chọn theo sát thương. IFV, Bradley và Apocalypse giữ đầu đạn `HE` của game vì lựu đạn cũng dùng chung.
 
 ## Đơn vị
-- **Đồng Minh:** Guardian GI, IFV, Bradley, Tank Hunter, Linebacker, Apache, F-22, Harrier, Black Eagle, Aegis Cruiser, Patriot Missile.
+- **Đồng Minh:** Guardian GI, IFV, Bradley, Tank Hunter, Linebacker, Apache, F-22, Harrier, Black Eagle, Aegis Cruiser, Patriot Missile, Prism Gunship.
 - **Soviet:** Apocalypse (tên lửa phòng không), MiG, Krechet khi bay.
 - **V3** (từ bản 67): khói phóng, vệt khói và vụ nổ riêng, xem `SOVIET.md`.
 - **Không đổi:** Dreadnought (tên lửa là một đơn vị bay, khói `V3TRAIL` do game gắn sẵn), ngư lôi, bom của Hornet và Osprey, bom Thunderbird, Skyhammer.

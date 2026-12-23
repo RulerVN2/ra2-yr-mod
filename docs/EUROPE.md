@@ -8,7 +8,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | | America | European Coalition |
 |---|---|---|
 | Lối đánh | cơ động, không quân, thả lính | tầm xa, ngụy trang, phòng thủ |
-| Điểm yếu | xe mỏng hơn | không quân kém, vào trận chậm |
+| Điểm yếu | xe mỏng hơn | không quân kém tới cuối trận (Prism Gunship đắt và chậm), vào trận chậm |
 
 ## Quân riêng
 | Tầng | Đơn vị | Điều kiện |
@@ -19,6 +19,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`), Chrono Tank (ID `EUCHT`) | Battle Lab |
 | 3 | Công trình Chrono Warshop (ID `GACWSP`), tối đa 1 | Battle Lab |
+| 4 | Prism Gunship (ID `EUPGS`) | War Factory + Battle Lab + Chrono Warshop |
 
 - Máy bay vẫn là Harrier. Battle Fortress và Black Eagle tạm để cho Hàn Quốc; Hàn Quốc không còn Mirage và Prism.
 - Chỉ số chưa đổi, trừ giới hạn số Grand Cannon.
@@ -102,6 +103,31 @@ Xe khống chế bậc 3, **không gây sát thương**: khóa cứng một mụ
 - Hiệu ứng: `EUCHMZ` đầu nòng, `EUCHHT` chỗ trúng, `EUCHFZ` vòng thời gian quanh kẻ bị đóng băng, `EUCHFE` vòng mở ra khi hết giờ, `EUCHDR` và `EUCHDRE` vòng giữ lúc đang xóa (kiêm đồng hồ nhịp hút máu), `EUCHER` biến mất, `EUCHHL` sóng hồi máu, `EUCHHS` đốm sáng trên đơn vị được hồi.
 - Giọng nói tạm dùng của Prism Tank. AI chưa biết đóng xe này.
 - Dựng lại: `python3 tools/make_chrono_tank.py <normals.json> assets/allied`, `tools/make_chrono_tank_fx.py assets/allied`, `tools/make_wrecks.py <data.json> assets/allied assets/die euchr`, `tools/make_cameos.py <pal.json> - chronotank`.
+- Chưa thử trong game.
+
+## Prism Gunship (ID `EUPGS`)
+Pháo hạm bay hạng nặng cuối trận, vai trò như Thor Gunship của Mental Omega: chậm, trâu, đi kèm và che cho quân mặt đất. Ý tưởng, tên và dáng hai đuôi từ gói của tác giả mod; model, hiệu ứng, tiếng và luật dựng lại.
+
+| | Gói gốc | Đang dùng |
+|---|---|---|
+| Giá / máu / giáp | 2500 / 850 / nặng | 2000 / 780 / `airship` như Kirov |
+| Điều kiện | War Factory, Air Force Command, Battle Lab | War Factory, Battle Lab, Chrono Warshop |
+| Tốc độ bay | 20 | 14 |
+| Tia prism | 180 mỗi 72 khung hình, tầm 9, lan 2,5 ô | 110 mỗi 60, tầm 8, lan 1 ô |
+| Hệ số lên lính / xe nhẹ, vừa, nặng / nhà | gần 100% mọi thứ | 100, 90, 80 / 60, 42, 32 / 55, 50, 40, phòng thủ 35 |
+| Tên lửa phòng không | 2 x 70 mỗi 50, tầm 10 | 2 x 50 mỗi 55, tầm 9 |
+| Tinh nhuệ | tia 225, lan 2,8 ô | tia 125 và hai mảnh khúc xạ 35; bốn tên lửa, tầm 10 |
+| Phím D | không có | màn khúc xạ |
+
+- **Màn khúc xạ (D):** lính và xe phe mình, đồng minh trong 4 ô chịu ít hơn khoảng 23% sát thương (giáp x1,3) trong 300 khung hình. Không che công trình, không cộng dồn. Mở màn xong thì tia của xe im 120 khung hình.
+- Màn có một lần dùng, nạp lại khi xe **ngừng bắn** 300 khung hình: game đặt lại đồng hồ nạp ở mỗi phát bắn (đọc từ `UnitClass::Fire`). Chưa nạp xong thì không bấm D được.
+- Khác Hold the Line của MO: không làm chậm quân, nhưng che ít hơn (MO x1,5 và quân đi chậm một nửa). Khác Overdrive (nhanh hơn) và Rewind (hồi máu): chiêu này chỉ làm trâu hơn.
+- Hạ mục tiêu trên giấy: GI 5 giây, Rhino 40 giây, Apocalypse 114 giây. Bị một Flak Cannon hạ trong 26 giây, một Patriot 38 giây.
+- **Ba vũ khí trên một xe:** `IsGattling` một nấc, `Weapon1` đánh đất, `Weapon2` đánh máy bay, `Weapon3` chỉ gọi bằng `DeployFireWeapon=2`. Kiểu này không phát `Report` của vũ khí nên tiếng nằm ở mục art của chớp đầu nòng.
+- **Hộp tên lửa nằm trên má tháp**, không ở dưới cánh như gói: game xoay mọi điểm bắn theo tháp, để dưới cánh thì tên lửa bay ra từ khoảng không khi tháp quay.
+- File voxel trong gói ghi sai độ dài cột nên hình vỡ thành dải màu khi đọc theo đúng định dạng. Model mới được tạc lại từ đầu, không dùng file đó.
+- Giọng nói tạm dùng của Prism Tank. AI chưa biết đóng.
+- Dựng lại: `python3 tools/make_prism_gunship.py <data.json> assets/allied`, `tools/make_prism_gunship_fx.py assets/allied`, `tools/make_cameos.py <data.json> - gunship`, `tools/make_sounds.py assets/sound EUPrismGunshipAttack EUPrismGunshipScreen EUPrismGunshipMove`. Kiểm tra: `tests/test_prism_gunship.py`.
 - Chưa thử trong game.
 
 ## Prism Trooper
