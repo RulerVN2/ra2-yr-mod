@@ -8,11 +8,11 @@ from make_hero_cameo import finish
 
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameo_src')
 #  file tranh: ten tren cameo, tien to file, gamma nang vung toi, do bao hoa, sang troi
-UNITS = {'ranger': ('RANGER', 'usrng', .84, 1.10, .40), 'hunter': ('TANK HUNTER', 'usthn', .82, 1.10, .45), 'mortar': ('MORTARMAN', 'usmtr', .84, 1.10, .40), 'medic': ('COMBAT MEDIC', 'uscm', .80, 1.08, .40), 'prism': ('PRISM TROOPER', 'euprt', .84, 1.08, .0), 'peace': ('PEACETROOPER', 'usptr', .62, 1.10, .15),
+UNITS = {'ranger': ('RANGER', 'usrng', .84, 1.10, .40), 'hunter': ('TANK HUNTER', 'usthn', .76, 1.14, .0), 'mortar': ('MORTARMAN', 'usmtr', .84, 1.10, .40), 'medic': ('COMBAT MEDIC', 'uscm', .80, 1.08, .40), 'prism': ('PRISM TROOPER', 'euprt', .84, 1.08, .0), 'peace': ('PEACETROOPER', 'usptr', .62, 1.10, .15),
          'tanya': ('TANYA', 'ustny', .82, 1.12, .0), 'volt': ('VOLT TROOPER', 'svvlt', .80, 1.12, .0), 'flame': ('FLAME TROOPER', 'svflm', .80, 1.12, .0), 'firebrand': ('FIREBRAND', 'svfbr', .78, 1.12, .0), 'liquidator': ('LIQUIDATOR', 'svliq', .80, 1.12, .0),
          'bombardier': ('BOMBARDIER', 'svbmb', .84, 1.12, .0)}
 SNOW = {'volt': 61, 'flame': 62, 'firebrand': 63}                    # tranh nen toi: tach nguoi bang <ten>_mask.png roi dat len nen chung cua phe Xo Viet (make_cameos.tundra)
-GREY = dict(band=(74, 76, 82), dark=.66)                              # dai ten xam cua phe Xo Viet
+GREY = dict(band=(74, 76, 82), dark=.66)                              # dai ten xam chung cua moi cameo (ban 89)
 
 def grade(p, gamma, sat, sky):
     a = np.array(Image.open(p).convert('RGB'), float) / 255; H, W, _ = a.shape; y = np.mgrid[0:H, 0:W][0] / H
@@ -35,4 +35,4 @@ if __name__ == '__main__':
     for f, (name, pcx, *k) in UNITS.items():
         if sys.argv[2:] and f not in sys.argv[2:]: continue
         im = portrait(f)
-        for e in (False, True): finish(im, name, f"{sys.argv[1]}/{pcx}{'el' if e else 'ic'}.pcx", e, **(GREY if pcx.startswith('sv') else {}))
+        for e in (False, True): finish(im, name, f"{sys.argv[1]}/{pcx}{'el' if e else 'ic'}.pcx", e, **GREY)
