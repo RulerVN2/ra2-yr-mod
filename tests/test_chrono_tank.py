@@ -36,9 +36,18 @@ class ChronoTank(unittest.TestCase):
                 if k not in R[u]: continue
                 w = R[R[u][k]]; rift = 'Rift' in R[u][k]; self.assertEqual((w['Bright'], w.get('LaserOuterSpread')), ('no', None if rift else '0,0,0')); self.assertEqual([x for x in ('IsLaser', 'IsRadBeam') if x in w], ['IsRadBeam' if rift else 'IsLaser'], 'game chi ve mot kieu tia'); self.assertNotIn('LaserThickness', w); self.assertLessEqual(int(w['Beam.Duration' if rift else 'LaserDuration']), 26); self.assertEqual((w.get('CanTarget'), w.get('CanTargetHouses')), ('infantry,units', 'enemies') if rift else (None, None)); self.assertIn(f"[{w['Report']}]", SOUNDS); self.assertIn(w['Warhead'], R['Warheads'].values())
         for w in ('EUCHBeam', 'EUCHBeamE', 'EUCHBeamL', 'EUCHBeamLE'): self.assertGreater(int(R['EUCHFreezeAE']['Duration']), int(R[w]['ROF']), 'ban lien tuc thi khong duoc roi bang')
-        for w in ('EUCHRiftWH', 'EUCHMarkWH'): self.assertEqual((R[w]['AffectsOwner'], R[w]['AffectsAllies']), ('no', 'no'))
+        for w in ('EUCHBeam', 'EUCHBeamE', 'EUCHBeamL', 'EUCHBeamLE'): self.assertEqual(R[w]['ExtraWarheads'], 'EUCHFreezeWH'); self.assertNotIn('AttachEffect.AttachTypes', R[R[w]['Warhead']])
+        for w in ('EUCHRiftWH', 'EUCHMarkWH', 'EUCHFreezeWH'): self.assertEqual((R[w]['AffectsOwner'], R[w]['AffectsAllies']), ('no', 'no'))
         z = R['EUCHFreezeAE']; self.assertEqual((float(z['SpeedMultiplier']), z['DisableWeapons']), (0, 'yes'))
         for x in ('Freeze', 'Weak', 'Charge', 'Glow'): self.assertIn(f'EUCH{x}AE', R['AttachEffectTypes'].values())
+
+    def test_freeze_skips_buildings(self):
+        """cong trinh, nhat la phong thu, chi mat mau chu khong bi dong bang"""
+        w = R['EUCHFreezeWH']; v = V('EUCHFreezeWH'); self.assertEqual((w['AttachEffect.AttachTypes'], w['EffectsRequireVerses']), ('EUCHFreezeAE', 'yes')); self.assertEqual(v[6:9], [0, 0, 0]); self.assertTrue(all(x > 0 for x in v[:6] + v[9:10]))
+        self.assertEqual([k for k, d in R.items() if 'EUCHFreezeAE' in d.get('AttachEffect.AttachTypes', '')], ['EUCHFreezeWH'])
+        z = R['EUCHFreezeAE']; self.assertEqual((z['Animation'], z['ExpireWeapon'], z['ExpireWeapon.TriggerOn'], R[R['EUCHThaw']['Warhead']]['AnimList']), ('EUCHFZ', 'EUCHThaw', 'expire', 'EUCHFE'))
+        from vanilla_grade import load as shp
+        f = shp(os.path.join(ROOT, 'assets', 'allied', 'euchfz.shp')); a = A['EUCHFZ']; self.assertTrue((f[int(a['LoopStart'])] == f[int(a['LoopEnd'])]).all(), 'vong lap phai lien mach')
 
     def test_erase_chain(self):
         t = R['EUCHTL']
@@ -64,7 +73,7 @@ class ChronoTank(unittest.TestCase):
         n, q = run(125, 0); self.assertIsNotNone(q, 'linh thuong phai song sot de bi xoa'); self.assertLessEqual(n, 3)
 
     def test_effects(self):
-        for n, pal in (('EUCHMZ', 'euprfx'), ('EUCHHT', 'euprfx'), ('EUCHFZ', 'euprfx'), ('EUCHER', 'euprfx'), ('EUCHEI', 'euprfx'), ('EUCHHL', 'euchfx'), ('EUCHHS', 'euchfx')):
+        for n, pal in (('EUCHMZ', 'euprfx'), ('EUCHHT', 'euprfx'), ('EUCHFZ', 'euprfx'), ('EUCHFE', 'euprfx'), ('EUCHER', 'euprfx'), ('EUCHEI', 'euprfx'), ('EUCHHL', 'euchfx'), ('EUCHHS', 'euchfx')):
             a = A[n]; self.assertIn(n, R['Animations'].values()); self.assertEqual(a['CustomPalette'], pal + '.pal'); b = open(os.path.join(ROOT, 'assets', 'allied', n.lower() + '.shp'), 'rb').read(); self.assertEqual(int(a['End']), struct.unpack_from('<4H', b)[3] - 1); self.assertLess(len(b), 60000)
         self.assertEqual((R['EUCHRiftWH']['Temporal.WarpAway'], R['EUCHBeamWH']['InfDeathAnim'], A['EUCHFZ']['LoopCount']), ('EUCHER', 'EUCHEI', '-1')); self.assertIn(f"[{A['EUCHHL']['Report']}]", SOUNDS)
 

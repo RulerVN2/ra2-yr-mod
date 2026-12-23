@@ -1,5 +1,5 @@
 """Hieu ung cua Chrono Tank. Hoc cach lam cua Mental Omega (hinh tu ve): tia manh, chop dau nong nho, chop trung nho, khong phu nen.
-euchmz chop dau nong; euchht cho trung: manh bang vo ra; euchfz bang bam quanh chan ke dang dong cung (lap); eucher muc tieu bi rut khoi thoi gian: vong sap vao trong (euchei: ban nho cho linh);
+euchmz chop dau nong; euchht cho trung: manh bang vo ra; euchfz vong thoi gian quanh ke dang dung im (khep lai roi lap); euchfe vong mo ra khi het gio; eucher muc tieu bi rut khoi thoi gian: vong sap vao trong (euchei: ban nho cho linh);
 euchhl song hoi mau quanh xe (3 o); euchhs dom sang bay len tu quan duoc hoi mau (khong dung dau cong).
 Bang mau: euprfx.pal 1..31 (xanh bang) cho dong bang va xoa so; euchfx.pal 1..31 (ngoc bac, nhu Chrono Rewind) cho hoi mau.
 Chay: python3 tools/make_chrono_tank_fx.py assets/allied
@@ -43,16 +43,32 @@ def hit():
         o.append(k.out())
     return o
 
-def frost(N=16):
-    """vanh bang quanh chan, anh sang chay vong; vi tri dung yen de trong nhu bi khoa lai"""
-    g = np.random.default_rng(9); S = [(i * 6.283 / 11 + g.uniform(-.16, .16), g.uniform(8, 15), g.uniform(2.4, 3.4), g.uniform(-.2, .2)) for i in range(11)]; o = []
-    for t in range(N):
-        k = Ink(68, 60)
-        for a, L, w, l in S:
-            x, y = 26 * np.cos(a), 13 * np.sin(a); s = max(0, np.cos(a - t * 6.283 / N))**6
-            if y < -5: L *= .5; w *= .7
-            shard(k, (x, y + 2), -np.pi / 2 + l + .25 * np.cos(a), L, w, .74 + .42 * s); shard(k, (x + 3.2, y + 3), -np.pi / 2 + l + .45, L * .6, w * .8, .62 + .4 * s)
-        o.append(k.out())
+def ring(a0, a1, t, W=72, H=84, R=20.5, N=16):
+    """vong thoi gian: ong chat long bao quanh don vi, chi co phan tu goc a0 den a1 (0 = 12 gio, theo chieu kim dong ho).
+    Hoc cach lam cua Time Freeze trong Mental Omega (vong mo, khep lai, gon nhe, mo ra); hinh ve rieng"""
+    y, x = np.mgrid[0:H * K, 0:W * K]; x = (x + .5) / K - W / 2; y = (y + .5) / K - H / 2 + 9; r = np.hypot(x, y); a = np.arctan2(x, -y) % 6.2832; p = 6.2832 * t / N
+    rip = .5 * np.sin(5 * a - p) + .5 * np.sin(8 * a + 2 * p + 1) + .35 * np.sin(13 * a - 2 * p + 2); c = R + .35 * np.sin(3 * a + p); w = 7.6 + rip * np.where(r > c, .8, .3)
+    d = np.minimum((a - a0) % 6.2832, 9) if a1 - a0 < 6.28 else None; u = (r - c) / w
+    if d is not None:                                                    # dau ong tron nhu giot nuoc
+        L = a1 - a0; over = np.where(d > L, np.minimum(d - L, 6.2832 - d), 0) * R; m = np.hypot(u, over / 7.2) if L > .05 else np.full_like(u, 9)
+    else: m = np.abs(u)
+    h = np.sqrt(np.clip(1 - m * m, 0, 1)); nx, ny = u * np.sin(a), -u * np.cos(a); lit = np.clip(-.45 * nx - .6 * ny + .66 * h, 0, 1)
+    v = .64 + .30 * lit + .10 * np.sin(u * 7 + 2 * np.sin(3 * a - p)) * h + .22 * np.clip(1 - np.abs(u + .42 + .07 * np.sin(4 * a + p)) * 7, 0, 1); v = np.where(m > .86, v * .55, v)
+    B = lambda q: q.reshape(H, K, W, K).mean((1, 3)); f = B((m < 1).astype(float)); g = B(np.where(m < 1, v, 0)) / np.maximum(f, 1e-6)
+    return np.where(f >= .5, np.clip(np.round(1 + 30 * g), 1, 31), 0).astype(np.uint8)
+
+def freeze():
+    """6 khung khep lai, 16 khung giu, khung cuoi trung khung dau vong lap"""
+    e = lambda i: 6.2832 * (1 - (1 - i / 6)**1.5)
+    return [ring(0, min(6.27, e(i + 1) * .97), i - 6) for i in range(6)] + [ring(0, 6.2832, i) for i in range(17)]
+
+def thaw(N=8):
+    """het gio: mo ra theo chieu kim dong ho roi rung thanh giot"""
+    o = []
+    for i in range(N):
+        q = ring(6.2832 * min(.93, ((i + 1) / N)**.8), 6.2832, i)
+        if i >= 5: g = np.random.default_rng(i); m = np.kron(g.random((42, 36)), np.ones((2, 2))) < (.35, .65, .88)[i - 5]; q = np.where(m, 0, q)
+        o.append(q)
     return o
 
 def erase(N=18):
@@ -100,4 +116,4 @@ def mend(N=14):
     return o
 
 if __name__ == '__main__':
-    for n, f in (('euchmz', muzzle), ('euchht', hit), ('euchfz', frost), ('eucher', erase), ('euchei', small), ('euchhl', wave), ('euchhs', mend)): F = f(); shp(f'{sys.argv[1]}/{n}.shp', F); print(n, len(F), F[0].shape)
+    for n, f in (('euchmz', muzzle), ('euchht', hit), ('euchfz', freeze), ('euchfe', thaw), ('eucher', erase), ('euchei', small), ('euchhl', wave), ('euchhs', mend)): F = f(); shp(f'{sys.argv[1]}/{n}.shp', F); print(n, len(F), F[0].shape)
