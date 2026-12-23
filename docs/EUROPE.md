@@ -16,6 +16,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`) | Battle Lab |
+| 3 | Công trình Chrono Warshop (ID `GACWSP`), tối đa 1 | Battle Lab |
 
 - Máy bay vẫn là Harrier. Battle Fortress và Black Eagle tạm để cho Hàn Quốc; Hàn Quốc không còn Mirage và Prism.
 - Chỉ số chưa đổi, trừ giới hạn số Grand Cannon.
@@ -24,6 +25,26 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 - **Armory** (ID `USARMY`): cùng hình, giá, hai chiêu Field Resupply và quà 2 Combat Medic khi xây lần đầu. Chi tiết ở `ALLIED_BUILDINGS.md`. Khác nhau ở lính mở khóa: America có Mortarman, Châu Âu có Prism Trooper. Cách chia này theo Arsenal Depot của Mental Omega, nơi mở Siege Cadre.
 - **Chrono Legionnaire** (ID `CLEG`): công nghệ chung của khối Đồng minh, mọi phe đều có (quyết định của tác giả mod, giống Mental Omega). Không khóa theo phe; hình mới nếu làm thì dùng chung.
 - **Air Force Command** (ID `GAAIRC`): dùng chung hình HQ 4x4 với America (`GAAFHQ`). Không có nâng cấp Drop Control và F-22; hai thứ đó vẫn của riêng America.
+
+## Chrono Warshop
+Công trình cuối trận, đối trọng với Laser Tech Center của America. Ý tưởng, tên và bố cục từ gói của tác giả mod; hình dựng lại bằng bộ dựng chung.
+
+| | Gói gốc | Đang dùng |
+|---|---|---|
+| Giá / điện | 2500 / -150 | như gói |
+| Máu / giáp | 1150 / bê tông | 1000 / gỗ (Laser Tech Center 850 / gỗ) |
+| Điều kiện | Barracks, War Factory, Battle Lab | Battle Lab |
+| Lính ra lò cấp Veteran | mọi quân (ghi sai tên thẻ nên không chạy) | Prism Trooper, Sniper, Arbalest, Mirage Tank, Prism Tank |
+| Giảm giá 10% | có | bỏ: cộng với Veteran là quá mạnh |
+| Tactical Chrono Shift | hồi 3,5 phút, lính lẫn xe (thiếu nửa sau nên không chạy) | hồi 5 phút, chỉ bộ binh của mình, vùng 3x3 ô |
+
+- **Chỉ bộ binh:** Chronosphere vẫn dịch chuyển xe và giết bộ binh. Nếu Warshop chuyển cả hai thì Chronosphere thành thừa. Mental Omega cũng chia mỗi chiêu thời không một loại mục tiêu.
+- Cách dùng: bấm nút, bấm chỗ toán lính, rồi bấm chỗ đáp. Đáp trúng ô bị chiếm thì game tự tìm ô trống gần đó. Đừng đáp xuống nước.
+- Cấp Veteran chỉ áp dụng cho quân ra lò sau khi xây; mất nhà thì quân mới lại về cấp thường.
+- **Thẻ đúng của Ares** (đối chiếu mã nguồn): `Academy.InfantryVeterancy`, `Academy.VehicleVeterancy`, `Chronosphere.KillOrganic`. Dịch chuyển cần hai mục: `Type=ChronoSphere` rồi `Type=ChronoWarp`, nối bằng `SW.PostDependent`. Cả hai dùng `Action=Custom` để không lẫn với Chronosphere gốc.
+- Hình: con quay hai vòng, tinh thể và rãnh sáng dùng bảng màu riêng `eucwsp.pal`, vì bảng màu công trình của game gần như không có xanh ngọc. Hiệu ứng là một vòng lục giác mảnh, 14 khung.
+- Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> chrono`, lọc `ggcwsp.shp` và `ggcwspmk.shp` bằng `tools/vanilla_grade.py` (không lọc `ggcwsp_a.shp`), chép cùng `eucwsp.pal` vào `assets/allied`; hiệu ứng `python3 tools/make_chrono_fx.py assets/allied`; cameo `python3 tools/make_cameos.py <data.json> - warshop,shift`.
+- Chưa thử trong game.
 
 ## Arbalest
 Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu Âu thời trung cổ: nạp chậm, một phát rất mạnh.

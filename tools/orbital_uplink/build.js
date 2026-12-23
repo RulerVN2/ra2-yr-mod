@@ -1,9 +1,10 @@
-// node build.js <thu_muc_ra> <orbital|armory|laser>
+// node build.js <thu_muc_ra> <orbital|armory|laser|chrono>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const SCENES={
  orbital:{name:'ggorbt',W:200,T:200,CY:30,top:70,ss:4,ao:.05,glow:G,burn:[[-26,8,10,9],[22,2,10,9],[2,36,10,7],[34,28,8,7],[-34,-14,6,8]]},
  armory:{name:'ggarmy',W:240,T:220,CX:15,CY:37.5,top:64,ss:4,ao:.05,glow:[169,170],burn:[[-26,2,11,9],[24,14,10,9],[-2,44,11,8],[46,40,8,7],[-48,32,9,7]]},      // 3x2 o
- laser:{name:'gglrtc',loop:12,W:268,T:292,CY:45,top:118,ss:3,ao:.05,glow:G,burn:[[-40,40,14,11],[38,34,12,10],[0,72,13,9],[-34,2,9,12],[30,-8,9,10],[62,58,9,8]]}}      // 3x3 o
+ laser:{name:'gglrtc',loop:12,W:268,T:292,CY:45,top:118,ss:3,ao:.05,glow:G,burn:[[-40,40,14,11],[38,34,12,10],[0,72,13,9],[-34,2,9,12],[30,-8,9,10],[62,58,9,8]]},      // 3x3 o
+ chrono:{name:'ggcwsp',loop:24,W:268,T:284,CY:45,top:112,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-52,21,12,10],[-24,7,10,9],[-2,55,12,9],[36,37,12,8],[-26,-39,8,10],[62,1,8,9]],own:'eucwsp'}}      // 3x3 o, phan chuyen dong dung bang mau rieng
 const scene=process.argv[3]||'orbital',SC=global.SCENE=SCENES[scene],NAME=SC.name,LOOP=SC.loop||24
 require('./'+scene)
 const {W,T,render,sz}=require('./uplink'),fs=require('fs'),assert=require('assert')
@@ -36,6 +37,22 @@ function encode(name,arr){
  console.log(name,n,pos)
 }
 function save(n,pairs){encode(n,pairs.map(x=>x[0]).concat(pairs.map(x=>x[1])))}
+// Kim loai tram xuong nhu vanilla_grade.py lam voi than nha; mau phat sang giu nguyen
+function tone(r,g,b){let gray=Math.max(r,g,b)-Math.min(r,g,b)<30&&Math.max(r,g,b)<236;return [r,g,b].map(v=>Math.min(63,Math.max(0,Math.round((gray?255*(Math.max(0,v)/255)**1.2*.95:v)/4))))}
+// Bang mau rieng cho phan chuyen dong (bang mau cong trinh cua game khong co xanh ngoc): gom cum mau that thanh 1..250
+function ownPalette(name){
+ const hist=new Map()
+ SC.livePal=(r,g,b)=>{let q=tone(r,g,b),k=q[0]<<12|q[1]<<6|q[2];hist.set(k,(hist.get(k)||0)+1);return 1}
+ for(let bad of [false,true])for(let k=0;k<LOOP;k+=3)render(1,bad,k,'live')
+ let pts=[...hist].map(([k,n])=>[k>>12,k>>6&63,k&63,Math.sqrt(n)]).sort((a,b)=>b[3]-a[3]),K=Math.min(250,pts.length),cen=[pts[0].slice(0,3)]
+ let D=pts.map(()=>1e9);while(cen.length<K){let c=cen[cen.length-1],bi=0,bv=-1;pts.forEach((p,i)=>{D[i]=Math.min(D[i],(p[0]-c[0])**2+(p[1]-c[1])**2+(p[2]-c[2])**2);let v=D[i]*p[3];if(v>bv){bv=v;bi=i}});if(bv<=0)break;cen.push(pts[bi].slice(0,3))}
+ const near=(r,g,b)=>{let bi=0,bv=1e9;cen.forEach((c,i)=>{let d=(c[0]-r)**2+(c[1]-g)**2+(c[2]-b)**2;if(d<bv){bv=d;bi=i}});return bi}
+ for(let it=0;it<4;it++){let s=cen.map(()=>[0,0,0,0]);for(let p of pts){let t=s[near(...p)];for(let j=0;j<3;j++)t[j]+=p[j]*p[3];t[3]+=p[3]};cen=cen.map((c,i)=>s[i][3]?s[i].slice(0,3).map(v=>v/s[i][3]):c)}
+ cen=cen.map(c=>c.map(Math.round));let b=Buffer.alloc(768);b[2]=63;cen.forEach((c,i)=>c.forEach((v,j)=>b[3+i*3+j]=v))
+ fs.writeFileSync(require('path').join(process.argv[2]||__dirname,name+'.pal'),b)
+ let memo=new Map();SC.livePal=(r,g,b)=>{let q=tone(r,g,b),k=q[0]<<12|q[1]<<6|q[2];if(!memo.has(k))memo.set(k,1+near(...q));return memo.get(k)}
+}
+if(SC.own)ownPalette(SC.own)
 const empty=Buffer.alloc(sz),still=[],live=[]
 for(let bad of [false,true]){
  let [,shade]=render(1,bad,0)

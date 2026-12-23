@@ -112,6 +112,7 @@ function render(stage=1,broken=false,k=0,part='all'){
    let m=.78-.67*burnt;r*=m;g*=m;b*=m
    if(burnt>.8&&noise>.32){r=195;g=86;b=16}
   }
+  if(SC.livePal&&part==='live'){out[idx]=SC.livePal(r,g,b);continue}
   if(team&&burnt<.35)out[idx]=clamp(R(32-r/16),16,31)
   else{if(team&&!(burnt>.8&&noise>.32))r=g=b=30*(1-burnt);let t=noise*7;out[idx]=match(r+t,g+t,b+t)}
  }
