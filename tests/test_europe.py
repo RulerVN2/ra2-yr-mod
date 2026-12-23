@@ -46,10 +46,7 @@ class Europe(unittest.TestCase):
         A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); b = R['GACWSP']; F = lambda n: os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)); self.assertIn('GACWSP', R['BuildingTypes'].values())
         self.assertEqual((H('GACWSP', 'RequiredHouses'), H('GACWSP', 'Owner')), (EU, EU)); self.assertIn('GATECH', H('GACWSP', 'Prerequisite'))
         for n in (A['GACWSP']['CameoPCX'], 'eucwfx.shp', 'eucwsp.pal', 'ggcwsp.shp', 'ggcwsp_a.shp', 'ggcwspmk.shp'): self.assertTrue(F(n), n)
-        # Academy: chi nam don vi rieng cua Chau Au, khong gom quan chung cua khoi Dong Minh
-        self.assertEqual(H('GACWSP', 'Academy.Types'), {'EUPRT', 'SNIPE', 'TNKD', 'MGTK', 'SREF'})
-        for u in H('GACWSP', 'Academy.Types'): self.assertEqual(H(u, 'RequiredHouses'), EU, u)
-        for k in b: self.assertFalse(k in ('Academy', 'Academy.Infantry', 'Academy.Units'), 'Ares khong doc the nay')
+        for k in b: self.assertFalse(k.startswith('Academy') or k.startswith('Cost') and k != 'Cost', 'nha nay chi mo support power')
         # Dich chuyen can du cap ChronoSphere + ChronoWarp, noi bang SW.PostDependent; chi bo binh va khong giet ho
         a = R[b['SuperWeapon']]; w = R[a['SW.PostDependent']]; self.assertEqual((a['Type'], w['Type']), ('ChronoSphere', 'ChronoWarp'))
         self.assertEqual((a['Action'], w['Action']), ('Custom', 'Custom'), 'neu trung Action voi Chronosphere goc, game goi nham chieu')
