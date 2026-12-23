@@ -111,7 +111,9 @@ namespace RA2TestClient
         public int Side = 0, Color = 2, Credits = 100000, Speed = 1, Enemy = 0, EnemySide = 8, Rank = 0, Health = 256, Seed = 0;
         public bool FastBuild = true, FightBack = false;
         public Dictionary<string, List<Item>> Pick = new Dictionary<string, List<Item>>();
-        public List<Item> Of(string g) { return Pick.ContainsKey(g) ? Pick[g].Where(i => i.Count > 0).ToList() : new List<Item>(); }
+        public static readonly int[] SideIds = { 0, 3, 1, 5, 6, 7, 8, 9 }; public const int Europe = 3;                                  // so thu tu nuoc trong rulesmd; Duc dai dien Chau Au, Phap va Anh bi an
+        public string Sec(string g) { return Side == Europe && !g.StartsWith("Target") ? "EU." + g : g; }
+        public List<Item> Of(string n) { string g = Sec(n); return Pick.ContainsKey(g) ? Pick[g].Where(i => i.Count > 0).ToList() : new List<Item>(); }
     }
 
     // ---------------------------------------------------------------- Ban do phang tu sinh
@@ -388,16 +390,16 @@ namespace RA2TestClient
 
     class MainForm : Form
     {
-        static string[] Sides { get { return new[] { L.S("Mỹ (America)", "America"), L.S("Hàn Quốc", "Korea"), L.S("Pháp", "France"), L.S("Đức", "Germany"), L.S("Anh", "Great Britain"), "Libya", "Iraq", "Cuba", L.S("Nga", "Russia"), "Yuri" }; } }
+        static string[] Sides { get { return new[] { L.S("Mỹ (America)", "America"), L.S("Châu Âu (EU Coalition)", "European Coalition"), L.S("Hàn Quốc", "Korea"), "Libya", "Iraq", "Cuba", L.S("Nga", "Russia"), "Yuri" }; } }
         static string[] Colors { get { return new[] { L.S("Vàng", "Yellow"), L.S("Đỏ", "Red"), L.S("Xanh dương", "Blue"), L.S("Xanh lá", "Green"), L.S("Cam", "Orange"), L.S("Xanh trời", "Sky blue"), L.S("Tím", "Purple"), L.S("Hồng", "Pink") }; } }
         static readonly int[] Money = { 10000, 30000, 100000, 500000 }, Hp = { 256, 110, 50 };
         readonly Game game; readonly Units units; readonly Dictionary<string, Control> inputs = new Dictionary<string, Control>(); readonly RadioButton[] modes = new RadioButton[3];
-        ComboBox side, color, money, speed, enemy, enemySide, rank, health; CheckBox fast, fight; TextBox mapPath, note; Label status, checks; Button play, update, spawner; Panel own, foe, info; Label infoText; readonly List<Control> rangeOnly = new List<Control>(); bool was, waiting; int crashes; Button lang; static DateTime started = DateTime.Now; static string keep = ""; public bool Again; readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 1000 };
+        ComboBox side, color, money, speed, enemy, enemySide, rank, health; CheckBox fast, fight; TextBox mapPath, note; Label status, checks; Button play, update, spawner; Panel own, foe, info; Label infoText; readonly List<Control> rangeOnly = new List<Control>(); bool was, waiting, ownEu; int crashes; Button lang; static DateTime started = DateTime.Now; static string keep = ""; public bool Again; readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 1000 };
 
         public MainForm(Game g)
         {
             game = g; units = new Units(g.P(Game.Home, "units.ini")); Text = "US Mod Test Client"; ClientSize = new Size(1100, 712); FormBorderStyle = FormBorderStyle.FixedSingle; MaximizeBox = false; BackColor = Ui.Bg; ForeColor = Ui.Text; Font = Ui.F; AutoScaleMode = AutoScaleMode.None; StartPosition = FormStartPosition.CenterScreen;
-            Header(); Left_(); Range(); Footer(); Load_(); Sync(); Checks(); Hint(); crashes = game.Snapshots().Length; timer.Tick += (s, e) => Watch(); timer.Start(); FormClosing += (s, e) => { timer.Stop(); Save_(); };
+            Header(); Left_(); Range(); Footer(); Load_(); side.SelectedIndexChanged += (s, e) => { if (Eu != ownEu) { Own(); LoadPicks(); Sync(); } }; if (Eu != ownEu) { Own(); LoadPicks(); } Sync(); Checks(); Hint(); crashes = game.Snapshots().Length; timer.Tick += (s, e) => Watch(); timer.Start(); FormClosing += (s, e) => { timer.Stop(); Save_(); };
         }
         void Header()
         {
@@ -419,7 +421,7 @@ namespace RA2TestClient
             Ui.Button(a, L.S("Chọn...", "Browse..."), 212, 120, 74, 26, Ui.Field, (s, e) => { using (var d = new OpenFileDialog { Filter = L.S("Bản đồ RA2/YR", "RA2/YR maps") + "|*.map;*.yrm;*.mpr", InitialDirectory = game.Dir }) if (d.ShowDialog() == DialogResult.OK) { mapPath.Text = d.FileName; modes[2].Checked = true; } });
             var b = Ui.Box(this, L.S("Cài đặt trận", "Match settings"), 14, 268, 300, 320); int y = 42; Func<string, string[], int, ComboBox> row = (t, v, d) => { var l = Ui.Label(b, t, 16, y + 3, 100, Ui.F, Ui.Dim); var c = Ui.Combo(b, 118, y, 168, v, Math.Max(0, d)); y += 30; if (d < 0) rangeOnly.AddRange(new Control[] { l, c }); return c; };
             side = row(L.S("Phe mình", "Country"), Sides, 0); color = row(L.S("Màu", "Colour"), Colors, 2); money = row(L.S("Tiền", "Credits"), new[] { "10 000", "30 000", "100 000", "500 000" }, 2); speed = row(L.S("Tốc độ", "Speed"), new[] { L.S("Nhanh nhất", "Fastest"), L.S("Nhanh hơn", "Faster"), L.S("Nhanh", "Fast"), L.S("Vừa", "Medium"), L.S("Chậm", "Slow"), L.S("Chậm hơn", "Slower"), L.S("Chậm nhất", "Slowest") }, 2);
-            enemy = row(L.S("Địch", "Enemy"), new[] { L.S("Đứng yên", "Idle"), L.S("AI dễ", "Easy AI"), L.S("AI vừa", "Medium AI"), L.S("AI khó", "Hard AI") }, 0); enemySide = row(L.S("Phe địch", "Enemy country"), Sides, 8); rank = row(L.S("Cấp quân mình", "My veterancy"), new[] { L.S("Lính mới", "Rookie"), "Veteran", "Elite" }, -1); health = row(L.S("Máu", "Health"), new[] { L.S("Đầy", "Full"), L.S("Hư hại (vàng)", "Damaged (yellow)"), L.S("Nguy kịch (đỏ)", "Critical (red)") }, -1);
+            enemy = row(L.S("Địch", "Enemy"), new[] { L.S("Đứng yên", "Idle"), L.S("AI dễ", "Easy AI"), L.S("AI vừa", "Medium AI"), L.S("AI khó", "Hard AI") }, 0); enemySide = row(L.S("Phe địch", "Enemy country"), Sides, 6); rank = row(L.S("Cấp quân mình", "My veterancy"), new[] { L.S("Lính mới", "Rookie"), "Veteran", "Elite" }, -1); health = row(L.S("Máu", "Health"), new[] { L.S("Đầy", "Full"), L.S("Hư hại (vàng)", "Damaged (yellow)"), L.S("Nguy kịch (đỏ)", "Critical (red)") }, -1);
             fast = Ui.Check(b, L.S("Xây nhanh", "Fast build"), 16, y + 4, 110, true); fight = Ui.Check(b, L.S("Bia bắn trả", "Targets fire back"), 140, y + 4, 140, false); rangeOnly.Add(fight);
         }
         void Group(Panel p, string g, string title, int x, int y, int w, bool tick)
@@ -435,11 +437,19 @@ namespace RA2TestClient
         }
         void Range()
         {
-            own = Ui.Box(this, L.S("Quân mình", "My forces"), 326, 98, 500, 490); Group(own, "Buildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 42, 215, true); Group(own, "Infantry", L.S("BỘ BINH", "INFANTRY"), 258, 42, 226, false); Group(own, "Vehicles", L.S("XE", "VEHICLES"), 258, 216, 226, false);
+            Own();
             foe = Ui.Box(this, L.S("Bia tập bắn", "Targets"), 838, 98, 248, 490); Group(foe, "TargetInfantry", L.S("BỘ BINH", "INFANTRY"), 16, 42, 218, false); Group(foe, "TargetVehicles", L.S("XE, MÁY BAY", "VEHICLES, AIR"), 16, 188, 218, false); Group(foe, "TargetBuildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 360, 218, true);
-            info = Ui.Box(this, "", 326, 98, 760, 490); infoText = Ui.Label(info, "", 30, 60, 700, Ui.F, Ui.Text); infoText.Height = 380; rangeOnly.Add(own); rangeOnly.Add(foe);
+            info = Ui.Box(this, "", 326, 98, 760, 490); infoText = Ui.Label(info, "", 30, 60, 700, Ui.F, Ui.Text); infoText.Height = 380; rangeOnly.Add(foe);
+        }
+        // khung quan minh theo phe dang chon; doi giua My va Chau Au thi dung lai khung nay, lua chon cua tung phe duoc nho rieng
+        bool Eu { get { return Setup.SideIds[side.SelectedIndex] == Setup.Europe; } }
+        void Own()
+        {
+            if (own != null) { Save_(); foreach (string k in inputs.Keys.Where(k => !k.StartsWith("Target")).ToList()) inputs.Remove(k); rangeOnly.Remove(own); Controls.Remove(own); own.Dispose(); }
+            string e = Eu ? "EU." : ""; ownEu = Eu;
+            own = Ui.Box(this, Eu ? L.S("Quân mình: Châu Âu", "My forces: Europe") : L.S("Quân mình: Mỹ", "My forces: America"), 326, 98, 500, 490); Group(own, e + "Buildings", L.S("CÔNG TRÌNH", "BUILDINGS"), 16, 42, 215, true); Group(own, e + "Infantry", L.S("BỘ BINH", "INFANTRY"), 258, 42, 226, false); Group(own, e + "Vehicles", L.S("XE", "VEHICLES"), 258, 216, 226, false); rangeOnly.Add(own);
             int y = 348; Ui.Label(own, L.S("TRONG TRẬN", "IN THE MATCH"), 16, y, 200, Ui.B, Ui.Amber);
-            foreach (string t in new[] { L.S("F-22: xây tại Air Force Command.", "F-22: build it at Air Force Command."), L.S("Thêm quân: nút US Base, US Army,", "More units: US Base, US Army and"), L.S("Target Dummies ở thanh bên.", "Target Dummies on the sidebar.") }) Ui.Label(own, t, 16, y += 24, 236, Ui.F, Ui.Dim);
+            foreach (string t in new[] { Eu ? L.S("Harrier: xây tại Air Force Command.", "Harrier: build it at Air Force Command.") : L.S("F-22: xây tại Air Force Command.", "F-22: build it at Air Force Command."), L.S("Thêm quân: nút Base, US Army,", "More units: Base, US Army,"), L.S("EU Army, Targets ở thanh bên.", "EU Army and Targets on the sidebar.") }) Ui.Label(own, t, 16, y += 24, 236, Ui.F, Ui.Dim);
         }
         void Footer()
         {
@@ -471,12 +481,12 @@ namespace RA2TestClient
             infoText.Text = (modes[1].Checked
                 ? L.S("SKIRMISH TRÊN MAP PHẲNG\n\nHai bên bắt đầu từ MCV, map 110 x 110, có 6 bãi quặng.\nDùng để thử thứ tự xây, tốc độ kiếm tiền và cân bằng với AI.", "SKIRMISH ON A FLAT MAP\n\nBoth sides start with an MCV on a 110 x 110 map with 6 ore fields.\nUse it to test build order, income and balance against the AI.")
                 : L.S("MAP CÓ SẴN\n\nChọn file .map, .yrm hoặc .mpr ở ô bên trái. File gốc không bị sửa, client chỉ dùng bản sao.\nTrận có 1 người chơi và 1 AI.", "EXISTING MAP\n\nPick a .map, .yrm or .mpr file on the left. The original is not changed, the client uses a copy.\nThe match has 1 player and 1 AI."))
-                + L.S("\n\nPhe, màu, tiền, tốc độ, mức AI lấy ở cột bên trái.\nĐịch để \"Đứng yên\" thì AI không xây, không tấn công.\nXây nhanh có tác dụng cho cả hai bên.\n\nTrong trận, thanh bên có sẵn các nút Cheat, US Base, US Army, Target Dummies.", "\n\nCountry, colour, credits, speed and AI level come from the left column.\nWith Enemy set to \"Idle\" the AI does not build or attack.\nFast build applies to both sides.\n\nIn the match, the sidebar has the Cheat, US Base, US Army and Target Dummies buttons.");
+                + L.S("\n\nPhe, màu, tiền, tốc độ, mức AI lấy ở cột bên trái.\nĐịch để \"Đứng yên\" thì AI không xây, không tấn công.\nXây nhanh có tác dụng cho cả hai bên.\n\nTrong trận, thanh bên có sẵn các nút Cheat, Base, US Army, EU Army, Target Dummies.", "\n\nCountry, colour, credits, speed and AI level come from the left column.\nWith Enemy set to \"Idle\" the AI does not build or attack.\nFast build applies to both sides.\n\nIn the match, the sidebar has the Cheat, Base, US Army, EU Army and Target Dummies buttons.");
         }
         public Setup Read()
         {
-            var s = new Setup { Mode = modes[0].Checked ? Mode.Range : modes[1].Checked ? Mode.Skirmish : Mode.MapFile, MapFile = mapPath.Text, Side = side.SelectedIndex, Color = color.SelectedIndex, Credits = Money[money.SelectedIndex], Speed = speed.SelectedIndex, Enemy = enemy.SelectedIndex, EnemySide = enemySide.SelectedIndex, Rank = rank.SelectedIndex * 100, Health = Hp[health.SelectedIndex], FastBuild = fast.Checked, FightBack = fight.Checked, Seed = new Random().Next(1, int.MaxValue) };
-            foreach (var g in units.G) s.Pick[g.Key] = g.Value.Select(i => { Control c = inputs[g.Key + "." + i.Id]; return new Item { Id = i.Id, Name = i.Name, W = i.W, H = i.H, Count = c is CheckBox ? (((CheckBox)c).Checked ? 1 : 0) : (int)((NumericUpDown)c).Value }; }).ToList();
+            var s = new Setup { Mode = modes[0].Checked ? Mode.Range : modes[1].Checked ? Mode.Skirmish : Mode.MapFile, MapFile = mapPath.Text, Side = Setup.SideIds[side.SelectedIndex], Color = color.SelectedIndex, Credits = Money[money.SelectedIndex], Speed = speed.SelectedIndex, Enemy = enemy.SelectedIndex, EnemySide = Setup.SideIds[enemySide.SelectedIndex], Rank = rank.SelectedIndex * 100, Health = Hp[health.SelectedIndex], FastBuild = fast.Checked, FightBack = fight.Checked, Seed = new Random().Next(1, int.MaxValue) };
+            foreach (var g in units.G.Where(q => q.Value.All(i => inputs.ContainsKey(q.Key + "." + i.Id)))) s.Pick[g.Key] = g.Value.Select(i => { Control c = inputs[g.Key + "." + i.Id]; return new Item { Id = i.Id, Name = i.Name, W = i.W, H = i.H, Count = c is CheckBox ? (((CheckBox)c).Checked ? 1 : 0) : (int)((NumericUpDown)c).Value }; }).ToList();
             return s;
         }
         void Play()
@@ -496,12 +506,12 @@ namespace RA2TestClient
             was = on;
         }
         string Cfg { get { return game.P(Game.Home, "settings.ini"); } }
-        IEnumerable<KeyValuePair<string, ComboBox>> Combos() { return new[] { "side", "color", "money", "speed", "enemy", "enemySide", "rank", "health" }.Zip(new[] { side, color, money, speed, enemy, enemySide, rank, health }, (a, b) => new KeyValuePair<string, ComboBox>(a, b)); }
+        IEnumerable<KeyValuePair<string, ComboBox>> Combos() { return new[] { "country", "color", "money", "speed", "enemy", "enemyCountry", "rank", "health" }.Zip(new[] { side, color, money, speed, enemy, enemySide, rank, health }, (a, b) => new KeyValuePair<string, ComboBox>(a, b)); }
         void Save_()
         {
             try
             {
-                var i = new Ini(""); foreach (var c in Combos()) i.Set("Match", c.Key, c.Value.SelectedIndex.ToString()); i.Set("Match", "fast", fast.Checked ? "1" : "0"); i.Set("Match", "fight", fight.Checked ? "1" : "0"); i.Set("Match", "lang", L.En ? "en" : "vi"); i.Set("Match", "mode", modes[0].Checked ? "0" : modes[1].Checked ? "1" : "2");
+                Ini i = Ini.Load(Cfg); foreach (var c in Combos()) i.Set("Match", c.Key, c.Value.SelectedIndex.ToString()); i.Set("Match", "fast", fast.Checked ? "1" : "0"); i.Set("Match", "fight", fight.Checked ? "1" : "0"); i.Set("Match", "lang", L.En ? "en" : "vi"); i.Set("Match", "mode", modes[0].Checked ? "0" : modes[1].Checked ? "1" : "2");
                 foreach (var c in inputs) i.Set("Pick", c.Key, c.Value is CheckBox ? (((CheckBox)c.Value).Checked ? "1" : "0") : ((NumericUpDown)c.Value).Value.ToString()); File.WriteAllText(Cfg, i.ToString()); File.WriteAllText(game.P(Game.Home, "last_map.txt"), mapPath.Text, Encoding.UTF8);
             }
             catch (IOException) { } catch (UnauthorizedAccessException) { }
@@ -511,6 +521,11 @@ namespace RA2TestClient
             Ini i = Ini.Load(Cfg); int n; Func<string, string, int> g = (s, k) => int.TryParse(i.Get(s, k, ""), out n) ? n : -1;
             foreach (var c in Combos()) { int v = g("Match", c.Key); if (v >= 0 && v < c.Value.Items.Count) c.Value.SelectedIndex = v; } if (g("Match", "fast") >= 0) { fast.Checked = g("Match", "fast") == 1; fight.Checked = g("Match", "fight") == 1; }
             int m = g("Match", "mode"); if (m >= 0 && m < 3) modes[m].Checked = true; string lm = game.P(Game.Home, "last_map.txt"); if (File.Exists(lm)) mapPath.Text = File.ReadAllText(lm).Trim();
+            LoadPicks();
+        }
+        void LoadPicks()
+        {
+            Ini i = Ini.Load(Cfg); int n; Func<string, string, int> g = (s, k) => int.TryParse(i.Get(s, k, ""), out n) ? n : -1;
             foreach (var c in inputs) { int v = g("Pick", c.Key); if (v < 0) continue; if (c.Value is CheckBox) ((CheckBox)c.Value).Checked = v == 1; else ((NumericUpDown)c.Value).Value = Math.Min(10, v); }
         }
     }
@@ -526,7 +541,7 @@ namespace RA2TestClient
                 try
                 {
                     if (a[0] == "--update") Console.WriteLine(g.Update(x => { })); else if (a[0] == "--spawner") Console.WriteLine(g.InstallSpawner(x => { })); else if (a[0] == "--check") Console.WriteLine(g.SpawnerCrashes ? "BAD" : "OK"); else if (a[0] == "--report") Console.WriteLine(g.Report(a.Length > 1 ? a[1] : ""));
-                    else if (a[0] == "--prepare") { var s = new Setup { Seed = 1, Pick = new Units(g.P(Game.Home, "units.ini")).G }; if (a.Length > 1) s.Mode = (Mode)Enum.Parse(typeof(Mode), a[1]); if (a.Length > 2) s.MapFile = a[2]; if (a.Length > 3) foreach (var p in s.Pick.Values) foreach (Item i in p) i.Count = i.H > 1 || i.W > 1 || p == s.Pick["TargetBuildings"] ? 1 : int.Parse(a[3]); g.Prepare(s); }
+                    else if (a[0] == "--prepare") { var s = new Setup { Seed = 1, Pick = new Units(g.P(Game.Home, "units.ini")).G }; if (a.Length > 1) s.Mode = (Mode)Enum.Parse(typeof(Mode), a[1]); if (a.Length > 2) s.MapFile = a[2]; if (a.Length > 4) s.Side = int.Parse(a[4]); if (a.Length > 3 && a[3] != "") foreach (var p in s.Pick.Values) foreach (Item i in p) i.Count = i.H > 1 || i.W > 1 || p == s.Pick["TargetBuildings"] ? 1 : int.Parse(a[3]); g.Prepare(s); }
                     return 0;
                 }
                 catch (Exception e) { Console.Error.WriteLine(e); return 1; }

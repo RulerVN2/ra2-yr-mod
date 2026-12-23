@@ -29,9 +29,10 @@ Nút **English / Tiếng Việt** ở đầu cửa sổ đổi cả giao diện,
 "Địch: Đứng yên" ghi `[IQ]` cao hơn mức AI và tắt AI trigger, chỉ trong trận đó. "Xây nhanh" ghi `BuildSpeed=.02`.
 
 ## Trong trận
-`mod/dev/test.ini` có bốn nút trên thanh bên: Cheat, US Base, US Army, Target Dummies. Bia do nút thả ra thuộc nhà trung lập nên phải giữ Ctrl để bắn.
+`mod/dev/test.ini` có các nút trên thanh bên: Cheat, US Base (đổi thành EU Base khi chơi Châu Âu), US Army, EU Army, Target Dummies. Bia do nút thả ra thuộc nhà trung lập nên phải giữ Ctrl để bắn.
 
 ## Ghi chú
+- Chọn phe Châu Âu thì khung Quân mình đổi sang ba mục `EU.*`; lựa chọn của mỗi phe được nhớ riêng. Các nước khác dùng danh sách của Mỹ.
 - Danh sách đơn vị: `client/units.ini`. Thêm đơn vị vào đây thì thêm cả vào `test.ini` (`tests/test_client.py` kiểm tra).
 - Client đặt `QuickExit=yes` trong `RA2MD.INI` để Alt+F4 thoát ngay; bản gốc cất ở `_mod_client/RA2MD.INI.goc`.
 - Đã kiểm bằng Mono trên Linux: giao diện, map (giải nén, chồng lấn), cập nhật, báo lỗi. **Chưa chạy với game thật.**

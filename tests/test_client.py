@@ -37,7 +37,7 @@ def pack(m, sec, dec):
 class Lists(unittest.TestCase):
     def test_mod_units_exist(self):
         R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini'))
-        for s in ('Buildings', 'Infantry', 'Vehicles'):
+        for s in ('Buildings', 'Infantry', 'Vehicles', 'EU.Buildings', 'EU.Infantry', 'EU.Vehicles'):
             for i in U[s]:
                 if i.startswith('US'): self.assertIn(i, R)
 
@@ -52,6 +52,11 @@ class Lists(unittest.TestCase):
         pairs = re.findall(r'L\.S\(' + s + ', ' + s, t); self.assertGreater(len(pairs), 80); rest = re.sub(r'L\.S\(' + s + ', ' + s, '', t)
         self.assertEqual([x for x in re.findall(s, rest) if vn(x)], ['Tiếng Việt'])
         for v, e in pairs: self.assertFalse(vn(e), e); self.assertEqual(sorted(re.findall(r'{\d}', v)), sorted(re.findall(r'{\d}', e)), v)
+
+    def test_europe_lists(self):
+        D = lambda s: set(TEST[s]['Deliver.Types'].split(',')); self.assertEqual(D('EUTestArmySW'), set(U['EU.Infantry']) | set(U['EU.Vehicles'])); self.assertLessEqual(D('EUTestBaseSW'), set(U['EU.Buildings']))
+        self.assertFalse(D('USTestArmySW') & {'MGTK', 'SREF'})
+        for s in ('EUTestBaseSW', 'EUTestArmySW'): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'mod', 'dev', TEST[s]['SidebarPCX'])))
 
     def test_no_repeated_section(self):
         h = [l.strip() for l in open(os.path.join(ROOT, 'mod', 'dev', 'test.ini')) if l.startswith('[')]; self.assertEqual(len(h), len(set(h)))
@@ -94,7 +99,7 @@ class Run(unittest.TestCase):
         ov = pack(m, 'OverlayPack', f80); od = pack(m, 'OverlayDataPack', f80); s.assertEqual((len(ov), len(od)), (262144, 262144)); ore = {(i % 512, i // 512) for i, v in enumerate(ov) if v != 255}; s.assertGreater(len(ore), 60)
         s.assertTrue(all(102 <= ov[y * 512 + x] <= 121 and inside(x, y) for x, y in ore))
         for k in '01': v = int(m['Waypoints'][k]); s.assertTrue(inside(v % 1000, v // 1000))
-        size = {i: tuple(map(int, v.split('|')[2:])) for g in ('Buildings', 'TargetBuildings') for i, v in U[g].items()}; size['NACNST'] = (4, 4); used = {}
+        size = {i: tuple(map(int, v.split('|')[2:])) for g in ('Buildings', 'EU.Buildings', 'TargetBuildings') for i, v in U[g].items()}; size['NACNST'] = (4, 4); used = {}
         def take(x, y, who): s.assertTrue(inside(x, y), who); s.assertNotIn((x, y), used, who); s.assertNotIn((x, y), ore, who); used[x, y] = who
         for v in m.get('Structures', {}).values():
             f = v.split(','); s.assertEqual(len(f), 17)
@@ -113,6 +118,10 @@ class Run(unittest.TestCase):
         p = load(os.path.join(s.g, 'spawn.ini')); s.assertEqual(p['Settings']['Scenario'], 'spawnmap.ini'); s.assertEqual(p['HouseCountries']['Multi2'], '8')
 
     def test_range_full(s): s.cli('--prepare', 'Range', '', '10'); m = s.check_map(80); n = lambda *g: 10 * sum(len(U[i]) for i in g); s.assertEqual((len(m['Units']), len(m['Infantry'])), (n('Vehicles', 'TargetVehicles'), n('Infantry', 'TargetInfantry')))
+    def test_range_europe(s):
+        s.cli('--prepare', 'Range', '', '10', '3'); m = s.check_map(80); own = {v.split(',')[1] for g in ('Structures', 'Units', 'Infantry') for v in m[g].values() if v.startswith('<Player @ A>')}
+        s.assertEqual(own, set(U['EU.Buildings']) | set(U['EU.Infantry']) | set(U['EU.Vehicles'])); s.assertEqual(load(os.path.join(s.g, 'spawn.ini'))['Settings']['Side'], '3')
+        s.assertEqual((len(m['Units']), len(m['Infantry'])), tuple(10 * (len(U['EU.' + g]) + len(U['Target' + g])) for g in ('Vehicles', 'Infantry')))
     def test_skirmish_map(s): s.cli('--prepare', 'Skirmish'); s.assertNotIn('Structures', s.check_map(110))
     def test_own_map(s): s.put('a.map', '[Map]\r\nTheater=SNOW\r\n[IQ]\r\nProduction=5\r\n'); s.cli('--prepare', 'MapFile', os.path.join(s.g, 'a.map')); m = load(os.path.join(s.g, 'spawnmap.ini')); s.assertEqual((m['Map']['Theater'], m['IQ']['Production']), ('SNOW', '99'))
 

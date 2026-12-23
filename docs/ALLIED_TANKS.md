@@ -1,6 +1,6 @@
 # Mirage Tank và Prism Tank mẫu mới
 
-Hai xe Tier 3 của các nước Đồng minh ngoài America. Model tạc từ đầu, không dùng khối của game gốc. Chỉ số, vũ khí và tiếng giữ nguyên.
+Hai xe Tier 3 của riêng European Coalition (xem `EUROPE.md`). Model tạc từ đầu, không dùng khối của game gốc. Chỉ số, vũ khí và tiếng giữ nguyên.
 
 | | Mirage Tank (ID `MGTK`) | Prism Tank (ID `SREF`) |
 |---|---|---|
@@ -17,6 +17,6 @@ Hai xe Tier 3 của các nước Đồng minh ngoài America. Model tạc từ �
 - **Mirage** vẫn không có tháp xoay và vẫn giả cây khi đứng yên.
 - Xác xe riêng: `ACMIRDIE`, `ACMIRDI2`, `ACPRSDIE`, `ACPRSDI2`.
 - Dựng lại: `python3 tools/make_allied_tanks.py <normals.json> assets/allied <thu_muc_tam>`, rồi `tools/make_wrecks.py <data.json> <thu_muc_tam> assets/die acmir acprs`.
-- America vẫn không xây được hai xe này. Muốn xem nhanh: nút `US Army` hoặc danh sách xe trong Test Client.
+- Chỉ European Coalition xây được. Muốn xem nhanh: nút `EU Army`, hoặc chọn phe Châu Âu trong Test Client.
 
 Chưa thử trong game.
