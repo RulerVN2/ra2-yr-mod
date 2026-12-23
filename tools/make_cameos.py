@@ -54,6 +54,8 @@ def m_prism(): return m_allied(lambda M: [M.prism_body(), M.prism_turret(0)])
 def m_arbalest(): return m_allied(lambda M: [__import__('make_arbalest').arbalest()])
 def m_chrono(): return m_allied(lambda M: [__import__('make_chrono_tank').hull(), __import__('make_chrono_tank').turret()])
 def m_medved(): return m_allied(lambda M: [__import__('make_medved').hull(), __import__('make_medved').turret()])
+def m_krechet():
+    import make_linebacker as L; L.VOX = 5; import make_krechet as M; C, (f, y), z = M.rotor(); return [dense(M.body(), 5), dense((C, (f + M.MF, y), z + M.MZ), 5)]
 def m_rhino(): return m_allied(lambda M: [__import__('make_rhino').hull(), __import__('make_rhino').turret()])
 def m_humvee():
     import make_humvee as M; M.VOX = 6; r = []
@@ -102,9 +104,9 @@ def smoke(img, p, q, r0, r1, c, seed, dens=1., n=16):
     for t in np.linspace(0, 1, n):
         r = (r0 + (r1 - r0) * t) * S; o = p + (q - p) * t + g.normal(0, .22, 2) * r; k = np.clip(1.25 - np.hypot(xx - o[0], yy - o[1]) / r, 0, 1); k = np.clip(k * 2.4, 0, 1); s = .80 + .32 * np.clip(-(yy - o[1]) / r, -1, 1) + .10 * np.clip(-(xx - o[0]) / r, -1, 1); l = np.where(k > .4, s, l); m = np.maximum(m, k * (1 - .35 * t))
     img[:] = img * (1 - (m * dens)[..., None]) + V3(*c) * np.where(l == 0, .8, l)[..., None] * (m * dens)[..., None]
-def rocket(img, p, q, w=1.1, flame=5):
+def rocket(img, p, q, w=1.1, flame=5, band=(52, 100, 206)):
     p, q = np.array(p, float), np.array(q, float); d = (q - p) / np.hypot(*(q - p)); e = p - d * flame * S; halo(img, p, 4, (170, 100, 30), .9); m, _ = line(p, e, w * 1.1, .1); img[:] = mix(img, (255, 190, 80), soft(m, 2)); m, _ = line(p, p - d * flame * S * .5, w * .7, .1); img[:] = mix(img, (255, 252, 230), soft(m, 1.5))
-    m, t = line(p, q, w, w); img[:] = mix(img, (212, 216, 224), m); u = (-(xx - p[0]) * d[1] + (yy - p[1]) * d[0]); img[:] = mix(img, (92, 100, 118), m * (u > 1.5)); img[:] = mix(img, (52, 100, 206), m * (t > .72)); m, _ = line(q, q + d * 2.2 * S, w, .1); img[:] = mix(img, (236, 238, 244), m)
+    m, t = line(p, q, w, w); img[:] = mix(img, (212, 216, 224), m); u = (-(xx - p[0]) * d[1] + (yy - p[1]) * d[0]); img[:] = mix(img, (92, 100, 118), m * (u > 1.5)); img[:] = mix(img, band, m * (t > .72)); m, _ = line(q, q + d * 2.2 * S, w, .1); img[:] = mix(img, (236, 238, 244), m)
 def tracer(img, p, q, c=(255, 206, 96), w=.38):
     m, t = line(p, q, w, w * .6); add(img, soft(m, 7) * 1.5, tuple(v * .5 for v in c)); img[:] = mix(img, c, soft(m, 1.2)); m, _ = line(p, q, w * .45, w * .2); img[:] = mix(img, (255, 252, 234), soft(m, 1))
 def beam(img, p, q, c, w0, w1):
@@ -226,6 +228,10 @@ def u_medved(pal):
         p, d = dirn(pj, (27, 0, 27.4), (40, 0, 27.4)); muzzle(im, p, d, 8, 5)
     def un(im, pj): dust(im, (38 * S, 33 * S), 16, (214, 216, 220), 6)
     return render(pal, m_medved(), scene(18, (64, 78, 104), (226, 196, 172), (188, 192, 200), 47, cloud=(.42, (240, 214, 200), .75), far=('hill', (124, 128, 148), 9, 14), near=('city', (84, 84, 104), 7, 6)), 38, 15, 52, 31, 23.5, sunx=-.8, team=(206, 26, 22), key=(1.24, 1.12, 1.), under=un, over=fx, tone=.94)
+def u_krechet(pal):
+    def fx(im, pj):
+        p, d = dirn(pj, (12, 17.2, 9), (60, 17.2, 13)); smoke(im, at(p, d, 1), at(p, d, 13), 1.4, .8, (238, 230, 226), 7, .85, 8); rocket(im, at(p, d, 13), at(p, d, 20), 1.15, 5, (206, 30, 24))
+    return render(pal, m_krechet(), scene(34, (52, 74, 122), (244, 178, 132), (92, 78, 74), 58, cloud=(.46, (255, 214, 184), .8), far=('hill', (120, 94, 108), 8, 9), near=('city', (70, 58, 78), 6, 5)), 40, 14, 57, 30, 21.5, dist=170, sunx=-.8, team=(206, 26, 22), key=(1.36, 1.2, 1.), over=fx, shade=0, tone=.96)
 def u_linebacker(pal):
     def fx(im, pj):
         for y in (-11.4, 11.4):
@@ -334,6 +340,7 @@ UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
     'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
+    'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
     'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),

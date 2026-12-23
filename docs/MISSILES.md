@@ -17,7 +17,7 @@ Theo cách Mental Omega làm: mỗi phe một họ tên lửa thống nhất, v�
 
 ## Đơn vị
 - **Đồng Minh:** Guardian GI, IFV, Bradley, Tank Hunter, Linebacker, Apache, F-22, Harrier, Black Eagle, Aegis Cruiser, Patriot Missile.
-- **Soviet:** Apocalypse (tên lửa phòng không), MiG.
+- **Soviet:** Apocalypse (tên lửa phòng không), MiG, Krechet khi bay.
 - **Không đổi:** V3 và Dreadnought (tên lửa của chúng là một đơn vị bay, khói `V3TRAIL` do game gắn sẵn), ngư lôi, bom của Hornet và Osprey, bom Thunderbird, Skyhammer.
 
 ## Chỉ số

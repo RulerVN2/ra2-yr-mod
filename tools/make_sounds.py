@@ -130,6 +130,9 @@ def hmg(k):                                                             # .50: c
 def kpv(k):                                                             # cap dai lien 14,5 mm: cham, tram va nang hon .50
     h = [i * k.j(.112, .03) for i in range(4)]
     return weigh(k, add(*[(shot(k, 310, .38, .26, 3.1, .18), q, 1 - .05 * i) for i, q in enumerate(h)], *[(shot(k, 350, .36, .2, 2.8, .16), q + .028, .55) for q in h], (metal(k, (1500, 2500), .014), .5, .06)), .42, .56, h, size=1.15)
+def krechetgun(k):                                                       # phao 152 mm dat tren ba chan: no day va dai nhat phe Soviet, chan de thep rung theo
+    return add((weigh(k, cannon(k, 1.4, 1.2, 3.0), .6, .95, size=1.45, room=.26, drive=1.8), 0, 1), (metal(k, (176, 312, 540, 905), .11, .5), .30, .15))
+def krechetmsl(k): return weigh(k, add((rocket(k, .95, 1750, 1., 1.3), 0, 1), (rocket(k, .8, 2150, .85, .6), .07, .5)), .36, .62, (0, .07))            # hai qua roi ong lech nhau mot nhip
 def apgun(k): return weigh(k, shot(k, 400, .36, .2, 2.6, .14), .34, .36)
 def aagun(k):                                                           # bon nong lien thanh, mot tieng moi loat
     h = [i * k.j(.052, .04) for i in range(4)]
@@ -253,6 +256,8 @@ SOUNDS = {
     'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
     'SVRhinoAttack':       (rhino,    'srhna', 4, 80, 4, 10),
     'SVRhinoTeslaAttack':  (rhinotesla, 'srhnt', 3, 82, 4, 6),
+    'SVKrechetAttackLand': (krechetgun, 'skrcg', 4, 86, 3, 8, 'Range=15'),
+    'SVKrechetAttackAir':  (krechetmsl, 'skrcm', 3, 62, 4, 8),
     'SVMedvedAttack':      (kpv,      'smdva', 4, 60, 4, 6),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
     'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),

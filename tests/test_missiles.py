@@ -6,7 +6,7 @@ from vanilla_grade import load as shp
 R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini'))
 ART = {'ALMSL': 'MSLSMA', 'ALPTRM': 'MSLSMA', 'UAPMSL': 'MSLSMA', 'SVMSL': 'MSLSMS'}; RED = '255,72,32'
 AIR = ('yes', 'no'); GROUND = ('no', 'yes'); BOTH = ('yes', 'yes')
-AIM = {'ALSeekerE': (AIR, '80'), 'SVSeeker': (AIR, '80'), 'ALPatriotMsl': (AIR, '80'), 'ALMedusaE': (AIR, '20'), 'ALSeeker2E': (BOTH, '60'), 'ALGroundE': (GROUND, '100'), 'SVGround': (GROUND, '100'), 'SVGroundE': (GROUND, '100'), 'APGuidedE': (GROUND, '50'), 'F22GuidedE': (GROUND, '100')}
+AIM = {'ALSeekerE': (AIR, '80'), 'SVSeeker': (AIR, '80'), 'SVSeekerE': (AIR, '80'), 'ALPatriotMsl': (AIR, '80'), 'ALMedusaE': (AIR, '20'), 'ALSeeker2E': (BOTH, '60'), 'ALGroundE': (GROUND, '100'), 'SVGround': (GROUND, '100'), 'SVGroundE': (GROUND, '100'), 'APGuidedE': (GROUND, '50'), 'F22GuidedE': (GROUND, '100')}
 SHARED = {'AAHeatSeeker', 'AAHeatSeeker2', 'AirToGroundMissile', 'MedusaProjectile', 'APGuided', 'F22Guided'} | set(AIM)
 
 
@@ -23,7 +23,7 @@ class Missiles(unittest.TestCase):
         for p in SHARED: self.assertIn(R[p]['Image'].removesuffix('E') if R[p]['Image'].endswith('E') else R[p]['Image'], ART, p)
 
     def test_elite_weapons_leave_a_red_trail(self):
-        E = 'MissileLauncherE HoverMissileE USHoverE USATE USLBMissileE APSalvoE F22MissileE F22MissileLE MedusaE MaverickE Maverick2E Maverick3E'.split()
+        E = 'MissileLauncherE HoverMissileE USHoverE USATE USLBMissileE APSalvoE F22MissileE F22MissileLE MedusaE MaverickE Maverick2E Maverick3E SVKrechetMissileE'.split()
         for w in E: self.assertEqual(A[R[R[w]['Projectile']]['Image']]['LineTrailColor'], RED, w)
 
     def test_launch_flash_and_smoke(self):

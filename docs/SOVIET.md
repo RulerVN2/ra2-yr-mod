@@ -62,6 +62,23 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Hình tự tạc (`tools/make_medved.py`): giữ bánh trước và xích sau của Flak Track; thân hộp giáp vát, lỗ châu mai, váy thép, cản húc, bạt cuộn sau đuôi. Hai nòng flak chếch lên hai bên tháp để nhìn là biết bắn được máy bay.
 - Giọng nói mượn của Flak Track. Máy tính chơi phe Nga chưa biết xây xe này. Kiểm tra: `tests/test_medved.py`. Chưa thử trong game.
 
+## Krechet (ID `SCHP`, trước là Siege Chopper; mọi nước Soviet)
+Hai chế độ tách hẳn nhau: đang bay chỉ bắn máy bay, hạ xuống chỉ bắn mặt đất.
+
+| | Siege Chopper gốc | Krechet |
+|---|---|---|
+| Giá, máu | 1100, 300 | 1300, 340 |
+| Khi bay | đại liên 35 sát thương mỗi 40 khung hình, tầm 6, bắn cả trời lẫn đất | 2 tên lửa 60 sát thương mỗi 55 khung hình, tầm 9, chỉ bắn máy bay |
+| Khi hạ xuống | pháo 90 mỗi 100 khung hình, tầm 12 | pháo 120 mỗi 90 khung hình, tầm 12, không bắn được mục tiêu sát dưới 2 ô |
+| Tinh nhuệ | pháo bắn 2 viên | 4 tên lửa tầm 10, pháo bắn 2 viên |
+
+- Sức pháo so với bản gốc (sát thương theo thời gian): lính +63%, xe nhẹ +85%, xe vừa và xe nặng hơn gấp đôi. Công trình giữ xấp xỉ bản gốc để V3 vẫn là thứ phá nhà.
+- Cơ chế: khi đã hạ xuống, `UnitClass::SelectWeapon` luôn trả về `DeployFireWeapon` (mặc định 1, vũ khí phụ). Khi bay, `NoSecondaryWeaponFallback=yes` (Phobos) giữ ở vũ khí chính; tên lửa `SVSeeker` có `AG=no` nên lệnh đánh mặt đất bị từ chối và nó không tự đuổi theo quân đất.
+- Hình tự tạc (`tools/make_krechet.py`): giữ thân kiểu Hind, hai cửa hút gió màu phe, ba chân, cánh quạt gập của bản gốc. Khi bay thấy khẩu pháo nằm dọc lưng và hộp tên lửa dưới cánh.
+- `SVKRC` là hình khi bay, `SVKRD` là hình khi đã hạ, `SVKRCDEP` là hoạt ảnh mở chân 22 khung dựng từ cùng khối nên nối liền với xe; lúc cất cánh game phát ngược.
+- Giọng nói vẫn là của Siege Chopper. Máy tính dùng kịch bản gốc: bay tới gần công trình, hạ xuống rồi bắn. Kịch bản đó chưa thử với Krechet.
+- Kiểm tra: `tests/test_krechet.py`. Chưa thử trong game.
+
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
 - Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Mọi nước Soviet dùng chung.
 - Giữ dáng quen thuộc: thân gạch chia tầng, vòm củ hành nan vàng, ngôi sao đỏ trên đỉnh, hai cuộn Tesla ở hai góc.
