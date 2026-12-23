@@ -1,4 +1,4 @@
-"""Flak Track: chi doi hinh, khong doi chi so; diem ban nam dung dau nong; Nga van khong co xe nay."""
+"""Flak Track: hinh moi, sung may ban dat, flak goc ban may bay; diem ban nam dung dau nong; Nga van khong co xe nay."""
 import os, struct, sys, unittest
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -9,9 +9,13 @@ R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini
 
 
 class FlakTrack(unittest.TestCase):
-    def test_only_looks_changed(self):
-        self.assertLessEqual(set(U), {'Weight', 'ForbiddenHouses', 'Image', 'DestroyAnim', 'DestroyAnim.Random', 'EliteAbilities', 'VeteranAbilities'}); self.assertEqual((U['Image'], U['ForbiddenHouses']), ('SVFLT', 'Russians'))
-        for w in ('FlakTrackGun', 'FlakTrackGunE', 'FlakTrackAAGun', 'FlakTrackAAGunE'): self.assertLessEqual(set(R.get(w, {})), {'Anim', 'Report'}, w)
+    def test_only_looks_and_ground_gun_changed(self):
+        self.assertLessEqual(set(U), {'Weight', 'ForbiddenHouses', 'Image', 'DestroyAnim', 'DestroyAnim.Random', 'Primary', 'ElitePrimary', 'EliteAbilities', 'VeteranAbilities'}); self.assertEqual((U['Image'], U['ForbiddenHouses']), ('SVFLT', 'Russians'))
+        for w in ('FlakTrackAAGun', 'FlakTrackAAGunE'): self.assertLessEqual(set(R.get(w, {})), {'Anim', 'Report'}, w)
+
+    def test_machine_gun_is_self_defence(self):
+        dps = lambda n: int(R[n]['Damage']) / int(R[n]['ROF'])
+        for a, b in (('Primary', 'SVMedvedGun'), ('ElitePrimary', 'SVMedvedGunE')): w = R[U[a]]; self.assertTrue(.75 < dps(U[a]) / dps(b) < .95, 'yeu hon Medved'); self.assertLess(float(w['Range']), float(R[b]['Range']) + .01); self.assertTrue(w['Anim'].startswith('MGUN-N,')); self.assertEqual(w['Warhead'], 'SVMedvedWH')
 
     def test_files(self):
         for f in ('svflt.vxl', 'svflt.hva', 'svflttur.vxl', 'svflttur.hva', P['CameoPCX'], P['AltCameoPCX'], *(q.lower() + '.shp' for q in U['DestroyAnim'].split(','))): self.assertTrue(os.path.isfile(os.path.join(SV, f)), f)
@@ -19,10 +23,10 @@ class FlakTrack(unittest.TestCase):
 
     def test_muzzle_and_turret_spot(self):
         import make_flaktrack as M
-        self.assertEqual(P['TurretOffset'], '-80', 'nhu ban goc, make_flaktrack.OFF dua vao so nay'); v = ','.join(str(round(6.034 * q)) for q in M.tip())
-        for k in ('Primary', 'Secondary'):
-            for e in ('', 'Elite'): self.assertEqual(P[f'{e}{k}FireFLH'], v)
-        t, V = vxl(os.path.join(SV, 'svflttur.vxl'))[1][0]; mn, mx = np.array(struct.unpack('<3f', t[64:76])), np.array(struct.unpack('<3f', t[76:88])); q = mn + (np.array(list(V)) + .5) * (mx - mn) / np.array(list(t[88:91])); self.assertLess(np.linalg.norm(q - np.array(M.tip()), axis=1).min(), 2)
+        self.assertEqual(P['TurretOffset'], '-80', 'nhu ban goc, make_flaktrack.OFF dua vao so nay'); s = lambda t: ','.join(str(round(6.034 * q)) for q in t)
+        for k, v in (('Primary', M.MG), ('Secondary', M.tip())):
+            for e in ('', 'Elite'): self.assertEqual(P[f'{e}{k}FireFLH'], s(v))
+        t, V = vxl(os.path.join(SV, 'svflttur.vxl'))[1][0]; mn, mx = np.array(struct.unpack('<3f', t[64:76])), np.array(struct.unpack('<3f', t[76:88])); q = mn + (np.array(list(V)) + .5) * (mx - mn) / np.array(list(t[88:91])); [self.assertLess(np.linalg.norm(q - np.array(m), axis=1).min(), 2) for m in (M.tip(), M.MG)]
 
 
 if __name__ == '__main__': unittest.main()

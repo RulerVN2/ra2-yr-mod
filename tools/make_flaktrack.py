@@ -1,5 +1,6 @@
 """Flak Track (ID HTK) moi cho cac nuoc Soviet ngoai Nga (Nga co Medved APC). Chi doi hinh. Tac tu dau, khong dung khoi cua game goc hay cua mod nao.
 Giu net nhan ra ngay: xe tai nua xich, mui dai, ca bin phia truoc, thung ho phia sau va mot khau flak dung tren thung (TurretOffset=-80 nhu ban goc).
+Flak ban may bay; sung may 12,7 mm gan ben phai la chan, nam ngang, tu ve mat dat.
 Khac Medved de khong lan: Medved la hop giap kin, bon nong giua xe; Flak Track la xe tai boc giap nhe, thung ho, mot nong dai co la chan.
 Don vi do la don vi game, f huong ra truoc. Toa do thap tinh tu truc thap; truc thap nam o f = OFF tren xe.
 Chay: python3 tools/make_flaktrack.py <data.json co nn> <thu_muc_ra> [thu_muc_cho_make_wrecks]
@@ -15,6 +16,8 @@ from polish_abrams import load, save
 OFF = -80 / 6.034                                       # truc thap so voi goc xe
 GE, GP, GL = np.radians(23), 24.6, 25.0                 # flak: goc nang, cao truc nong, dai tu truc den dau nong
 WF, WR = 17.6, 6.2                                      # banh truoc: vi tri, ban kinh
+
+MG = (20.4, 6.6, 28.6)                                  # dau nong sung may: xa, lech phai, cao
 
 def tip(): return GL * np.cos(GE), 0., GP + GL * np.sin(GE)
 
@@ -88,7 +91,10 @@ def turret():
     # la chan hai canh, vat ra sau, chua khe nong; mang mau phe va sao
     x = 5.4 - a * .34 + (z - 24) * -.10; q = (f > x - 1.1) & (f < x + .3) & (a > 2.3) & (a < 10.2 - np.clip(abs(z - 24) - 3, 0, 9) * .7) & (z > 18.2) & (z < 31.4); o = q & (f > x - .4); put(q, 93); put(o, 91); put(q & (z > 30.5), 88); put(q & (a > 9.2 - np.clip(abs(z - 24) - 3, 0, 9) * .7), 94)
     t = q & (a > 3.6) & (a < 8.4) & (z > 21) & (z < 28.4); put(t, 21); put(t & (z > 27.4), 19)
-    for s in (-1, 1): put(t & star(y - s * 6, z - 24.6, 2.3), 179); put((np.hypot(y - s * 8.4, z - 19.8) < .6) & q, 57)
+    for s in (-1, 1): put(t & star(y - s * 6, z - 23.9, 2.2), 179); put((np.hypot(y - s * 8.4, z - 19.8) < .6) & q, 57)
+    # sung may tu ve: hop khoa nong va thung dan sau la chan, ao nong duc lo, nong nam ngang
+    d = np.hypot(y - MG[1], z - MG[2]); q = (f > -5.6) & (f < 4.4) & (abs(y - MG[1]) < 1.5) & (abs(z - MG[2]) < 1.7); put(q, 57); put(q & (z > MG[2] + .8), 53); q = (f > -4) & (f < 1) & (y > MG[1] + 1.3) & (y < MG[1] + 4.2) & (abs(z - MG[2] + .8) < 1.9); put(q, 74); put(q & (z > MG[2] + .2), 72); put(q & (abs(f + 1.5) < .4), 57)
+    q = (f > 3) & (f < 14.4) & (d < 1.6); put(q, 56); put(q & (z > MG[2] + .5), 52); put(q & (np.floor(f / 1.4) % 2 == 0) & (d > 1), 60); put((f > 14) & (f < MG[0]) & (d < 1.05), 57); put((f > MG[0] - 2.4) & (f < MG[0]) & (d < 1.4), 55); put((f > MG[0] - .9) & (f < MG[0]) & (d < .8), 62)
     # ghe xa thu trong, tay quay, kinh ngam vong
     q = (f > -8.4) & (f < -5) & (y < -2.8) & (y > -6.6) & (z > 17) & (z < 18.4); put(q, 154); q = (f > -9.4) & (f < -8) & (y < -2.8) & (y > -6.6) & (z > 17) & (z < 22); put(q, 95); put(q & (z > 21), 90); put(seg(p, None, (-6.6, -4.6, 17), (-2, -3, 14), .8), 57)
     r = np.hypot(f + 1.6, z - 21.8); q = (abs(y + 5) < .5) & (r < 2.3) & ((r > 1.5) | (abs(f + 1.6) < .4)); put(q, 54); r = np.hypot(y + 4, z - 31.6); q = (abs(f - 1.4) < .5) & (r < 2.2) & ((r > 1.4) | (abs(y + 4) < .35) | (abs(z - 31.6) < .35)); put(q, 57); put(seg(p, None, (1.4, -4, 29.6), (1, -3, 25.6), .5), 57)
@@ -100,4 +106,4 @@ if __name__ == '__main__':
     if wr:                                              # ban de dung hoat anh chay no: thap da doi san ra sau
         for n, d in (('svflt', 0), ('svflttur', OFF)):
             h, L = load(f'{out}/{n}.vxl'); t, V = L[0]; b = np.array(struct.unpack('<6f', t[64:88])); b[[0, 3]] += d; save(f'{wr[0]}/{n}.vxl', h, [(t[:64] + struct.pack('<6f', *b) + t[88:], V)])
-    print('FLH', *(round(6.034 * v) for v in tip()), sep=',')
+    for n, q in (('Primary', MG), ('Secondary', tip())): print(n, *(round(6.034 * v) for v in q), sep=',')

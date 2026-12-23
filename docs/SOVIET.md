@@ -63,10 +63,11 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Giọng nói mượn của Flak Track. Máy tính chơi phe Nga chưa biết xây xe này. Kiểm tra: `tests/test_medved.py`. Chưa thử trong game.
 
 ## Flak Track (ID `HTK`, hình `SVFLT`; mọi nước Soviet trừ Nga)
-- Chỉ đổi hình, cameo và hoạt ảnh phá hủy. Giá, máu, sức chở, vũ khí, tiếng và giọng nói giữ nguyên bản gốc.
-- Hình tự tạc (`tools/make_flaktrack.py`): giữ dáng xe tải nửa xích mũi dài, ca bin trước, thùng hở sau và một khẩu flak trên thùng. Thêm ca bin bọc thép, vách thùng loe có tấm màu phe, lá chắn hai cánh mang sao, băng đạn đứng, tời cáp ở cản trước.
+- Đổi hình, cameo, hoạt ảnh phá hủy và vũ khí bắn đất. Giá, máu, sức chở, flak bắn máy bay và giọng nói giữ nguyên bản gốc.
+- **Súng máy tự vệ 12,7 mm** thay cho phát flak bắn đất của bản gốc: 25 sát thương mỗi 20 khung hình, tầm 5, trúng ngay và không lan. Với một lính thấp hơn flak cũ khoảng 17% (1,25 so với 1,5 mỗi khung hình) và mất phần nổ lan, đổi lại không còn bắn tản; với xe nhẹ và xe tăng thì khá hơn. Vẫn yếu hơn cặp 14,5 mm của Medved.
+- Hình tự tạc (`tools/make_flaktrack.py`): giữ dáng xe tải nửa xích mũi dài, ca bin trước, thùng hở sau và một khẩu flak trên thùng. Thêm ca bin bọc thép, vách thùng loe có tấm màu phe, lá chắn hai cánh mang sao, súng máy nằm ngang bên phải lá chắn, băng đạn đứng, tời cáp ở cản trước.
 - Không lẫn với Medved: Medved là hộp giáp kín, nhiều nòng ở giữa xe; Flak Track là thùng hở, một nòng dài có lá chắn ở phía sau.
-- `TurretOffset=-80` giữ như bản gốc, điểm bắn dời ra đúng đầu nòng mới `139,0,207`. Tầm bắn không đổi.
+- `TurretOffset=-80` giữ như bản gốc, điểm bắn nằm đúng đầu nòng mới: súng máy `123,40,173`, flak `139,0,207`.
 - Hai phe Eastern Bloc và Latin Union theo thiết kế sẽ dùng chung xe này; khi tách phe có thể sơn riêng.
 - Kiểm tra: `tests/test_flaktrack.py`. Chưa thử trong game.
 
