@@ -11,7 +11,7 @@ from make_bradley import emit, seg
 from make_allied_tanks import tracks
 from make_rhino import olive, star
 
-CE, CP, CY, CL = np.radians(9), (-1.0, 26.4), 15.4, 25.0      # cuon Tesla: goc nang, truc (xa, cao), lech ben, dai tu truc den het qua cau
+CE, CP, CY, CL = np.radians(9), (-1.0, 26.4), 15.4, 25.0; KC = .74      # cuon Tesla: goc nang, truc (xa, cao), lech ben, dai tu truc den het qua cau
 
 def paint(C):
     """thep xanh lanh cua cuon Tesla: 241..245 la nam bac sang den toi, ngoai dai o liu"""
@@ -106,20 +106,21 @@ def turret():
     for i in range(16): x = np.pi / 8 * i + .2; put((np.hypot(f * .94 - 12 * np.cos(x), y - 12 * np.sin(x)) < .75) & (k > 6) & (k < 8.4) & (R < I(k, [6.4, 10.2], [13.6, 9.2]) + .3), 57)
     c = np.hypot(f + 7.6, y - 4.6); q = (c < 2.4) & (k > 9) & (k < 12); put(q, 92); put(q & (k > 11.2), 89); put(q & (k > 11.2) & (c < 1.5) & (np.floor((y + 20) / .9) % 2 == 0), 57)
     # hai cuon Tesla
-    u = (f - CP[0]) * np.cos(CE) + (z - CP[1]) * np.sin(CE); v = -(f - CP[0]) * np.sin(CE) + (z - CP[1]) * np.cos(CE)
+    u = (f - CP[0]) * np.cos(CE) + (z - CP[1]) * np.sin(CE); v = v0 = -(f - CP[0]) * np.sin(CE) + (z - CP[1]) * np.cos(CE)
     for s in (-1, 1):
-        d = y - s * CY; c = np.hypot(d, v)
+        v = v0; d = y - s * CY; c = np.hypot(d, v)
         q = (abs(u + 1) < 5.4) & (y * s > 7) & (y * s < CY) & (abs(v + .6) < 3.8); put(q, 93); put(q & (v > 2.2), 89); put(q & (abs(abs(u + 1) - 4.4) < .5), 57)                       # canh tay day om vao thap
+        v = v0 / KC; d = d / KC; c = c / KC                                                    # tu day la than cuon: thu mat cat, giu chieu dai va diem phong dien (docs/WORKFLOW.md)
         b = (u > -13) & (u < 5) & (c < I(u, [-13, -10.6, 3, 5], [4.4, 6.3, 6.3, 5.8])); put(b, 92); put(b & (v > 4), 89); put(b & (v < -3.4), 95); put(b & (u < -12.1), 57); put(b & (u < -12.1) & (c < 2.8), 53)      # vo thep om cuon so cap
         for x in (-9, 2): put((abs(u - x) < 1) & (c < 6.9), 91); put((abs(u - x) < 1) & (c < 6.9) & (v > 4), 88)                                 # dai thep noi
         q = b & (u > -7) & (u < .4) & (d * s > 3) & (abs(v) < 3.4); put(q, 57); put(q & (np.floor((u + 20) / 1.3) % 2 == 0), 146)                                                      # cua so lo day dong
         for h in range(6): x = h * np.pi / 3; put((np.hypot(d - 5.6 * np.cos(x), v - 5.6 * np.sin(x)) < .8) & (u > 2.6) & (u < 5.4), 53)                                                # bu long mat bich
         q = (abs(u + 3.4) < 3) & (abs(d) < 1.7) & (v > 5.4) & (v < 7.8); put(q, 94); put(q & (v > 7), 90); put(q & (abs(abs(u + 3.4) - 2.4) < .4), 57); put(q & (v > 7) & (abs(u + 3.4) < .5), 57)          # hop dau day tren lung cuon
-        put(seg(p, None, (4.4, s * (CY - 1), 33.6), (-3, s * (CY - .6), 34), .6), 57)
+        put(seg(p, None, (4.4, s * (CY - 1), 31.9), (-3, s * (CY - .6), 32), .6), 57)
         q = (u > 4.4) & (u < 7.6) & (c < 6.6); put(q, 21); put(q & (v > 4.2), 19); put(q & (v < -3.4), 24); put(q & (u > 6.8), 57)                                                       # vanh mau phe
         q = (u > 7) & (u < CL - 4) & (c < I(u, [7, 17, 19], [3.6, 2.8, 2])); put(q, 149); put(q & (v > 1), 146); put(q & (np.floor((u + 20) / 1.1) % 2 == 0), 58)                                                                         # loi dong
         for i, x in enumerate((8.6, 12.4, 16.2)): R_ = 6.7 - i * .8; q = (abs(u - x) < .95) & (c < R_); put(q, 244); put(q & (v > R_ * .2), 243); put(q & (v > R_ * .65), 242); put(q & (v < -R_ * .3), 245); put(q & (abs(u - x) > .45) & (c < R_ - .9), 57)
-        q = (u - CL + 4)**2 + c**2 < 16; put(q, 242); put(q & (v > .8), 241); put(q & (v > 2.2), 84); put(q & (v < -1.4), 243)                                                          # qua cau phong dien
+        q = ((u - CL + 4 * KC) / KC)**2 + c**2 < 16; put(q, 242); put(q & (v > .8), 241); put(q & (v > 2.2), 84); put(q & (v < -1.4), 243)                                                          # qua cau phong dien
         for x0, x1 in (((-12.6, 15.4, 24.8), (-15.4, 9.6, 22.4)), ((-15.4, 9.6, 22.4), (-12, 5, 20.6))): put(seg(p, None, (x0[0], s * x0[1], x0[2]), (x1[0], s * x1[1], x1[2]), 1.15), 57)                # cap cao the vong ra sau thap
     return paint(C), (f, y), 15.
 

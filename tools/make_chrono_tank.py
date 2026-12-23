@@ -73,8 +73,9 @@ def turret(up=False):
         for q, w in ((-1.4, 3.2), (1.4, 3.2), (0, 5.8)):
             t = np.hypot(v - q, k - w); put((t < 1.5) & (g > 3) & (g < 7.6), 57); put((t < 1.5) & (g > 4.6) & (g < 5.8), 89); put((t < .95) & (g > 6.4) & (g < 7.8), br if up else md)
     # khoi goc nong mau phe
-    w = z - GZ; core = np.hypot(y, w); r8 = np.maximum(np.maximum(a, abs(w)), (a + abs(w)) * .74); rm = I(g, [8, 13, 17, 20.4], [6.2, 6, 5.2, 4.2]); q = (g > 8) & (g < 20.4) & (r8 < rm); put(q, 19); put(q & (w > rm - 1), 17); put(q & (w < -rm * .5), 22); put(q & (abs(g - 15) < .45), 57); put(q & (g > 19.4), 57)
+    w = (z - GZ) / .84; a = abs(y) / .84; core = np.hypot(a, w); r8 = np.maximum(np.maximum(a, abs(w)), (a + abs(w)) * .74); rm = I(g, [8, 13, 17, 20.4], [6.2, 6, 5.2, 4.2]); q = (g > 8) & (g < 20.4) & (r8 < rm); put(q, 19); put(q & (w > rm - 1), 17); put(q & (w < -rm * .5), 22); put(q & (abs(g - 15) < .45), 57); put(q & (g > 19.4), 57)
     # nong cuon day: loi phat sang, vong giap, thanh giu tren va duoi
+    w = (z - GZ) / .74; b_ = y / .74; a = abs(b_); core = np.hypot(a, w)      # thu mat cat nong cho gan ty le xe cua Mental Omega va M1 Abrams, giu chieu dai (docs/WORKFLOW.md)
     F0, F1 = 17, 37; c = (f > F0) & (f < F1); put(c & (core < 2.9), 2); put(c & (core < 2.9) & (abs(w) < 1.5 if up else w > 1.2), 9)
     for j in range(5): u = f - 19 - j * 4; q = (abs(u) < 1) & (core < 4.4 - .12 * j); put(q, 92); put(q & (w > 1.8), 88); put(q & (w < -1.8), 95); put(q & (abs(u) < .35) & (w <= 1.8), 57)
     put(c & (a < 1) & (abs(w) > 2) & (abs(w) < 3.3), 57); put(c & (a < .7) & (w > 2.6) & (w < 3.5), 60)
@@ -83,7 +84,7 @@ def turret(up=False):
     # ba vuot: mot tren, hai duoi; goc nho, bung ra roi quap vao tieu diem
     o_ = 1.2 if up else 0.
     for t in (90, 210, 330):
-        n = (np.cos(np.radians(t)), np.sin(np.radians(t))); rd = y * n[0] + w * n[1]; tn = -y * n[1] + w * n[0]; rc = I(f, [F1 - 1, F1 + 3.4, F1 + 7.4, GF + 1], [3.6, 4.4 + o_, 4.4 + o_, 3.2 + o_]); tk = I(f, [F1 - 1, F1 + 4, GF + 1], [1.4, 1.3, .7]); wd = I(f, [F1 - 1, F1 + 5, GF + 1], [1.9, 1.6, .8])
+        n = (np.cos(np.radians(t)), np.sin(np.radians(t))); rd = b_ * n[0] + w * n[1]; tn = -b_ * n[1] + w * n[0]; rc = I(f, [F1 - 1, F1 + 3.4, F1 + 7.4, GF + 1], [3.6, 4.4 + o_, 4.4 + o_, 3.2 + o_]); tk = I(f, [F1 - 1, F1 + 4, GF + 1], [1.4, 1.3, .7]); wd = I(f, [F1 - 1, F1 + 5, GF + 1], [1.9, 1.6, .8])
         q = (f > F1 - 1) & (f < GF + 1) & (abs(rd - rc) < tk) & (abs(tn) < wd); put(q, 92); put(q & (rd > rc + tk - 1), 19 if t == 90 else 90); put(q & (f > GF - 2.6), 88); put(q & (rd < rc - tk + .8) & (f > F1 + 2) & (f < GF - 1.4), md); put(q & (abs(f - F1 - 3) < .5), 57)
     if up:                                           # hai vong con quay om vom, nghieng nguoc nhau, bon mau sang
         for s in (-1, 1):

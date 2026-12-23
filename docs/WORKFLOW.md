@@ -106,3 +106,10 @@ Lính súng trường yếu với xe tăng: xem `docs/BALANCE.md`.
 
 ## Vòng thử nhanh
 Mở `TestClient.bat`, chọn cấu hình, bấm Vào trận. Có lỗi thì ghi mô tả, bấm Gói báo lỗi rồi gửi ZIP. Có bản mới thì bấm Cập nhật mod. Chi tiết: `docs/TEST_CLIENT.md`.
+
+## Tỷ lệ nòng pháo
+- Người chơi góp ý nòng của nhiều xe hơi to. Đo lại thì các xe tạc mới (Rhino, Apocalypse, Chrono Tank, Arbalest, Mirage) dày gấp hai đến bốn lần xe cùng loại của Mental Omega, còn M1 Abrams và Bulldog thì ổn.
+- Bản 60 thu mặt cắt nòng còn khoảng 66 đến 75%, gốc nòng còn khoảng 80 đến 88%. Chiều dài và điểm bắn không đổi.
+- Khi tạc xe mới: loa nòng không quá 15% bề ngang thân xe, thân nòng không quá 10%. `tests/test_barrels.py` kiểm tra; thêm xe mới vào bảng `TANKS`.
+- Hai cuộn Tesla của Groza cũng thu còn 74%, giữ nguyên chiều dài và điểm phóng điện. Cuộn không quá 23% bề ngang thân xe.
+- Không áp dụng cho đầu lăng kính của Prism Tank và súng phòng không nhiều nòng.

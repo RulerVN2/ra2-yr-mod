@@ -74,11 +74,12 @@ def arbalest(part='all'):
         c = np.hypot(f + 10, y + 8); put((c < 3.9) & (z > 26.6) & (z < 30), 93); put((c < 3.9) & (c > 3) & (z > 27.8) & (z < 29) & (np.floor(np.arctan2(y + 8, f + 10) * 2.4) % 2 == 0), 196); put((c < 3) & (z > 29) & (z < 30.8), 90); put((c < 3) & (z > 29) & (abs(f + 10) < .4), 57)
         for s, t in ((-1, 36.6), (1, 33)): q = np.hypot(f + 15.6, y - s * 3); put((q < .55) & (z > 25) & (z < t), 57); put((q < 1.1) & (z > 25) & (z < 27.6), 60)
         # khoi goc nong vat canh mau phe, nhu mui thu
-        w = z - GZ; core = np.hypot(y, w); r8 = np.maximum(np.maximum(a, abs(w)), (a + abs(w)) * .76); rm = I(f, [19, 22, 25, 30.4], [6.4, 6.4, 5.8, 4]); q = (f > 19) & (f < 30.4) & (r8 < rm); put(q, 19); put(q & (w > rm - 1), 17); put(q & (w < -rm * .55), 22); put(q & (abs(f - 24.8) < .45), 57)
+        w = (z - GZ) / .84; a = abs(y) / .84; core = np.hypot(a, w); r8 = np.maximum(np.maximum(a, abs(w)), (a + abs(w)) * .76); rm = I(f, [19, 22, 25, 30.4], [6.4, 6.4, 5.8, 4]); q = (f > 19) & (f < 30.4) & (r8 < rm); put(q, 19); put(q & (w > rm - 1), 17); put(q & (w < -rm * .55), 22); put(q & (abs(f - 24.8) < .45), 57)
         # nong hai tang: ong bao day co ong giam giat duoi, ong bao nhiet dai co dai kep, loa giam giat hai buong mau phe
+        w = (z - GZ) / .72; a = abs(y) / .72; core = np.hypot(a, w)      # thu mat cat nong cho gan ty le xe cua Mental Omega va M1 Abrams, giu chieu dai (docs/WORKFLOW.md)
         a1 = (f >= 30.4) & (f < 38.6) & (core < 3.5); put(a1, 92); put(a1 & (w > 1.6), 89); put(a1 & (w < -1.6), 95); put((abs(f - 30.8) < .9) & (core < 4.1), 57); put((abs(f - 38.2) < .9) & (core < 3.9), 57)
         a2 = (f >= 38.6) & (f < GF - 7) & (core < 2.6); put(a2, 60); put(a2 & (w > 1.4), 93); put(a2 & (abs(f - 43.4) < .8), 57)
-        cy = (f > 22) & (f < 35) & (np.hypot(y, w + 4.8) < 1.4); put(cy, 57); put(cy & (f < 32), 93)
+        cy = (f > 22) & (f < 35) & (np.hypot(a, w + 5.2) < 1.7); put(cy, 57); put(cy & (f < 32), 93)
         mz = (f > GF - 7.6) & (f < GF) & (a < 4.3 - np.clip(abs(w) - 1.6, 0, 9) * .7) & (abs(w) < 3.5); put(mz, 19); put(mz & (w > 2.6), 17); sl = mz & ((abs(f - GF + 5.2) < .9) | (abs(f - GF + 2.2) < .9)) & (a > 1.6) & (abs(w) < 2.6); put(sl, 57); put(mz & (f > GF - .8), 57); put((f > GF - 1.4) & (core < 1.6), 62); put((abs(f - GF + 7.8) < .8) & (core < 3.4), 57)
     return C, (f, y), 0.
 

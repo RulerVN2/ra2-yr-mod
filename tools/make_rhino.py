@@ -107,8 +107,9 @@ def turret():
     r = np.hypot(y - 7.6, z - 23.4); b = (f > 13.2) & (f < 17) & (r < 3); put(b, 57); put(b & (z > 25.4), 54); put(b & (f > 16.1) & (r < 2.2), 40); put(b & (f > 16.1) & (r < 1.2), 33); put((f > 9) & (f < 14) & (abs(y - 7.6) < .9) & (abs(z - 22.4) < .9), 57)
     q2 = np.hypot(g + 14.6, y - 9); put((q2 < 1.2) & (z > 21) & (z < 24), 60); put((q2 < .6) & (z > 21) & (z < 34), 57)
     # ma phao: khoi duc mau phe thon ve truoc
-    w = z - GZ; core = np.hypot(y, w); r8 = np.maximum(np.maximum(a * .84, abs(w)), (a * .84 + abs(w)) * .76); rm = I(f, [9, 14.6, 18.6, 23.4], [6.2, 6.2, 5.2, 3.7]); b = (f > 9) & (f < 23.4) & (r8 < rm); put(b, 92); put(b & (w > rm - 1.1), 90); put(b & (w < -rm * .45), 95); t = b & (f > 15.4) & (f < 21.2); put(t, 21); put(t & (w > rm - 1.1), 19); put(t & (w < -rm * .45), 24); put(b & ((abs(f - 15) < .5) | (abs(f - 21.6) < .5)), 57); put(b & (f > 22.5), 57)
+    w = (z - GZ) / .86; a = abs(y) / .86; core = np.hypot(a, w); r8 = np.maximum(np.maximum(a * .84, abs(w)), (a * .84 + abs(w)) * .76); rm = I(f, [9, 14.6, 18.6, 23.4], [6.2, 6.2, 5.2, 3.7]); b = (f > 9) & (f < 23.4) & (r8 < rm); put(b, 92); put(b & (w > rm - 1.1), 90); put(b & (w < -rm * .45), 95); t = b & (f > 15.4) & (f < 21.2); put(t, 21); put(t & (w > rm - 1.1), 19); put(t & (w < -rm * .45), 24); put(b & ((abs(f - 15) < .5) | (abs(f - 21.6) < .5)), 57); put(b & (f > 22.5), 57)
     # nong: ong bao day, ba dai kep, ong hut khoi, loa giam giat hai buong
+    w = (z - GZ) / .7; a = abs(y) / .7; core = np.hypot(a, w)      # thu mat cat nong cho gan ty le xe cua Mental Omega va M1 Abrams, giu chieu dai (docs/WORKFLOW.md)
     c = (f > 23) & (f < GF); b = c & (core < 2.75 - np.clip(f - 24, 0, 30) * .012); put(b, 54); put(b & (w > 1.1), 50); put(b & (w < -1), 58)
     b = c & (f > 31.4) & (f < 38.4) & (core < 3.7 - np.clip(abs(f - 34.9) - 2.4, 0, 9) * .7); put(b, 93); put(b & (w > 1.8), 91); put(b & (w < -1.6), 95)
     for q in (27.2, 41.6): put(c & (abs(f - q) < .7) & (core < 3.1), 57)

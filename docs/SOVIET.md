@@ -4,7 +4,7 @@
 - Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Mọi phe có Apocalypse đều dùng bản này.
 - Hình tự tạc lại (`tools/make_apocalypse.py`) theo mẫu V9 của chủ mod: bốn cụm xích rời, tháp lớn có khối phóng tên lửa cao in búa liềm trên nóc, hai nòng dày có vành màu phe, hai quạt máy, thùng tròn ngang đuôi. Mẫu V9 gốc nằm ở commit `b83a53e`.
 - Khác V9: từ xám đều sang thép ô liu sẫm cùng nhà với Rhino, Medved, Groza; thêm gạch giáp hai hàng, biển sao, mắt xích dự phòng, trục treo giữa hai cụm xích, lưới tản nhiệt, hòm đồ và cuộn bạt, tháp chỉ huy có đại liên, ống phóng khói.
-- Bản 59 cho uy lực hơn: nòng và khối má pháo dày thêm, loa giảm giật ba khe to; khối phóng rộng và cao hơn, tám ống miệng lớn thấy đầu đạn đỏ, kính ngắm đỏ; bàn húc thép có tám răng nhọn; tấm thép bắt bu lông ở hông; khe máy và ống xả rực đỏ.
+- Bản 59 cho uy lực hơn: loa giảm giật ba khe (bản 60 thu nòng còn 66% vì trông quá to, xem `docs/WORKFLOW.md`); khối phóng rộng và cao hơn, tám ống miệng lớn thấy đầu đạn đỏ, kính ngắm đỏ; bàn húc thép có tám răng nhọn; tấm thép bắt bu lông ở hông; khe máy và ống xả rực đỏ.
 - Đối chiếu Mental Omega chỉ để so tông màu và mức chi tiết; không dùng hình hay file của MO.
 - Hiệu ứng riêng (`tools/make_apoc_fx.py`): lửa nòng `SVAF`/`SVAX` to hơn cỡ của Rhino, chỗ trúng `SVAPH`/`SVAPHE` có quả lửa, vòng bụi tạt ngang và mảnh vỡ, chỗ tên lửa rơi `SVAPM`. Lửa nòng giật thân xe (`SVApocKick`), xe trúng đạn lắc mạnh hơn Rhino một bậc (`SVApocHitWH`), đều không thêm sát thương.
 - Điểm bắn: pháo đôi `332,71,174`, tên lửa `6,62,243`.

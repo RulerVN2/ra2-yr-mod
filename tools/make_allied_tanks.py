@@ -86,7 +86,8 @@ def mirage(part='all'):
         hc = np.hypot(f + 5.4, y - 2.8); put((hc < 3) & (k > 11) & (k < 12.8), 93); put((hc < 2) & (k > 12) & (k < 13.3), 57)
         si = (abs(f - .4) < 2.3) & (abs(y + 3.2) < 2) & (k > 10) & (k < 14.8); put(si, 91); put(si & (k > 13.9), 89); put((f > 2.1) & (f < 3.2) & (abs(y + 3.2) < 1.4) & (k > 11.6) & (k < 13.8), 182)
         # phao nhiet co lon: be khoa hop, hai ray giap om loi nung do, bon vong giu, mieng loe hai buong
-        w = z - GZ; core = np.hypot(y, w); bs = (f > 10) & (f < 20.4) & (a < 5 - np.clip(f - 15, 0, 9) * .22) & (abs(w) < 4.2 - np.clip(f - 15, 0, 9) * .25); put(bs, 94); put(bs & (w > 2.2), 90); put(bs & (abs(f - 15) < .5), 57); put(bs & (f > 15.8) & (f < 19) & (a > 2.4), 19); put(bs & (f > 15.8) & (f < 19) & (w > 1.8) & (a > 1.4), 19)
+        w = (z - GZ) / .88; a = abs(y) / .88; core = np.hypot(a, w); bs = (f > 10) & (f < 20.4) & (a < 5 - np.clip(f - 15, 0, 9) * .22) & (abs(w) < 4.2 - np.clip(f - 15, 0, 9) * .25); put(bs, 94); put(bs & (w > 2.2), 90); put(bs & (abs(f - 15) < .5), 57); put(bs & (f > 15.8) & (f < 19) & (a > 2.4), 19); put(bs & (f > 15.8) & (f < 19) & (w > 1.8) & (a > 1.4), 19)
+        w = (z - GZ) / .74; a = abs(y) / .74; core = np.hypot(a, w)      # thu mat cat nong cho gan ty le xe cua Mental Omega va M1 Abrams, giu chieu dai (docs/WORKFLOW.md)
         cr = (f > 20) & (f < GF - 2) & (core < 1.7); put(cr, 184); put(cr & (np.floor(f * .5) % 2 == 0), 180)
         r = (f > 20) & (f < GF) & (a > 1.3) & (a < 3.1) & (abs(w) < 2.1); put(r, 57); put(r & (w > 1.2), 54); put(r & (a > 2.3) & (abs(w) < .6), 60); put((f > 20) & (f < GF) & (a < 1.8) & (w < -1.2) & (w > -2.4), 57)
         for q in (21.4, 27.4, 33.4): c = (abs(f - q) < 1.2) & (a < 3.8) & (abs(w) < 3); put(c, 92); put(c & (w > 2), 89); put(c & (abs(f - q) < .4) & (w <= 2), 94)

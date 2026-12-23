@@ -127,10 +127,11 @@ def turret():
     # hai phao: khoi ma phao rieng, vanh mau phe, ao nong bac thang, loa giam giat
     b = (f > 15) & (f < 22) & (a < 5) & (abs(z - 27) < 4.4); put(b, 93); put(b & (z > 30.4), 90); put(b & (f > 21) & (a < 2.4) & (abs(z - 27.4) < 1), 200); put(b & (f > 21) & (abs(z - 27.4) >= 1), 57)
     for s in (-1, 1):
-        d = y - s * GY; v = z - GZ; c = np.hypot(d, v); r8 = np.maximum(np.maximum(abs(d), abs(v)), (abs(d) + abs(v)) * .74)
+        d = (y - s * GY) / .8; v = (z - GZ) / .8; c = np.hypot(d, v); r8 = np.maximum(np.maximum(abs(d), abs(v)), (abs(d) + abs(v)) * .74)
         b = (f > 9) & (f < 25) & (r8 < I(f, [9, 19, 25], [8, 8, 6.6])); put(b, 92); put(b & (v > I(f, [9, 19, 25], [8, 8, 6.6]) - 1.2), 89); put(b & (v < -4), 95); put(b & (abs(f - 19.4) < .5), 57); put(b & (f > 24), 57)
         for q in (13, 17):
             for h in (-3, 3): put(b & (abs(d * s) > 6) & (d * s > 0) & (np.hypot(f - q, v - h) < .8), 57)
+        d = (y - s * GY) / .66; v = (z - GZ) / .66; c = np.hypot(d, v)      # thu mat cat nong cho gan ty le xe cua Mental Omega va M1 Abrams, giu chieu dai (docs/WORKFLOW.md)
         b = (f > 24.6) & (f < 30.4) & (c < 6.3); put(b, 21); put(b & (v > 3.8), 19); put(b & (v < -3), 24); put(b & ((abs(f - 25.4) < .6) | (abs(f - 29.8) < .6)), 57)
         b = (f > 30) & (f < 42) & (c < 5.3); put(b, 55); put(b & (v > 2.4), 51); put(b & (v < -1.8), 59); put(b & (np.floor((f - 30) / 3) % 2 == 1) & (c > 4.6), 58); put(b & (f > 41), 57)
         b = (f > 41.6) & (f < GF) & (c < 4.1); put(b, 56); put(b & (v > 1.8), 52); put(b & (v < -1.4), 60)
