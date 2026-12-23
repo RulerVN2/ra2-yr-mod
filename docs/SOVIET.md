@@ -15,10 +15,13 @@
 - Apocalypse V9: chỉ dịu đinh tán và chấm sáng, giữ quạt máy, nòng và phù hiệu.
 - Chỉ đổi màu và hướng sáng, hình khối và điểm bắn giữ nguyên. File trước khi đổi nằm ở commit `561e79f`. Chưa thử trong game.
 
-## Battle Lab (ID `NATECH`, hình `NASLAB`)
-- Chỉ thay hình và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Mọi nước Soviet dùng chung.
-- Dáng: cung điện khoa học tường gạch, cổng chính ở góc trước nhìn thẳng ra màn hình, thân chia ba tầng. Đỉnh là vòm củ hành bằng nan vàng để hở, bên trong có lõi plasma; tia điện nhảy luân phiên sang hai cuộn dây ở hai góc (`ngslab_a`, 16 khung). Khi hư hại: vòm gãy hai nan, mất ngọn sao, đèn tắt, lõi chỉ còn chớp.
-- Học từ Mental Omega: tông gạch nâu hồng, nhiều tầng cửa sổ, đai màu phe, đồng vàng. Hình và bố cục tự dựng, không lấy sprite của Mental Omega hay game gốc.
+## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
+- Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Mọi nước Soviet dùng chung.
+- Giữ dáng quen thuộc: thân gạch chia tầng, vòm củ hành nan vàng, ngôi sao đỏ trên đỉnh, hai cuộn Tesla ở hai góc.
+- Chất quân sự: tường vát có trụ chống, lỗ châu mai bọc thép thay cửa sổ, cổng thép chống nổ có sọc cảnh báo ở góc trước, ụ chắn trên mép tường, rào bê tông, tên lửa trên giá và thùng đạn trong sân.
+- Phần chuyển động (`ngslab_a`, 16 khung): lõi plasma trong vòm, tia điện nhảy luân phiên sang hai cuộn dây, đèn báo cổng. Khi hư hại: vòm gãy hai nan, mất ngôi sao, một cánh cổng vỡ, đèn tắt, lõi chỉ còn chớp.
+- Bản đầu giống cung điện quá (ý người dùng), bản hai thử bốn càng thép và ống khói thì xa bản gốc quá; bản này là điểm giữa. Khi làm nhà khác: giữ đường nét nhận ra ngay của bản gốc, chỉ đổi vật liệu và chi tiết.
+- Học từ Mental Omega: tông gạch nâu hồng, chia tầng, đai màu phe. Hình và bố cục tự dựng, không lấy sprite của Mental Omega hay game gốc.
 
 ## Flak Cannon (ID `NAFLAK`, hình `NASFLK`, tháp `NASFLT`)
 - Bệ gạch thép bốn chân hình chữ thập trong 1 ô, tháp pháo hai khẩu nòng kép và kính ngắm tròn.
