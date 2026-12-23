@@ -1,14 +1,14 @@
 """Dung Tanya ban My (ID TANY, hinh USTANY): toc nau buoc duoi ngua, ao mau phe, quan tui hop xanh, dai lung deo thuoc no C4, sung laze lai tao rieng.
 Sung (Helion Rifle) lay cam hung tu dang mot khau sung phim vien tuong: bao den goc canh co day treo, ray tren lung, lo phan ung tron o giua than, vo hop kim xam vuot nhon ve truoc thanh vuot kep.
 Dung chung bo dung hinh voi make_infantry; khong dung khung hinh cua game goc hay cua mod nao.
-Chay: python3 tools/make_tanya.py <palette.json> <thu_muc_ra> [nhap]     (ra ustany.shp, ustnmz.shp, ustnht.shp, ustnfx.pal; them tham so cuoi de dung nhanh vai khung)
+Chay: python3 tools/make_tanya.py <palette.json> <thu_muc_ra> [nhap]     (ra ustany.shp; chop sung va cho trung nam trong make_laser_fx.py; them tham so cuoi de dung nhanh vai khung)
 Khung: xem SEQ. Nhom boi (tread, swim, wet...) chi ve phan nho tren mat nuoc, kem bot song.
 """
 import sys
 from multiprocessing import Pool
 import numpy as np
 import make_infantry as M
-from make_prism_trooper import spark      # nap truoc: tep nay dat lai M.soldier, phan duoi dat lai lan nua cho Tanya
+import make_prism_trooper                 # nap truoc: tep nay dat lai M.soldier, phan duoi dat lai lan nua cho Tanya
 from make_infantry import V, unit, rx, ry, rz, ik, frame_of, Fig, gait
 
 M.MAT.update(hair=(92, 54, 34), hair2=(62, 36, 24), pants=(92, 112, 64), pants2=(70, 86, 48), top2=(40, 40, 46), strap=(104, 78, 50), c4=(214, 190, 128), led=(236, 60, 40), alloy=(156, 158, 164), alloy2=(104, 106, 114), frame=(40, 42, 50),
@@ -127,8 +127,3 @@ if __name__ == '__main__':
     M.setup(sys.argv[1]); M.OK = np.append(M.OK, (2, 9, 15)); D = [i for i in range(N) if len(sys.argv) < 4 or i in DRAFT]; out = sys.argv[2]
     with Pool() as pool: r = dict(zip(D, pool.map(job, D, 4)))
     a = [r.get(i, r[0]) for i in range(N)]; M.write_shp(out + '/ustany.shp', a + [b * 0 for b in a])
-    q = np.pi / 180; pad = lambda f: np.pad(f, (64 - len(f)) // 2)          # chop dau nong hinh thoi, chop cho trung sau tia
-    M.write_shp(out + '/ustnmz.shp', [pad(f) for f in spark(9, 6, 28, [(45 * q, 1.2), (135 * q, 1.2), (-45 * q, 1.2), (-135 * q, 1.2)])])
-    M.write_shp(out + '/ustnht.shp', [pad(f) for f in spark(13, 10, 44, [((18 + 72 * j) * q, (1.2, .75)[j % 2]) for j in range(5)] + [(90 * q, 1.1), (-90 * q, .8)])])
-    v = np.linspace(0, 1, 31)[:, None]; pal = np.zeros((256, 3)); lo, mid, hi = np.array([(6, 78, 50), (52, 226, 150), (240, 255, 246)], float)      # xanh ngoc dam, xanh ngoc, trang
-    pal[1:32] = np.where(v < .55, lo + (mid - lo) * v / .55, mid + (hi - mid) * (v - .55) / .45); open(out + '/ustnfx.pal', 'wb').write((pal / 4).astype(np.uint8).tobytes())

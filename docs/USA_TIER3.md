@@ -126,7 +126,7 @@ Nữ biệt kích mang **Helion Rifle**, súng laser năng lượng lai công ng
 | Tốc độ, tầm nhìn | 7, 9 (cũ 6, 8) |
 
 - Bắn được mọi mục tiêu mặt đất, kể cả xe tăng; không bắn máy bay. Với công trình, thuốc nổ nhanh hơn súng nhiều.
-- Tia màu xanh ngọc để phân biệt với laser đỏ của xe Mỹ và tia Prism xanh băng của châu Âu.
+- Tia màu xanh ngọc để phân biệt với laser đỏ của xe Mỹ và tia Prism xanh băng của châu Âu.  Quy tắc chung cho vũ khí tia: `LASER.md`.
 - Lên xe: Bradley và IFV có vũ khí thứ 19 (`USHelionCar`, tầm 7,5).
 - Hình 395 khung tự vẽ (`tools/make_tanya.py`): đi, bắn, hai kiểu nghỉ (một kiểu quỳ kiểm tra khối C4), bơi, bắn dưới nước, chết trên cạn và dưới nước. Không bò, theo quy ước của mod.
 - Máy tính: năm kịch bản có Tanya trong `aimod.ini` chỉ còn dành cho máy chơi Mỹ, để máy phe khác không chờ một đơn vị không xây được.

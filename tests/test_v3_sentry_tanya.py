@@ -64,8 +64,8 @@ class Tanya(Base):
 
     def test_laser_hits_every_ground_target(self):
         for k in ('Primary', 'ElitePrimary'):
-            w = R[self.U[k]]; self.assertEqual((w['IsLaser'], w['Warhead'], w['Projectile']), ('yes', 'USHelionWH', 'LLine')); self.assertIn(w['Report'], SND); self.anim('usa_t3', w['Anim'], 'ustnfx.pal')
-        v = V('USHelionWH'); self.assertGreater(min(v), 2); self.assertGreater(min(v[:3]), max(v[3:6])); self.assertGreater(min(v[3:6]), max(v[6:9])); self.assertIn('USHelionWH', R['Warheads'].values()); self.anim('usa_t3', R['USHelionWH']['AnimList'], 'ustnfx.pal')
+            w = R[self.U[k]]; self.assertEqual((w['IsLaser'], w['Warhead'], w['Projectile']), ('yes', 'USHelionWH', 'USLaserP')); self.assertIn(w['Report'], SND); self.assertEqual(A[w['Anim']]['CustomPalette'], 'ustnfx.pal')
+        v = V('USHelionWH'); self.assertGreater(min(v), 2); self.assertGreater(min(v[:3]), max(v[3:6])); self.assertGreater(min(v[3:6]), max(v[6:9])); self.assertIn('USHelionWH', R['Warheads'].values()); self.assertEqual(A[R['USHelionWH']['AnimList']]['CustomPalette'], 'ustnfx.pal')
         self.assertNotIn('C4', self.U)                                              # giu C4=yes va Secondary=Sapper cua ban goc
         self.assertNotIn('Secondary', self.U)
 

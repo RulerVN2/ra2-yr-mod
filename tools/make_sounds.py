@@ -185,6 +185,11 @@ def helion(k):                                                           # Helio
     t = t_(.06); up = np.sin(2 * np.pi * (900 * t + 9000 * t**2)) * (t / .06)**1.4; b = lbody(k, laser(k, 2950, 520, .42, .045, .11, .6, .30), .30, .46, body=.6)
     odd = add(*[(tone(.34, k.j(f, .01), k.j(f * .82, .01), .12, .09, att=.001), 0, .5) for f in (740, 1047)]); return add((up, 0, .13), (b / np.abs(b).max(), .045, 1), (odd, .05, .22))
 
+def lhit(k):                                                             # kim loai bi dot: mot tieng xeo ngan, tach nhe
+    T = .26; z = k.sweep(T, lambda t, f: min(1, t / .003) * np.exp(-t / .07) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (3600 - 1500 * t / T)) / .8)**2)); return weigh(k, add((z / np.abs(z).max(), 0, 1), (k.burst(.05, 900, 7000, lambda f: 1, lambda f: .012), 0, .6), (metal(k, (900, 1450, 2300), .03, .2), .004, .12)), .2, .28)
+def ldeath(k):                                                           # xeo dai roi vo vun thanh tro
+    T = .7; t = t_(T); z = k.sweep(T, lambda q, f: min(1, q / .01) * np.exp(-q / .22) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (4200 * np.exp(-q / .5))) / .9)**2)); c = add(*[(k.burst(.03, 1200, 6500, lambda f: 1, lambda f: .006), .16 + .045 * i, .5 * .86**i) for i in range(9)]); return weigh(k, add((z / np.abs(z).max(), 0, 1), (c / np.abs(c).max(), 0, .45)), .25, .7)
+
 def prismlance(k):                                                      # tinh the nap mot nhip roi phat tia manh; duoi la tieng ngan cua thuy tinh
     t = t_(.10); up = np.sin(2 * np.pi * (520 * t + 5200 * t**2)) * (t / .10)**1.5
     ring = add(*[(tone(.55, k.j(f, .01), k.j(f, .01), .3, .15 / (1 + i * .5), att=.001), 0, .5 / (1 + i)) for i, f in enumerate((1318, 1976, 2637, 3951))])
@@ -292,6 +297,8 @@ SOUNDS = {
     'SVV3Impact':          (v3blast,  'sv3im', 3, 90, 3, 9, 'Range=18'),
     'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
     'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),
+    'USLaserHit':          (lhit,     'ulhit', 4, 34, 3, 10),
+    'USLaserDeath':        (ldeath,   'uldth', 3, 46, 3, 8),
     'EUPrismLanceAttack':  (prismlance, 'epris', 4, 64, 4, 5),
     'EUChronoTankAttack':  (chronobeam, 'ectka', 4, 66, 4, 5),
     'EUChronoTankErase':   (chronoerase, 'ectke', 3, 74, 3, 4),
