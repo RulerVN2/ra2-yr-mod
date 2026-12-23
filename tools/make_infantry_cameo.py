@@ -9,7 +9,9 @@ from make_hero_cameo import finish
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameo_src')
 #  file tranh: ten tren cameo, tien to file, gamma nang vung toi, do bao hoa, sang troi
 UNITS = {'ranger': ('RANGER', 'usrng', .84, 1.10, .40), 'hunter': ('TANK HUNTER', 'usthn', .82, 1.10, .45), 'mortar': ('MORTARMAN', 'usmtr', .84, 1.10, .40), 'medic': ('COMBAT MEDIC', 'uscm', .80, 1.08, .40), 'prism': ('PRISM TROOPER', 'euprt', .84, 1.08, .0), 'peace': ('PEACETROOPER', 'usptr', .62, 1.10, .15),
-         'tanya': ('TANYA', 'ustny', .82, 1.12, .0), 'volt': ('VOLT TROOPER', 'svvlt', .80, 1.12, .0), 'flame': ('FLAME TROOPER', 'svflm', .80, 1.12, .0), 'firebrand': ('FIREBRAND', 'svfbr', .78, 1.12, .0)}
+         'tanya': ('TANYA', 'ustny', .82, 1.12, .0), 'volt': ('VOLT TROOPER', 'svvlt', .80, 1.12, .0), 'flame': ('FLAME TROOPER', 'svflm', .80, 1.12, .0), 'firebrand': ('FIREBRAND', 'svfbr', .78, 1.12, .0), 'liquidator': ('LIQUIDATOR', 'svliq', .80, 1.12, .0)}
+SNOW = {'volt': 61, 'flame': 62, 'firebrand': 63}                    # tranh nen toi: tach nguoi bang <ten>_mask.png roi dat len nen chung cua phe Xo Viet (make_cameos.tundra)
+GREY = dict(band=(74, 76, 82), dark=.66)                              # dai ten xam cua phe Xo Viet
 
 def grade(p, gamma, sat, sky):
     a = np.array(Image.open(p).convert('RGB'), float) / 255; H, W, _ = a.shape; y = np.mgrid[0:H, 0:W][0] / H
@@ -18,8 +20,18 @@ def grade(p, gamma, sat, sky):
     m = np.array(Image.fromarray((blue * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.GaussianBlur(3)), float)[..., None] / 255 * sky
     a = a * (1 - m) + (a * .55 + np.array((.50, .58, .68))) * m; return a.clip(0, 1) * 255
 
+def portrait(f):
+    im = grade(f'{SRC}/{f}.jpg', *UNITS[f][2:])
+    if f == 'liquidator':                                             # tranh da co nen tuyet: chi khu anh xanh cua troi cho cung tong xam voi ca bo
+        g = (im @ [.3, .59, .11])[..., None]; k = (np.clip((im[..., 2] - im[..., 0]) / 14, 0, 1) * np.clip((im[..., 2] - im[..., 1] + 10) / 12, 0, 1) * np.clip((g[..., 0] - 90) / 50, 0, 1))[..., None]; im = im * (1 - .85 * k) + g * .85 * k
+    if f in SNOW:
+        from make_cameos import tundra
+        h, w, _ = im.shape; m = np.array(Image.open(f'{SRC}/{f}_mask.png').convert('L').resize((w, h), Image.BICUBIC), float)[..., None] / 255; bg = np.array(Image.fromarray(tundra(SNOW[f], 25).astype(np.uint8)).resize((w, h), Image.LANCZOS), float)
+        sh = np.array(Image.fromarray((m[..., 0] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), float)[..., None] / 255; im = im * m + bg * (1 - .38 * sh) * (1 - m)       # vien toi mong de nguoi noi len nen sang
+    return im
+
 if __name__ == '__main__':
     for f, (name, pcx, *k) in UNITS.items():
         if sys.argv[2:] and f not in sys.argv[2:]: continue
-        im = grade(f'{SRC}/{f}.jpg', *k)
-        for e in (False, True): finish(im, name, f"{sys.argv[1]}/{pcx}{'el' if e else 'ic'}.pcx", e)
+        im = portrait(f)
+        for e in (False, True): finish(im, name, f"{sys.argv[1]}/{pcx}{'el' if e else 'ic'}.pcx", e, **(GREY if pcx.startswith('sv') else {}))

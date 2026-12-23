@@ -8,7 +8,7 @@ import make_skyhammer as M
 from polish_abrams import load
 from make_orbital_cameos import G as FONT
 
-G = dict(FONT, F='111,100,110,100,100', V='10001,10001,01010,01010,00100')
+G = dict(FONT, Q='0110,1001,1001,1011,0111', F='111,100,110,100,100', V='10001,10001,01010,01010,00100')
 G.update({'1': '01,11,01,01,01', '2': '110,001,010,100,111', '3': '1110,0001,0110,0001,1110', '-': '00,00,11,00,00'})
 
 S = 8; W, H = 60 * S, 48 * S
@@ -79,9 +79,9 @@ def background(hz, ground, seed, cloud):
     h = hz - (12 + 26 * noise((1, W), seed + 4, 6, 1)[0]); m = (yy > h) & (yy <= hz); a[m] = (np.array((112, 104, 84)) * (.72 + .5 * noise((H, W), 6, 20, 14))[..., None])[m]                                  # doi xa
     g = yy > hz; u = np.clip((yy - hz) / (H - hz), 0, 1); e = (np.array(ground) * (1 - u[..., None]) + np.array(ground) * .66 * u[..., None]) * (.70 + .6 * noise((H, W), 9, 5, 26))[..., None]; a[g] = e[g]; return a
 
-def finish(img, s, p, elite=False):
+def finish(img, s, p, elite=False, band=(40, 30, 22), dark=.66):
     a = np.array(Image.fromarray(img.clip(0, 255).astype(np.uint8)).resize((60, 48), Image.LANCZOS).filter(ImageFilter.UnsharpMask(.7, 45, 0)), float); a = ((a - 112) * 1.10 + 110).clip(0, 255)
-    a[41:] = a[41:] * .34 + np.array((40, 30, 22)) * .34; edge = np.array((222, 234, 248.))                                           # dai chu ban trong suot
+    a[41:] = a[41:] * (1 - dark) + np.array(band) * (.34 if dark == .66 and band == (40, 30, 22) else dark); edge = np.array((222, 234, 248.))                                           # dai chu ban trong suot
     for sl, k in ((np.s_[1:47, 58:59], .22), (np.s_[1:47, 59:60], .45), (np.s_[0:1, 1:59], .30), (np.s_[1:47, 0:1], .22)): a[sl] = a[sl] * (1 - k) + edge * k
     y, x = np.mgrid[0:48, 0:60]; a += (np.exp(-np.hypot(x - 2.5, y - 1.5)**2 / 4) * 70)[..., None]
     if elite:

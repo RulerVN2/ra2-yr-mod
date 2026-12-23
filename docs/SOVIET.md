@@ -48,7 +48,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Màu xanh lá vàng (`170,255,40`) để phân biệt với xanh điện của Tesla và cam của napalm. Desolator giữ màu xanh lá gốc.
 - `IsDesolator=yes` của Ares bật kiểu triển khai vốn chỉ dành cho ID `DESO`; `ImmuneToRadiation=yes` khiến game chỉ phát lại khi vùng phóng xạ đã nguội (đọc từ `0x52138C`).
 - Hình tự dựng (`tools/make_liquidator.py`): giữ dáng vác máy trên vai và quỳ cắm máy của Desolator; đồ bảo hộ than, tạp dề chì, giáp vai màu phe, mặt nạ mắt xanh, lò phóng xạ sau lưng. Hiệu ứng `tools/make_liquidator_fx.py`, tiếng `SVLiquidatorAttack` và `SVLiquidatorField`.
-- Cameo tạm mượn của Desolator, chờ tranh. Giọng nói mượn của Desolator.
+- Cameo từ tranh của tác giả mod (`tools/cameo_src/liquidator.jpg`). Giọng nói mượn của Desolator.
 - Máy tính: Nga và Cuba có thêm đội hai Desolator, Libya có đội hai Liquidator, đội Desolator cũ của Iraq đổi sang Liquidator.
 - Kiểm tra: `tests/test_liquidator.py`. Chưa thử trong game.
 
@@ -58,7 +58,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Ở trong nhà dùng `SVUCFlak`: 36 mỗi 25 khung hình như khi đứng ngoài, tầm 6, chỉ bắn mặt đất.
 
 - Luồng lửa (`tools/make_flame_fx.py`): hạt lửa nhỏ kéo theo cụm lửa `SVFPF` mỗi khung hình, mỗi khung một hình riêng để luồng không lặp hoa văn; trúng đích dùng `SVFHX`.
-- Cameo từ tranh của tác giả mod (`tools/cameo_src/volt.jpg`, `flame.jpg`, `firebrand.jpg`; `python3 tools/make_infantry_cameo.py assets/soviet volt flame firebrand`). Giọng nói mượn của Tesla Trooper và Conscript.
+- Cameo từ tranh của tác giả mod (`tools/cameo_src/volt.jpg`, `flame.jpg`, `firebrand.jpg`; `python3 tools/make_infantry_cameo.py assets/soviet volt flame firebrand liquidator`). Giọng nói mượn của Tesla Trooper và Conscript.
 - Kiểm tra: `tests/test_commissariat.py`. Chưa thử trong game.
 
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
