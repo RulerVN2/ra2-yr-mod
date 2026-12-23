@@ -17,7 +17,7 @@ class Linebacker(unittest.TestCase):
             for i in range(1, int(R[u]['WeaponCount']) + 1):
                 for p in ('', 'Elite'):
                     w = R[R[u][f'{p}Weapon{i}']]
-                    self.assertIn(w['Projectile'], ('Invisible4', 'AAHeatSeeker'))      # hai loai dan goc AA=yes, AG=no
+                    self.assertIn(w['Projectile'], ('Invisible4', 'AAHeatSeeker', 'ALSeekerE'))      # cac loai dan goc AA=yes, AG=no
                     self.assertEqual(w['Range'], '10')
 
     def test_cycle_and_upgrade(self):

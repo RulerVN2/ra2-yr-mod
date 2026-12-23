@@ -78,8 +78,7 @@ class Patriot(unittest.TestCase):
     def test_same_strength_as_the_original(self):
         w, p = self.R['RedEye2'], self.R['ALPatriotMsl']; self.assertTrue(75 <= int(w['Damage']) * int(w['Burst']) <= 77); self.assertFalse({'ROF', 'Range', 'Warhead'} & set(w))
         self.assertEqual((p['AA'], p['AG'], p['Image']), ('yes', 'no', 'ALPTRM')); self.assertFalse({'Cost', 'Strength', 'Power', 'Range'} & set(self.R['NASAM']))
-        for n in ('alptrm.vxl', 'alptrm.hva', A['GAPTRT']['CameoPCX']): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)), n)
-        self.assertEqual(A['ALPTRM']['LaserTrail.Types'], 'ALPatriotTrail'); self.assertIn('ALPatriotTrail', A)
+        self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'allied', A['GAPTRT']['CameoPCX'])))
 
 
 if __name__ == '__main__':

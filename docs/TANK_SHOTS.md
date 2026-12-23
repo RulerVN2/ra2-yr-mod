@@ -15,7 +15,7 @@ Theo cách của Mental Omega: không thấy viên đạn bay, chỉ có chớp 
 | Rất lớn (`TKFX`) | Abrams, Arbalest, Apocalypse khi lên tinh nhuệ |
 
 - Flak bắn đất (Flak Track, Flak Trooper) cũng ẩn viên đạn tròn; độ tản mát và tốc độ giữ nguyên.
-- Còn thấy đạn: Mortarman, tàu khu trục, Grand Cannon và pháo tầm xa khác, vì đạn cầu vồng cần nhìn thấy để né. Tên lửa cũng giữ nguyên.
+- Còn thấy đạn: Mortarman, tàu khu trục, Grand Cannon và pháo tầm xa khác, vì đạn cầu vồng cần nhìn thấy để né. Tên lửa: xem `docs/MISSILES.md`.
 - Sát thương, tầm bắn, tốc độ bắn không đổi.
 
 ## Lửa đầu nòng

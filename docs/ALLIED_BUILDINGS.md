@@ -74,7 +74,7 @@ Thay hình Patriot gốc cho mọi nước Đồng Minh. Dáng theo mẫu "Patri
 - Sửa so với mẫu: mẫu xếp 32 hướng quay vào file công trình, nhưng game đọc các khung đó là trạng thái thường / hư hại nên tháp sẽ không quay. Nay tách bệ (`ggptrt`) và tháp (`ggptrl`, `TurretAnim`). Màu phe giảm còn khoảng 5% trên bệ. Bỏ hiệu ứng ngôi sao và vòng tròn ở đầu nòng, điểm nổ.
 - Không lấy phần chỉ số của mẫu (công trình riêng sau Battle Lab, giá 1.350, tầm 12,5, dò tàng hình) vì yêu cầu là thay Patriot gốc. Giá, máu, điện, tầm, nhịp bắn giữ nguyên.
 - `RedEye2` (chỉ Patriot dùng): bắn nối tiếp từ hai cụm ống, 2 x 38 = 76, bản gốc 1 x 75.
-- Tên lửa riêng `alptrm.vxl` (`tools/make_patriot_missile.py`) và vệt khói mỏng `ALPatriotTrail` (LaserTrail của Phobos, khai báo ở artmod.ini).
+- Tên lửa `ALPTRM`, vệt khói và chớp phóng theo bộ chung ở `docs/MISSILES.md`.
 - `PrimaryFireFLH=60,57,105`: 60 và 57 đo từ hình, 105 suy ra từ bản gốc; cần xem trong game.
 - Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> patriot`, lọc cả ba file bằng `tools/vanilla_grade.py`.
 - Chưa thử trong game.
