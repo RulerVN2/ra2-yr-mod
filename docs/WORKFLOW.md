@@ -79,6 +79,13 @@ Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script
 - (Bản 88, nay chỉ dùng khi dựng thử) **Đồng Minh chung một nền ban ngày** (đối chiếu 47 cameo Đồng Minh và 69 cameo nhà của MO): `allied(seed, chân trời, 'dong'|'co'|'cat'|'duong'|None)`, trời nhạt nhiều mây, đất trầm; `None` là chỉ có trời, cho máy bay. Không tím, cam hoàng hôn hay xanh đêm. Thân xe thép sẫm (`tram`), vùng tối không đen đặc (`nang`), xe nằm giữa khung và rộng 50 đến 58 trên 60 điểm ảnh, dải tên xám trong. Đích đo: sáng trung bình khoảng 130, độ rực khoảng 25 đến 32.
 - Máy yếu bộ nhớ thì đặt `CAM_POOL=1` (Prism Gunship tốn nhất).
 - **Bộ binh:** giữ tranh của người chơi trong `tools/cameo_src`, chỉ chỉnh sáng và lên khung chung.
+- **Cameo chiêu hỗ trợ vẽ theo Mental Omega** (người dùng dặn, bản 117; đã xem đủ 94 cameo chiêu của MO):
+  - Mỗi chiêu là một cảnh riêng kín khung, KHÔNG dùng nền chung của phe như cameo xe và nhà.
+  - Một tông màu chủ đạo cho cả ảnh, mỗi chiêu một tông, liếc qua là phân biệt được.
+  - Một vật thể to, nhìn gần, được phép bị khung cắt bớt; có chất liệu thật (thép xước, vải dù, vải nhung), nền mờ.
+  - KHÔNG viền đen, KHÔNG biểu tượng phẳng, mũi tên, đồng xu, tấm khiên vẽ kiểu icon.
+  - Số đo trung bình của MO: sáng 125, tương phản 54, độ gắt giữa hai điểm ảnh cạnh nhau 19. Kiểu dán icon cũ (bản 115, 116) là 72 và 36.
+  - Dựng cảnh: `tools/blender/cameo_chieu.py` (Blender Cycles), rồi `tools/make_power_cameos.py` thêm nét cọ, ép tông, in chữ.
 - **Phe Xô Viết có nền riêng:** đồng tuyết công nghiệp do tác giả mod vẽ (`tools/cameo_bg/soviet_tundra.png`), dải tên xám. Bộ cameo trong `assets/soviet` do tác giả mod làm lại là bản chuẩn: `make_cameos.py` từ chối vẽ đè (danh sách `BY_HAND`). Cameo mới của phe dùng `tundra()` thay cho `scene(...)`, `key=KEY`; dải tên xám tự áp dụng khi file nằm trong `assets/soviet`. Lửa trên nền sáng thì giảm quầng (`glow=.35`).
 - Tranh bộ binh Xô Viết có nền tối thì tách người bằng mặt nạ `tools/cameo_src/<tên>_mask.png` rồi đặt lên nền chung (bảng `SNOW` trong `make_infantry_cameo.py`). Tranh mới nên vẽ sẵn trên nền tuyết hoặc trời xám như Liquidator.
 - Thêm đơn vị: một hàm dựng cảnh và một dòng trong bảng `UNITS`.
