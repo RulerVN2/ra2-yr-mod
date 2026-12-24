@@ -24,7 +24,7 @@ class Colibri(unittest.TestCase):
     def test_weapon_choice(self):
         """bom o vi tri Primary va chi nhan cong trinh; het bom thi NoAmmoWeapon chuyen sang sung, sung ban duoc moi thu va khong an vach dan"""
         self.assertEqual((U['Primary'], U['ElitePrimary'], U['Secondary'], U['EliteSecondary']), (*BOM, *GUN)); self.assertEqual((U['NoAmmoWeapon'], U['NoAmmoAmount']), ('1', '0')); self.assertNotEqual(U.get('NoSecondaryWeaponFallback'), 'yes')
-        for w in BOM: self.assertEqual((R[w]['CanTarget'], R[w]['Ammo']), ('building', '1'))
+        for w in BOM: self.assertEqual((R[w]['CanTarget'], R[w]['Ammo']), ('buildings', '1'))
         for w in GUN: self.assertNotIn('CanTarget', R[w]); self.assertEqual(R[w]['Ammo'], '0'); self.assertGreater(float(R[w]['Range']), 4 * float(R[BOM[0]]['Range']))
         p = R[R[GUN[0]]['Projectile']]; self.assertEqual((p['AA'], p['AG']), ('yes', 'yes')); self.assertEqual(R[R[BOM[0]]['Projectile']]['Vertical'], 'yes')
 
