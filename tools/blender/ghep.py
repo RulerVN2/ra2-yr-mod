@@ -48,7 +48,7 @@ if __name__=='__main__':
         else:
             a=load(T+'_a.shp'); N=inf['loop']; na=a.copy(); assert len(a)==4*N; cu=np.where(a[0]>0,a[0],b[0]); bib=load(T+'bb.shp') if inf['bib'] else None
             if bib is not None: cu=np.where(cu>0,cu,bib[0])
-            g=khop('a0',sang(cu)); body=p.map(do,[('than',0,0,g),('thanhong',1,0,g)]); L=[p.map(do,[(f'{c}{k}',i,0,g) for k in range(N)],4) for i,c in enumerate('ab')]; nm[:30]=np.stack([x[0] for x in p.map(do,[(f'mk{k}',0,0,g) for k in range(30)],4)])
+            g=khop('a0',sang(cu)*inf.get('dich',1)); body=p.map(do,[('than',0,0,g),('thanhong',1,0,g)]); L=[p.map(do,[(f'{c}{k}',i,0,g) for k in range(N)],4) for i,c in enumerate('ab')]; nm[:30]=np.stack([x[0] for x in p.map(do,[(f'mk{k}',0,0,g) for k in range(30)],4)])
             for i in (0,1):
                 f0,l0,s0=L[i][0]; t=body[i][0].copy(); q=(t>0)&(f0>0)&~l0; t[q]=f0[q]                    # than lay anh sang hat tu phan phat sang
                 lv=np.stack([np.where(x[1],x[0],0) for x in L[i]])

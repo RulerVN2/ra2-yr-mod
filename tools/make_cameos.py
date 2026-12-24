@@ -72,6 +72,7 @@ def m_humvee():
 def m_robot(): import make_robot_tank as M; M.VOX = 6; return [dense(M.body(), 6), dense(M.turret(0), 6, .1)]
 def m_skyhammer(): import make_skyhammer as M; M.VOX = 6; return [dense(M.truck(1), 6)]
 def m_raptor(): return coarse([(T2 + 'usf22.vxl', 0.)])
+def m_sapsan(): return coarse([('assets/soviet/svsps.vxl', 0.)])
 def m_abrams(): return coarse([(T3 + 'usm1.vxl', 0.), (T3 + 'usm1tur.vxl', .06)], 5, 2)
 def m_apache(): return coarse([(T2 + 'usapch.vxl', 0.)], 5, 1)
 def m_thunderbird(): return coarse([(T3 + 'usthbd.vxl', 0.)], 4, 1)
@@ -333,6 +334,8 @@ def u_robot(pal):
     return render(pal, m_robot(), allied(58, 19, 'duong'), -38, 17, 49, 30, 23, under=un)
 def u_skyhammer(pal):
     return render(pal, m_skyhammer(), allied(27, 18, 'cat'), -38, 17, 55, 30, 23.5, glass=(30, 46, 84))
+def u_sapsan(pal):
+    return render(pal, m_sapsan(), tundra(), 46, 27, 56, 30, 20, shade=0, team=RED, key=(.86, .82, .74), glass=(26, 34, 44))
 def u_apache(pal):
     return render(pal, m_apache(), allied(66, 33, 'cat'), 38, 8, 57, 30, 21, dist=170, sunx=-.8, shade=0, glass=(28, 40, 78), brush=6)
 def u_raptor(pal):
@@ -368,6 +371,11 @@ def b_sovlab(pal): return house(pal, 'assets/soviet/ngslab.shp', tundra(9, 26, .
 def b_commissar(pal):
     bg = tundra(14, 27, .7)
     return house(pal, 'assets/soviet/ngscom.shp', bg, 56, 2, -1, (110, 66, 40), k=1, team=RED)
+def b_airbase(pal):
+    from make_orbital_cameos import sprite
+    bg = render(pal, m_sapsan(), tundra(), -44, 18, 24, 45.5, 9.5, sunx=-.8, shade=0, team=RED, key=(.86, .82, .74))                  # thap va ham ben trai, duong bang cheo xuong, mot Sapsan nho tren troi
+    im = sprite(pal, 'assets/soviet/ngsapbbb.shp', False, 0, team=RED); im.alpha_composite(sprite(pal, 'assets/soviet/ngsapb.shp', True, 1, team=RED)); im = im.crop((62, 72, 212, 214))
+    im = Image.fromarray((np.array(im, np.float32) * (.86, .86, .86, 1)).astype(np.uint8)); return house(pal, None, bg, 60, -5, 1, (60, 46, 36), im=im)
 def b_flak(pal):
     from vanilla_grade import load
     from make_orbital_cameos import sprite
@@ -433,6 +441,7 @@ def man(n):
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
+    'airbase': ('AIRBASE', 'assets/soviet/', 'svabs', b_airbase, False), 'sapsan': ('SAPSAN', 'assets/soviet/', 'svsps', u_sapsan),
     'radartruck': ('RADAR TRUCK', 'assets/allied/', 'eurdt', u_radartruck),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
     'morzh': ('MORZH', 'assets/soviet/', 'svmrz', u_morzh), 'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
@@ -461,7 +470,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'radartruck', 'vulcan'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None

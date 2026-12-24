@@ -10,7 +10,7 @@ import numpy as np
 from vanilla_grade import load, save
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
-NHA = ['gglrtc', 'ggorbt', 'ggarmy', 'ggshld', 'ggpurf', 'ggcwsp', 'ngslab', 'ngscom']
+NHA = ['gglrtc', 'ggorbt', 'ggarmy', 'ggshld', 'ggpurf', 'ggcwsp', 'ngslab', 'ngscom', 'ngsapb']
 RIENG = {'ggshld': 'eushld.pal', 'ggpurf': 'gapurf.pal', 'ggcwsp': 'eucwsp.pal'}
 
 find = lambda n: glob.glob(os.path.join(ROOT, '*', n + '.shp'))[0]
@@ -51,5 +51,5 @@ if __name__ == '__main__':
         if n in RIENG and len(sys.argv) > 2 and os.path.exists(p := os.path.join(sys.argv[2], RIENG[n])): a = bang(pal(p), unit)[a]
         khoet(b, a)
         if n == 'gglrtc': diu_do(b, a)
-        if n == 'ggpurf': f = load(find('ggpurfbb')); ha_san(b, f, b.shape[1] // 2 + 58); bo_bong(b, f); save(find('ggpurfbb'), f)
+        if n in ('ggpurf', 'ngsapb'): f = load(find(n + 'bb')); ha_san(b, f, b.shape[1] // 2 + 58); bo_bong(b, f); save(find(n + 'bb'), f)
         save(find(n), b); save(find(n + '_a'), a); print(n, a.shape)

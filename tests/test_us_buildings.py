@@ -13,7 +13,7 @@ import veterancy_table as T  # noqa: E402
 
 P = np.array(json.load(open(os.path.join(ROOT, 'tools', 'airforce_hq', 'unitt.json'))), float)
 A = T.load(os.path.join(ROOT, 'mod', 'artmod.ini'))
-SHEETS = {'GAARMY': ('usa_t1/ggarmy', 48), 'GAORBT': ('usa_t2/ggorbt', 48), 'GALRTC': ('usa_t3/gglrtc', 24), 'GAAFHQ': ('allied/ggafhq', 48), 'GACWSP': ('allied/ggcwsp', 48), 'GASHLD': ('allied/ggshld', 48), 'GAPURF': ('allied/ggpurf', 48), 'NASLAB': ('soviet/ngslab', 32), 'NASCOM': ('soviet/ngscom', 32)}
+SHEETS = {'GAARMY': ('usa_t1/ggarmy', 48), 'GAORBT': ('usa_t2/ggorbt', 48), 'GALRTC': ('usa_t3/gglrtc', 24), 'GAAFHQ': ('allied/ggafhq', 48), 'GACWSP': ('allied/ggcwsp', 48), 'GASHLD': ('allied/ggshld', 48), 'GAPURF': ('allied/ggpurf', 48), 'NASLAB': ('soviet/ngslab', 32), 'NASCOM': ('soviet/ngscom', 32), 'NASAPB': ('soviet/ngsapb', 48)}
 load = lambda f: G.load(os.path.join(ROOT, 'assets', f + '.shp'))
 
 

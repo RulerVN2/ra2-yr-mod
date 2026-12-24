@@ -20,7 +20,7 @@ class Looks(unittest.TestCase):
                 on = (a[k * m:(k + 1) * m] > 0); u = on.any(0); self.assertFalse((b[k][u] > 0).any(), n); self.assertTrue(u.any(), n)
 
     def test_bibs_are_registered(self):
-        own = {v['BibShape'] for v in A.values() if v.get('BibShape', '').startswith('GG')}; self.assertIn('GGPURFBB', own)
+        own = {v['BibShape'] for v in A.values() if v.get('BibShape', '').startswith(('GG', 'NG'))}; self.assertIn('GGPURFBB', own)
         for v in A.values():
             b = v.get('BibShape')
             if b and glob.glob(os.path.join(ROOT, 'assets', '*', b.lower() + '.shp')): self.assertIn(b, own)
@@ -28,7 +28,7 @@ class Looks(unittest.TestCase):
 
     def test_hull_shadow_never_covers_bib(self):
         """game ve bong than truoc, san bi loai o moi diem co bong: Ore Purifier tung mat ca san vi the"""
-        for n in ('ggpurf', 'ggafhq'):
+        for n in ('ggpurf', 'ggafhq', 'ngsapb'):
             b, s = shp(find(n)), shp(find(n + 'bb'))
             for k in (0, 1): self.assertTrue((s[k] > 0).any(), n); self.assertFalse(((b[len(b) // 2 + k] > 0) & (s[k] > 0)).any(), (n, k))
 
@@ -40,7 +40,7 @@ class Looks(unittest.TestCase):
         pal = json.load(open(os.path.join(ROOT, 'tests', 'unit_luma.json'))); L = np.array(pal, float)
         for n in NHA + ['ggafhq']:
             b, a = shp(find(n)), shp(find(n + '_a')); f = np.where(a[0] > 0, a[0], b[0])
-            if n == 'ggpurf': f = np.where(f > 0, f, shp(find('ggpurfbb'))[0])
+            if n in ('ggpurf', 'ngsapb'): f = np.where(f > 0, f, shp(find(n + 'bb'))[0])
             m = f > 0; t = (f >= 16) & (f < 32); l = L[f]; self.assertGreater(t.sum() / m.sum(), .048, n); self.assertTrue(80 < l[m & ~t].mean() < 112, n)
             d = (np.abs(np.diff(l, axis=1))[m[:, 1:] & m[:, :-1]].mean() + np.abs(np.diff(l, axis=0))[m[1:] & m[:-1]].mean()) / 2; self.assertGreater(d, 22, n)
 

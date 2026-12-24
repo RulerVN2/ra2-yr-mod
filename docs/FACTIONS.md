@@ -11,6 +11,7 @@
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.
 - **Eastern Bloc**: hạt nhân, máy bay không người lái, bộ binh chất lượng.
 - **Latin Union** (Mỹ Latinh): phục kích, tốc độ, khói và napalm, rẻ.
+- Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
 
 ## Khối xã hội chủ nghĩa Châu Á (dự kiến)
 - **Trung Quốc**: đông, xe chậm nhưng rất trâu, EMP.

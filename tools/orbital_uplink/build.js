@@ -1,4 +1,4 @@
-// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|flak|sentry|patriot>
+// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|airbase|flak|sentry|patriot>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const SCENES={
  orbital:{name:'ggorbt',W:200,T:200,CY:30,top:70,ss:4,ao:.05,glow:G,burn:[[-26,8,10,9],[22,2,10,9],[2,36,10,7],[34,28,8,7],[-34,-14,6,8]]},
@@ -9,6 +9,7 @@ const SCENES={
  purifier:{name:'ggpurf',loop:24,W:300,T:290,CX:15,CY:52.5,top:90,ss:4,ao:.05,glow:G.concat([98,99,228,229]),bib:true,burn:[[-22,6,12,10],[-46,46,12,9],[-8,30,10,9],[18,40,11,8],[-14,-58,8,10],[22,4,9,8]],own:'gapurf'},      // 4x3 o, hang o ngoai cung la nen xe chay (bib)
  sovlab:{name:'ngslab',loop:16,W:268,T:270,CY:45,top:130,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-46,30,13,11],[30,40,12,10],[-4,2,10,12],[-20,-46,9,11],[58,10,10,9],[2,66,12,8]]},      // 3x3 o
  commissariat:{name:'ngscom',loop:16,W:240,T:250,CX:15,CY:37.5,top:118,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-40,-4,11,10],[-8,14,10,9],[26,26,10,8],[-2,-34,9,11],[52,34,9,7]]},      // 3x2 o
+ airbase:{name:'ngsapb',dich:.88,loop:24,W:316,T:276,CX:-30,CY:60,top:100,ss:4,ao:.05,warm:true,bib:true,glow:[240,241,242,243,244,245,246],burn:[[-86,34,14,11],[-28,-26,10,12],[-44,14,12,9],[20,28,12,8],[-10,58,13,8],[8,-22,9,8]]},      // 3x5 o, duong bang la nen (bib)
  flak:{name:'ngsflk',W:130,T:130,CY:15,top:17,ss:5,ao:.05,warm:true,grow:.5,turret:'ngsflt',burn:[[-14,18,9,7],[12,10,8,7],[2,30,8,6]]},      // 1x1 o, thap phao xoay la file rieng
  sentry:{name:'ngssnt',W:130,T:130,CY:15,top:15,ss:5,ao:.05,warm:true,grow:.5,turret:'ngssnl',burn:[[-14,16,9,7],[12,10,8,7],[2,28,8,6]]},      // 1x1 o, thap sung xoay la file rieng
  patriot:{name:'ggptrt',W:130,T:140,CY:15,top:16,ss:5,ao:.05,turret:'ggptrl',grow:.5,burn:[[-14,18,9,6],[13,10,8,6],[2,29,8,5]]}}

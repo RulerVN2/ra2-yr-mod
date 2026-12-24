@@ -134,6 +134,7 @@ MO có hơn 20 lớp giáp nhà, nhưng với vũ khí thường chúng cho kế
 | Construction Yard | 1400 → 2500 |
 | Battle Lab | 850 → 1500 |
 | AFC HQ, sân bay | 600 → 1300 |
+| Airbase (Xô Viết) | 1100, công trình mới |
 | War Factory, Radar | 1000 → 1200 |
 | Barracks | 500 → 900 |
 | Nhà máy lọc quặng | 1000, đổi sang bê tông |

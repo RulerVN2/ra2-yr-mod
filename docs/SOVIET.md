@@ -61,6 +61,38 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Cameo từ tranh của tác giả mod (`tools/cameo_src/volt.jpg`, `flame.jpg`, `firebrand.jpg`; `python3 tools/make_infantry_cameo.py assets/soviet volt flame firebrand liquidator`). Giọng nói mượn của Tesla Trooper và Conscript.
 - Kiểm tra: `tests/test_commissariat.py`. Chưa thử trong game.
 
+## Airbase (ID `SVAIRB`, hình `NASAPB`; mọi nước Soviet)
+Sân bay dùng chung cho Russia, Eastern Bloc và Latin Union, theo đúng cách của Mental Omega (Soviet Airbase). Đóng vai trò tách khỏi Radar: không cho bản đồ nhỏ, bù lại rẻ hơn Air Force Command.
+
+| | Air Force Command (Đồng Minh) | Airbase | Soviet Airbase của Mental Omega |
+|---|---|---|---|
+| Giá, máu | 1000, 1300 | 800, 1100 | 1000, 1100 |
+| Radar | có | không | không |
+| Số ô, chỗ đậu | 4x4, 4 | 3x5, 4 | 3x5, 4 |
+
+- Cần Refinery và Construction Yard, tốn 50 điện, giáp `wood`. Máy tính tự xây (`AIBuildThis=yes`).
+- Bốn chỗ đậu so le trên một đường băng. `DockingOffset` trong `artmod.ini` bằng `DOCK` trong `airbase.js` nhân 256 / 42,43.
+- Máy bay mọi phe đậu được ở mọi sân bay (`Dock` của Intruder, Black Eagle, F-22, Thunderbird có thêm `SVAIRB`), nên chiếm được sân đối phương vẫn dùng bình thường.
+- Đường băng là lớp sàn riêng (`ngsapbbb`), máy bay luôn nằm trên. Radar và ống gió: `ngsapb_a` (24 khung). Đèn chạy dọc đường băng: `ngsapb_b` (15 khung), tắt khi mất điện.
+- Dựng lại: `node tools/orbital_uplink/build.js <tạm> airbase` chép vào `assets/soviet`, `dump.js`, `tools/blender/nha.py`, `tools/blender/ghep.py` (xem `WORKFLOW.md`), rồi `tools/make_airbase_lamps.py <unit.pal> <thư mục dump>`; cameo `tools/make_cameos.py <data.json> - airbase`.
+- Kiểm tra: `tests/test_airbase.py`. Chưa thử trong game.
+
+## Sapsan (ID `SVSPS`; mọi nước Soviet)
+Máy bay cường kích chung của Airbase, vai trò như Foxtrot của Mental Omega. Hình tự thiết kế: hai đuôi đứng, cánh mũi nhỏ, cụm ống phóng dưới cánh.
+
+| | F-22 Raptor | Sapsan | Foxtrot của Mental Omega |
+|---|---|---|---|
+| Giá, máu | 1400, 170 | 1300, 190 | 1350, 230 |
+| Mỗi lần xuất kích | 2 tên lửa 105, trúng một điểm | 4 rocket 70, mỗi quả nổ lan 1 ô | tên lửa tách đầu đạn 70, nổ lan |
+| Mạnh với | xe | đám lính, cụm xe nhẹ | đám lính, cụm xe nhẹ |
+| Yếu với | lính | công trình (15 đến 22%) | công trình (10 đến 20%) |
+
+- Tinh nhuệ: 6 rocket 75, tầm 7, bay nhanh hơn. Giáp `aircraft`, tự hồi máu như máy bay khác.
+- Giọng mượn của phi công Krechet và phi công MiG trong game gốc. Tiếng rocket `SVSapsanAttack` tự tổng hợp.
+- Máy tính Soviet có đội 3 chiếc khi đã có Airbase (đội `0F71A01A-G`, kịch bản của Harrier gốc).
+- Dựng lại: `python3 tools/make_sapsan.py <normals.json> <tạm>`, rồi `tools/blender/to_khoi.py` hệ số .95, cập nhật dấu trong `tools/fit_units.json`; cameo `tools/make_cameos.py <data.json> - sapsan`.
+- Kiểm tra: `tests/test_airbase.py`. Chưa thử trong game.
+
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
 - Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Mọi phe có Apocalypse đều dùng bản này.
 - Hình tạc lại lần hai ở bản 104 (`tools/make_apocalypse.py`) theo tranh và gói V2 của chủ mod: bốn cụm xích rời bốn bánh, chắn bùn sọc màu phe, biển sao, mũi dốc bốn hàng gạch giáp có cáp kéo vòng quanh, hàng gân húc bùn, sáu ống khói mỗi vai, tháp boong-ke vát cạnh đinh tán có sao hai má, hai khối phóng tên lửa bốn ống ở hai sườn tháp, vòm chỉ huy kính xanh, hộp ngắm, hai ăng-ten, khoang tụ Tesla hai bên thân, hai thùng dầu nằm ngang sau đuôi.

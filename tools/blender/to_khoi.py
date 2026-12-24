@@ -58,7 +58,7 @@ TRAN = ((8, 8, 5), (10, 9, 6), (11, 10, 6))                                     
 
 MIN = re.compile('usm1|eurdt')                                                         # model net cao co nhieu mat vat: lam muot phap tuyen, hong dung tran tram hon
 
-BAY = re.compile('usapch|usf22|usthbd|usskyd|eupgs|svkr|usrob')                 # khong co banh xich
+BAY = re.compile('usapch|svsps|usf22|usthbd|usskyd|eupgs|svkr|usrob')                 # khong co banh xich
 
 def chat(base, l0):
     """chat lieu theo mau son goc: 0 thep xanh, 1 reu, 2 xam trung tinh (xich, nong, lop), 3 mau rieng (vang, cam, kinh)"""
