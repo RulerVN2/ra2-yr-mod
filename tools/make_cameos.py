@@ -446,6 +446,7 @@ def p_shift(pal):
         m = np.array(o, np.float32) / 255; e = np.clip(soft(m, 5) * 2 - m, 0, 1) * (1 - m); add(img, e, (90, 210, 235)); img[:] = mix(img, (8, 26, 48), m * np.clip((y - py + 17 * k) / (9 * k), .35, 1))
     man(20.5, 31.5, 1.02); man(40., 31.5, 1.02); man(30, 34.5, 1.3); return img
 def p_chrono(fn): return lambda pal: getattr(__import__('make_chrono_cameos'), fn)(sys.modules[__name__], pal)
+def p_nga(fn): return lambda pal: getattr(__import__('make_russia_cameos'), fn)(sys.modules[__name__], pal)
 def p_airborne(pal): return drops(scene(44, (36, 92, 168), (176, 210, 232), (96, 112, 84), 4, cloud=(.42, (246, 249, 252), .85), far=('hill', (92, 124, 140), 7, 5)), ((49, 8, 5.4, 5, 1), (10, 13, 6.4, 5, 1), (29, 9, 10.5, 7, 1)), WB)
 def p_vehicle(pal):
     sky = scene(44, (126, 110, 128), (250, 206, 146), (120, 96, 76), 12, cloud=(.42, (255, 226, 186), .8), far=('hill', (156, 120, 108), 7, 5)); return render(pal, m_humvee(), drops(sky, ((19, 8, 9, 5, 0), (41, 8, 9, 5, 0), (30, 8.5, 10, 7, 0)), TN), 38, 9, 29, 30, 27.5, sunx=-.8, shade=0, glass=(30, 46, 84), tone=.9)
@@ -482,6 +483,7 @@ UNITS = {
     'shieldcmd': ('SHIELD CMD', 'assets/allied/', 'eushc', b_shield, False), 'purifier': ('ORE PURIFIER', 'assets/allied/', 'alpur', b_purifier, False), 'force': ('FORCE SHIELD', 'assets/allied/', 'eufsh', p_force, False),
     'warshop': ('WARSHOP', 'assets/allied/', 'eucws', b_warshop, False), 'shift': ('CHRONO SHIFT', 'assets/allied/', 'eucsh', p_shift, False), 'rewind': ('REWIND', 'assets/allied/', 'eucrw', p_chrono('rewind'), False), 'overdrive': ('OVERDRIVE', 'assets/allied/', 'eucov', p_chrono('overdrive'), False),
     'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'tanya': ('TANYA', T3, 'ustny', man('tanya')), 'volt': ('VOLT TROOPER', 'assets/soviet/', 'svvlt', man('volt')), 'flame': ('FLAME TROOPER', 'assets/soviet/', 'svflm', man('flame')), 'liquidator': ('LIQUIDATOR', 'assets/soviet/', 'svliq', man('liquidator')), 'firebrand': ('FIREBRAND', 'assets/soviet/', 'svfbr', man('firebrand')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),
+    'grid': ('POWER GRID', 'assets/soviet/', 'svgrd', p_nga('grid'), False), 'overload': ('OVERLOAD', 'assets/soviet/', 'svovd', p_nga('overload'), False), 'tankdrop': ('TANK DROP', 'assets/soviet/', 'svtdp', p_nga('tankdrop'), False), 'terrordrop': ('TERROR DROP', 'assets/soviet/', 'svtrd', p_nga('terrordrop'), False), 'elitetrain': ('TRAINING', 'assets/soviet/', 'svetr', p_nga('elitetrain'), False),
     'airborne': ('AIRBORNE', 'assets/allied/', 'usab', p_airborne, False), 'vehdrop': ('VEHICLE DROP', 'assets/allied/', 'usvd', p_vehicle, False), 'scan': ('ORBITAL SCAN', T2, 'ussc', p_old('make_orbital_cameos', 'power_scan'), False), 'mark': ('TARGET MARK', T2, 'usmk', p_old('make_orbital_cameos', 'power_mark'), False),
 }
 
@@ -493,7 +495,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter', 'grid', 'overload', 'tankdrop', 'terrordrop', 'elitetrain'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None

@@ -50,7 +50,7 @@ class BunkerDrop(unittest.TestCase):
 
     def test_dropped_bunker_is_the_original(self):
         """tac gia mod muon hinh va ten Battle Bunker goc, khong con ham rieng"""
-        self.assertEqual((B['Image'], B['UIName']), ('NABNKR', 'Name:NABNKR')); self.assertNotIn('Image', R['NABNKR']); self.assertNotIn('NABNKR', A); self.assertNotIn('NASBNK', A); self.assertEqual(P['Name'], 'Bunker Drop')
+        self.assertEqual((B['Image'], B['UIName']), ('NABNKR', 'Name:NABNKR')); self.assertNotIn('Image', R['NABNKR']); self.assertNotIn('NABNKR', A); self.assertNotIn('NASBNK', A); self.assertEqual(P['Name'], 'Instant Shelter')
         self.assertFalse([f for f in os.listdir(SV) if f.startswith('ngsbnk')]); self.assertEqual(P['SidebarImage'], 'BNKRICON'); self.assertNotIn('SidebarPCX', P)
 
 

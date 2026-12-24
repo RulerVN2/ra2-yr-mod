@@ -39,8 +39,10 @@ class Labs(unittest.TestCase):
         for q in ('Navy', 'Kirov'): self.assertLessEqual({'Confederation', 'Africans', 'Arabs'}, n[q])
 
     def test_support_power_slots_left_free(self):
-        """chieu ho tro cua ba nha se thiet ke sau: SuperWeapon va SuperWeapon2 con trong, nang cap an nam o SuperWeapons cua Ares"""
-        for k in NHA: self.assertIn(R[k].get('SuperWeapon', 'none'), ('none',), k); self.assertNotIn('SuperWeapon2', R[k])
+        """chieu cua Latin Union va Eastern Bastion lam sau: SuperWeapon va SuperWeapon2 con trong, nang cap an nam o SuperWeapons cua Ares. Chieu cua Nga: test_russia_powers.py"""
+        for k in NHA:
+            if k == 'SVURAL': continue
+            self.assertIn(R[k].get('SuperWeapon', 'none'), ('none',), k); self.assertNotIn('SuperWeapon2', R[k])
         for k in ('LTNapalmUpgradeSW', 'EBNuclearUpgradeSW'):
             s = R[k]; self.assertEqual((s['SW.AutoFire'], s['SW.ShowCameo'], s['SW.AlwaysGranted'], s['IsPowered']), ('yes', 'no', 'no', 'no')); self.assertIn(k, R['SuperWeaponTypes'].values()); self.assertIn(k, L(R['LTNAPS']['SuperWeapons']) + L(R['EBNCNV']['SuperWeapons']))
 

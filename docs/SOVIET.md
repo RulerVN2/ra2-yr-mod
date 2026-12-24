@@ -6,12 +6,12 @@
 Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu. Vai trò theo Field Bureau của Mental Omega, bỏ phần nhà tù và nghiên cứu ngược.
 
 - 800$, 1000 máu, giáp `wood`, tốn 50 điện, cần Construction Yard và Barracks, chỉ xây một.
-- **Mở khóa:** Tesla Trooper, lính riêng của từng phe và chiêu Bunker Drop. Tesla Trooper vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
+- **Mở khóa:** Tesla Trooper, lính riêng của từng phe và chiêu Instant Shelter. Tesla Trooper vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
 - **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper) và Flame Trooper; Eastern Bastion có Tesla Trooper và Flame Trooper; Latin Union có Tesla Trooper, Firebrand và Camaleon.
 - Máy tính tự xây (`AIBuildThis=yes`). Có thêm đội lính riêng cho máy từng phe. Các đội cũ có Tesla Trooper của máy chơi Nga sẽ thiếu phần lính đó.
 - Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> commissariat`, lọc bằng `vanilla_grade.py --warm` (trừ `ngscom_a`). Cờ bay, đèn pha quét, đèn báo nháy. Khi hỏng: cờ rách, cột loa gãy, đèn tắt.
 
-### Bunker Drop (chiêu `SVFieldBunkerSW`, công trình `SVBNKF`)
+### Instant Shelter (trước bản 115 tên là Bunker Drop; chiêu `SVFieldBunkerSW`, công trình `SVBNKF`)
 - 800$ mỗi lần, hồi 5,5 phút, thả một Battle Bunker kèm hai Conscript. Chỉ đặt được trong 9 ô quanh Commissariat hoặc Construction Yard, trên đất liền. Mất điện thì không dùng được. Máy tính không dùng.
 - Hầm thả xuống là Battle Bunker gốc: cùng tên, hình, cảnh dựng, hiệu ứng nổ, 950 máu, giáp `defense`, 5 chỗ. Tách ID chỉ để có sẵn lính bên trong. Không xây được từ thanh bên (`TechLevel=11`).
 - Từ bản 77 bỏ hầm bê tông riêng của mod (Field Bunker) theo ý tác giả. Cameo của chiêu là cameo Battle Bunker gốc của game (`SidebarImage=BNKRICON`).
@@ -54,7 +54,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 
 ### Battle Bunker và Flak Trooper
 - Battle Bunker mở khóa như bản gốc, chỉ cần Construction Yard, không cần Commissariat.
-- Flak Trooper vào được Battle Bunker, kể cả hầm từ chiêu Bunker Drop (`Occupier=yes`). Cờ này của game áp dụng cho mọi nhà chiếm được, nên Flak Trooper cũng vào được nhà dân, giống Mental Omega.
+- Flak Trooper vào được Battle Bunker, kể cả hầm từ chiêu Instant Shelter (`Occupier=yes`). Cờ này của game áp dụng cho mọi nhà chiếm được, nên Flak Trooper cũng vào được nhà dân, giống Mental Omega.
 - Ở trong nhà dùng `SVUCFlak`: 36 mỗi 25 khung hình như khi đứng ngoài, tầm 6, chỉ bắn mặt đất.
 
 - Luồng lửa (`tools/make_flame_fx.py`): hạt lửa nhỏ kéo theo cụm lửa `SVFPF` mỗi khung hình, mỗi khung một hình riêng để luồng không lặp hoa văn; trúng đích dùng `SVFHX`.
@@ -422,7 +422,7 @@ Mental Omega để tham chiếu: ba nhà nghiên cứu Xô Viết đều 5000$, 
 - **Điều kiện dùng chung `SVLAB`** (`[GenericPrerequisites]` của Ares) = Citadel, War Lab hoặc Nuclear Heart. Áp dụng cho Boris, Desolator, Kirov, Dreadnought, Giant Squid, Industrial Plant, Nuclear Reactor, Iron Curtain, Nuclear Missile Silo.
 - **Đồ riêng:** Apocalypse cần Ural Secret Center. Iron Garra, Vulcan cần War Lab. Svarog, Strazh, Liquidator cần Nuclear Heart.
 - Phe khác chiếm Construction Yard Soviet vẫn xây được Citadel như bản gốc (`ForbiddenHouses` chỉ chặn Latin Union và Eastern Bastion).
-- **Chiêu hỗ trợ** của Ural Secret Center, Napalm Storage và Nuclear Converter: thiết kế sau. `SuperWeapon` và `SuperWeapon2` của ba nhà còn trống để gắn vào.
+- **Chiêu hỗ trợ**: xem `SUPPORT_POWERS.md`. Nga đã có từ bản 115; Latin Union và Eastern Bastion làm sau, `SuperWeapon` và `SuperWeapon2` của bốn nhà còn lại vẫn trống.
 - Máy tính tự xây cả năm nhà. Các đội Kirov, Dreadnought, Desolator, Svarog, Vulcan, Iron Garra, Strazh đã đổi sang nhìn nhà của đúng phe; đội Apocalypse của Nga nhìn Ural Secret Center.
 
 ### Napalm Storage

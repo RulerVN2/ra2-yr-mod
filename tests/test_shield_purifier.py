@@ -11,7 +11,7 @@ R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini
 class Shield(unittest.TestCase):
     def test_only_europe_has_force_shield(self):
         s = R['GASHLD']; self.assertIn('GASHLD', R['BuildingTypes'].values()); self.assertEqual([set(s[k].split(',')) for k in ('Owner', 'RequiredHouses')], [EU, EU]); self.assertEqual(s['Capturable'].split(';')[0].strip(), 'no')
-        for b in ('GATECH', 'NATECH', 'YATECH', 'SVURAL', 'LTWLAB', 'EBNHRT'): self.assertEqual(R[b]['SuperWeapon'].split(';')[0].strip(), 'none', b)      # ban goc cho ca ba Battle Lab
+        for b in ('GATECH', 'NATECH', 'YATECH', 'SVURAL', 'LTWLAB', 'EBNHRT'): self.assertNotIn('ForceShieldSpecial', ','.join(R[b].get(k, '') for k in ('SuperWeapon', 'SuperWeapon2', 'SuperWeapons')), b); self.assertIn('SuperWeapon', R[b], 'phai ghi de nut Force Shield cua ban goc')      # ban goc cho ca ba Battle Lab
         giver = [n for n, v in R.items() for k in ('SuperWeapon', 'SuperWeapon2', 'SuperWeapons') if 'ForceShieldSpecial' in v.get(k, '')]; self.assertEqual(giver, ['GASHLD'])
 
     def test_no_power_outage(self):

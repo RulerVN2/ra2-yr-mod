@@ -218,6 +218,13 @@ def morzhfire(k):                                                        # phun 
 def volt(k):                                                             # thuong Tesla: tach gat, tieng set hai nhip (tia chinh roi tia nhay), u dien ngan
     T = .42; t = t_(T); gate = np.repeat(k.r.random(int(T * 210) + 2) > .42, SR // 210)[:len(t)]; z = k.sweep(T, lambda q, f: min(1, q / .002) * np.exp(-q / .1) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1300 + 4200 * np.exp(-q / .06))) / .75)**2)); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.3 + .7 * gate[:n]); hum = tone(T, 240, 120, .05, .11, saw)
     return weigh(k, np.tanh(1.6 * add((crack(.001), 0, 1.), (z, 0, 1.), (z, .085, .45), (hum, .002, .38), (shot(k, 260, .3, .2, 2.2, .1), 0, .4))), .36, .52, room=.18, drive=1.5)
+def gridup(k):                                                           # Emergency Grid: ba cau dao dong lan luot, bien ap u len dan roi giu deu
+    T = 1.5; t = t_(T); p = 2 * np.pi * np.cumsum(50 + 50 * np.clip(t / .7, 0, 1)**1.3) / SR; e = np.clip(t / .12, 0, 1) * np.where(t < .85, .35 + .65 * t / .85, np.exp(-(t - .85) / .3)); u = (saw(p) + .5 * saw(p * 2.01) + .25 * np.sin(p * 6)) * e * (1 + .15 * np.sin(2 * np.pi * 12 * t))
+    dao = lambda: add((metal(k, (310, 640, 1240, 2300), .035, .25), 0, .9), (k.burst(.08, 1500, 9000, lambda f: 1, lambda f: .012), 0, .5), (tone(.2, 170, 60, .03, .06), 0, .8))
+    return weigh(k, k.reverb(np.tanh(add((u, 0, .55), (dao(), .02, .8), (dao(), .30, .9), (dao(), .58, 1.1))), .6, .22, 3000), .34, .95, (.02, .30, .58))
+def overload(k):                                                         # Tesla Overload: dien nap don len roi hai nhip set danh dong loat
+    T = .55; t = t_(T); p = 2 * np.pi * np.cumsum(160 * 2**(3.2 * (t / T)**1.4)) / SR; nap = (np.sin(p) + .4 * saw(p * .5)) * (t / T)**1.5 * (1 + .3 * np.sin(2 * np.pi * 38 * t))
+    return add((nap, 0, .45), (volt(k), .5, 1.), (volt(k), .66, .7))
 def bunkerdrop(k):                                                       # khoi be tong cham dat: cu dam tram ngan, xich thep rung, bui roi
     return weigh(k, add((cannon(k, 1.25, .8, 1.8), 0, .9), (metal(k, (240, 410, 690, 1180), .09, .5), .03, .4), (metal(k, (520, 930, 1490), .05, .3), .19, .22), (k.burst(.4, 300, 2600, lambda f: 1, lambda f: .1), .05, .35)), .5, 1.0, size=1.3, room=.24, drive=1.5)
 def sentry(k): return weigh(k, add((shot(k, 470, .50, .15, 2.4, .12), 0, 1), (shot(k, 520, .47, .15, 2.4, .12), .055, .85), (shot(k, 490, .48, .15, 2.4, .12), .11, .8)), .34, .42, (0, .055, .11))      # cap dai lien doi: ba phat gat, khan
@@ -408,6 +415,8 @@ SOUNDS = {
     'SVLiquidatorAttack':  (liqbeam,  'sliqa', 4, 66, 4, 6),
     'SVLiquidatorField':   (liqfield, 'sliqf', 2, 72, 3, 5, 'Range=14'),
     'SVBombardierAttack':  (bombard,  'sbmba', 4, 78, 4, 9),
+    'SVGridUp':            (gridup,   'sgrup', 1, 74, 1, 1),
+    'SVOverload':          (overload, 'sovld', 1, 78, 1, 1),
     'SVBunkerDrop':        (bunkerdrop, 'sbdrp', 2, 80, 2, 5, 'Range=14'),
     'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
     'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),

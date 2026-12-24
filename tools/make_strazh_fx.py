@@ -1,7 +1,7 @@
 """Bieu tuong an mon giap cua Strazh: mui ten xanh la chi xuong nam ben phai muc tieu.
 Theo cach cua Mental Omega (hinh tinh nho canh don vi, khong trum len than), tu ve lai. Bang mau dung chung svlqfx.pal.
 Kem hai quang sang nho cua tia dot lien tuc: EBSBM o dau nong, EBSBH cho tia cham muc tieu. Moi phat mot quang, song rat ngan vi cu 3 khung hinh lai co phat moi.
-Chay: python3 tools/make_strazh_fx.py <thu_muc_ra>     ra ebsad.shp, ebsbm.shp, ebsbh.shp
+Chay: python3 tools/make_strazh_fx.py <thu_muc_ra>     ra ebsad.shp, ebsbm.shp, ebsbh.shp; svova.shp (mui ten chi len cua Tesla Overload, bang mau svtfx.pal) vao assets/soviet
 """
 import sys
 import numpy as np
@@ -11,8 +11,8 @@ W, H, DX, DY = 96, 80, 24, -9                                # khung, do lech so
 MAU = {'o': 40, 'a': 26, 'b': 15, 'c': 5}                    # vien den, canh sang, than, canh toi
 HINH = ['...ooooo...', '...oabco...', '...oabco...', '...oabco...', 'ooooabcoooo', 'oaabbbbbcco', '.oaabbbcco.', '..oabbbco..', '...oabco...', '....obo....', '.....o.....']
 
-def khung():
-    f = np.zeros((H, W), np.uint8); a = np.array([[MAU.get(c, 0) for c in r] for r in HINH], np.uint8); h, w = a.shape
+def khung(hinh=HINH, mau=MAU):
+    f = np.zeros((H, W), np.uint8); a = np.array([[mau.get(c, 0) for c in r] for r in hinh], np.uint8); h, w = a.shape
     y, x = H // 2 + DY - h // 2, W // 2 + DX - w // 2; f[y:y + h, x:x + w] = a; return f
 
 BAYER = np.array([[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]) / 16 + 1 / 32
@@ -26,4 +26,4 @@ def quang(k, R, N, tua):
     return out
 
 if __name__ == '__main__':
-    o = sys.argv[1]; shp(f'{o}/ebsad.shp', [khung()]); shp(f'{o}/ebsbm.shp', quang(5, 6, 5, .10)); shp(f'{o}/ebsbh.shp', quang(9, 11, 7, .34))
+    o = sys.argv[1]; shp(f'{o}/ebsad.shp', [khung()]); shp(f'{o}/../soviet/svova.shp', [khung(HINH[::-1], {'o': 32, 'a': 29, 'b': 19, 'c': 9})]); shp(f'{o}/ebsbm.shp', quang(5, 6, 5, .10)); shp(f'{o}/ebsbh.shp', quang(9, 11, 7, .34))
