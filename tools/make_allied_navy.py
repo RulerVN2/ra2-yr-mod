@@ -86,8 +86,9 @@ def thap_doi():
     return C, (f, y), ZD
 
 # ---------------------------------------------------------------- tau san bay
-XB = [-74, -70, -60, -54, 26, 38, 74]
-def mep(f): return I(f, XB, [-14, -16, -18, -26, -26, -17, -11.4]), I(f, XB, [15, 17.6, 20, 30, 30, 17, 11.4])
+# mep san: ben phai (dai chi huy) va ben trai. Mep truoc cua san cheo cat vuong goc voi duong bang, de may bay ha hut bay thang ra bien
+MP, MT = ([-74, -70, -60, -54, 26, 38, 74], [14, 16, 18, 26, 26, 17, 11.4]), ([-74, -70, -58, -50, 8, 27.4, 31.4, 74], [13, 15, 17.4, 25.4, 29.6, 29.6, 13.4, 11.4])
+def mep(f): return -I(f, *MP), I(f, *MT)
 ZS = 21.
 def may_bay(put, p, cf, cy, goc):
     """Hornet dau tren san: mui nhon, canh gap, hai duoi nghieng"""
@@ -112,12 +113,17 @@ def carrier(may=1):
     put(q & (m < 1.3) & (z < ZS - .6) & (z > ZS - 2.2) & (((f > -50) & (f < -30)) | ((f > 0) & (f < 20))), 19)
     # vach it va day (1,6 don vi = mot diem anh trong game): net manh hon se vo thanh rang cua
     def vach(g, k, mau, r=.8): put(g & (abs(k) < r + .55), 45 if mau == 34 else 55); put(g & (abs(k) < r), mau)
-    ct = -3.4 + (f + 72) * .2; d = y - ct; L = T & (f < 36) & (m > 1.3); put(L & (abs(d) < 8.6), 57)
-    for x0, x1, y0, y1 in ((22, 37, -20.6, -9), (-54, -40, -24.8, -13.4)): g = T & (f > x0) & (f < x1) & (y > y0) & (y < y1) & (m > 1.2); put(g, 50); put(g & ((f < x0 + 1.4) | (f > x1 - 1.4) | (y > y1 - 1.4)), 183)                        # thang nang: tam sang hon, vien vang
-    for k in (-8.6, 8.6): vach(L, d - k, 34)
-    vach(L & (np.mod(f + 80, 16) < 10), d, 183, .9)
-    for y0 in (-5.6, 5.6):                                                                                          # hai duong phong o mui
-        g = T & (f > 38) & (f < 73); vach(g, y - y0, 92, .8); put((f > 72) & (f < 74.8) & (abs(y - y0) < 1.8) & (z > ZS - 1.8) & (z < ZS - .2), 90)
+    # duong bang cheo: tu duoi tau, len mep trai, dau truoc ho ra bien
+    ct = -4 + (f + 73) * .24; d = y - ct; L = T & (f < 33) & (abs(d) < 8.4)
+    for x0, x1, y0, y1 in ((-53, -40, -25, -14), (28, 39, -20, -9.6), (-47, -35, 13.6, 25)):                           # thang nang nam sat mep san
+        g = T & (f > x0) & (f < x1) & (y > y0) & (y < y1); put(g, 49); put(g & ((f < x0 + 1.4) | (f > x1 - 1.4) | ((y > y1 - 1.4) if y0 < 0 else (y < y0 + 1.4))), 183)
+    put(L, 57)
+    for k in (-54, -46, -38): vach(L & (abs(d) < 6.4), f - k + d * .24, 46, .7)                                          # ba day cap ham
+    for k in (-7.6, 7.6): vach(L, d - k, 34)
+    vach(L & (f > -33) & (f < 24) & (np.mod(f + 33, 15) < 9.5), d, 183, .9); put(L & (f < -71.6), 34)
+    for y0 in (-5.4, 4.6):                                                                                          # hai duong phong o mui, tam chan lua phia sau
+        g = T & (f > 36) & (f < 73); put(g & (abs(y - y0) < 1.9), 57); put(g & (abs(y - y0) < .8), 40); put((f > 72) & (f < 75) & (abs(y - y0) < 1.8) & (z > ZS - 1.8) & (z < ZS - .2), 90)
+        k = f - 34.4; put((abs(k) < 1.2) & (abs(y - y0) < 4) & (z > ZS - .4) & (z < ZS + 2.6 - k), 92); put((k > 0) & (k < 1.2) & (abs(y - y0) < 3) & (z > ZS + .2) & (z < ZS + 1.8), TOI)
     # dai chi huy lech phai: de nho, hai tang kinh xanh loe ra, vom ra-da, cot hai xa ngang
     o = (f, y, z); u = y + 20; q = hop(put, o, -36, -15, -25.6, -14.4, ZS - .4, 28, .05, (92, 92, 94)); put(q & (y > -15.6) & (abs(z - 24.4) < .8) & (np.mod(f, 4) < 1.4), TOI); put(q & (y < -24.4) & (f > -32) & (f < -20) & (z > 22.4) & (z < 26.6), 19); put(q & (y > -15.6) & (f > -34) & (f < -29) & (z > 22) & (z < 26.6), 19)
     q = (f > -31) & (f < -12.4 + (z - 28) * .2) & (abs(u) < 6 + (z - 28) * .16) & (f + abs(u) < -9) & (z > 28) & (z < 34.6); put(q, 91); e = (abs(u) > 5 + (z - 28) * .16) | (f > -13.4 + (z - 28) * .2) | (f + abs(u) > -10.2); k = q & e & (((z > 28.8) & (z < 30.6)) | ((z > 32) & (z < 33.8))) & (f > -27); put(k, KINH); put(k & (np.mod(f * .7 + u * .7 + 60, 2.2) < .4), TOI); put(q & (abs(z - 31.3) < .5), 89); put(q & (z > 33.8), 90)
@@ -125,10 +131,10 @@ def carrier(may=1):
     for x, w, zz, r in ((-17.4, 3.4, 40.4, 1.7), (-27, -3, 41, 2.1), (-27, 3.2, 40.6, 1.8), (-12.6, -5.6, 35.6, 1.3)): cau(put, p, x, -20 + w, zz, r)
     put(seg(p, None, (-22.6, -20, 39), (-22.6, -20, 53), .95), 93); put((abs(z - 43.6) < .55) & (abs(f + 22.6) < .8) & (abs(u) < 6.4), 92); put((abs(z - 48) < .55) & (abs(f + 22.6) < .8) & (abs(u) < 5), 92); put((abs(abs(u) - 5.8) < .5) & (abs(f + 22.6) < .6) & (z > 43) & (z < 45.6), 94); cau(put, p, -22.6, -20, 50, 1.9)
     # be sung phong khong o bon goc, treo ngoai mep san
-    for cf, s in ((44, 1), (44, -1), (-62, 1), (-62, -1)):
-        e = float(np.interp(cf, XB, [15, 17.6, 20, 30, 30, 17, 11.4] if s > 0 else [14, 16, 18, 26, 26, 17, 11.4])); q = (abs(f - cf) < 4.4) & (y * s > e - 3) & (y * s < e + 3.6) & (z > ZS - 5.4) & (z < ZS - 2.4); put(q, 92); put(q & (y * s > e + 2.4), 94); ciws(put, p, cf, s * (e + 1.2), ZS - 2.6, 1 if cf > 0 else -1)
+    for cf, s in ((62, 1), (46, -1), (-64, 1), (-64, -1)):                                                        # khong be nao chan dau duong bang
+        e = float(np.interp(cf, *(MT if s > 0 else MP))); q = (abs(f - cf) < 4.4) & (y * s > e - 3) & (y * s < e + 3.6) & (z > ZS - 5.4) & (z < ZS - 2.4); put(q, 92); put(q & (y * s > e + 2.4), 94); ciws(put, p, cf, s * (e + 1.2), ZS - 2.6, 1 if cf > 0 else -1)
     if may:
-        for cf, cy, g in ((23, -17.4, .42), (10, -17.8, .42), (-3, -18, .42), (50, 5.6, 0)): may_bay(put, p, cf, cy, g)
+        for cf, cy, g in ((17, -17.6, .42), (5.4, -17.8, .42), (-6, -18, .42), (47, 4.6, 0)): may_bay(put, p, cf, cy, g)
     return C, (f, y), 0.
 
 # ---------------------------------------------------------------- tau do bo
@@ -185,4 +191,4 @@ if __name__ == '__main__':
     if 'alhrn' in X: emit(o, nn, 'alhrn', *hornet())
     if 'alcvn' in X: LB.VOX = BR.VOX = 1.6; emit(o, nn, 'alcvn', *carrier()); emit(o, nn, 'alcvnwo', *carrier(0))        # tau dai 150 don vi: o khoi to hon de khong qua 255
     for n, q in {'aldes phao': (19, 2.5, ZD + 4.8), 'allct sung': (10.4, 0, ZL + 5.1), 'allct ten lua': (5.4, 4.9, ZL + 6.4)}.items(): print('  FLH', n, ','.join(str(round(6.034 * v)) for v in q))
-    print('  TurretOffset', round(6.034 * TD), round(6.034 * TL))
+    print('  FLH alcvn phong', round(6.034 * 60), round(-6.034 * 5.4), round(6.034 * (ZS + 1)), 'CIWS', *[(round(6.034 * cf), round(6.034 * k * float(np.interp(cf, *(MT if k > 0 else MP)) + 1.2)), 136) for cf, k in ((62, 1), (-64, -1))]); print('  TurretOffset', round(6.034 * TD), round(6.034 * TL))

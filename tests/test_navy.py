@@ -60,6 +60,16 @@ class HaiQuan(unittest.TestCase):
         """dai hon ban goc, khong qua co MO 15%"""
         for t, a, b in (('aldes', 100, 129), ('alcvn', 143, 171), ('allct', 62, 116)): self.assertTrue(a <= khung(t)[0] <= b, (t, khung(t)))
 
+    def test_duong_bang_ho_ra_bien(self):
+        """truoc dau duong bang cheo khong con san, khong ai dau, khong be sung: may bay ha hut bay thang ra duoc"""
+        import numpy as np, make_allied_navy as N
+        for may in (0, 1):
+            C, (f, y), _ = N.carrier(may); f, y = np.broadcast_arrays(f[:, :, 0], y[:, :, 0]); z = N.grid(75, 76, 33, 0, 55)[2]; z = np.broadcast_to(z, C.shape)
+            d = y - (-4 + (f + 73) * .24); cao = np.where(C > 0, z, -1).max(2)
+            self.assertLess(cao[(abs(d) < 6) & (f > 33)].max(), N.ZS - 2, 'con vat chan truoc duong bang')
+            self.assertLess(cao[(abs(d) < 7) & (f > -71) & (f < 26)].max(), N.ZS + .5, 'co vat tren duong bang')
+            self.assertGreater(cao[(abs(d) < 7) & (f > -71) & (f < 26)].min(), N.ZS - 1.5, 'duong bang thung')
+
     def test_nong_phao_nam_tren_thap(self):
         for a, x in (('ALDES', 33), ('ALLCT', -15)): self.assertEqual(int(A[a]['TurretOffset']), round(6.034 * x))
 
