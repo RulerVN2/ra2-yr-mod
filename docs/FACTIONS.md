@@ -5,7 +5,7 @@
 ## Đồng Minh
 - **America**: nhanh, chính xác, không quân, laser.
 - **European Coalition**: phòng thủ, công nghệ chrono, hỗ trợ.
-- **Pacific Coalition** (Hàn Quốc và Đông Nam Á; không gồm Nhật Bản, Việt Nam, Trung Quốc): công nghệ cao, pháo binh, hải quân, tên lửa.
+- **Pacific Coalition** (Nhật Bản, Hàn Quốc và Đông Nam Á; không gồm Việt Nam, Trung Quốc): công nghệ cao, pháo binh, hải quân, tên lửa.
 
 ## Xô Viết
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.

@@ -12,7 +12,7 @@ H = os.path.dirname(os.path.abspath(__file__)); W0, H0 = 1248, 832; WIDE = 1706 
 F = {
     'europe': ('eucoal', 'European Coalition', (64, 120, 232), (288, 196, 960, 636), (9, 52, 37), 'France,Germany,United Kingdom,Spain,Portugal,Italy,Netherlands,Belgium,Luxembourg,Denmark,Norway,Sweden,Finland,Iceland,Ireland,Austria,Switzerland,Greece'),
     'eastern': ('ebloc', 'Eastern Bloc', (206, 40, 34), (340, 60, 1126, 700), (22, 48, 24), 'Poland,Czechia,Slovakia,Hungary,Romania,Bulgaria'),
-    'pacific': ('pacif', 'Pacific Coalition', (24, 168, 178), (112, 118, 504, 712), (116, 14, 58), 'South Korea,Philippines,Indonesia,Malaysia,Thailand,Brunei,Singapore,Timor-Leste'),
+    'pacific': ('pacif', 'Pacific Coalition', (24, 168, 178), (112, 118, 504, 712), (118, 17, 64), 'Japan,South Korea,Philippines,Indonesia,Malaysia,Thailand,Brunei,Singapore,Timor-Leste'),
     'latin': ('latin', 'Latin Union', (232, 92, 20), (350, 62, 898, 768), (-76, -11, 92), 'Mexico,Guatemala,Belize,Honduras,El Salvador,Nicaragua,Costa Rica,Panama,Cuba,Haiti,Dominican Rep.,Colombia,Venezuela,Ecuador,Peru,Bolivia,Brazil,Paraguay,Uruguay,Argentina,Chile'),
 }
 
