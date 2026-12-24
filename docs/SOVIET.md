@@ -94,10 +94,10 @@ Máy bay cường kích chung của Airbase, vai trò như Foxtrot của Mental 
 - Kiểm tra: `tests/test_airbase.py`. Chưa thử trong game.
 
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
-- Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Mọi phe có Apocalypse đều dùng bản này.
+- Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Chỉ Russia và Eastern Bloc có xe này; Latin Union dùng Iron Garra từ bản 108.
 - Hình tạc lại lần hai ở bản 104 (`tools/make_apocalypse.py`) theo tranh và gói V2 của chủ mod: bốn cụm xích rời bốn bánh, chắn bùn sọc màu phe, biển sao, mũi dốc bốn hàng gạch giáp có cáp kéo vòng quanh, hàng gân húc bùn, sáu ống khói mỗi vai, tháp boong-ke vát cạnh đinh tán có sao hai má, hai khối phóng tên lửa bốn ống ở hai sườn tháp, vòm chỉ huy kính xanh, hộp ngắm, hai ăng-ten, khoang tụ Tesla hai bên thân, hai thùng dầu nằm ngang sau đuôi.
 - Khác gói V2: tạc mới từ đầu chứ không chép voxel của gói (gói có nhiều hạt lạc màu và dài 130 đơn vị). Bản này dài 108, bằng Apocalypse của Mental Omega (106); nòng ngắn và thon theo `docs/WORKFLOW.md`; thép ô liu sẫm cùng nhà với Rhino, Medved, Groza, Svarog. Chỉ số của gói (1150 máu, pháo 130, tầm 8, tên lửa 75) chưa lấy, vì giáp và sát thương đang theo thang chung của mod (`docs/ARMOR.md`).
-- Cuộn Tesla trên nòng và bên thân chỉ là trang trí, vì xe này dùng chung cho cả ba phe Xô Viết.
+- Cuộn Tesla trên nòng và bên thân chỉ là trang trí, vì xe này dùng chung cho Russia và Eastern Bloc.
 - Hình cũ (khối phóng cao in búa liềm trên nóc) nằm ở commit `ffa4915` trở về trước.
 - Cameo từ tranh của chủ mod (`tools/cameo_src/apoc.jpg`, lật ngang cho xe quay phải; `python3 tools/make_infantry_cameo.py assets/soviet apoc`).
 - Đối chiếu Mental Omega chỉ để so cỡ, tông màu và mức chi tiết; không dùng hình hay file của MO.
@@ -302,7 +302,8 @@ Xe tăng hạng nặng Tier 3 theo tranh và khối mẫu của chủ mod. "Garr
 - `OpenTopped.IgnoreRangefinding=yes` (Phobos): xe giữ tầm bắn của pháo. Thiếu nó thì có Firebrand trong xe là xe chỉ tự bắn trong tầm súng phun lửa.
 - Pháo chỉ còn 15 đến 20% sát thương với bộ binh, nên xe không người rất sợ lính đông; lửa của Firebrand bù đúng chỗ đó.
 - Xe nổ thì Firebrand có 90% cơ hội thoát ra, cựu binh 95%, tinh nhuệ 100%. Xe lên cấp thì người trong xe cũng lên theo.
-- Máy tính Latin Union có Battle Lab thì gọi đội hai Iron Garra và ba Firebrand; Firebrand của máy chạy bộ, không tự lên xe.
+- **Thay chỗ Apocalypse:** từ bản 108 Latin Union không đóng được Apocalypse, giống Mental Omega. Hai đội Apocalypse của máy tính Latin đổi thành bốn Iron Garra (khó) và một Iron Garra (vừa).
+- Máy tính Latin Union có Battle Lab còn gọi đội hai Iron Garra và ba Firebrand; Firebrand của máy chạy bộ, không tự lên xe.
 - Hình: `tools/make_irongarra.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cameo: `tools/cameo_src/irongarra.jpg` kèm mặt nạ. Âm thanh `LTGarraAttack`. Giọng nói và tiếng động cơ mượn Apocalypse.
 - Kiểm tra: `tests/test_irongarra.py`. Chưa thử trong game.
 
