@@ -6,8 +6,8 @@ import struct, sys
 TEXT = {
     'LoadBrief:EUCoalition': 'One command for all of Europe. Lancers grow deadlier the longer they fire, and Estocs shoot down missiles before they land. Prism Tanks and Grand Cannons strike from long range. Weak in the air.',
     'STT:EUCoalition': 'European Coalition: Lancer, Halberd IFV, Estoc, Prism Trooper, Mirage Tank, Prism Tank, Grand Cannon.',
-    'LoadBrief:PCCoalition': 'Trade fleets and high technology from Japan and Korea to the southern seas. Mizuchi tanks swim ashore, Tengu walkers swap weapons, and Arashi guns shell from far away. Slow and costly.',
-    'STT:PCCoalition': 'Pacific Coalition: Mizuchi, Tengu, Arashi, Battle Fortress, Black Eagle.',
+    'LoadBrief:PCCoalition': 'Trade fleets and high technology from Japan and Korea to the southern seas. Mizuchi tanks swim ashore, Fubuki cars freeze whole columns, and Arashi guns and missile rain do the rest. Slow and costly.',
+    'STT:PCCoalition': 'Pacific Coalition: Mizuchi, Tengu, Fubuki, Arashi, Battle Fortress, Black Eagle, Missile Command.',
     'LoadBrief:EasternBloc': 'Few soldiers, all of them well trained. Bombardiers break armor from behind a shield, Liquidators poison the ground, and a nuclear truck ends the argument.',
     'STT:EasternBloc': 'Eastern Bastion: Bombardier, Liquidator, Flame Trooper, nuclear truck.',
     'LoadBrief:LatinUnion': 'Cheap, fast and hard to pin down. Firebrands burn garrisons out, light trucks race in to explode, and Terrorists wait where nobody looks.',

@@ -1,4 +1,4 @@
-# Chiêu hỗ trợ ba phe Xô Viết
+# Chiêu hỗ trợ: ba phe Xô Viết và Pacific Coalition
 
 Cách xếp theo Mental Omega: nhà đầu trận có một chiêu nhẹ, nhà nghiên cứu giữ các chiêu chính, gần như chiêu nào cũng tốn tiền. Thời gian hồi tính bằng phút; 1 giây = 15 khung hình.
 
@@ -50,3 +50,18 @@ Cách xếp theo Mental Omega: nhà đầu trận có một chiêu nhẹ, nhà n
 - **Napalm Surge** dùng Crit của Phobos: các đầu đạn có `Crit.Chance=0`, chỉ đơn vị mang `LTSurgeAE` mới được `Crit.ExtraChance=1`, nên lúc thường không đổi gì.
 - **Wall Destroyer** kiểu `EMPulse`, phóng từ Napalm Storage, tên lửa tự dẫn như Wallbuster của MO (tới bản 124 dùng Bombard nên bắn xa hay trượt, xem Nuclear Drones). Các nhà dân trú quân được mang lớp giáp riêng (`garwood`, `garsteel`, `garconc`), Battle Bunker mang lớp `bunker`; với mọi vũ khí khác các lớp này tính y như lớp gốc. Xe mất khoảng 90 máu, công trình thường khoảng 90, tháp phòng thủ khoảng 220.
 - **Flame Turret** không cần điện, không tính là công trình của căn cứ nên không xây lan từ nó được.
+
+## Pacific Coalition (bản 129)
+| Công trình | Chiêu | Giá, hồi | Mental Omega |
+|---|---|---|---|
+| Air Force Command | Recon Drone (`PAReconSW`): drone Kagami không vũ khí, sống 45 giây | miễn phí, 4 | Scout Raven miễn phí, 4 |
+| Missile Command | Cryo Strike (`PACryoStrikeSW`): lính và xe nhẹ trong 2 ô đứng yên 12 giây | 800$, 4 | Cryoshot 800$, 4, 15 giây |
+| Missile Command, có Battle Lab | Cryo Storm (`PACryoStormSW`): mọi quân mặt đất trong 2,5 ô, thêm giáp -15% | 1000$, 5 | Cryospear 1000$, 5, 18 giây |
+| Missile Command | Rocket Rain (`PARocketRainSW`): khoảng 14 rocket, mỗi quả 100 sát thương, vùng 3 ô | 1200$, 7 | Rad Attack 1200$, 7 |
+| Missile Command, có Battle Lab | Cryo Shells (`PACryoShellsSW`): Arashi bắn thêm hơi lạnh | tự động | không có |
+
+- Quân bị đóng băng **vẫn bắn được**, chỉ không đi được. Hại cả quân mình. Không ảnh hưởng công trình và máy bay.
+- Vòng tròn trên mặt đất hiện trước khi tên lửa chạm đất, để đối phương kịp tránh.
+- **Cách làm:** `EMPulse` để tên lửa phóng thấy được ở nhà (`EMPulse.PulseBall`); chỗ trúng là chuỗi hoạt ảnh `SW.Animation`, vụ nổ do hoạt ảnh kích vũ khí (`Weapon=` của Phobos). Phobos lấy `Damage` **của hoạt ảnh** làm sát thương, không lấy của vũ khí.
+- Mảng băng và vòng ngắm dùng `Layer=surface`. Với `Layer=ground`, băng vẽ đè lên xe đứng phía sau (thấy trong game thật).
+- **Cryo Shells** đổi `PAZEP` thành `PAZEPC` bằng `Convert0`: cùng chỉ số, thêm làm chậm 30%.

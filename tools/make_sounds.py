@@ -211,6 +211,22 @@ def arashi(k):                                                           # Arash
     r = k.sweep(.5, lambda t, f: np.sin(np.pi * min(1, t / .5)) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (300 + 500 * t)) / .8)**2)); return add((weigh(k, cannon(k, 1.46, 1.45, 2.9), .6, 1.2, size=1.5, room=.34, drive=1.75), 0, 1), (r / np.abs(r).max(), .42, .06), (metal(k, (196, 330, 560, 880), .09, .45), .9, .16))
 def arashihit(k):                                                        # dau dan no manh cham dat: dam day, dat da roi lat dat
     c = add(*[(k.burst(.04, 700, 4200, lambda f: 1, lambda f: .006), .25 + .07 * i + k.r.uniform(0, .05), k.r.uniform(.03, .09)) for i in range(9)]); return add((weigh(k, cannon(k, 1.3, 1.1, 2.7), .58, .95, size=1.4, room=.26, drive=1.7), 0, 1), (c, 0, 1))
+def fubuki(k):                                                           # tia Cryo: hoi lanh rit deu, tieng u thuy tinh cao mong; ban lien tuc nen ngan va em
+    T = .42; t = t_(T); e = np.minimum(1, t / .02) * np.clip((T - t) / .16, 0, 1); z = k.sweep(T, lambda q, f: np.exp(-.5 * (np.log2(np.maximum(f, 20) / 4300) / .75)**2) + .5 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 900) / .8)**2)); z = z[:len(t)] / np.abs(z).max() * e[:len(z)]
+    h = sum(a * np.sin(2 * np.pi * k.j(f, .01) * t + k.r.uniform(0, 6)) for f, a in ((880, .5), (1318, .4), (1760, .3), (2637, .2))) * e * (.8 + .2 * np.sin(2 * np.pi * 23 * t)); return lbody(k, add((z, 0, .8), (h, 0, .34), (np.sin(2 * np.pi * 96 * t) * e, 0, .42), (k.burst(.05, 1200, 9000, lambda f: 1, lambda f: .008), 0, .4)), .14, .22, body=.4)
+def fubukiaa(k):                                                         # sung Cryo tren noc: tieng nang luong truot xuong, sac, ket bang tieng bang vo
+    return lbody(k, add((laser(k, 2900, 760, .22, .035, .08, .5, .45), 0, 1), (metal(k, (2350, 3320, 4710), .05, .2), .01, .3)), .2, .3, body=.5)
+def cryofall(k):                                                         # dan Cryo lao xuong: rit truot xuong roi no bang, bang rao rao phu mat dat
+    T = 2.2; t = t_(T); w = tone(T, 1500, 420, 1.1, 9) * np.clip(t / .5, 0, 1); a = k.sweep(T, lambda q, f: min(1, q / .8) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (3200 - 1000 * q)) / .6)**2)); return add((w * np.clip((T - t) / .05, 0, 1), 0, .16), (a / np.abs(a).max() * np.clip((T - t[:len(a)]) / .05, 0, 1), 0, .5))
+def cryohit(k):
+    z = k.sweep(1.7, lambda q, f: min(1, q / .01) * np.exp(-q / .42) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1100 + 3000 * np.exp(-q / .2))) / 1.1)**2)); c = add(*[(metal(k, (k.r.uniform(1900, 3600), k.r.uniform(3700, 6200)), .03, .16), .05 + 1.1 * k.r.random()**1.6, k.r.uniform(.05, .2)) for _ in range(24)])
+    return weigh(k, add((cannon(k, 1.15, .9, 2.2), 0, .6), (z / np.abs(z).max(), .01, 1), (c, .02, 1)), .42, 1.0, size=1.3, room=.26, drive=1.5)
+def cryolaunch(k): return weigh(k, add((rocket(k, 1.5, 1250, 1.5, 1.2), 0, 1), (k.burst(1.2, 2500, 9000, lambda f: 1, lambda f: .3), .02, .3)), .4, .9)      # mot dan lon roi gian, hoi lanh xi theo
+def rainlaunch(k):                                                       # Rocket Rain: sau qua roi gian noi nhau
+    return add(*[(weigh(k, rocket(k, 1.0, 1450, 1.2, 1.1), .4, .6), i * .333, 1 - .04 * i) for i in range(6)])
+def rainhit(k): return weigh(k, add((cannon(k, 1.0, .8, 2.6), 0, 1), (crack(.0014), 0, .5)), .52, .7, size=1.15, room=.22, drive=1.6)
+def icebreak(k):                                                         # linh dong bang: nut rang rac roi vo vun nhu thuy tinh day
+    c = add(*[(metal(k, (k.r.uniform(1500, 2900), k.r.uniform(3100, 5600), k.r.uniform(5800, 7800)), .035, .2), d, g) for d, g in [(0, .4), (.06, .3)] + [(.2 + .5 * k.r.random()**1.8, k.r.uniform(.2, .7)) for _ in range(16)]]); return weigh(k, add((k.burst(.05, 900, 8000, lambda f: 1, lambda f: .007), .2, 1), (c, 0, .9)), .1, .35, (.2,))
 def halberd(k):                                                          # Halberd: ten lua roi ong sau canh, tieng bat nap dien roi rit; tram hon Bradley
     return weigh(k, add((rocket(k, .85, 1700, 1.05, 1.1), 0, 1), (metal(k, (520, 860, 1420), .03, .16), 0, .12)), .32, .58)
 def tengu(k):                                                            # Tengu: hai qua tu hai vai noi nhau, sac va cao hon Halberd
@@ -381,6 +397,10 @@ def m_mizuchi(k): return engine(k, 22, 45, 2.7, (300, 560, .22), .5, .35, 640)  
 def m_arashi(k): return engine(k, 17, 31, 3.0, (220, 430, .16), .85, .55, 520)            # phao tu hanh nang, bon cum xich
 def m_halberd(k): return engine(k, 27, 60, 2.6, rough=.65, dark=980)                       # diesel lon, tam banh lop
 def m_fortress(k): return engine(k, 15, 27, 3.2, (170, 330, .14), 1.0, .65, 450)          # hai may lon, xich rong
+def m_fubuki(k): return engine(k, 28, 58, 2.5, (520, 1180, .34), .5, .25, 900)             # mo to dien banh khong truc: tieng u dien tu len dan, it no may
+def m_kagami(k):                                                         # bon canh quat nho lech nhip: vo ve cao, lap khong moi noi
+    T = 2.; N = int(SR * T); t = np.arange(N) / N; f = np.fft.rfftfreq(N, 1 / SR); x = np.fft.irfft((np.maximum(f, 20) / 900)**-.5 / (1 + (f / 4200)**4)**.5 * (f > 200) * np.exp(1j * k.r.uniform(0, 2 * np.pi, len(f))), N); x /= np.abs(x).max()
+    y = x * .35 + sum(a * np.sin(2 * np.pi * round(h * i * T) * t + k.r.uniform(0, 6)) for h, a0 in ((186, .3), (193, .26), (201, .24), (178, .22)) for i, a in ((1, a0), (2, a0 * .7), (3, a0 * .5), (5, a0 * .25))); c = np.abs(y[2::2] - y[:-2:2]) + .3 * np.abs(y[2::2]); return np.roll(y, -2 * (int(np.argmin(c)) + 1))      # cat vong o cho song phang nhat
 def m_tengu(k):                                                          # nguoi may cat buoc: mo to khop rit len xuong, ban chan thep dap hai nhip
     w = lambda a, b: tone(.34, a, b, .12, .3, saw, .05); d = lambda g: weigh(k, add((k.burst(.3, 50, 900, lambda f: 1, lambda f: .04), 0, 1), (metal(k, (210, 350, 590), .06, .3), .004, .4)), .5, .3, size=1.1, room=.12)
     return add((w(240, 420), 0, .22), (d(1), .27, 1), (w(420, 260), .42, .2), (w(260, 440), .56, .22), (d(1), .84, .9), (w(440, 240), .98, .16))
@@ -473,6 +493,14 @@ SOUNDS = {
     'PATenguGunAttack':    (tengugun,    'patgu', 3, 58, 4, 8),
     'PAArashiAttack':      (arashi,      'pazpa', 3, 84, 4, 7),
     'PAArashiHit':         (arashihit,   'pazph', 3, 74, 4, 8),
+    'PAFubukiAttack':      (fubuki,      'pafba', 4, 50, 3, 5),
+    'PAFubukiAirAttack':   (fubukiaa,    'pafbg', 3, 56, 4, 7),
+    'PACryoFall':          (cryofall,    'pacrf', 1, 74, 2, 3, 'Range=20'),
+    'PACryoLaunch':        (cryolaunch,  'pacrl', 1, 80, 2, 3, 'Range=20'),
+    'PACryoHit':           (cryohit,     'pacrh', 2, 90, 3, 5, 'Range=20'),
+    'PARocketLaunch':      (rainlaunch,  'parnl', 1, 78, 2, 3, 'Range=20'),
+    'PARocketHit':         (rainhit,     'parnh', 4, 72, 5, 10, 'Range=16'),
+    'PAIceBreak':          (icebreak,    'paice', 4, 58, 4, 9),
     'PAFortressAttack':    (fortress,    'pabfa', 3, 78, 4, 8),
     'EBBogatyrAttack':     (bogatyr,     'ebbga', 4, 80, 4, 8),
     'EBStrazhAttack':      (strazh,      'ebsta', 4, 50, 2, 5),
@@ -547,6 +575,8 @@ SOUNDS = {
     'PAMizuchiMove':       (m_mizuchi,   'pamzm', 2, 44, 2, 8, MOVE),
     'PATenguMove':         (m_tengu,     'patnm', 2, 46, 2, 8, MOVE),
     'PAArashiMove':        (m_arashi,    'pazpm', 2, 46, 2, 8, MOVE),
+    'PAFubukiMove':        (m_fubuki,    'pafbm', 2, 44, 2, 8, MOVE),
+    'PAKagamiMove':        (m_kagami,    'pakgm', 1, 34, 3, 4, LOOP),
     'PAFortressMove':      (m_fortress,  'pabfm', 2, 48, 2, 8, MOVE),
     'EBBogatyrMove':       (m_bogatyr,   'ebbgm', 2, 46, 2, 8, MOVE),
     'SVMorzhMove':         (m_morzh,     'smrzm', 2, 46, 2, 8, MOVE),

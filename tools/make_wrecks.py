@@ -36,6 +36,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'euest':  dict(out='euestdie', W=212, H=200, kind='pop', up=4.2, to=(18, 26), spin=(3.8, -1.0), a=.62, fire=1.2, boom=20),   # khoa nong cung nong tach roi, xem make_estoc.py
     'eubst':  dict(out='eubstdie', W=204, H=200, kind='pop', up=5.6, to=(20, 25), spin=(5.6, 1.4), a=.62, fire=.95, rockets=6),
     'pamiz':  dict(out='pamizdie', W=210, H=196, kind='pop', up=4.7, to=(18, 28), spin=(-4.0, 1.0), a=.62, fire=1.2, boom=20),
+    'pafbk':  dict(out='pafbkdie', W=206, H=196, kind='pop', up=5.4, to=(20, 26), spin=(5.2, 1.2), a=.62, fire=.8, boom=18),   # sung phong khong bat ra; khoi than va sung tach san bang make_fubuki.py ... <thu muc xac>
     'pazep':  dict(out='pazepdie', W=236, H=220, kind='pop', up=3.8, to=(-22, 30), spin=(2.6, .8), a=.62, fire=1.45, boom=16),   # phao nang bat khoi be, ho dan no theo
     'pabfr':  dict(out='pabfrdie', W=232, H=212, kind='pop', up=5.0, to=(-20, 32), spin=(4.6, 1.2), a=.62, fire=1.6, boom=18, rockets=5),   # be ten lua tren noc bat ra
     'patng':  dict(out='patngdie', W=190, H=200, kind='pop', up=3.4, to=(20, 24), spin=(2.2, 1.0), a=.62, fire=.95, rockets=4),   # than tren do nhao khoi doi chan

@@ -5,8 +5,8 @@
 ## Đồng Minh
 - **America**: nhanh, chính xác, không quân, laser.
 - **European Coalition**: phòng thủ, công nghệ chrono, hỗ trợ.
-- **Pacific Coalition** (Nhật Bản, Hàn Quốc và Đông Nam Á; không gồm Việt Nam, Trung Quốc): công nghệ cao, pháo binh, hải quân, tên lửa.
-- Xe riêng (bản 126): America có Bulldog và Bradley; European Coalition có Lancer và Halberd (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Arashi và Battle Fortress (`PACIFIC.md`).
+- **Pacific Coalition** (Nhật Bản, Hàn Quốc và Đông Nam Á; không gồm Việt Nam, Trung Quốc): công nghệ cao, pháo binh, hải quân, tên lửa, vũ khí Cryo (đóng băng, làm chậm).
+- Xe riêng (bản 126): America có Bulldog và Bradley; European Coalition có Lancer và Halberd (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Fubuki, Arashi và Battle Fortress (`PACIFIC.md`).
 
 ## Xô Viết
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.
@@ -17,7 +17,7 @@
 - Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
 
 ## Khối xã hội chủ nghĩa Châu Á (dự kiến)
-- **Trung Quốc**: đông, xe chậm nhưng rất trâu, EMP.
+- **Trung Quốc**: đông, xe chậm nhưng rất trâu, EMP. **EMP chỉ dành cho Trung Quốc**, không phe nào khác được dùng làm bản sắc.
 - **Việt Nam**: phòng thủ răn đe, bất đối xứng, khắc chế đối phương, quân đoàn cân bằng.
 - **Triều Tiên**: pháo binh, tên lửa tầm rất xa, xe rẻ.
 

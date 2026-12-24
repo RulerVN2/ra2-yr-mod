@@ -1,6 +1,6 @@
 # Pacific Coalition
 
-Nhật Bản, Hàn Quốc và Đông Nam Á (không gồm Việt Nam, Trung Quốc). Chỗ mượn trong rules: `Alliance`. Bản sắc: công nghệ cao, pháo binh, hải quân, tên lửa.
+Nhật Bản, Hàn Quốc và Đông Nam Á (không gồm Việt Nam, Trung Quốc). Chỗ mượn trong rules: `Alliance`. Bản sắc: công nghệ cao, pháo binh, hải quân, tên lửa, và từ bản 129 là **vũ khí Cryo** (EMP để dành cho Trung Quốc).
 
 ## Xe riêng (bản 126)
 Ý tưởng, tên và tranh từ gói của tác giả mod. Voxel trong gói sai bảng màu và thô nên cả bốn xe được tạc lại theo tranh.
@@ -16,9 +16,30 @@ Nhật Bản, Hàn Quốc và Đông Nam Á (không gồm Việt Nam, Trung Qu�
 - **Tengu:** bốn kiểu tháp như IFV (tên lửa, súng, sửa chữa, công nghệ). Chân bước bằng hoạt ảnh HVA của thân, xem `WORKFLOW.md`.
 - **Arashi:** phải có Air Force Command. Đạn cầu vồng nhìn thấy được, tản tối đa 0,6 ô; yếu khi địch áp sát dưới 4 ô.
 - **Battle Fortress:** không có tháp xoay, theo cách của Battle Tortoise. Pháo mũi không gây sát thương cho lính nên xe tự đổi sang tên lửa. Cán được mọi xe thường, tự hồi máu. Chở 4 lính thay vì 5 như bản gốc.
-- Grizzly, IFV và Battle Fortress gốc không phe nào xây được nữa; AI chuyển sang quân mới (`tools/make_ai_teams.py`), có thêm đội "Pacific Siege Column" (2 Arashi, 3 Mizuchi, 2 Tengu).
+- Grizzly, IFV và Battle Fortress gốc không phe nào xây được nữa; AI chuyển sang quân mới (`tools/make_ai_teams.py`), có thêm đội "Pacific Siege Column" (2 Arashi, 3 Mizuchi, 2 Fubuki; bản 129).
+
+## Fubuki (bản 129)
+Xe tia băng, ID `PAFBK`. Ý tưởng, tranh và chỉ số ban đầu từ gói của tác giả mod; voxel tạc lại theo tranh. Fubuki nghĩa là bão tuyết; không dùng tên "Blizzard Tank" vì đó là tên xe của Mental Omega.
+
+| | Gói gốc | Fubuki | Blizzard Tank (MO) |
+|---|---|---|---|
+| Giá / máu / giáp / tốc độ | 1050 / 340 / vừa / 7 | 1200 / 400 / vừa / 7 | 1300 / 530 / vừa / 6 |
+| Tầng | 2 | 2, cần Air Force Command | 3 |
+| Tia mặt đất | 45, nhịp 45, tầm 6,75 | 16, nhịp 10, tầm 7,5 (tinh nhuệ 22, tầm 8) | 16, nhịp 10, tầm 9 |
+| Phòng không | tên lửa đôi | tia Cryo đôi 16 x2, nhịp 10, tầm 8 | cùng tia chính |
+| Trúng tia | chậm 35%, giáp -20%, 8 giây | chậm 30%, giáp -15%, 3 giây, không cộng dồn | làm chậm |
+
+- Tia sáng liền mạch (`LaserDuration=12`, nhịp 10). Lính chết đông thành khối băng rồi vỡ. Bông tuyết nhỏ cạnh đơn vị báo đang bị lạnh.
+- Không có tháp: mỗi xe trong game chỉ có một hướng bắn, nên cả xe quay về mục tiêu. Hai súng trên nóc chỉ bắn máy bay.
+- Hầu như không làm gì được công trình. Vai trò là làm chậm và làm mềm giáp cho Mizuchi và Arashi kết liễu.
+- Đo trong game: Grizzly 430 máu 36 giây (tinh nhuệ 28), lính 7 giây, khí cầu 600 máu 28 giây, lô cốt gần 7 phút.
+- AI: đội "Pacific Frost Column" (3 Fubuki, 4 Mizuchi).
+
+## Missile Command (bản 129)
+ID `PAMISC`, 1500$, -150 điện, cần Air Force Command, mỗi người một nhà. Giữ bốn chiêu, xem `SUPPORT_POWERS.md`. Không chiếm được.
 
 ## Đã thử trong game thật (Wine)
+- Bản 129, với `ra2.mix` thật: tia ra đúng mũi xe; Cryo Strike giữ chân lính, Cryo Storm giữ cả xe tăng rồi thả ra; băng nằm dưới chân quân; Rocket Rain gây sát thương; Kagami tự hết giờ.
 - Sát thương từng xe lên xe, lính, lô cốt và Kirov khớp tính toán, cả hai cấp.
 - Mizuchi đi được trên địa hình chỉ cho loại `Amphibious` qua (Bulldog bị kẹt). Chưa thử trên ô nước thật của bản đồ.
 - Tengu bước đi, đổi tháp khi có lính; 4 lính trong Battle Fortress bắn ra.

@@ -9,6 +9,10 @@ import make_cameos as M
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 #        ten in (| = xuong dong), tep, tong mau, do ep ve tong, do bao hoa, sang, quang sang, tia sang (tam x, y, do manh)      # canh MO doi chieu
 CANH = {
+    'recon':      ('RECON DRONE', 'pacific/pardr', (200, 214, 206), .10, .95, 1.10, .1, None),               # Scout Raven
+    'cryo':       ('CRYO STRIKE', 'pacific/pacst', (110, 190, 255), .14, .95, 1.06, .3, None),               # Cryoshot
+    'cryostorm':  ('CRYO STORM',  'pacific/pacsu', (190, 224, 250), .10, .90, 1.02, .2, None),               # Cryospear
+    'rain':       ('ROCKET RAIN', 'pacific/parn', (240, 140, 80),  .12, .90, 1.08, .3, None),               # Rad Attack
     'grid':       ('POWER GRID',  'soviet/svgrd', (236, 176, 110), .22, .80, 1.10, .4, None),
     'overload':   ('OVERLOAD',    'soviet/svovd', (110, 146, 255), .15, .85, 1.10, .5, None),               # Overcharge
     'tankdrop':   ('TANK DROP',   'soviet/svtdp', (160, 186, 206), .10, .95, 1.04, .1, None),               # Tank Drop

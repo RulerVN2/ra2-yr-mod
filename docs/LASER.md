@@ -21,6 +21,7 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 | Helion Rifle | xanh ngọc | Tanya, kể cả khi ngồi trong Bradley hoặc IFV |
 | Prism | xanh băng | Prism Trooper, Prism Tank, Prism Tower; Prism Gunship dùng tia dày một màu |
 | Chrono | xanh lam | Chrono Tank |
+| Cryo | lõi `60,110,250`, viền `10,30,245` (MO: `100,100,245`; hạ đỏ vì trên cỏ sáng tia bị trắng) | Fubuki |
 
 ## Cách đặt cho vũ khí mới
 - Vũ khí: `IsHouseColor=no`, `LaserInnerColor` bằng `LaserOuterColor` với laser thường, `LaserDuration` 7 đến 8 cho súng phụ, 10 cho súng chính, 12 trở lên cho súng mạnh. Bản tinh nhuệ sáng hơn và lâu gấp rưỡi.

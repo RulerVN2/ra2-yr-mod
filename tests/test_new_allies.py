@@ -1,4 +1,4 @@
-"""Sau xe rieng cua European Coalition (Lancer, Halberd) va Pacific Coalition (Mizuchi, Tengu, Arashi, Battle Fortress): docs/EUROPE.md, docs/PACIFIC.md. Moc Mental Omega: Cavalier 750$ 450 mau; Kappa 750$ 420 mau; Archon 650$ 330 mau; Battle Tortoise 1900$ 1250 mau, cho 4."""
+"""Bay xe rieng cua European Coalition (Lancer, Halberd) va Pacific Coalition (Mizuchi, Tengu, Arashi, Battle Fortress, Fubuki): docs/EUROPE.md, docs/PACIFIC.md. Moc Mental Omega: Cavalier 750$ 450 mau; Kappa 750$ 420 mau; Archon 650$ 330 mau; Battle Tortoise 1900$ 1250 mau, cho 4."""
 import os, struct, sys, unittest
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -6,8 +6,8 @@ from veterancy_table import load
 from polish_abrams import load as vxl
 from ttk_table import damage_factor
 R, A, AI, SND = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini', 'aimod.ini', 'soundmod.ini')); F = lambda d, n: os.path.join(ROOT, 'assets', d, n)
-EU, PA = 'Germans,French,British', 'Alliance'; HOUSE = dict(EULNC=EU, EUBST=EU, PAMIZ=PA, PATNG=PA, PAZEP=PA, PABFR=PA); DIR = {u: 'allied' if h == EU else 'pacific' for u, h in HOUSE.items()}
-IFV = ('EUBST', 'PATNG'); guns = lambda u: [R[u][k] for k in ('Primary', 'ElitePrimary', 'Secondary', 'EliteSecondary') if k in R[u]]; rate = lambda w: float(R[w]['Damage']) * int(R[w].get('Burst', 1)) / float(R[w]['ROF']); num = lambda u, k: int(R[u][k])
+EU, PA = 'Germans,French,British', 'Alliance'; HOUSE = dict(EULNC=EU, EUBST=EU, PAMIZ=PA, PATNG=PA, PAZEP=PA, PABFR=PA, PAFBK=PA); DIR = {u: 'allied' if h == EU else 'pacific' for u, h in HOUSE.items()}
+SOLID = ('PABFR', 'PAFBK'); IFV = ('EUBST', 'PATNG'); guns = lambda u: [R[u][k] for k in ('Primary', 'ElitePrimary', 'Secondary', 'EliteSecondary') if k in R[u]]; rate = lambda w: float(R[w]['Damage']) * int(R[w].get('Burst', 1)) / float(R[w]['ROF']); num = lambda u, k: int(R[u][k])
 
 
 def points(p):
@@ -29,7 +29,7 @@ class NewAllies(unittest.TestCase):
                 if w in R: self.assertIn(w, R['WeaponTypes'].values()); self.assertIn(R[w]['Projectile'], {**R, 'InvisibleLow': 0, 'AAHeatSeeker2': 0, 'ALSeeker2E': 0}); s = R[w]['Report']
                 self.assertTrue(all(os.path.isfile(F('sound', n.lstrip('$') + '.wav')) for n in SND[s]['Sounds'].split()), s)
             for q in R[u]['DestroyAnim'].split(','): self.assertIn(q, R['Animations'].values()); self.assertIn(q, A); self.assertTrue(os.path.isfile(F('die', q.lower() + '.shp')), q)
-            n = u.lower(); parts = [n] + ([n + 'tur'] if u != 'PABFR' else []) + ([f'{n}tur{i}' for i in range(1, 5)] if u in IFV else [])
+            n = u.lower(); parts = [n] + ([n + 'tur'] if u not in SOLID else []) + ([f'{n}tur{i}' for i in range(1, 5)] if u in IFV else [])
             for f in [p + e for p in parts for e in ('.vxl', '.hva')] + [A[u]['CameoPCX'], A[u]['AltCameoPCX']]: self.assertTrue(os.path.isfile(F(DIR[u], f)), f)
 
     def test_ifv_table_matches_bradley(self):
@@ -76,12 +76,12 @@ class NewAllies(unittest.TestCase):
         low = np.array([[p[:, 2].min() for p, *_ in cloud(F('pacific', 'patng.vxl'), frame=k)] for k in range(nf)]); g = low.min(1); self.assertLess(np.ptp(g), 1.6, g); self.assertGreater(np.ptp(low.max(0) - low.min(0)), 3, 'chan co nhac len')
 
     def test_muzzles_sit_on_the_model(self):
-        for u in ('EULNC', 'PAMIZ', 'PAZEP', 'PABFR'):
-            f = np.array([int(x) for x in A[u]['PrimaryFireFLH'].split(',')]) / 6.034; q, _ = points(F(DIR[u], u.lower() + ('' if u == 'PABFR' else 'tur') + '.vxl')); self.assertLess(np.linalg.norm(q - f, axis=1).min(), 4, u); self.assertEqual(A[u]['PrimaryFireFLH'], A[u]['ElitePrimaryFireFLH'])
+        for u in ('EULNC', 'PAMIZ', 'PAZEP', 'PABFR', 'PAFBK'):
+            f = np.array([int(x) for x in A[u]['PrimaryFireFLH'].split(',')]) / 6.034; q, _ = points(F(DIR[u], u.lower() + ('' if u in SOLID else 'tur') + '.vxl')); self.assertLess(np.linalg.norm(q - f, axis=1).min(), 4, u); self.assertEqual(A[u]['PrimaryFireFLH'], A[u]['ElitePrimaryFireFLH'])
 
     def test_team_colour_and_palette(self):
         for u, d in DIR.items():
-            for n in ('', 'tur') if u != 'PABFR' else ('',):
+            for n in ('', 'tur') if u not in SOLID else ('',):
                 C = [v[0] for _, V in vxl(F(d, u.lower() + n + '.vxl'))[1] for v in V.values()]; self.assertFalse(set(C) & set(range(204, 256)), u); self.assertGreater(sum(16 <= c < 32 for c in C) / len(C), .012, (u, n))
 
     def test_ai_uses_them(self):

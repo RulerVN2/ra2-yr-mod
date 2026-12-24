@@ -24,7 +24,7 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         ('America Thunderbirds', NHOM['US'], 'GATECH', 9, [(2, 'USTHBD')], '0CAC9EFC-G', 50),
         ('Europe Prism Troopers', EU, 'USARMY', 4, [(3, 'EUPRT'), (3, 'GGI')], '0617FC8C-G', 50),
         ('Europe Lancer Column', EU, 'GAAIRC', 5, [(4, 'EULNC'), (2, 'EUBST')], '0CABE7DC-G', 60),
-        ('Pacific Siege Column', NHOM['PA'], 'GAAIRC', 5, [(2, 'PAZEP'), (3, 'PAMIZ'), (2, 'PATNG')], '0A6E210C-G', 60)]
+        ('Pacific Siege Column', NHOM['PA'], 'GAAIRC', 5, [(2, 'PAZEP'), (3, 'PAMIZ'), (2, 'PAFBK')], '0A6E210C-G', 60), ('Pacific Frost Column', NHOM['PA'], 'GAAIRC', 5, [(3, 'PAFBK'), (4, 'PAMIZ')], '0A6E210C-G', 60)]
 
 
 def read(p, o=None):

@@ -7,7 +7,7 @@ AIR_ONLY = {'USLBK', 'USLBKL'}                                          # Lineba
 VANILLA = {'SA', 'AP', 'HE', 'SSA', 'Special'}                          # dau dan goc, danh duoc ca ba nhom (Special: Skyhammer phong drone)
 GAME_AIR = {'Invisible4', 'AAHeatSeeker'}                                               # dan goc cua game, AG=no
 GROUPS = {'infantry': slice(0, 3), 'units': slice(3, 6), 'buildings': slice(6, 9)}
-SUPPORT = {'EURDScanWH', 'USCMAidWH', 'USCMTickWH', 'USCMHealWH', 'EUOverdriveWH', 'EURewindWH', 'USScanWH', 'USMarkWH', 'M1NullWH', 'EUCHBeamWH', 'EUCHBeamLWH', 'EUCHRiftWH', 'EUCHRiftEWH', 'EUCHPulseWH', 'EUCHMendWH', 'EUCHWaveWH', 'SVRhinoStunWH',
+SUPPORT = {'PAChillWH', 'PAChillShellWH', 'EURDScanWH', 'USCMAidWH', 'USCMTickWH', 'USCMHealWH', 'EUOverdriveWH', 'EURewindWH', 'USScanWH', 'USMarkWH', 'M1NullWH', 'EUCHBeamWH', 'EUCHBeamLWH', 'EUCHRiftWH', 'EUCHRiftEWH', 'EUCHPulseWH', 'EUCHMendWH', 'EUCHWaveWH', 'SVRhinoStunWH',
            'EBLiqAuraWH', 'LTSmokeWH'}      # phong xa quanh Liquidator: chay lien tuc, nguoi choi khong tat duoc nen khong duoc dot quan minh; khoi cua Smoke Bombs khong gay sat thuong that, chi giam hoa luc dich
 
 

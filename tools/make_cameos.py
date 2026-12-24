@@ -411,6 +411,7 @@ def b_lab(ten, k, x=0, y=-1, w=60, glow=(110, 70, 60), sang=1.):
         from make_orbital_cameos import sprite
         im = sprite(pal, ten, True, k, team=RED); im = Image.fromarray((np.array(im, np.float32) * (sang, sang, sang, 1)).clip(0, 255).astype(np.uint8)); return house(pal, None, tundra(), w, x, y, glow, im=im)
     return b_nha
+def b_missile(pal): return house(pal, 'assets/pacific/ggmisc.shp', allied(15, 24, 'co'), 58, 1, 0, (60, 130, 200))
 def b_flak(pal):
     from vanilla_grade import load
     from make_orbital_cameos import sprite
@@ -465,6 +466,7 @@ UNITS = {
     'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
     'colibri': ('COLIBRI', 'assets/latin/', 'ltclb', u_colibri), 'strazh': ('STRAZH', 'assets/ebloc/', 'ebstr', u_strazh),
     'ural': ('URAL CENTER', 'assets/soviet/', 'svura', b_lab('assets/soviet/ngural.shp', 1, 7, 0, 46, sang=.92), False), 'warlab': ('WAR LAB', 'assets/latin/', 'ltwla', b_lab('assets/latin/nglwar.shp', 2, 6, 0, 46, glow=(140, 84, 40)), False), 'napalm': ('NAPALM STORE', 'assets/latin/', 'ltnas', b_lab('assets/latin/ngnaps.shp', 2, 7, 0, 46, glow=(150, 84, 36)), False),
+    'missile': ('MISSILE CMD', 'assets/pacific/', 'pamis', b_missile, False),
     'heart': ('NUKE HEART', 'assets/ebloc/', 'ebnhe', b_lab('assets/ebloc/ngnhrt.shp', 2, 4, 0, 52, glow=(70, 120, 40)), False), 'converter': ('CONVERTER', 'assets/ebloc/', 'ebnco', b_lab('assets/ebloc/ngncnv.shp', 2, 9, 0, 42, glow=(70, 120, 40)), False),
     'airbase': ('AIRBASE', 'assets/soviet/', 'svabs', b_airbase, False), 'sapsan': ('SAPSAN', 'assets/soviet/', 'svsps', u_sapsan),
     'radartruck': ('RADAR TRUCK', 'assets/allied/', 'eurdt', u_radartruck),
@@ -494,7 +496,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'missile', 'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None
