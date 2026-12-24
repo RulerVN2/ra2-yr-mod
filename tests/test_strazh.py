@@ -7,7 +7,7 @@ from ttk_table import damage_factor
 from polish_abrams import load as vxl
 R, A, AI, SND = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini', 'aimod.ini', 'soundmod.ini')); U, P, W, E = R['EBSTR'], A['EBSTR'], R['EBStrazhWH'], R['EBStrazhAE']; F = lambda d, n: os.path.join(ROOT, 'assets', d, n)
 GUN = ('EBStrazhGun', 'EBStrazhGunE'); KHUNG = lambda g: (int(g['Burst']) - 1) * int(g['Burst.Delays']) + int(g['ROF']); dps = lambda n: float(R[n]['Damage']) * int(R[n]['Burst']) * 15 / KHUNG(R[n])
-CHONG = (1 / float(E['ArmorMultiplier']))**int(E['Cumulative.MaxCount'])
+YEU = 1 / float(E['ArmorMultiplier'])
 
 
 class Strazh(unittest.TestCase):
@@ -29,20 +29,19 @@ class Strazh(unittest.TestCase):
         for k in ('PrimaryFireFLH', 'ElitePrimaryFireFLH'): self.assertEqual((P[k], P[k + '.Burst0'], P[k + '.Burst1']), (s(l), s(l), s(r)))
         for w in GUN: g = R[w]; self.assertEqual((g['Burst'], g['IsRadBeam']), ('2', 'yes')); c = [int(x) for x in g['Beam.Color'].split(',')]; self.assertEqual(max(c), c[1], 'tia xanh la'); self.assertLessEqual(int(g['Beam.Duration']), int(g['ROF']))
 
-    def test_corrodes_armour(self):
-        self.assertEqual((W['AttachEffect.AttachTypes'], W['AttachEffect.CumulativeRefreshAll'], W['CellSpread']), ('EBStrazhAE', 'yes', '.5')); self.assertEqual((E['Cumulative'], E['Cumulative.MaxCount'], E['PenetratesIronCurtain']), ('yes', '3', 'no'))
-        self.assertTrue(1.5 < CHONG < 1.7, CHONG); self.assertGreater(int(E['Duration']), 3 * KHUNG(R[GUN[0]]), 'dang ban thi khong duoc roi tang')
+    def test_corrodes_armour_once(self):
+        """chu mod: khong cong don, chi mot lan"""
+        self.assertEqual((W['AttachEffect.AttachTypes'], W['CellSpread'], E['Cumulative'], E['PenetratesIronCurtain']), ('EBStrazhAE', '.5', 'no', 'no')); self.assertNotIn('Cumulative.MaxCount', E)
+        self.assertTrue(1.2 < YEU < 1.45, YEU); self.assertGreater(int(E['Duration']), 3 * KHUNG(R[GUN[0]]), 'dang ban thi khong duoc mat hieu ung')
 
-    def test_down_arrows(self):
-        """chu mod: khong trum hieu ung len ca don vi, chi mui ten xanh chi xuong ben canh nhu Mental Omega"""
+    def test_one_down_arrow(self):
+        """chu mod: khong trum hieu ung len ca don vi, chi mot mui ten xanh chi xuong ben canh nhu Mental Omega"""
         import make_strazh_fx as X
-        self.assertFalse([k for k in E if k.startswith('Tint') or k == 'Animation']); L = E['CumulativeAnimations'].split(','); self.assertEqual(len(L), int(E['Cumulative.MaxCount']))
-        for i, n in enumerate(L, 1):
-            self.assertIn(n, R['Animations'].values()); self.assertTrue(os.path.isfile(F('ebloc', n.lower() + '.shp'))); self.assertEqual((A[n]['Layer'], A[n]['LoopCount'], A[n]['CustomPalette']), ('top', '-1', 'svlqfx.pal'))
-            f = X.khung(i); self.assertEqual((f > 0).sum(), i * (X.khung(1) > 0).sum()); self.assertGreater(np.nonzero(f)[1].min(), X.W // 2 + 15, 'nam ben canh, khong de len than')
+        n = E['Animation']; self.assertFalse([k for k in E if k.startswith(('Tint', 'CumulativeAnim'))]); self.assertIn(n, R['Animations'].values()); self.assertTrue(os.path.isfile(F('ebloc', n.lower() + '.shp')))
+        self.assertEqual((A[n]['Layer'], A[n]['LoopCount'], A[n]['CustomPalette']), ('top', '-1', 'svlqfx.pal')); f = X.khung(); self.assertGreater(np.nonzero(f)[1].min(), X.W // 2 + 15, 'nam ben canh, khong de len than'); r = (f > 0).sum(1); r = r[r > 0]; self.assertEqual(r[-1], 1, 'mui nhon o duoi')
 
     def test_near_sentinel(self):
-        mo = 70 * 6 * 15 / 121; d = dps(GUN[0]); self.assertLess(d, mo); self.assertTrue(1 < d * CHONG / mo < 1.25, (d, d * CHONG, mo)); self.assertGreater(dps(GUN[1]), d)
+        mo = 70 * 6 * 15 / 121; d = dps(GUN[0]); self.assertLess(d, mo); self.assertTrue(.95 < d * YEU / mo < 1.1, (d, d * YEU, mo)); self.assertGreater(dps(GUN[1]), d)
         self.assertEqual((R[GUN[0]]['Range'], U['VHPScan']), ('10.5', 'Strong')); self.assertTrue(1300 <= int(U['Cost']) <= 1500); self.assertTrue(450 <= int(U['Strength']) <= 540)
 
     def test_ai_brings_it(self):
