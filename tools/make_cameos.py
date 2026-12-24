@@ -263,6 +263,14 @@ def m_colibri():
     return o
 def u_colibri(pal):
     return render(pal, m_colibri(), tundra(), 30, 16, 70, 31, 22, dist=150, sunx=-.8, shade=0, team=(206, 26, 22), key=KEY, tone=.84)[:, ::-1]      # quay phai; phi cong va hai canh quat phai nhin thay ro
+def m_strazh():
+    def f(M):
+        import make_strazh as N; o = [N.hull(), N.turret()]
+        for q in o: q[0][q[0] == 173] = 4; q[0][(q[0] > 173) & (q[0] < 176)] = 171                 # thuy tinh xanh: trong game sang nho bang do sang, trong cameo phai to sang san
+        return o
+    return m_allied(f)
+def u_strazh(pal):
+    return render(pal, m_strazh(), tundra(37, 16), 34, 17, 50, 30, 26, sunx=-.8, team=(206, 26, 22), key=KEY, tone=.84)[:, ::-1]      # quay phai: Svarog cung phe quay trai
 def m_warminer():
     def f(M): import make_miners as N; C, (x, y), z = N.turret(); return [N.war(), (C, (x + N.OFF, y), z)]
     return m_allied(f)
@@ -447,7 +455,7 @@ def man(n):
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
-    'colibri': ('COLIBRI', 'assets/latin/', 'ltclb', u_colibri),
+    'colibri': ('COLIBRI', 'assets/latin/', 'ltclb', u_colibri), 'strazh': ('STRAZH', 'assets/ebloc/', 'ebstr', u_strazh),
     'airbase': ('AIRBASE', 'assets/soviet/', 'svabs', b_airbase, False), 'sapsan': ('SAPSAN', 'assets/soviet/', 'svsps', u_sapsan),
     'radartruck': ('RADAR TRUCK', 'assets/allied/', 'eurdt', u_radartruck),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
@@ -477,7 +485,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None

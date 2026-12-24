@@ -269,6 +269,28 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 - Máy tính Eastern Bloc có Battle Lab thì gọi đội một Svarog Cannon và hai Rhino.
 - Kiểm tra: `tests/test_svarog.py`. Chưa thử trong game.
 
+## Strazh (ID `EBSTR`; chỉ Eastern Bloc)
+Xe phòng không phóng xạ. "Strazh" (страж) là lính canh, người gác. Ý tưởng của chủ mod: dựa trên Sentinel của Mental Omega, hai khẩu súng bắn tia phóng xạ, vừa gây sát thương vừa làm yếu giáp máy bay địch.
+
+| | Strazh | Sentinel (Mental Omega) | Linebacker (mod này) |
+|---|---|---|---|
+| Giá, máu, giáp | 1400, 500, vừa | 1500, 540, vừa | 1200, 400, vừa |
+| Tốc độ, tầm bắn | 6, 10,5 | 5, 10,5 | 6, 10 |
+| Vũ khí | 2 tia x 44 mỗi 36 khung hình | 6 đạn x 70 mỗi 121 khung hình | tên lửa nhả dần |
+| Sát thương mỗi giây | 37, lên 60 khi đủ ba tầng ăn mòn | 52 | |
+| Làm yếu giáp | có, mọi đơn vị phe mình đều hưởng | không | không |
+| Bắn mặt đất | không | không | không |
+| Chọn mục tiêu | nhiều máu trước | nhiều máu trước | gần trước |
+
+- **Ăn mòn giáp (`EBStrazhAE`):** mỗi phát trúng gắn một tầng, mục tiêu chịu thêm khoảng 18% từ mọi nguồn. Tối đa ba tầng, tổng cộng 163%. Mỗi phát trúng tính lại 10 giây cho mọi tầng. Dấu hiệu là mũi tên xanh chỉ xuống bên phải mục tiêu, mỗi tầng một mũi tên; không phủ màu lên thân. Mental Omega cũng dùng một mũi tên nhỏ đứng yên cạnh đơn vị (`AE-X-D`), nhưng không đếm tầng. Nhiều xe Strazh cùng bắn vẫn chỉ ba tầng.
+- **Cách dùng:** một hai chiếc đi cùng Flak Track hoặc Flak Trooper lợi hơn cả đoàn Strazh. Một mình thì bắn phát đầu yếu hơn Sentinel, bù lại đánh máy bay trâu (Kirov, Krechet) tốt hơn.
+- **Khắc chế:** không tự vệ được trước xe tăng và lính.
+- **Cách làm:** tia là `IsRadBeam`. Game lấy điểm bắn của tia từ vũ khí `Primary`, nên súng này phải nằm ở `Primary`; hai điểm bắn đặt bằng `Burst0/Burst1`. Đạn có `AA=yes, AG=no`. Vùng nổ chỉ nửa ô để không ăn mòn nhầm máy bay phe mình bay cạnh.
+- **Hình:** `tools/make_strazh.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cỡ 75 x 34 x 44, Sentinel 67 x 32 x 29 (Strazh cao hơn vì súng nâng sẵn và có chảo dẫn bắn), Rhino 87 x 44 x 35. Màu xanh của ống phóng dùng số 173 đến 175: các số 168 đến 172 bị bảng đổ sáng của game đẩy thành trắng.
+- Xác nổ hai kiểu, cameo dựng từ chính khối này (`make_cameos.py`, mục `strazh`), mũi tên `tools/make_strazh_fx.py`, âm thanh `EBStrazhAttack`. Giọng nói mượn Flak Track.
+- Máy tính Eastern Bloc có Battle Lab thì cho Strazh đi cùng Rhino, và thêm một chiếc vào đội hai Svarog Cannon.
+- Kiểm tra: `tests/test_strazh.py`. Chưa thử trong game.
+
 ## Camaleon (ID `LTCML`, lúc cải trang `LTCMLD`; chỉ Latin Union)
 Du kích rừng: nửa SEAL (biệt kích bắn lính), nửa Arsonist (cải trang đốt nhà) của Mental Omega. Mẫu gốc và tranh cameo do tác giả mod làm.
 
