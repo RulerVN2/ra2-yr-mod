@@ -27,12 +27,20 @@ class Strazh(unittest.TestCase):
         import make_strazh as M
         l, r = M.flh(); s = lambda q: ','.join(map(str, q)); self.assertGreater(l[1], 0); self.assertEqual(l[1], -r[1])
         for k in ('PrimaryFireFLH', 'ElitePrimaryFireFLH'): self.assertEqual((P[k], P[k + '.Burst0'], P[k + '.Burst1']), (s(l), s(l), s(r)))
-        for w in GUN: g = R[w]; self.assertEqual((g['Burst'], g['IsRadBeam']), ('2', 'yes')); c = [int(x) for x in g['Beam.Color'].split(',')]; self.assertEqual(max(c), c[1], 'tia xanh la'); self.assertLessEqual(int(g['Beam.Duration']), int(g['ROF']))
+        for w in GUN: g = R[w]; self.assertEqual(g['IsRadBeam'], 'yes'); c = [int(x) for x in g['Beam.Color'].split(',')]; self.assertEqual(max(c), c[1], 'tia xanh la')
+
+    def test_beams_burn_without_gaps(self):
+        """nhu Shadray Torch Tank: hai luong tia dot lien tuc. Moi sung ban lai truoc khi tia cu tat; ca dot keo dai vai giay roi nghi"""
+        for w in GUN:
+            g = R[w]; b, d = int(g['Burst']), int(g['Burst.Delays']); self.assertGreater(int(g['Beam.Duration']), 2 * d, 'hai phat cua cung mot sung cach nhau 2 x Burst.Delays'); self.assertEqual(b % 2, 0); self.assertGreater((b - 1) * d, 1.5 * int(g['ROF'])); self.assertLessEqual(float(g['Damage']), 20)
+            self.assertNotIn('IsMagBeam', g, 'game chi cho moi xe mot luong song')
+        self.assertLessEqual(int(SND[R[GUN[0]]['Report']]['Limit']), 2, 'moi phat goi tieng mot lan nen phai chan')
+        for n in (R[GUN[0]]['Anim'], W['AnimList']): self.assertIn(n, R['Animations'].values()); self.assertTrue(os.path.isfile(F('ebloc', n.lower() + '.shp')), n)
 
     def test_corrodes_armour_once(self):
         """chu mod: khong cong don, chi mot lan"""
         self.assertEqual((W['AttachEffect.AttachTypes'], W['CellSpread'], E['Cumulative'], E['PenetratesIronCurtain']), ('EBStrazhAE', '.5', 'no', 'no')); self.assertNotIn('Cumulative.MaxCount', E)
-        self.assertTrue(1.2 < YEU < 1.45, YEU); self.assertGreater(int(E['Duration']), 3 * KHUNG(R[GUN[0]]), 'dang ban thi khong duoc mat hieu ung')
+        self.assertTrue(1.2 < YEU < 1.45, YEU); self.assertGreater(int(E['Duration']), 3 * int(R[GUN[0]]['ROF']), 'nghi giua hai dot thi khong duoc mat hieu ung')
 
     def test_one_down_arrow(self):
         """chu mod: khong trum hieu ung len ca don vi, chi mot mui ten xanh chi xuong ben canh nhu Mental Omega"""

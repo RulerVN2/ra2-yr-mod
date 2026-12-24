@@ -276,8 +276,8 @@ Xe phòng không phóng xạ. "Strazh" (страж) là lính canh, người gá
 |---|---|---|---|
 | Giá, máu, giáp | 1400, 500, vừa | 1500, 540, vừa | 1200, 400, vừa |
 | Tốc độ, tầm bắn | 6, 10,5 | 5, 10,5 | 6, 10 |
-| Vũ khí | 2 tia x 48 mỗi 36 khung hình | 6 đạn x 70 mỗi 121 khung hình | tên lửa nhả dần |
-| Sát thương mỗi giây | 40, lên 53 khi giáp bị ăn mòn | 52 | |
+| Vũ khí | 2 luồng tia, một đợt 20 x 12 trong 57 khung hình, nghỉ 30 | 6 đạn x 70 mỗi 121 khung hình | tên lửa nhả dần |
+| Sát thương mỗi giây | 41, lên 55 khi giáp bị ăn mòn | 52 | |
 | Làm yếu giáp | có, mọi đơn vị phe mình đều hưởng | không | không |
 | Bắn mặt đất | không | không | không |
 | Chọn mục tiêu | nhiều máu trước | nhiều máu trước | gần trước |
@@ -285,7 +285,8 @@ Xe phòng không phóng xạ. "Strazh" (страж) là lính canh, người gá
 - **Ăn mòn giáp (`EBStrazhAE`):** trúng tia thì mục tiêu chịu thêm 33% sát thương từ mọi đơn vị trong 10 giây. Không cộng dồn: trúng lại chỉ tính lại 10 giây, dù bao nhiêu xe cùng bắn. Dấu hiệu là một mũi tên xanh nhỏ chỉ xuống, đứng yên bên phải mục tiêu, không phủ màu lên thân; theo cách của Mental Omega (`AE-X-D`), hình tự vẽ.
 - **Cách dùng:** một hai chiếc đi cùng Flak Track hoặc Flak Trooper lợi hơn cả đoàn Strazh. Một mình thì mạnh ngang Sentinel; có thêm hỏa lực phòng không khác thì hơn.
 - **Khắc chế:** không tự vệ được trước xe tăng và lính.
-- **Cách làm:** tia là `IsRadBeam`. Game lấy điểm bắn của tia từ vũ khí `Primary`, nên súng này phải nằm ở `Primary`; hai điểm bắn đặt bằng `Burst0/Burst1`. Đạn có `AA=yes, AG=no`. Vùng nổ chỉ nửa ô để không ăn mòn nhầm máy bay phe mình bay cạnh.
+- **Tia đốt liên tục:** lấy ý từ Shadray Torch Tank của Mental Omega (1600$, luồng sóng `IsMagBeam` giữ trên mục tiêu, bắn máy bay lẫn mặt đất). Game chỉ cho mỗi xe giữ một luồng sóng, không đủ cho hai súng, nên Strazh dùng `IsRadBeam` bắn nối: mỗi 3 khung hình một phát, đổi bên, mỗi tia sống 8 khung hình. Kết quả là hai luồng liền mạch bám theo máy bay, đốt gần 4 giây rồi nghỉ 2 giây. Đầu nòng có quầng sáng nhỏ (`EBSBM`), chỗ tia chạm có đốm cháy (`EBSBH`).
+- **Cách làm:** game lấy điểm bắn của tia từ vũ khí `Primary`, nên súng này phải nằm ở `Primary`; hai điểm bắn đặt bằng `Burst0/Burst1`, các phát sau game tự đổi bên theo số lẻ chẵn. Tiếng bắn gọi theo từng phát nên phải để `Limit=2`. Đạn có `AA=yes, AG=no`. Vùng nổ chỉ nửa ô để không ăn mòn nhầm máy bay phe mình bay cạnh.
 - **Hình:** `tools/make_strazh.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cỡ 75 x 34 x 44, Sentinel 67 x 32 x 29 (Strazh cao hơn vì súng nâng sẵn và có chảo dẫn bắn), Rhino 87 x 44 x 35. Màu xanh của ống phóng dùng số 173 đến 175: các số 168 đến 172 bị bảng đổ sáng của game đẩy thành trắng.
 - Xác nổ hai kiểu, cameo dựng từ chính khối này (`make_cameos.py`, mục `strazh`), mũi tên `tools/make_strazh_fx.py`, âm thanh `EBStrazhAttack`. Giọng nói mượn Flak Track.
 - Máy tính Eastern Bloc có Battle Lab thì cho Strazh đi cùng Rhino, và thêm một chiếc vào đội hai Svarog Cannon.

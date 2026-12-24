@@ -343,9 +343,10 @@ def geiger(k, T, rate):                                                 # tieng 
 def liqbeam(k):                                                         # tia phong xa: nap tram, luong tia rung khan, do phong xa lach tach tat dan
     T = .55; t = t_(T); wob = 1 + .35 * np.sin(2 * np.pi * k.j(31) * t); b = tone(T, k.j(330), 118, .10, .17, saw, .012) * wob; z = k.sweep(T, lambda q, f: min(1, q / .02) * np.exp(-q / .15) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (700 + 1900 * np.exp(-q / .09))) / .9)**2))
     return weigh(k, np.tanh(1.5 * add((b, 0, .8), (z / np.abs(z).max(), 0, .75), (tone(T, 74, 58, .1, .2, att=.01), 0, .6), (geiger(k, .5, lambda q: 95 * np.exp(-q / .22) + 6), .05, .38))), .42, .62, room=.16, drive=1.4)
-def strazh(k):                                                          # tia phong xa ban len troi: cao va gon hon Liquidator vi ban lien tuc, dau rit xuong, duoi la vai tieng do phong xa
-    T = .38; t = t_(T); b = tone(T, k.j(620), 210, .06, .11, saw, .004) * (1 + .4 * np.sin(2 * np.pi * k.j(47) * t)); z = k.sweep(T, lambda q, f: min(1, q / .006) * np.exp(-q / .08) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1100 + 2600 * np.exp(-q / .05))) / .8)**2))
-    return weigh(k, np.tanh(1.5 * add((b, 0, .75), (z / np.abs(z).max(), 0, .8), (tone(.24, 120, 66, .05, .09, att=.003), 0, .7), (geiger(k, .34, lambda q: 80 * np.exp(-q / .14) + 5), .06, .34))), .46, .6, room=.14, drive=1.3)
+def strazh(k):                                                          # tia phong xa dot lien tuc (y tu Shadray Torch Tank): bat lua nhanh, u dien rung, hoi phut deu, do phong xa lach tach. Moi phat goi mot lan, Limit chan bot nen thanh tieng noi dai
+    T = 1.15; t = t_(T); e = np.minimum(1, t / .035) * np.clip((T - t) / .34, 0, 1)**1.3; f = k.j(118, .02) * (1 + .5 * np.exp(-t / .05)); p = 2 * np.pi * np.cumsum(f) / SR
+    h = (saw(p) * .6 + saw(p * 1.507) * .35 + np.sin(p * .5) * .5) * (1 + .32 * np.sin(2 * np.pi * k.j(27) * t)); z = k.sweep(T, lambda q, f: np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1500 + 1500 * np.exp(-q / .06))) / .75)**2)); z = z / np.abs(z).max() * (1 + .25 * np.sin(2 * np.pi * k.j(27) * t + 1))
+    return weigh(k, np.tanh(1.3 * add((h * e, 0, .55), (z * e, 0, .55), (geiger(k, 1., lambda q: 46), .05, .30))), .45, .5, room=.12, drive=1.2)
 def liqfield(k):                                                        # cam may xuong dat: tieng thep, u dien leo len, do phong xa dap don dap
     T = 1.5; t = t_(T); e = np.minimum(1, t / .5) * np.exp(-np.maximum(0, t - .7) / .28); p = 2 * np.pi * np.cumsum(62 + 96 * np.minimum(1, t / .7)**1.6) / SR; h = (saw(p) + .5 * np.sin(p * 2.01)) * e * (1 + .3 * np.sin(2 * np.pi * 13 * t))
     z = k.sweep(T, lambda q, f: np.sin(np.pi * min(1, q / 1.3))**1.5 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (500 + 1300 * min(1, q / .7))) / .8)**2))
@@ -394,7 +395,7 @@ SOUNDS = {
     'SVSvarogImpact':      (svaroghit,   'ebsgh', 3, 86, 3, 8, 'Range=18'),
     'SVSapsanAttack':      (sapsan,      'svspa', 4, 64, 8, 8, 'Range=14'),
     'LTGarraAttack':       (garra,       'ltgra', 4, 84, 4, 8),
-    'EBStrazhAttack':      (strazh,      'ebsta', 4, 52, 4, 6),
+    'EBStrazhAttack':      (strazh,      'ebsta', 4, 50, 2, 5),
     'LTColibriAttack':     (colibri,     'ltcla', 4, 54, 4, 6),
     'LTColibriMove':       (m_colibri,   'ltclm', 1, 38, 3, 4, LOOP),
     'LTVulcanAttack':      (vulcan,      'ltvla', 4, 66, 8, 9, 'Range=14'),
