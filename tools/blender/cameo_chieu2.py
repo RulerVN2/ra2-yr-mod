@@ -1,4 +1,5 @@
-"""Canh ba chieu cho cameo chieu ho tro cua Latin Union va phe Dong Minh; cung cach va cung do nghe voi cameo_chieu.py (moi chieu mot canh, mot tong mau, mot vat the to).
+"""Canh ba chieu cho cameo chieu ho tro (ban 119): ve THANG viec chieu do lam nhu Mental Omega, khong ve an du. Chieu goi quan ve dung quan do, chieu tang suc cho xe ve xe trong quang sang, chieu danh dau ve tam ngam.
+Dung chung do nghe voi cameo_chieu.py. Canh tao mat na (reinforce, enchant, overdrive) ra them <canh>_m.png.
 Chay: python tools/blender/cameo_chieu2.py <normals.json> <unit.pal> <thu muc ra> <canh,...>; bien THAP = thu muc dump cua canh flametower (node tools/orbital_uplink/dump.js), chi can cho canh flame
 """
 import json, os, sys
@@ -7,11 +8,11 @@ import cameo_chieu as C; from cameo_chieu import *
 import numpy as np
 AS = os.path.join(HERE, '..', '..', 'assets'); Rz = lambda g: Matrix.Rotation(rad(g), 4, 'Z'); Rx = lambda g: Matrix.Rotation(rad(g), 4, 'X'); Ry = lambda g: Matrix.Rotation(rad(g), 4, 'Y'); T_ = lambda *p: Matrix.Translation(p)
 
-def khoi(tep, M, phe=(150, 26, 20), sang=1., nham=.55, kim=.1, gam=1.):
+def khoi(tep, M, phe=(150, 26, 20), sang=1., nham=.55, kim=.1, gam=1., tron_=3):
     """khoi voxel cua mod thanh luoi: chi cac mat ngoai, mau tung o, phap tuyen muot lay tu tep"""
     from polish_abrams import load
     import struct
-    P = np.frombuffer(open(sys.argv[2], 'rb').read(), np.uint8).reshape(256, 3) * 255 / 63; nn = np.array(json.load(open(sys.argv[1]))['nn'], float); V = []; F = []; K = []; N = []
+    P = np.frombuffer(open(sys.argv[2], 'rb').read(), np.uint8).reshape(256, 3) * 255 / 63; V = []; F = []; K = []
     for f in tep:
         _, L = load(os.path.join(AS, f + '.vxl'))
         for t, O in L:
@@ -24,11 +25,13 @@ def khoi(tep, M, phe=(150, 26, 20), sang=1., nham=.55, kim=.1, gam=1.):
                         if tuple(w) in O: continue
                         u, k = [i for i in range(3) if i != ax]; g = []
                         for a, h in ((0, 0), (1, 0), (1, 1), (0, 1)): p = list(o); p[ax] += e * s[ax]; p[u] += a * s[u]; p[k] += h * s[k]; g.append(len(V)); V.append((p[1], -p[0], p[2]))
-                        F.append(g); K.append([*lin((255 * (c / 255)**gam * sang).clip(0, 255)), 1]); n = nn[min(r, len(nn) - 1)]; N += [(n[1], -n[0], n[2])] * 4
+                        F.append(g); K.append([*lin((255 * (c / 255)**gam * sang).clip(0, 255)), 1])
     me = bpy.data.meshes.new('k'); me.from_pydata(V, [], F); a = me.color_attributes.new('mau', 'FLOAT_COLOR', 'CORNER'); a.data.foreach_set('color', np.repeat(np.array(K, np.float32), 4, 0).ravel())
     m = vl('khoi', (100, 100, 100), kim, nham); nt = m.node_tree; b = nt.nodes['Principled BSDF'] if 'Principled BSDF' in nt.nodes else [n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'][0]; at = nt.nodes.new('ShaderNodeVertexColor'); at.layer_name = 'mau'; nt.links.new(at.outputs[0], b.inputs['Base Color'])
     for l in list(b.inputs['Normal'].links): nt.links.remove(l)
-    me.materials.append(m); me.polygons.foreach_set('use_smooth', [True] * len(F)); me.normals_split_custom_set(N); o = bpy.data.objects.new('k', me); bpy.context.scene.collection.objects.link(o); o.matrix_world = M; return o
+    me.materials.append(m); bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-3); bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    for _ in range(tron_): bmesh.ops.smooth_vert(bm, verts=bm.verts, factor=.5, use_axis_x=True, use_axis_y=True, use_axis_z=True)                                    # got bac thang voxel
+    bmesh.ops.transform(bm, matrix=M, verts=bm.verts); bm.to_mesh(me); bm.free(); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); o = bpy.data.objects.new('k', me); bpy.context.scene.collection.objects.link(o); return o
 
 def lua_tam(p, rong, cao, quay=0., k=6., seed=0, toi=(120, 20, 4), giua=(255, 120, 20), choi=(255, 226, 130)):
     """tuong lua: tam phang tu sang, mau theo nhieu keo doc, mo dan len tren"""
@@ -47,214 +50,259 @@ def cum_khoi(m, c, r, n, seed, det=1.):
         for v in bm.verts: q = v.co * 1.4 + p; f = 1 + .34 * noise.noise(q * 1.1) + .20 * (1 - abs(noise.noise(q * 2.4)) * 2) + .10 * (1 - abs(noise.noise(q * 5.2)) * 2); v.co *= f * k
         dat(bm, m, M=Matrix.Translation(p))
 
+MAT_NA = []                                                                 # vat the can vien sang: main ve them <canh>_m.png (mat na), make_power_cameos ve quang quanh no
+def vien(f):
+    """goi f() va ghi moi vat the no tao ra vao mat na"""
+    cu = set(bpy.data.objects); f(); MAT_NA.extend(o.name for o in bpy.data.objects if o not in cu)
+def ve_mat_na(tep):
+    s = bpy.context.scene; [setattr(o, 'hide_render', o.type != 'CAMERA' and o.name not in MAT_NA) for o in bpy.data.objects]; s.render.film_transparent = True; s.cycles.samples = 4; s.render.image_settings.color_mode = 'RGBA'; s.render.filepath = tep; bpy.ops.render.render(write_still=True); MAT_NA.clear()
+def anh(P, a, uv=((0, 0), (1, 0), (1, 1), (0, 1)), phat=0.):
+    """tam phang mang anh numpy (cao, rong, 3) 0..1; phat > 0: tu sang"""
+    h, w = a.shape[:2]; im = bpy.data.images.new('a', w, h, float_buffer=True); im.colorspace_settings.name = 'sRGB'; im.pixels.foreach_set(np.dstack([a, np.ones((h, w))])[::-1].astype(np.float32).ravel()); m = bpy.data.materials.new('a'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); t = nt.nodes.new('ShaderNodeTexImage'); t.image = im; b = nt.nodes.new('ShaderNodeEmission' if phat else 'ShaderNodeBsdfDiffuse'); nt.links.new(t.outputs[0], b.inputs[0]); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(b.outputs[0], o.inputs[0])
+    if phat: b.inputs[1].default_value = phat
+    me = bpy.data.meshes.new('a'); me.from_pydata(P, [], [(0, 1, 2, 3)]); u = me.uv_layers.new(); [setattr(u.data[i], 'uv', v) for i, v in enumerate(uv)]; me.materials.append(m); bpy.context.scene.collection.objects.link(bpy.data.objects.new('a', me))
+def fbm(h, w, co, seed, oc=6):
+    g = np.random.default_rng(seed); o = np.zeros((h, w)); k = 1.
+    for i in range(oc):
+        n = int(co * 2**i) + 2; q = g.random((n + 1, n + 1)); y, x = np.linspace(0, n - .001, h), np.linspace(0, n - .001, w); a, b = y.astype(int), x.astype(int); f, e = (y - a)[:, None], (x - b)[None]; f = f * f * (3 - 2 * f); e = e * e * (3 - 2 * e); a1, b1 = np.minimum(a + 1, n), np.minimum(b + 1, n); o += k * ((q[a][:, b] * (1 - e) + q[a][:, b1] * e) * (1 - f) + (q[a1][:, b] * (1 - e) + q[a1][:, b1] * e) * f); k *= .5
+    return (o - o.min()) / np.ptp(o)
+
+def du_ben(c, R, cao, m, m2, md, noi, mui=14, nghieng=0.):
+    """du nhin ngang, vom det, mui phong; day thu ve cac diem noi"""
+    M = T_(*c) @ Ry(nghieng); bm = bmesh.new(); N, K = mui * 6, 12; rg = []
+    for j in range(K + 1):
+        t = j / K; e = t * 1.62; q = []
+        for i in range(N): a = i * 2 * pi / N; g = abs(cos(a * mui / 2)); k = 1 - .10 * g * t**1.5; q.append(bm.verts.new(M @ Vector((R * sin(e) * k * cos(a), R * sin(e) * k * sin(a), cao * cos(e) + .07 * R * g * t**6))))
+        rg.append(q)
+    for a, b in zip(rg, rg[1:]): [bm.faces.new((a[i], a[(i + 1) % N], b[(i + 1) % N], b[i])) for i in range(N)]
+    o = dat(bm, m); o.data.materials.append(m2); [setattr(p, 'material_index', (p.index % N) // 6 % 2) for p in o.data.polygons]; o.modifiers.new('s', 'SOLIDIFY').thickness = .03 * R
+    for i in range(mui): a = (i + .5) * 2 * pi / mui; ong(md, [M @ Vector((R * .98 * cos(a), R * .98 * sin(a), 0)), Vector(noi[i % len(noi)])], .011 * R, 5)
+
+def linh(M, C, mu='sat', tay='bong', ao=True):
+    """nguoi linh tu dui tro len, mat trong bong vanh mu. C: ao, sam (day, that lung), da, mu, sung, phe"""
+    A = lambda p: M @ Vector(p); Q = M.to_3x3().to_4x4(); k = M.to_scale().x; E = lambda P: dat(loft([[M @ Vector((rx * cos(a), y + ry * sin(a), z)) for a in [i * pi / 14 for i in range(28)]] for z, rx, ry, y in P]), C['ao'])
+    E([(-1.9, .82, .58, 0), (-.9, .70, .50, 0), (-.1, .60, .42, 0), (.6, .74, .48, 0), (1.05, .80, .48, 0), (1.32, .58, .38, 0), (1.45, .24, .24, 0)]); tron(C['sam'], A((0, 0, -.22)), A((0, 0, .02)), [(0, .66 * k), (1, .64 * k)], 28).scale = (1, 1, 1); [ong(C['sam'], [A((s * .5, -.30, 1.26)), A((s * .42, -.53, .7)), A((s * .36, -.50, -.1))], .055 * k, 8) for s in (-1, 1)]; [hop(C['sam'], (x, -.52, -.12), (.26, .18, .32), M, .04 * k) for x in (-.36, .36)]
+    tron(C['da'], A((0, 0, 1.36)), A((0, -.03, 1.75)), [(0, .19 * k), (1, .18 * k)], 16); cau(C['da'], A((0, -.05, 2.0)), (.30 * k, .33 * k, .39 * k), Q, 24); cau(C['da'], A((0, -.40, 1.94)), (.055 * k, .08 * k, .09 * k), Q, 10); tron(C['ao'], A((0, 0, 1.36)), A((0, -.02, 1.62)), [(0, .34 * k), (1, .27 * k)], 20)
+    if mu == 'sat':
+        bm = bmesh.new(); N, K = 36, 14; rg = []
+        for j in range(K + 1):
+            t = j / K; q = []
+            for i in range(N): a = i * 2 * pi / N; e = min(t / .8, 1) * pi / 2; v = max(0, (t - .8) / .2); f = max(0, -sin(a)); q.append(bm.verts.new(A(((.40 * sin(e)**.9 + v * .07) * cos(a), -.03 + (.46 * sin(e)**.9 + v * (.07 + .11 * f)) * sin(a), 2.06 + .46 * cos(e)**.9 - v * .10))))
+            rg.append(q)
+        for a, b in zip(rg, rg[1:]): [bm.faces.new((a[i], a[(i + 1) % N], b[(i + 1) % N], b[i])) for i in range(N)]
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4); dat(bm, C['mu']); sao(C['phe'], None, .13, .05, M @ T_(0, -.50, 2.28) @ Rx(-20)); ong(C['sam'], [A((-.35, -.06, 2.0)), A((-.24, -.24, 1.68)), A((0, -.32, 1.6)), A((.24, -.24, 1.68)), A((.35, -.06, 2.0))], .022 * k, 6)
+    else: cau(C['mu'], A((.10, 0, 2.30)), (.46 * k, .44 * k, .15 * k), Q @ Ry(14), 24); tron(C['sam'], A((0, -.02, 2.13)), A((0, -.02, 2.23)), [(0, .345 * k), (1, .35 * k)], 24); cau(C['phe'], A((-.18, -.36, 2.24)), .06 * k, n=10); tron(C['phe'], A((0, 0, 1.40)), A((0, -.05, 1.66)), [(0, .42 * k), (.5, .36 * k), (1, .27 * k)], 20)
+    def canh(s, P, r=.19): ong(C['ao'], [A(p) for p in P], [r * 1.12 * k, r * 1.0 * k, r * .85 * k, r * .7 * k][:len(P)], 12); cau(C['da'], A(P[-1]), .15 * k, n=14); cau(C['ao'], A(P[0]), r * 1.22 * k, n=16)
+    def sung(a, b, n):
+        a, b = Vector(a), Vector(b); x = (b - a).normalized(); y = Vector(n).normalized(); z = x.cross(y).normalized(); y = z.cross(x); L = (b - a).length; H = M @ Matrix.Translation(a) @ Matrix((x, y, z)).transposed().to_4x4()
+        hop(C['go'], (L * .10, 0, -.05), (L * .24, .12, .22), H, .03 * k); hop(C['sung'], (L * .40, 0, .0), (L * .38, .13, .20), H, .02 * k); hop(C['go'], (L * .62, 0, .0), (L * .2, .13, .15), H, .03 * k); tron(C['sung'], H @ Vector((L * .6, 0, .03)), H @ Vector((L, 0, .03)), [(0, .038 * k), (1, .034 * k)], 10); dat(loft([[(L * .42 + q * .35 + .16 * t * t, -.05 if w else .05, -.05 - .55 * t) for q, w in ((-.2, 0), (.2, 0), (.2, 1), (-.2, 1))] for t in (0, .5, 1)]), C['sung'], False, 0, H)
+    if tay == 'bong': canh(-1, [(-.80, 0, 1.08), (-.98, -.22, .42), (-.42, -.62, .24)]); canh(1, [(.80, 0, 1.08), (1.0, -.25, .50), (.36, -.64, .74)]); sung((-1.0, -.60, -.35), (1.05, -.66, 1.75), (0, -1, 0))           # sung cheo nguc
+    elif tay == 'gio': canh(1, [(.80, 0, 1.08), (1.08, -.06, 1.72), (1.0, -.06, 2.42)]); canh(-1, [(-.80, 0, 1.08), (-.95, -.2, .4), (-.6, -.5, -.05)]); sung((.52, -.1, 1.75), (1.55, -.1, 3.75), (0, -1, 0))                    # gio cao sung
+    elif tay == 'nam': canh(1, [(.80, 0, 1.08), (1.02, -.12, 1.70), (.80, -.16, 2.42)]); canh(-1, [(-.80, 0, 1.08), (-.98, -.22, .42), (-.42, -.6, .3)]); cau(C['da'], A((.80, -.16, 2.5)), .19 * k, n=14)                      # nam tay gio len
+    elif tay == 'du': [canh(s, [(s * .72, 0, 1.10), (s * .86, -.08, 1.72), (s * .52, -.08, 2.34)], .17) for s in (-1, 1)]; [ong(C['sam'], [A((s * .24, 0, -1.2)), A((s * .30, -.34, -2.2)), A((s * .26, .02, -3.3)), A((s * .28, -.26, -3.5))], [.30 * k, .25 * k, .17 * k, .14 * k], 12) for s in (-1, 1)]; hop(C['sam'], (0, .52, .55), (.95, .45, 1.2), M, .08 * k)
+def quan(ao, sam, mu, phe=(170, 24, 20), da=(176, 124, 92)): return dict(ao=vl('ao', ao, 0, .85, san=.35, go=.3, co=2.5), sam=vl('sam', sam, 0, .7), mu=vl('mu', mu, .15, .45, san=.3, go=.15), phe=vl('phe', phe, .1, .4), da=vl('da', da, 0, .6, san=.25), sung=vl('sg', (50, 50, 54), .7, .35), go=vl('go', (112, 66, 34), 0, .5))
+
+# ---------- Nga ----------
+def overload():
+    """qua cau dien lon phong tia kin khung (loai canh: Overcharge)"""
+    troi((6, 12, 48), (14, 26, 86), (3, 6, 24), .5, 2.4, .8, .7, quang=((60, 100, 230), (0, 1, 0)), qk=.9, qr=20); s1 = vl('s', (190, 216, 255), phat=24); s2 = vl('s2', (90, 130, 255), phat=9); g = random.Random(8); cau(vl('l', (170, 206, 255), phat=5), (0, 0, 0), .85)
+    for i in range(13): a = i * 2 * pi / 13 + g.uniform(-.15, .15); d = Vector((cos(a), g.uniform(-.3, .1), sin(a))); tia(s1, d * .8, d * g.uniform(3.9, 5.6), .055, .11, i + 3, 2)
+    for i in range(16): a = i * 2 * pi / 16; b = a + g.uniform(.5, .9); tia(s2, (2.05 * cos(a), -.2, 2.05 * sin(a)), (2.05 * cos(b), -.2, 2.05 * sin(b)), .035, .10, i + 60)
+    for i in range(12): a = g.uniform(0, 6.28); b = a + g.uniform(1, 2.4); tia(s2, (.95 * cos(a), -.5, .95 * sin(a)), (.95 * cos(b), -.5, .95 * sin(b)), .03, .16, i + 90)
+    may((0, -9.5, .1), (0, 0, -.35), 52)
+
+def tha_xe(xe, sang_nen=0):
+    v = vl('v', (104, 102, 88), 0, .85, san=.3, go=.3, co=1.2); v2 = vl('v2', (74, 74, 72), 0, .85, san=.3); dy = vl('dy', (92, 94, 92), 0, .8); toi = vl('t', (60, 62, 54), 0, .8); return v, v2, dy, toi
+def tankdrop():
+    """Rhino dung ngay ngan duoi du, hai chiec nua phia xa (loai canh: Tank Drop)"""
+    troi((84, 134, 188), (168, 200, 224), (228, 236, 240), 1., 2.3, .8, 1.); v, v2, dy, toi = tha_xe(0); X = T_(.9, 0, -1.6) @ Rz(-112); rhino((.9, 0, -1.75), Rz(-114), .1, mau_xe((104, 104, 72), (140, 34, 26)))
+    hop(toi, (.9, 0, -1.85), (4.6, 6.6, .22), T_(.9, 0, 0) @ Rz(-24) @ T_(-.9, 0, 0), .05); du_ben((1.8, 1.5, 4.9), 3.9, 2.2, v, v2, dy, [(-.9, -1.4, .2), (2.7, -1.6, .2), (-.6, 2.4, .2), (3., 2., .2)], 16, 8)
+    du_ben((-6.6, 11, 7.0), 3.5, 2.1, v2, v, dy, [(-6.9, 11, 2.2)], 12); rhino((-6.9, 11, .7), Rz(-100), .085, mau_xe((96, 96, 74), (120, 40, 30))); du_ben((16, 34, 11.5), 3.6, 2.2, v2, v, dy, [(16, 34, 6)], 12); hop(toi, (16, 34, 5), (4, 3, 1.6), None, .3)
+    den('SUN', (-6, -7, 9), (0, 0, 0), 3.4, (255, 246, 228), 6); den('AREA', (3, -10, 0), (0, 0, 0), 900, (210, 224, 240), 8); may((-.2, -13.4, 1.4), (.2, 0, 1.9), 43)
+
+def elite():
+    """sao do vien vang lon, sau lung la hang linh va co do (loai canh: Elite Reserves)"""
+    troi((48, 8, 6), (150, 40, 20), (24, 4, 4), .6, 2, .7, .9, quang=((255, 150, 70), (0, 1, .25)), qk=.9, qr=30); C = quan((92, 78, 58), (44, 34, 26), (86, 84, 62)); co = vl('co', (170, 18, 14), 0, .8, san=.45, go=.3, co=1.5); vg = vl('g', (250, 200, 80), .75, .3, san=.15); do = vl('d', (206, 16, 14), .25, .25); go = vl('gg', (120, 84, 40), .2, .5)
+    for i, (x, y) in enumerate(((0, 6.6), (-2.7, 5.8), (2.7, 5.8), (-5.2, 5.), (5.2, 5.))): linh(T_(x, y, 1.55) @ Rz(-x * 3) @ Matrix.Scale(1.25, 4), C, 'sat', 'bong')
+    for x in (-6.6, -3.3, 0, 3.3, 6.6):                                       # co dung sau hang linh
+        ong(go, [(x, 10, -1), (x + .5, 10, 9.4)], .09); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=30, y_segments=20, size=1)
+        for q in bm.verts: u, w = q.co.x, q.co.y; q.co = Vector((x + 1.75 + u * 1.45, 10 + .35 * sin(u * 4 + x), 7.2 + w * 1.7 - .25 * (u + 1) + .14 * sin(u * 5)))
+        dat(bm, co)
+    M = T_(0, 0, 1.35) @ Rx(4); sao(vg, None, 2.35, .42, M, .43); sao(do, None, 1.72, .72, M @ T_(0, -.12, 0), .43); den('AREA', (-5, -7, 7), (0, 0, 1), 1500, (255, 226, 180), 4); den('AREA', (0, 2, 9), (0, 5, 2), 1300, (255, 140, 70), 5); den('AREA', (6, -4, 1), (0, 0, 1), 260, (255, 90, 50), 3); may((0, -12.4, 1.7), (0, 0, 1.75), 45)
+
+# ---------- Eastern Bastion ----------
+def train():
+    """khoi linh Dong Au dung thanh doi hinh chu V, sung cheo nguc: huan luyen bo binh gia re"""
+    troi((92, 100, 88), (188, 188, 160), (66, 70, 60), .75, 2, .7, .95, quang=((236, 230, 190), (.1, 1, .12)), qk=.7, qr=36); C = quan((98, 104, 74), (62, 50, 36), (92, 100, 70)); dat_nen(vl('n', (120, 116, 90), 0, .95, go=.6, co=.8), -3.2, 90, .1, 60)
+    for x, y in ((0, 0), (-2.15, 2.1), (2.15, 2.1), (-4.3, 4.4), (4.3, 4.4), (0, 4.6), (-2.2, 7), (2.2, 7), (-6.6, 7), (6.6, 7)): linh(T_(x, y, 0) @ Rz(-6), C, 'sat', 'bong')
+    den('AREA', (-6, -7, 7), (0, 0, 1), 1900, (255, 244, 214), 4); den('SUN', (4, 8, 6), (0, 0, 0), 2.6, (240, 236, 196), 5); may((.5, -9.6, 1.9), (0, 0, .45), 46)
+
+def reinforce():
+    """xe tang Dong Au trong quang xanh thep (loai canh: Invulnerable)"""
+    troi((14, 26, 60), (44, 74, 136), (8, 16, 38), .7, 2.2, .8, .9, quang=((90, 140, 220), (.05, 1, .05)), qk=1., qr=26); vien(lambda: rhino((0, 0, -.4), Rz(-54), .105, mau_xe((112, 134, 168), (84, 118, 176), .6))); dat_nen(vl('n', (70, 92, 130), .2, .5, san=.3, go=.4, co=.7), -.45, 60, .05, 60)
+    den('AREA', (-6, -7, 7), (0, 0, .5), 1700, (190, 216, 255), 4); den('AREA', (6, 4, 4), (0, 0, 1), 1700, (90, 150, 255), 5); may((-.6, -11, 2.3), (.1, 0, .85), 48)
+
+def drones():
+    """ba drone bay ngang tren mat dat nhin tu tren, chan troi hung vang luc (loai canh: Rad Attack)"""
+    troi((110, 116, 84), (214, 214, 142), (90, 90, 62), .8, 2., .8, 1., (1, 1, 2), ((250, 252, 170), (-.2, 1, .05)), .9, 34); th = vl('t', (112, 116, 92), .3, .5, san=.35, go=.2, co=1.8); m = vl('m', (140, 40, 28), .1, .5); x = vl('x', (120, 255, 60), phat=1.7); toi = vl('o', (34, 36, 32), .4, .5); vv = vl('v', (196, 168, 44), 0, .6)
+    a = fbm(400, 400, 7, 5); b = fbm(400, 400, 3, 9); anh([(-60, -10, -14), (60, -10, -14), (60, 110, -14), (-60, 110, -14)], np.clip(np.stack([.42 + .42 * (a - .5) + .12 * b, .36 + .36 * (a - .5) + .10 * b, .21 + .20 * (a - .5)], -1), 0, 1))
+    for c, k in (((-.2, 0, -.1), .74), ((5.0, 7, 2.6), .74), ((-5.6, 10, 2.4), .74)): bay(c, Rz(-50) @ Rx(4) @ Ry(38), th, m, x, toi, vv, k)
+    den('SUN', (-6, -3, 9), (0, 0, 0), 4., (255, 246, 206), 5); den('AREA', (4, -8, -2), (0, 0, 0), 420, (206, 226, 160), 5); may((.6, -11.4, 5.4), (.2, 0, .35), 44)
+
+def minibots():
+    """ba nhen nho tren mat dat, du con pha phia sau (loai canh: EMP Mines, Terror Drop)"""
+    troi((104, 128, 120), (196, 212, 196), (84, 104, 96), .8, 2, .7, 1.); th = vl('t', (96, 102, 104), .6, .42, co=3); toi = vl('o', (44, 48, 48), .5, .45); b = vl('b', (90, 230, 60), phat=1.4); m = vl('m', (255, 60, 30), phat=5); dat_nen(vl('g', (134, 146, 124), 0, .85, san=.22, go=.5, co=.8), 0, 80, .14, 140); v = vl('v', (112, 124, 104), 0, .85, san=.3); v2 = vl('v2', (88, 100, 84), 0, .85); dy = vl('dy', (170, 176, 164), 0, .8)
+    venom((-.4, -.6, 0), -38, th, toi, b, m, 1.15); venom((7.6, 13, 0), 30, th, toi, b, m, .95); du_ben((-5.6, 17, 8.6), 4.2, 2.6, v, v2, dy, [(-5.6, 17, 4.2)], 12); venom((-5.6, 17, 2.2), 20, toi, toi, b, m, .9)
+    den('AREA', (-6, -6, 8), (0, 0, 1), 2100, (232, 240, 236), 4); den('SUN', (3, 7, 7), (0, 0, 0), 2.4, (226, 240, 214), 6); may((-.2, -14.4, 5.0), (.2, 0, 1.75), 41)
+
+def trefoil(m, c, R):
+    for i in range(3):
+        a0 = pi / 2 + i * 2 * pi / 3; V = [(r * cos(a0 + t), r * sin(a0 + t)) for r, T in ((R * .30, 1), (R, -1)) for t in [T * (-.52 + 1.04 * q / 20) for q in range(21)]]; dat(loft([[(c[0] + x, c[1] + d, c[2] - z) for x, z in V] for d in (0, .25)]), m, False)
+    tron(m, (c[0], c[1], c[2]), (c[0], c[1] + .25, c[2]), [(0, R * .2), (1, R * .2)], 40)
+def enchant():
+    """xe tang truoc dau hieu phong xa lon phat sang (loai canh: Nuclear Path)"""
+    troi((30, 62, 8), (120, 170, 20), (14, 30, 6), .8, 2.4, .5, 1., quang=((236, 255, 120), (.02, 1, .16)), qk=1., qr=40); tron(vl('x', (196, 240, 40), phat=1.5), (.2, 9, 3.6), (.2, 9.3, 3.6), [(0, 6.2), (1, 6.2)], 80); trefoil(vl('d', (26, 40, 10), 0, .9), (.2, 8.6, 3.6), 5.5)
+    vien(lambda: khoi(['ebloc/ebsvg'], T_(0, 0, -.6) @ Rz(40) @ Matrix.Scale(.080, 4), (120, 40, 20), 1.1, .5, .3, .7)); dat_nen(vl('g', (54, 64, 30), .1, .5, san=.6, go=.6, co=.6), -.45, 60, .15, 100)
+    den('AREA', (1, 6, 6), (0, 0, 1), 3200, (206, 255, 80), 5); den('AREA', (5, -8, 5), (0, 0, 1), 900, (226, 240, 190), 5); may((.6, -11.6, 1.7), (.1, 0, 1.75), 47)
+
 # ---------- Latin Union ----------
-def sung(M, th, go):
-    """sung truong nong dung doc truc Z (goc o bang sung, mieng nong tren cung)"""
-    A = lambda p: M @ Vector(p); tron(th, A((0, 0, 3.4)), A((0, 0, 7.4)), [(0, .085), (.9, .075), (.9, .12), (1, .12)], 14); tron(th, A((0, -.24, 3.6)), A((0, -.24, 5.6)), [(0, .10), (1, .07)], 12); hop(th, (0, .02, 2.75), (.26, .52, 1.9), M, .05); hop(go, (0, -.06, 4.25), (.34, .50, 1.25), M, .10); hop(th, (0, -.14, 6.9), (.07, .36, .10), M, .01)
-    dat(loft([[(-.13, -.22, 1.9), (.13, -.22, 1.9), (.13, .28, 1.9), (-.13, .28, 1.9)], [(-.15, -.05, .9), (.15, -.05, .9), (.15, .50, .9), (-.15, .50, .9)], [(-.16, .0, 0), (.16, .0, 0), (.16, .92, 0), (-.16, .92, 0)]]), go, False, .05, M); P = [(0, .28 + .95 * (t / 8), 3.15 + .55 * (t / 8)**2 * 1.2) for t in range(9)]
-    dat(loft([[(-.11, y, z - .24), (.11, y, z - .24), (.11, y + .05, z + .24), (-.11, y + .05, z + .24)] for _, y, z in P]), th, False, .03, M); hop(go, (0, .58, 2.0), (.17, .72, .24), M @ T_(0, 0, 0), .06)
-
-def la_co(m, p, L, W, huong, ru=.55, cuon=.25, seed=0):
-    """la dai cong ru, gan giua lom"""
-    d = Vector(huong).normalized(); s = d.cross(Vector((0, 0, 1))); s = s.normalized() if s.length > .05 else Vector((1, 0, 0)); bm = bmesh.new(); R = []; g = random.Random(seed)
-    for i in range(17):
-        t = i / 16; c = Vector(p) + d * L * t - Vector((0, 0, ru * L * t * t)); w = W * sin(pi * min(1, t * .96 + .04))**.75 * (1 - .25 * t); R.append([bm.verts.new(c + s * w * u + Vector((0, 0, cuon * W * abs(u)**1.2 + .03 * W * sin(t * 40)))) for u in (-1, -.5, 0, .5, 1)])
-    for a, b in zip(R, R[1:]): [bm.faces.new((a[i], a[i + 1], b[i + 1], b[i])) for i in range(4)]
-    o = dat(bm, m); o.modifiers.new('s', 'SOLIDIFY').thickness = .02
-
-def cay_co(p, cao, tm, lm, seed=0, nghieng=.1):
-    g = random.Random(seed); P = [Vector(p) + Vector((nghieng * cao * (t / 8)**2, 0, cao * t / 8)) for t in range(9)]; ong(tm, P, [.32 - .015 * t for t in range(9)], 10)
-    for i in range(13): a = i * 2 * pi / 13 + g.uniform(-.2, .2); la_co(lm, P[-1], cao * .52 * g.uniform(.85, 1.1), .42, (cos(a), sin(a), g.uniform(.15, .7)), .62, .5, i)
-
 def resistance():
-    """ba khau sung truong dung chum giua trai rung luc nang chieu, khan do buoc o dau nong"""
-    troi((150, 104, 52), (250, 204, 118), (120, 78, 40), .7, 2., .55, 1.05, quang=((255, 240, 176), (.30, 1, .16)), qk=1., qr=36); th = vl('t', (44, 42, 42), .75, .36, co=4); go = vl('g', (142, 76, 34), 0, .42, san=.4, co=3); do = vl('d', (176, 24, 16), 0, .8, san=.3); dt = vl('n', (146, 108, 62), 0, .95, go=.6, co=1.); tm = vl('tm', (62, 44, 28), 0, .9); lm = vl('lm', (56, 66, 24), 0, .7, san=.4); lu = vl('lu', (98, 82, 48), 0, .9, san=.4, go=.5, co=1.5)
-    dat_nen(dt, 0, 90, .16, 120); dinh = Vector((0, 0, 6.35))
-    for i, a in enumerate((200, 318, 82)): c = Vector((2.55 * cos(rad(a)), 2.55 * sin(rad(a)), 0)); z = (dinh - c).normalized(); y = Vector((cos(rad(a)), sin(rad(a)), 0)); x = y.cross(z).normalized(); y = z.cross(x); sung(Matrix((x, y, z)).transposed().to_4x4().copy() if 0 else (Matrix.Translation(c) @ Matrix((x, y, z)).transposed().to_4x4()), th, go)
-    for j in range(3): vong(do, (0, 0, 6.0 + j * .17), .42 - .03 * j, .13)
-    la_co(do, (.35, -.35, 6.1), 1.9, .34, (.7, -.6, .1), .7, .2, 3); la_co(do, (.2, -.42, 6.05), 1.6, .30, (.1, -.8, .0), .9, .2, 4)
-    bm = loft([[(-5, 0, 0), (0, 0, 6.4), (5, 0, 0)], [(-5, 11, 0), (0, 11, 6.4), (5, 11, 0)]]); dat(bm, lu, False, 0, T_(-8.5, 13, 0) @ Rz(24)); [cay_co((x, y, 0), h, tm, lm, i, n) for i, (x, y, h, n) in enumerate(((7.5, 15, 11, .12), (13, 24, 14, -.08), (-2, 30, 13, .1), (-14, 26, 15, .06)))]
-    for x, y, r in ((-3.4, -.6, 0), (-3.1, .5, 30), (3.3, .9, -20)): hop(lu, (0, 0, .34), (1.5, .85, .68), T_(x, y, 0) @ Rz(r), .28)
-    den('SUN', (4, 9, 4.4), (0, 0, 2), 4.2, (255, 206, 120), 4); den('AREA', (-6, -8, 6), (0, 0, 3), 900, (255, 226, 180), 5); may((.8, -11.6, 1.7), (.15, 0, 3.75), 46, 11.0, .9)
+    """nhom du kich gio cao sung, co do phia sau: bo binh keo ra nhanh"""
+    troi((120, 84, 66), (246, 194, 122), (88, 58, 48), .8, 2., .75, 1.05, quang=((255, 232, 170), (.1, 1, .16)), qk=1., qr=34); C = quan((104, 98, 62), (64, 48, 32), (66, 78, 44), (190, 24, 18), (156, 104, 74)); co = vl('co', (184, 24, 16), 0, .8, san=.4, go=.3, co=1.5); go = vl('gg', (90, 62, 36), .1, .6); dat_nen(vl('n', (130, 96, 60), 0, .95, go=.6, co=.8), -3., 90, .1, 60)
+    linh(T_(-.35, 0, 0) @ Rz(-8), C, 'bere', 'gio'); linh(T_(-2.7, 1.5, -.1) @ Rz(10), C, 'bere', 'nam'); linh(T_(2.7, 1.9, -.1) @ Rz(-14), C, 'sat', 'gio'); linh(T_(-5.0, 4, 0), C, 'sat', 'gio'); linh(T_(5.4, 4.6, 0) @ Rz(-10), C, 'bere', 'nam'); linh(T_(.9, 5, .1), C, 'bere', 'nam')
+    ong(go, [(-3.9, 5.6, -2), (-3.4, 5.6, 7.6)], .09); bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=40, y_segments=24, size=1)
+    for q in bm.verts: u, w = q.co.x, q.co.y; q.co = Vector((-.7 + u * 2.7, 5.6 + .5 * sin(u * 4), 5.6 + w * 1.5 + .35 * sin(u * 3.4)))
+    dat(bm, co); den('AREA', (-6, -7, 6), (0, 0, 1), 1700, (255, 230, 194), 4); den('SUN', (4, 8, 5), (0, 0, 0), 3.4, (255, 196, 116), 4); may((.4, -10.4, .9), (.15, 0, 1.45), 44)
 
 def flame():
-    """Flame Turret cua mod nhin tu duoi len luc hoang hon do, chi co ngon lua moi o mieng voi"""
-    D = os.environ['THAP']; inf = json.load(open(D + '/info.json')); troi((70, 96, 134), (206, 190, 178), (52, 66, 92), .8, 2.2, .8, 1., (1, 1, 2.6), ((255, 214, 170), (-.45, 1, .05)), .9, 26); by = {}; doi = {}
-    for n in ('than', 'a10'):
+    """Flame Turret cua mod nhin ngang tam thap, giua bai cat, nong quay ve ben trai; khong ve lua phut (loai canh: Flame Tower)"""
+    D = os.environ['THAP']; inf = json.load(open(D + '/info.json')); troi((158, 180, 204), (236, 226, 206), (214, 214, 214), 1., 2.2, .7, 1.05, (1, 1, 2.6)); doi = {}
+    for n in ('than', NONG):
         J = json.load(open(f'{D}/{n}.json'))
-        for c, _, p in J['faces']: by.setdefault(c, []).append([(q[1], q[0], q[2]) for q in p])
-    M = Rz(0) @ Matrix.Scale(.1, 4)
-    for c, L in by.items():
-        k = inf['pal'][c]; phe = 16 <= c < 32; s = max(k) - min(k); mm = vl(f'c{c}', (158, 24, 18) if phe else [min(255, v * .82) for v in k], 0 if phe or s > 40 else .55, .42, san=.3, go=.15, co=.6) if c not in (inf['glow'] or []) or c > 215 and c not in (254, 255, 212) else vl(f'c{c}', k, phat=5)
+        for c, _, p in J['faces']: doi.setdefault(c, []).append([(q[1], q[0], q[2]) for q in p])
+    for c, L in doi.items():
+        k = inf['pal'][c]; phe = 16 <= c < 32; s = max(k) - min(k); mm = vl(f'c{c}', k, phat=2.5) if c in (254, 255, 212) or c in (inf['glow'] or []) and c <= 215 else vl(f'c{c}', (176, 22, 18) if phe else [min(255, v * 1.02) for v in k], 0 if phe or s > 40 else .45, .42, san=.3, go=.15, co=.6); bm = bmesh.new()
         for p in L:
-            bm = bmesh.new(); V = [bm.verts.new(v) for v in p]
+            V = [bm.verts.new(v) for v in p]
             try: bm.faces.new(V)
-            except ValueError: bm.free(); continue
-            doi.setdefault(c, (mm, []))[1].append(p); bm.free()
-    for c, (mm, L) in doi.items():
-        bm = bmesh.new(); [bm.faces.new([bm.verts.new(v) for v in p]) for p in L]; bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.02); dat(bm, mm, False, 0, M)
-    dat_nen(vl('n', (112, 70, 46), 0, .95, go=.6, co=.8), 0, 90, .12, 120); tg = vl('tg', (70, 46, 38), 0, .9)
-    for x, y, h in ((-9, 26, 4), (-4, 30, 6), (6, 28, 5), (11, 24, 3.4), (15, 30, 7)): hop(tg, (x, y, h / 2), (4, 3, h))
-    den('SUN', (-7, 5, 5), (0, 0, 1), 4.0, (255, 206, 160), 4); den('AREA', (5, -7, 4), (0, 0, 2), 900, (232, 232, 240), 4); den('AREA', (-5, -6, 1), (0, 0, 2), 300, (180, 200, 240), 3); may((-1.4, -8.6, 1.05), (-.05, 0, 2.05), 48, 8.6, 2.6)
+            except ValueError: pass
+        bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=.02); dat(bm, mm, False, 0, Matrix.Scale(.1, 4))
+    dat_nen(vl('n', (190, 156, 112), 0, .95, san=.25, go=.6, co=.8), 0, 120, .1, 120); da = vl('da', (150, 112, 82), 0, .95, san=.4); g = random.Random(4); [cau(da, (x, y, 0), (r, r * .8, r * .55), n=16) for x, y, r in ((-16, 40, 7), (-4, 52, 6), (14, 46, 9), (26, 50, 7))]; [cau(da, (g.uniform(-9, 9), g.uniform(3, 16), 0), g.uniform(.12, .4), n=10) for _ in range(16)]
+    den('SUN', (-6, -5, 8), (0, 0, 1), 4.2, (255, 240, 214), 4); den('AREA', (6, -7, 3), (0, 0, 2), 700, (214, 226, 244), 4); may((-1.2, -10.4, 3.4), (-.35, 0, 1.72), 57, 10.4, 3.)
+NONG = os.environ.get('NONG', 'a25')
 
 def smoke():
-    """may bay rai khoi bay thap, sau duoi la man khoi the tich vang xam cuon len"""
-    troi((150, 160, 172), (232, 214, 190), (208, 200, 192), .85, 1.8, .7, 1., quang=((255, 240, 210), (.4, 1, .1)), qk=.7, qr=40); dat_nen(vl('n', (104, 84, 62), 0, 1), -4.6, 120, .5, 60); s = bpy.context.scene; s.cycles.volume_step_rate = 2.5; s.cycles.volume_bounces = 2
-    khoi(['latin/ltspl'], T_(-.3, 1., 2.75) @ Rz(140) @ Rx(-8) @ Matrix.Scale(.106, 4), (160, 30, 24), 1.05, gam=.72); m = bpy.data.materials.new('kh'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = lambda t: nt.nodes.new('ShaderNode' + t); L = nt.links; tc = N('TexCoord'); n = N('TexNoise'); n.inputs['Scale'].default_value = .36; n.inputs['Detail'].default_value = 6; n.inputs['Roughness'].default_value = .58; n.inputs['Distortion'].default_value = .5; L.new(tc.outputs['Object'], n.inputs['Vector'])
-    sx = N('SeparateXYZ'); L.new(tc.outputs['Object'], sx.inputs[0]); h = N('MapRange'); h.inputs[1].default_value = -4.5; h.inputs[2].default_value = 4.; h.inputs[3].default_value = .30; h.inputs[4].default_value = .74; L.new(sx.outputs[2], h.inputs[0]); a = N('Math'); a.operation = 'SUBTRACT'; L.new(n.outputs[0], a.inputs[0]); L.new(h.outputs[0], a.inputs[1]); d = N('MapRange'); d.inputs[1].default_value = 0; d.inputs[2].default_value = .10; d.inputs[4].default_value = 3.2; L.new(a.outputs[0], d.inputs[0]); v = N('VolumePrincipled'); v.inputs['Color'].default_value = (*lin((246, 226, 200)), 1); v.inputs['Anisotropy'].default_value = .2; L.new(d.outputs[0], v.inputs['Density']); o = N('OutputMaterial'); L.new(v.outputs[0], o.inputs[1]); hop(m, (0, 9, -.3), (30, 15, 8.6), None, 0)
-    den('SUN', (7, -1, 7), (0, 0, 0), 5.2, (255, 224, 184), 4); den('AREA', (-6, -8, 5), (0, 0, 0), 900, (206, 214, 232), 6); may((.4, -13.5, -.4), (.2, 0, .75), 42)
-
-def ambush():
-    """tac ke hoa nap trong la, mat xoay ve may quay: chieu goi ba linh Camaleon; khong ve nguoi, khong ve sung ban"""
-    troi((6, 24, 18), (26, 66, 48), (2, 8, 8), .5, 2, .6, .8, quang=((170, 206, 120), (.35, 1, .2)), qk=.9, qr=30); la = [vl(f'l{i}', c, 0, .42, san=.45, go=.15, co=1.5) for i, c in enumerate(((36, 78, 34), (24, 58, 32), (58, 100, 40), (16, 40, 24)))]; da = vl('da', (112, 176, 44), 0, .5, san=.5, go=1., co=2.2, cu=(38, 104, 62)); mat = vl('mt', (206, 178, 60), 0, .45, san=.4, go=.8, co=3, cu=(116, 148, 40)); den_ = vl('d', (8, 10, 8), 0, .08); go = vl('g', (92, 66, 42), 0, .9, san=.5, go=1., co=1.6); cam = vl('c', (226, 120, 34), 0, .5, san=.3)
-    # than: (x, tam z, nua day, nua cao); mom ben trai, gay va lung chay ra khoi khung ben phai
-    P = [(-3.55, -.42, .12, .12), (-3.3, -.38, .42, .36), (-2.7, -.22, .74, .66), (-1.8, .0, 1.02, .98), (-.8, .22, 1.18, 1.24), (.3, .48, 1.16, 1.42), (1.2, .62, 1.0, 1.36), (2.0, .3, .94, 1.12), (3.0, -.1, 1.15, 1.3), (4.4, -.2, 1.45, 1.75), (6.4, -.2, 1.6, 2.1)]; R = []
-    for t in range(61):
-        u = t / 60 * (len(P) - 1); i = min(int(u), len(P) - 2); f = u - i; f = f * f * (3 - 2 * f) * .5 + f * .5; x, z, w, h = (P[i][k] * (1 - f) + P[i + 1][k] * f for k in range(4)); R.append([(x, w * cos(a) * (1 - .22 * max(0, sin(a))), z + h * sin(a)) for a in [q * 2 * pi / 56 for q in range(56)]])
-    bm = loft(R)
-    for v in bm.verts: n = Vector((0, v.co.y, v.co.z - .2)).normalized(); v.co += n * .055 * (1 - 2 * min(1, abs(noise.noise(v.co * 3.6)) * 3.2)) + n * .05 * noise.noise(v.co * 1.4)
-    dat(bm, da)
-    for s in (-1, 1): ong(da, [(-3.3, s * .30, .02), (-2.4, s * .62, .62), (-1.2, s * .80, 1.28), (0, s * .72, 1.92), (1.1, s * .36, 2.45), (1.75, 0, 2.62)], [.09, .15, .19, .20, .18, .10], 12)            # go tren mat chay len mao
-    dat(loft([[(x, -.10, z0), (x, .10, z0), (x, .05, z1), (x, -.05, z1)] for x, z0, z1 in ((-.6, 1.2, 1.55), (.2, 1.6, 2.15), (1.0, 1.7, 2.5), (1.75, 1.4, 2.66), (2.05, 1.1, 2.2), (2.3, .9, 1.3))]), da)
-    ong(den_, [(-3.42, -.32, -.52), (-2.8, -.76, -.50), (-2.0, -1.0, -.46), (-1.0, -1.17, -.36), (-.1, -1.18, -.12), (.4, -1.12, .16)], .045, 8); [tron(cam, (2.3 + i * .48, 0, .95 + .13 * i), (2.42 + i * .48, 0, 1.42 + .16 * i), [(0, .15), (1, .02)], 10) for i in range(8)]
-    for x, z, r in ((1.2, .1, .5), (3.0, .3, .55), (3.6, -.7, .5), (4.4, .5, .6)): cau(cam, (x, -.72 - .1 * x, z), (r, .5, r * .62), n=24)
-    c = Vector((-1.35, -.92, .52)); d = Vector((-.22, -1, .06)).normalized(); tron(mat, c, c + d * .78, [(0, .92), (.25, .86), (.55, .66), (.82, .44), (1, .30)], 48); [vong(mat, c + d * t, r, .055, d) for t, r in ((.14, .89), (.32, .80), (.48, .69), (.62, .57))]; cau(den_, c + d * .70, .30, n=28); cau(vl('lo', (255, 250, 230), phat=14), c + d * .98 + Vector((-.10, 0, .13)), .06, n=12)
-    ong(go, [(-7, .6, -2.6), (-3, .3, -2.1), (0, .1, -1.95), (3, .3, -2.3), (8, .4, -2.2)], [.5, .55, .6, .62, .7], 20); [ong(da, [(1.9 + q * .5, -.9, -.7), (1.4 + q * .4, -1.2, -1.3), (1.2 + q * .45, -.75, -1.75), (1.1 + q * .4, -.5, -2.4)], [.36, .27, .24, .16], 14) for q in (0, 1)]
-    g = random.Random(7)
-    for i in range(60): a = g.uniform(0, 2 * pi); r = g.uniform(3.4, 8); la_co(la[g.randrange(4)], (r * cos(a) * 1.25, g.uniform(2.4, 9), r * sin(a) * .85 + .4), g.uniform(2., 3.8), g.uniform(.34, .7), (g.uniform(-1, 1) + .4 * cos(a), g.uniform(-1.0, .1), g.uniform(-.2, 1)), g.uniform(.2, .7), .3, i)
-    for i, (x, z, hx, hz) in enumerate(((-5.0, -2.9, .8, .8), (3.9, -2.8, -.5, .9), (5.2, 2.8, -1, -.1), (-5.0, 3.5, 1, -.35), (1.8, 3.9, .2, -.4))): la_co(la[i % 3], (x, -2.4 + .3 * (i % 3), z), 2.9, .62, (hx, -.15, hz), .35, .3, i + 90)
-    den('AREA', (-5, -6, 6), (-.5, 0, 0), 1500, (250, 246, 210), 3); den('AREA', (5, 6, 5), (0, 0, 0), 1900, (190, 236, 130), 4); den('AREA', (3, -6, -3), (0, 0, 0), 260, (110, 200, 190), 3); may((-1.5, -10.2, .9), (-.35, 0, .12), 47, 9.4, 2.)
+    """may bay bay ngang tren cao, duoi la nhieu cot khoi nau hong boc len tu mat dat (loai canh: Smoke Bombs)"""
+    troi((170, 176, 190), (226, 214, 204), (206, 204, 206), .95, 1.8, .6, 1.); s = bpy.context.scene; s.cycles.volume_step_rate = 2.; s.cycles.volume_bounces = 2; a = fbm(300, 300, 9, 3); anh([(-70, -8, -4.4), (70, -8, -4.4), (70, 130, -4.4), (-70, 130, -4.4)], np.clip(np.stack([.42 + .3 * (a - .5), .31 + .24 * (a - .5), .22 + .18 * (a - .5)], -1), 0, 1))
+    khoi(['latin/ltspl'], T_(1.9, 4, 3.75) @ Rz(136) @ Rx(-10) @ Matrix.Scale(.092, 4), (150, 40, 30), 1.05, gam=.8); m = bpy.data.materials.new('kh'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = lambda t: nt.nodes.new('ShaderNode' + t); L = nt.links; tc = N('TexCoord'); n = N('TexNoise'); n.inputs['Scale'].default_value = .42; n.inputs['Detail'].default_value = 7; n.inputs['Roughness'].default_value = .60; n.inputs['Distortion'].default_value = .6; L.new(tc.outputs['Object'], n.inputs['Vector'])
+    mp = N('Mapping'); mp.inputs['Scale'].default_value = (1, .5, .10); mp.inputs['Location'].default_value = (DICH, 0, 0); L.new(tc.outputs['Object'], mp.inputs[0]); n2 = N('TexNoise'); n2.inputs['Scale'].default_value = .30; n2.inputs['Detail'].default_value = 1; L.new(mp.outputs[0], n2.inputs['Vector'])
+    sx = N('SeparateXYZ'); L.new(tc.outputs['Object'], sx.inputs[0]); h = N('MapRange'); h.inputs[1].default_value = -4.4; h.inputs[2].default_value = 4.; h.inputs[3].default_value = .98; h.inputs[4].default_value = 1.40; L.new(sx.outputs[2], h.inputs[0]); q = N('Math'); q.operation = 'MULTIPLY_ADD'; q.inputs[1].default_value = 1.25; L.new(n2.outputs[0], q.inputs[0]); L.new(n.outputs[0], q.inputs[2]); a = N('Math'); a.operation = 'SUBTRACT'; L.new(q.outputs[0], a.inputs[0]); L.new(h.outputs[0], a.inputs[1]); d = N('MapRange'); d.inputs[1].default_value = .0; d.inputs[2].default_value = .16; d.inputs[4].default_value = 2.6; L.new(a.outputs[0], d.inputs[0]); v = N('VolumePrincipled'); v.inputs['Color'].default_value = (*lin((232, 196, 172)), 1); v.inputs['Anisotropy'].default_value = .2; L.new(d.outputs[0], v.inputs['Density']); o = N('OutputMaterial'); L.new(v.outputs[0], o.inputs[1]); hop(m, (0, 8, -.2), (30, 13, 8.4), None, 0)
+    den('SUN', (7, -3, 7), (0, 0, 0), 5.4, (255, 222, 190), 4); den('AREA', (-6, -8, 5), (0, 0, 0), 900, (206, 214, 232), 6); may((.4, -13.5, 1.), (.2, 0, .55), 42)
+DICH = float(os.environ.get('DICH', 4.3))
 
 def surge():
-    """ba thung bom napalm nam chong truoc tuong lua"""
-    troi((60, 8, 4), (190, 50, 12), (30, 6, 4), .6, 2, .7, .7); v = vl('v', (166, 160, 150), .45, .38, san=.3, go=.2, co=1.8, cu=(96, 62, 40)); cam = vl('c', (236, 104, 16), .1, .4, san=.25); den_ = vl('d', (24, 20, 20), .3, .5); go = vl('g', (70, 46, 30), 0, .9)
-    lua_tam((0, 8, -3.6), 26, 13, 0, 7, 1); lua_tam((-3, 5.4, -3.2), 18, 8.4, 6, 6, 4); lua_tam((5, 4.2, -3.2), 14, 6.4, -8, 6, 7)
-    def bom(c, q, k=1.):
-        M = T_(*c) @ Rz(q) @ Matrix.Scale(k, 4); A = lambda p: M @ Vector(p); X = lambda m, a, b, P, n=48: tron(m, A((a, 0, 0)), A((b, 0, 0)), [(t, r * k) for t, r in P], n)
-        X(v, -3.4, 3.2, [(0, .45), (.10, 1.02), (.2, 1.22), (.75, 1.22), (.9, .92), (1, .5)]); X(cam, -4.7, -3.1, [(0, .06), (.35, .5), (.75, .9), (1, 1.05)]); X(cam, -1.75, -1.0, [(0, 1.245), (1, 1.245)]); X(cam, .9, 1.65, [(0, 1.245), (1, 1.245)]); X(den_, -3.22, -3.02, [(0, 1.09), (1, 1.12)])
-        for a in (45, 135, 225, 315): d = Vector((0, cos(rad(a)), sin(rad(a)))); dat(loft([[(1.9, *(d * .8 + d.cross(Vector((1, 0, 0))) * s * .05).yz), (3.9, *(d * .3 + d.cross(Vector((1, 0, 0))) * s * .05).yz), (4.2, *(d * 1.75 + d.cross(Vector((1, 0, 0))) * s * .04).yz), (3.2, *(d * 1.75 + d.cross(Vector((1, 0, 0))) * s * .04).yz)] for s in (-1, 1)]), den_, False, .02, M)
-        for x in (-.7, .55): dat_vong(den_, A((x, 0, 1.36)), (.2 * k, .2 * k), .06 * k, Rz(q + 0))
-    bom((-.2, -1.2, -1.75), 24); bom((3.1, 1.3, -1.8), 24); bom((1.5, .15, .32), 24)
-    for x in (-3.5, 3.2): hop(go, (x, 0, -3.25), (.7, 8, .6), Rz(24), .05)
-    dat_nen(vl('n', (46, 26, 20), 0, .8, go=.6), -3.5, 60, .1, 60); den('AREA', (0, 5.4, 2.5), (0, -2, -1), 3000, (255, 120, 30), 7); den('AREA', (-7, -6, 5), (0, 0, -1), 1300, (255, 210, 170), 4); den('AREA', (7, -4, 0), (0, 0, -1), 500, (255, 90, 30), 4); may((-2.7, -12.2, 1.2), (.2, 0, -.55), 50)
+    """xe Vulcan truoc tuong lua napalm (loai canh: Nuclear Path)"""
+    troi((90, 20, 8), (230, 90, 20), (40, 10, 6), .7, 2, .7, .9); lua_tam((0, 9, -2.4), 28, 14, 0, 6, 1); lua_tam((-3, 6.4, -1.8), 20, 8.6, 6, 5, 4); lua_tam((6, 5.2, -1.6), 14, 6.4, -8, 5, 7)
+    khoi(['latin/ltvul', 'latin/ltvultur'], T_(0, 0, -.5) @ Rz(-44) @ Matrix.Scale(.092, 4), (200, 34, 24), 1.25, .6, .1, .55); dat_nen(vl('n', (60, 34, 24), 0, .8, go=.6), -.5, 60, .1, 60); den('AREA', (0, 5.4, 4), (0, 0, 0), 2600, (255, 130, 40), 7); den('AREA', (-6, -7, 6), (0, 0, 0), 2600, (255, 232, 210), 4); den('AREA', (7, -2, 2), (0, 0, 1), 700, (255, 100, 36), 4); may((-.7, -11.4, 2.7), (.05, 0, 1.0), 45)
 
+def no_khoi(m, c, r, seed):
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=5, radius=1); c = Vector(c)
+    for v in bm.verts: q = v.co * 1.5 + c * 1.3 + Vector((seed, 0, 0)); v.co *= r * (1 + .30 * noise.noise(q * 1.1) + .24 * (1 - 2 * abs(noise.noise(q * 2.2))) + .12 * (1 - 2 * abs(noise.noise(q * 4.8))))
+    dat(bm, m, M=Matrix.Translation(c))
 def wall():
-    """ten lua lao cheo xuong buc tuong be tong da nut"""
-    troi((74, 92, 128), (192, 196, 206), (56, 66, 92), .8, 2.1, .8, 1., (1, 1, 2), ((236, 232, 220), (-.35, 1, .25)), .8, 36); bt = [vl(f'b{i}', c, 0, .9, san=.35, go=.6, co=1.2) for i, c in enumerate(((150, 142, 132), (132, 122, 112), (166, 158, 146)))]; th = vl('t', (112, 116, 118), .5, .4, san=.3); do = vl('d', (190, 34, 20), .15, .4); toi = vl('o', (30, 32, 36), .5, .5); cam = vl('c', (238, 150, 30), .1, .4); g = random.Random(5); W = Rz(-24)
-    for r in range(9):
-        for i in range(-7, 8):
-            x = i * 2.1 + (r % 2) * 1.05; z = -5.4 + r * .98
-            if (x - .5)**2 / 3.2 + (z - 1.6)**2 / 3.0 < 1.0 or z > 1.0 + .5 * sin(i * 1.7) and abs(x - .5) < 2.4 or z > 2.6 + .8 * noise.noise(Vector((i * .9, r, 3))): continue
-            hop(bt[g.randrange(3)], (x, g.uniform(-.05, .05), z), (2.0, 1.3, .92), T_(1.2, 3.4, 0) @ W, .07)
-    for i in range(18): a = g.uniform(0, 2 * pi); hop(bt[g.randrange(3)], (0, 0, 0), [g.uniform(.25, .8) for _ in range(3)], T_(1.6 + 2.6 * cos(a) * g.random()**.5, 1.2 + g.uniform(-1.6, .8), 1.8 + 1.8 * sin(a) * g.random()**.5) @ Rz(g.uniform(0, 180)) @ Rx(g.uniform(0, 180)), .05)
-    A = Vector((-4.5, -2.4, 4.7)); B = Vector((.75, .7, .45)); d = (B - A).normalized(); u = d.cross(Vector((0, 0, 1))).normalized(); w = u.cross(d); L = (B - A).length; Q = lambda t, r=0, a=0: A + d * t * L + (u * cos(a) + w * sin(a)) * r
-    tron(th, Q(.05), Q(.72), [(0, .74), (1, .74)], 48); tron(do, Q(.72), Q(1.), [(0, .74), (.4, .66), (.78, .36), (1, .04)], 48); tron(toi, Q(-.05), Q(.06), [(0, .52), (1, .72)], 40); tron(cam, Q(.60), Q(.66), [(0, .755), (1, .755)], 48); tron(toi, Q(.71), Q(.735), [(0, .76), (1, .76)], 48); tron(toi, Q(.32), Q(.335), [(0, .755), (1, .755)], 48)
-    for k in range(4):
-        a = k * pi / 2 + pi / 4; n = (-u * sin(a) + w * cos(a)) * .05; dat(loft([[p + s * n for p in (Q(.34, .7, a), Q(.02, .7, a), Q(-.04, 1.75, a), Q(.12, 1.75, a))] for s in (-1, 1)]), do, False, .02); dat(loft([[p + s * n for p in (Q(.62, .7, a), Q(.44, .7, a), Q(.42, 1.2, a), Q(.50, 1.2, a))] for s in (-1, 1)]), toi, False, .02)
-    den('SUN', (-7, -4, 9), (0, 0, 0), 3.8, (255, 232, 204), 4); den('AREA', (5, -8, 0), (0, 0, 0), 600, (150, 180, 230), 6); may((-.4, -11.6, .2), (-.35, 0, 1.15), 45)
+    """tuong thanh vo toang, cot lua va khoi boc len sau lung (loai canh: Wallbuster)"""
+    troi((120, 108, 124), (208, 178, 168), (92, 84, 100), .85, 2.1, .7, 1.); m = bpy.data.materials.new('no'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = lambda t: nt.nodes.new('ShaderNode' + t); L = nt.links; g = N('NewGeometry'); n = N('TexNoise'); n.inputs['Scale'].default_value = .55; n.inputs['Detail'].default_value = 4; L.new(g.outputs['Position'], n.inputs['Vector']); po = N('MapRange'); po.inputs[1].default_value = .44; po.inputs[2].default_value = .56; L.new(g.outputs['Pointiness'], po.inputs[0]); ad = N('Math'); ad.operation = 'MULTIPLY_ADD'; ad.inputs[1].default_value = -.24; L.new(po.outputs[0], ad.inputs[0]); L.new(n.outputs[0], ad.inputs[2]); ad2 = N('Math'); ad2.operation = 'ADD'; ad2.inputs[1].default_value = .20; L.new(ad.outputs[0], ad2.inputs[0])
+    r = N('ValToRGB'); e = r.color_ramp.elements; e[0].position = .30; e[0].color = (.012, .008, .008, 1); e[1].position = .70; e[1].color = (*lin((255, 236, 160)), 1); q = e.new(.41); q.color = (*lin((150, 34, 8)), 1); q = e.new(.53); q.color = (*lin((255, 140, 30)), 1); L.new(ad2.outputs[0], r.inputs[0]); em = N('Emission'); em.inputs[1].default_value = 2.6; L.new(r.outputs[0], em.inputs[0]); o = N('OutputMaterial'); L.new(em.outputs[0], o.inputs[0]); kh = vl('kh', (74, 62, 62), 0, 1, san=.4, go=.4, co=1.2)
+    for c, k in (((.3, 7, 3.2), 2.3), ((-1.5, 6.6, 1.6), 1.7), ((2., 6.8, 1.5), 1.6), ((.2, 6, .2), 1.6), ((-.9, 6.4, 4.6), 1.5)): no_khoi(m, c, k, 1)
+    for c, k in (((2.7, 8, 4.7), 2.), ((-2.8, 8.4, 3.9), 1.8), ((.9, 8.6, 6.1), 1.9), ((3.6, 8, 2.6), 1.6), ((-3.6, 8, 1.2), 1.4)): no_khoi(kh, c, k, 5)
+    bt = [vl(f'b{i}', c, 0, .9, san=.35, go=.5, co=1.) for i, c in enumerate(((150, 140, 128), (128, 118, 108), (166, 156, 142)))]; g = random.Random(5)
+    for z in range(6):
+        for i in range(-6, 7):
+            x = i * 1.9 + (z % 2) * .95; y0 = .30 + .55 * noise.noise(Vector((i * .8, z, 3)))
+            if abs(x - .2) < .7 + z * .62 + y0: continue
+            hop(bt[g.randrange(3)], (x, g.uniform(-.06, .06), -2.2 + z * .82), (1.84, 1.3, .77), T_(0, 1.5, 0), .06)
+    for i in range(34): a = g.uniform(.25, pi - .25); q = g.uniform(1.4, 4.6); hop(bt[g.randrange(3)], (0, 0, 0), [g.uniform(.18, .62) for _ in range(3)], T_(.2 + q * cos(a) * 1.05, g.uniform(-1.5, 1.5), -.9 + q * sin(a) * .85) @ Rz(g.uniform(0, 180)) @ Rx(g.uniform(0, 180)), .04)
+    for i in range(16): hop(bt[g.randrange(3)], (0, 0, 0), [g.uniform(.4, .9) for _ in range(3)], T_(g.uniform(-2.4, 2.8), g.uniform(-1.2, 1.5), -2.3) @ Rz(g.uniform(0, 180)) @ Rx(g.uniform(0, 180)), .05)
+    dat_nen(vl('n', (112, 92, 76), 0, 1, go=.6), -2.6, 60, .1, 60); den('AREA', (0, 5, 2.4), (0, 0, 0), 1500, (255, 150, 60), 4); den('SUN', (-6, -7, 8), (0, 0, 0), 2.8, (255, 236, 220), 4); may((.3, -13., 1.1), (.15, 0, 1.15), 42)
 
 # ---------- Dong Minh ----------
-def nguoi(m, m2, c, k, dang=1):
-    """linh du: hinh nho, chi doc duoc dang nguoi"""
-    c = Vector(c); P = lambda *p: c + Vector(p) * k; tron(m, P(0, 0, .5), P(0, 0, 1.35), [(0, .20 * k), (.7, .29 * k), (1, .2 * k)], 14); cau(m2, P(0, 0, 1.62), (.20 * k, .22 * k, .21 * k), n=16); hop(m2, tuple(P(0, .25, .95)), (.46 * k, .28 * k, .6 * k), None, .05 * k)
-    for s in (-1, 1): ong(m, [P(s * .26, 0, 1.25), P(s * .5, -.1, 1.55), P(s * .36, -.05, 2.05)], .085 * k, 8); ong(m, [P(s * .11, 0, .55), P(s * .18, -.16, .12), P(s * .16, .08, -.42)], .11 * k, 8)
-
 def airborne():
-    """du trang xanh nhin tu duoi len giua troi xanh"""
-    troi((22, 72, 156), (84, 146, 212), (190, 216, 240), 1., 2., .55, 1., (1, 1, 1.8)); C.DU2 = (166, 166, 162); v = vl('v', (18, 50, 128), 0, .75, san=.2, go=.25, co=1.5); dy = vl('dy', (200, 206, 214), 0, .8); m = vl('m', (44, 50, 50), 0, .8); m2 = vl('m2', (24, 28, 34), .1, .6)
-    for i, (x, y, z, k) in enumerate(((-1.3, 0, 3.1, 1.), (7.4, 8, 6.6, .95), (13.5, 30, 5., 1.))): du(v, dy, (x, y, z), 3.5 * k, 2.0 * k, (x + .1, y, z - 3.4 * k), .026, 12, .1 * i); nguoi(m, m2, (x + .1, y, z - 6.0 * k), 1.5 * k)
-    den('SUN', (-4, -7, 10), (0, 0, 0), 4., (255, 248, 232), 4); den('AREA', (3, -8, -6), (0, 0, 3), 900, (170, 206, 246), 8); may((1.2, -10.6, -4.2), (.5, 0, 1.15), 39)
+    """linh du xanh xam duoi du xanh trang, troi may (loai canh: Airborne)"""
+    troi((70, 116, 176), (150, 184, 214), (226, 234, 240), 1., 2.1, .8, 1., (1, 1, 1.8)); v = vl('v', (38, 70, 128), 0, .8, san=.25, go=.25, co=1.2); v2 = vl('v2', (182, 188, 192), 0, .8, san=.2, go=.25, co=1.2); dy = vl('dy', (226, 230, 232), 0, .8); C = quan((52, 62, 74), (30, 36, 42), (58, 70, 82), (40, 80, 170))
+    for x, y, z, k, q in ((2.3, 0, .2, 1., 14), (-4.0, 5, 1.4, .95, -10), (-1.2, 26, 4.5, 1., 0), (9.6, 34, 1., 1., 5)): linh(T_(x, y, z - .3) @ Rz(q * 2) @ Matrix.Scale(.80 * k, 4), C, 'sat', 'du'); du_ben((x + .3, y + .3, z + 4.1 * k), 2.9 * k, 1.75 * k, v, v2, dy, [(x - .42, y, z + 1.5 * k), (x + .42, y, z + 1.5 * k)], 14, 6)
+    den('SUN', (-5, -7, 9), (0, 0, 0), 3.6, (255, 246, 230), 5); den('AREA', (4, -9, -3), (0, 0, 2), 800, (196, 214, 238), 8); may((.6, -13.4, 1.2), (.4, 0, 2.05), 42)
 
-def vehdrop():
-    """Humvee tren san khoang may bay van tai, cua duoi mo ra troi chieu"""
-    troi((190, 128, 116), (255, 214, 156), (255, 236, 206), 1.1, 1.7, .8, 1.15, (1, 1, 2.2), ((255, 246, 214), (.05, 1, .02)), 1., 30); th = vl('t', (120, 112, 112), .3, .6, san=.3, go=.2); s2 = vl('s2', (74, 74, 82), .3, .5); do = vl('d', (255, 70, 40), phat=9); va = vl('va', (222, 176, 40), 0, .6); vai = vl('vai', (96, 90, 74), 0, .9, san=.4); N = 28
-    def khung(y0, y1, R, r, m): dat(loft([[((q * cos(a)) * 1.02, y, 1.35 + q * sin(a) * .92) for q, y in ((R, y0), (R, y1), (r, y1), (r, y0))] for a in [(-.5 + i / N * 2) * pi for i in range(N + 1)]], False), m, False)
-    dat(loft([[(4.35 * cos((-.5 + i / N * 2) * pi), y, 1.35 + 4.0 * sin((-.5 + i / N * 2) * pi)) for i in range(N)] for y in (-12, 8.8)], False), th)
-    for i in range(5): khung(-3.6 + i * 3.0, -2.9 + i * 3.0, 4.3, 3.9, s2)
-    hop(s2, (0, -2, -1.75), (7.2, 22, .3)); [hop(va, (s * 2.7, -2, -1.585), (.12, 22, .02), None, 0) for s in (-1, 1)]; hop(s2, (0, 12.3, -2.7), (6.4, 7.4, .3), Rx(0), .05)
+def humvee(M, mau, phe=(30, 70, 160)):
+    """xe Humvee dung tay: mui thap, bon cua, kinh dung, banh to; huong -Y"""
+    o = vl('hm', mau, .1, .55, san=.3, go=.2, co=2.5); o2 = vl('hm2', [v * .78 for v in mau], .1, .6, san=.3); den_ = vl('hd', (30, 30, 32), 0, .8); kinh = vl('hk', (40, 58, 74), .3, .12); lop = vl('hl', (34, 33, 33), 0, .9, san=.3, go=.4, co=6); mam = vl('hmm', [v * .9 for v in mau], .3, .5); ph = vl('hp', phe, .1, .45); de = vl('hde', (255, 244, 206), phat=4)
+    def tam(m, P, x0, x1, b=.05): dat(loft([[(x, y, z) for y, z in P] for x in (x0, x1)]), m, False, b, M)
+    tam(o, [(-2.35, .72), (-2.40, 1.30), (-.85, 1.52), (-.85, .62)], -1.02, 1.02, .07); tam(o, [(-.85, .55), (-.85, 1.52), (2.35, 1.55), (2.35, .7)], -1.06, 1.06, .06); tam(o, [(-.62, 1.5), (-.18, 2.12), (1.35, 2.14), (2.3, 1.55)], -.96, .96, .06); hop(ph, (0, -1.6, 1.44), (.8, 1.0, .06), M @ T_(0, 0, 0) @ Rx(-0) , .01) if 0 else tam(ph, [(-2.05, 1.365), (-2.05, 1.40), (-1.15, 1.52), (-1.15, 1.485)], -.55, .55, 0)
+    for s in (-1, 1): tam(kinh, [(-.625, 1.58), (-.665, 1.60), (-.27, 2.07), (-.23, 2.05)], *sorted((s * .06, s * .86)), 0); tam(kinh, [(-.42, 1.62), (-.10, 2.02), (.42, 2.02), (.42, 1.62)], *sorted((s * .95, s * .975)), 0); tam(kinh, [(.56, 1.62), (.56, 2.02), (1.28, 2.02), (1.60, 1.62)], *sorted((s * .95, s * .975)), 0)
+    tam(den_, [(-2.44, .80), (-2.46, 1.22), (-2.41, 1.22), (-2.38, .80)], -.62, .62, 0); [hop(o, (-.54 + i * .18, -2.46, 1.0), (.06, .06, .44), M, 0) for i in range(7)]; hop(den_, (0, -2.52, .62), (1.9, .16, .22), M, .04)
     for s in (-1, 1):
-        for i in range(4): cau(do, (s * 3.35, -4 + i * 3.2, 3.6), .11, n=12)
-        ong(s2, [(s * 3.6, 8, 3.4), (s * 3.0, 14.5, -2.4)], .12, 8)
-    hop(vai, (0, .6, -1.45), (5.0, 7.4, .34), Rz(-16), .06); khoi(['usa_t1/ushmv'] if os.path.exists(AS + '/usa_t1/ushmv.vxl') else [HMV], T_(.1, .4, -1.2) @ Rz(-30) @ Matrix.Scale(.142, 4), (36, 92, 214), 1.2, gam=.45)
-    den('AREA', (0, 11, 3), (0, 0, -.5), 2400, (255, 206, 150), 6); den('AREA', (-3, -7.5, 3.4), (0, 1, -.5), 1700, (220, 228, 246), 3); den('AREA', (3.6, -3, 2), (0, 1, -.8), 160, (255, 180, 140), 2); may((-1.0, -8.9, 1.1), (.15, 0, -.1), 35)
-HMV = next((os.path.relpath(os.path.join(d, 'ushmv'), AS) for d, _, f in os.walk(AS) if 'ushmv.vxl' in f), '')
-
-def chrono():
-    """cong dich chuyen xanh lam xoay tron, bong ba linh buoc ra tren san uot"""
-    troi((4, 10, 34), (14, 34, 84), (2, 5, 18), .6, 2, .7, .7); s1 = vl('s', (150, 224, 255), phat=26); s2 = vl('s2', (60, 150, 255), phat=8); th = vl('t', (70, 84, 104), .8, .35); m = vl('m', (10, 14, 24), 0, .7); g = random.Random(2)
-    n = 512; yy, xx = np.mgrid[-1:1:n * 1j, -1:1:n * 1j]; q = np.hypot(xx, yy); t = np.arctan2(yy, xx); w = (.5 + .5 * np.cos(3 * t + 9 * np.log(q + .08))) * .75 + (.5 + .5 * np.cos(7 * t + 13 * np.log(q + .08) + 1)) * .25; c = np.exp(-(q / .34)**2); I = np.clip(w**1.6 * (.25 + .75 * np.exp(-(q / .75)**2)) + c * 1.3 + .06, 0, 1.6) * (q < 1); K = np.stack([I**2.6 * .75, I**1.5 * .62, I**.95 * .98, (q < 1) * 1.], -1).clip(0, 1)      # xoay nuoc mem, sang dan vao tam
-    im = bpy.data.images.new('xoay', n, n, float_buffer=True); im.colorspace_settings.name = 'sRGB'; im.pixels.foreach_set(K.astype(np.float32).ravel()); m0 = bpy.data.materials.new('x'); m0.use_nodes = True; nt = m0.node_tree; nt.nodes.clear(); ti = nt.nodes.new('ShaderNodeTexImage'); ti.image = im; em = nt.nodes.new('ShaderNodeEmission'); em.inputs[1].default_value = 1.7; o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(ti.outputs[0], em.inputs[0]); nt.links.new(em.outputs[0], o.inputs[0])
-    me = bpy.data.meshes.new('x'); me.from_pydata([(-4.1, 3, -1.5), (4.1, 3, -1.5), (4.1, 3, 6.7), (-4.1, 3, 6.7)], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(); [setattr(uv.data[i], 'uv', v) for i, v in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; me.materials.append(m0); bpy.context.scene.collection.objects.link(bpy.data.objects.new('x', me))
-    vong(th, (0, 2.6, 2.6), 4.15, .42, (0, 1, 0)); [hop(th, (4.2 * cos(a), 2.4, 2.6 + 4.2 * sin(a)), (.9, .9, .9), None, .12) for a in [i * pi / 4 + pi / 8 for i in range(8)]]; [cau(s1, (4.2 * cos(a), 1.92, 2.6 + 4.2 * sin(a)), .2, n=14) for a in [i * pi / 4 + pi / 8 for i in range(8)]]
-    for x, y, k in ((-.1, -.6, 1.75), (-2.0, .9, 1.5), (1.9, .9, 1.5)): c = (x, y, -1.05); nguoi(m, m, (x, y, -1.05 + .42 * k), k); hop(m, (x + .28 * k, y - .3, -1.05 + 1.35 * k), (.09 * k, 1.1 * k, .13 * k), None, .02)
-    for i in range(3): a = g.uniform(0, 6.28); tia(s1, (3.9 * cos(a), 2.2, 2.6 + 3.9 * sin(a)), (5.6 * cos(a + .3), .6, 2.4 + 5.2 * sin(a + .3)), .05, .13, i + 4, 1)
-    sn = vl('n', (22, 34, 58), .6, .16, san=.3, go=.35, co=.8); dat_nen(sn, -1.1, 60, .03, 60); den('AREA', (0, 5, 3), (0, -3, 0), 1500, (110, 190, 255), 5); den('AREA', (-4, -6, 6), (0, 0, 1), 160, (120, 160, 230), 4); may((.5, -9.6, .5), (0, 0, 1.75), 42)
-
-def banh_rang(m, c, R, n, day, z, lo=.35, nan=5, quay=0., m2=None):
-    Q = Vector(z).to_track_quat('Z', 'Y').to_matrix().to_4x4(); M = Matrix.Translation(c) @ Q @ Rz(quay); P = []; h = 2 * pi * R / n * .30
-    for i in range(n):
-        a = i * 2 * pi / n
-        for da, r in ((-.27, R * .985 - h), (-.15, R * 1.0), (.15, R * 1.0), (.27, R * .985 - h)): t = a + da * 2 * pi / n; P.append((r * cos(t), r * sin(t)))
-    L = len(P); r1 = R - 2.4 * h; bm = bmesh.new(); V = [[bm.verts.new((x, y, s * day / 2)) for x, y in P] for s in (-1, 1)]; W = [[bm.verts.new((r1 * cos(i * 2 * pi / L), r1 * sin(i * 2 * pi / L), s * day / 2)) for i in range(L)] for s in (-1, 1)]
-    for i in range(L): j = (i + 1) % L; bm.faces.new((V[0][i], V[0][j], V[1][j], V[1][i])); bm.faces.new((W[0][j], W[0][i], W[1][i], W[1][j])); [bm.faces.new((V[s][i], V[s][j], W[s][j], W[s][i])) for s in (0, 1)]
-    dat(bm, m, False, .04, M); tron(m, M @ Vector((0, 0, -day * .7)), M @ Vector((0, 0, day * .7)), [(0, R * lo * .8), (.1, R * lo), (.9, R * lo), (1, R * lo * .8)], 40); tron(m2 or m, M @ Vector((0, 0, day * .7)), M @ Vector((0, 0, day * .9)), [(0, R * lo * .5), (1, R * lo * .42)], 30); tron(m, M @ Vector((0, 0, -day * .18)), M @ Vector((0, 0, day * .18)), [(0, r1 * 1.01), (1, r1 * 1.01)], 60) if nan == 0 else None
-    for i in range(nan): a = i * 2 * pi / nan; hop(m, (R * .52, 0, 0), (r1 - R * lo * .7, R * .17, day * .62), M @ Rz(math.degrees(a)), .05)
-
-def overdrive():
-    """banh rang thep lon an khop, dien xanh phong o cho an khop"""
-    troi((10, 18, 40), (40, 66, 120), (6, 10, 24), .7, 2, .7, .9, quang=((60, 110, 210), (.05, 1, .05)), qk=1., qr=30); a = vl('a', (176, 186, 200), .9, .28, san=.25, go=.12, co=2); b = vl('b', (96, 116, 150), .9, .34, san=.3, go=.12, co=2); d = vl('d', (196, 150, 70), .95, .28, co=2); s1 = vl('s', (170, 220, 255), phat=34); z = (-.42, -1, .26)
-    banh_rang(a, (-2.3, 0, .3), 3.7, 22, 1.25, z, .30, 5, 4, d); banh_rang(b, (3.55, 1.4, 2.7), 2.75, 16, 1.25, z, .32, 4, 10, d); banh_rang(d, (3.1, -.3, -3.1), 2.3, 14, 1.1, z, .34, 0, 6, b); banh_rang(b, (-2.3, 3.4, 1.2), 5.2, 30, .9, z, .2, 6, 3)
-    g = random.Random(3)
-    for i in range(4): t = Vector((1.25 + g.uniform(-.2, .2), -1.1, 1.3 + g.uniform(-.3, .3))); tia(s1, t, t + Vector((g.uniform(-2.6, 2.6), -.7, g.uniform(-2.2, 2.6))), .055, .13, i + 20, 1)
-    den('POINT', (1.2, -2.2, 1.4), (0, 0, 0), 420, (120, 190, 255), .4); den('AREA', (-7, -7, 7), (0, 0, 0), 1900, (226, 236, 255), 4); den('AREA', (7, -3, -4), (0, 0, 0), 900, (70, 120, 255), 4); den('AREA', (3, 7, 5), (0, 0, 0), 1500, (90, 150, 255), 5); may((.9, -12.6, .5), (.5, 0, .35), 47)
-
-def rewind():
-    """mat dong ho qua quyt co nhin sat, ruot may lo ra, kim luot nguoc de lai vet sang"""
-    troi((6, 34, 34), (20, 84, 80), (3, 18, 20), .6, 2, .6, .8); bac = vl('b', (190, 206, 204), .95, .22, co=2); mat = vl('m', (206, 220, 208), .05, .35, san=.18, go=.08, co=1.2); den_ = vl('d', (12, 24, 28), .3, .4); dg = vl('g', (206, 158, 72), .95, .26); s1 = vl('s', (110, 255, 236), phat=9); s2 = vl('s2', (40, 180, 170), phat=2.4); M = Rx(90) @ Rz(0); X = Rz(-20) @ Rx(-16) @ Ry(8); A = lambda p: X @ Vector((p[0], p[2], p[1])); R = 4.2                # p = (ngang, doc, sau)
-    n = X.to_3x3() @ Vector((0, 1, 0)); tron(mat, A((0, 0, .1)), A((0, 0, -.05)), [(0, R), (1, R)], 90); vong(bac, A((0, 0, -.2)), R + .3, .46, n); vong(bac, A((0, 0, -.45)), R - .12, .10, n); tron(bac, A((0, R + .6, 0)), A((0, R + 1.7, 0)), [(0, .42), (.4, .42), (.4, .66), (1, .60)], 24); vong(bac, A((0, R + 2.3, 0)), .75, .13, n)
-    for i in range(60): a = i * pi / 30; k = i % 5 == 0; p = lambda r: A((r * sin(a), r * cos(a), -.09)); ong(den_, [p(R * (.74 if k else .86)), p(R * .92)], .11 if k else .03, 6)
-    tron(den_, A((-.7, -1.35, -.06)), A((-.7, -1.35, -.08)), [(0, 1.62), (1, 1.62)], 48); vong(dg, A((-.7, -1.35, -.12)), 1.62, .09, n); zz = -n; banh_rang(dg, A((-1.15, -1.1, -.2)), .98, 18, .14, zz, .2, 5, 0); banh_rang(bac, A((.05, -1.9, -.24)), .72, 14, .14, zz, .25, 4, 9); banh_rang(dg, A((-.35, -.55, -.3)), .5, 12, .12, zz, .3, 0, 5)
-    def kim(g, L, w, m, d=-.45): b = X @ T_(0, d, 0) @ Ry(g); dat(loft([[(-w, s, -.6), (w, s, -.6), (w * 1.5, s, L * .72), (0, s, L), (-w * 1.5, s, L * .72)] for s in (-.04, .04)]), m, False, .01, b)
-    kim(-58, 3.5, .10, den_); kim(38, 2.35, .15, den_); [kim(-58 + 13 * j, 3.45, .06 - .009 * j, s1 if j < 3 else s2, -.4 + .02 * j) for j in range(1, 6)]; cau(dg, A((0, 0, -.5)), .24)
-    den('AREA', (-6, -7, 7), (0, 0, 0), 1100, (214, 255, 246), 4); den('AREA', (7, -4, -3), (0, 0, 0), 500, (60, 220, 210), 4); den('AREA', (0, -6, -6), (0, 0, 0), 200, (160, 230, 220), 4); may((1.1, -10.6, .5), (.05, 0, .15), 47, 10.4, 2.2)
-
-def shield():
-    """vom nang luong xanh trum len can cu luc chang vang"""
-    troi((26, 44, 96), (138, 164, 214), (22, 32, 70), .75, 2.2, .75, 1., (1, 1, 2.6), ((236, 224, 220), (.3, 1, .02)), .9, 30); nha = [vl(f'n{i}', c, .2, .6, san=.25) for i, c in enumerate(((176, 184, 196), (124, 134, 152), (206, 210, 214)))]; xd = vl('x', (24, 66, 160), .1, .45); den_ = vl('d', (255, 214, 130), phat=6); dt = vl('dt', (78, 84, 74), 0, .95, san=.4, go=.6, co=.6); g = random.Random(4); dat_nen(dt, 0, 120, .25, 90)
-    for x, y, a, b, h in ((-.4, 1.2, 2.2, 2.2, 2.9), (-3.4, .4, 2.4, 2., 1.7), (2.8, .2, 2.4, 2.4, 1.5), (-1.7, -2.3, 1.8, 1.5, 1.), (1.4, -2.2, 1.9, 1.4, 1.1), (3.6, 3.4, 2, 2, 2.3), (-3.4, 3.8, 2.2, 2, 2.1)):
-        hop(nha[g.randrange(3)], (x, y, h / 2), (a, b, h), None, .08); hop(xd, (x, y, h + .1), (a * .8, b * .8, .2), None, .05); hop(nha[1], (x + .3, y, h + .45), (a * .35, b * .35, .6), None, .05); [hop(den_, (x - a * .28 + a * .28 * i, y - b / 2 - .02, h * .55), (.24, .05, .2), None, 0) for i in range(3)]
-    tron(nha[0], (-.4, 1.2, 2.9), (-.4, 1.2, 5.2), [(0, .22), (1, .06)], 12); cau(nha[2], (-3.4, .4, 2.2), .85); cau(vl('c', (150, 214, 255), phat=20), (-.4, 1.2, 5.3), .2)
-    m = bpy.data.materials.new('vom'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = lambda t: nt.nodes.new('ShaderNode' + t); L = nt.links; lw = N('LayerWeight'); lw.inputs[0].default_value = .30; pw = N('Math'); pw.operation = 'POWER'; pw.inputs[1].default_value = 1.7; L.new(lw.outputs['Facing'], pw.inputs[0]); e = N('Emission'); e.inputs[0].default_value = (*lin((70, 150, 255)), 1); e.inputs[1].default_value = 2.3; t = N('BsdfTransparent'); t.inputs[0].default_value = (.80, .90, 1, 1); mx = N('MixShader'); L.new(pw.outputs[0], mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); o = N('OutputMaterial'); L.new(mx.outputs[0], o.inputs[0])
-    cau(m, (0, .6, 0), (6.6, 6.6, 6.1), n=96); s1 = vl('s', (120, 190, 255), phat=7); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1); dl = {f: f.calc_center_median().normalized() for f in bm.faces}
-    for ed in bm.edges:                                                       # canh luoi luc giac: noi tam cac tam giac ke nhau
-        if len(ed.link_faces) == 2:
-            p, q = (dl[f] for f in ed.link_faces); f = lambda v: Vector((v.x * 6.62, v.y * 6.62 + .6, v.z * 6.12))
-            if p.z > .02 and q.z > .02 and p.y < .25: ong(s1, [f(p), f(q)], .022, 5)
-    bm.free(); vong(s1, (0, .6, .06), 6.65, .07); den('SUN', (5, 9, 4), (0, 0, 0), 3., (255, 220, 190), 5); den('AREA', (-7, -8, 8), (0, 0, 1), 1500, (150, 190, 255), 6); den('POINT', (0, -.5, 4.4), (0, 0, 0), 500, (110, 180, 255), 1); may((-1.3, -14.6, 3.1), (.1, 0, 2.35), 38)
+        cau(de, M @ Vector((s * .80, -2.40, 1.06)), .125 * M.to_scale().x, n=16); hop(o2, (s * 1.02, -1.62, 1.22), (.34, 1.46, .12), M, .04); hop(o2, (s * 1.04, 1.55, 1.26), (.30, 1.46, .12), M, .04); hop(den_, (s * 1.24, -.55, 1.62), (.26, .08, .26), M, .02); hop(o2, (s * 1.07, .5, .98), (.05, 1.5, .72), M, .02)
+        for y in (-1.62, 1.52): k = M.to_scale().x; tron(lop, M @ Vector((s * .74, y, .56)), M @ Vector((s * 1.18, y, .56)), [(0, .50 * k), (.12, .57 * k), (.88, .57 * k), (1, .50 * k)], 36, True); tron(mam, M @ Vector((s * 1.18, y, .56)), M @ Vector((s * 1.21, y, .56)), [(0, .30 * k), (1, .26 * k)], 24)
+    vong(o2, M @ Vector((0, .5, 2.2)), .42 * M.to_scale().x, .06 * M.to_scale().x, M.to_3x3() @ Vector((0, 0, 1)))
+def vehdrop():
+    """Humvee treo duoi du, nhin tu tren xuong dong bang xa (loai canh: Bloodhounds, Tank Drop)"""
+    troi((112, 152, 196), (208, 210, 200), (240, 240, 236), 1., 2.2, .8, 1.); a = fbm(400, 400, 8, 5); b = fbm(400, 400, 3, 2); anh([(-160, 20, -40), (160, 20, -40), (160, 420, -40), (-160, 420, -40)], np.clip(np.stack([.56 + .30 * (a - .5) + .14 * (b - .5), .49 + .28 * (a - .5) + .16 * (b - .5), .36 + .22 * (a - .5)], -1), 0, 1)); v = vl('v', (46, 78, 130), 0, .8, san=.25, go=.25, co=1.2); v2 = vl('v2', (178, 182, 180), 0, .8, san=.2, go=.25, co=1.2); dy = vl('dy', (104, 104, 100), 0, .8); go = vl('g', (110, 92, 66), 0, .85, san=.4)
+    X = T_(-.5, 0, -1.7) @ Rz(-38) @ Rx(3); humvee(X @ Matrix.Scale(1.22, 4), (142, 128, 96)); hop(go, (0, 0, -.12), (3.4, 6.4, .24), X, .05); P = [X @ Vector((sx * 1.6, sy * 3., 0)) for sx in (-1, 1) for sy in (-1, 1)]; du_ben((.7, 1.4, 4.5), 3.8, 2.1, v, v2, dy, P, 16, 6)
+    for c, k in (((9.4, 17, 5.0), 1.), ((-13, 34, 9.4), 1.1)): du_ben(c, 3.5 * k, 2.1 * k, v, v2, dy, [(c[0], c[1], c[2] - 4.6 * k)], 12); humvee(T_(c[0], c[1], c[2] - 6.6 * k) @ Rz(-30) @ Matrix.Scale(.95 * k, 4), (134, 122, 94))
+    den('SUN', (-6, -7, 9), (0, 0, 0), 3.8, (255, 244, 222), 5); den('AREA', (4, -10, 0), (0, 0, 0), 900, (216, 224, 236), 8); may((-.3, -13, 2.5), (.1, 0, 1.45), 43)
 
 def scan():
-    """ve tinh do tham bay tren mat dat, canh pin mat troi, chum quet xanh roi xuong"""
-    troi((2, 4, 12), (6, 12, 32), (3, 5, 14), .5, 3, .4, .5); g = random.Random(9); sao_ = vl('st', (230, 240, 255), phat=8); [cau(sao_, (g.uniform(-30, 30), 60, g.uniform(-6, 26)), g.uniform(.05, .13), n=6) for _ in range(90)]
-    dt = vl('dt', (30, 92, 150), 0, .5, san=.4, go=.0, co=.10, cu=(10, 44, 112)); nt = dt.node_tree; cau(dt, (3, 34, -36.6), 34, n=160); may_ = vl('my', (240, 246, 252), 0, 1); L = nt.links; b = next(n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'); r2 = nt.nodes.new('ShaderNodeValToRGB'); n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = .16; n2.inputs['Detail'].default_value = 9; n2.inputs['Distortion'].default_value = 1.4; tc = nt.nodes.new('ShaderNodeTexCoord'); L.new(tc.outputs['Object'], n2.inputs['Vector']); L.new(n2.outputs[0], r2.inputs[0]); r2.color_ramp.elements[0].position = .50; r2.color_ramp.elements[1].position = .66; mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; cu = b.inputs['Base Color'].links[0].from_socket; L.new(r2.outputs[0], mx.inputs[0]); L.new(cu, mx.inputs[6]); mx.inputs[7].default_value = (.86, .92, .98, 1); L.new(mx.outputs[2], b.inputs['Base Color'])
-    ri = bpy.data.materials.new('ri'); ri.use_nodes = True; nt = ri.node_tree; nt.nodes.clear(); N = lambda t: nt.nodes.new('ShaderNode' + t); L = nt.links; lw = N('LayerWeight'); lw.inputs[0].default_value = .12; e = N('Emission'); e.inputs[0].default_value = (*lin((90, 170, 255)), 1); e.inputs[1].default_value = 2.6; t = N('BsdfTransparent'); m = N('MixShader'); L.new(lw.outputs['Facing'], m.inputs[0]); L.new(t.outputs[0], m.inputs[1]); L.new(e.outputs[0], m.inputs[2]); o = N('OutputMaterial'); L.new(m.outputs[0], o.inputs[0]); cau(ri, (3, 34, -36.6), 34.5, n=160)
-    M = T_(-.3, 0, 1.3) @ Rz(26) @ Ry(-17) @ Rx(14); A = lambda p: M @ Vector(p); vang = vl('v', (226, 170, 76), .85, .34, san=.3, go=.5, co=5); th = vl('t', (190, 198, 208), .7, .3); xp = vl('xp', (44, 86, 190), .5, .22, san=.3, co=2); lu = vl('lu', (196, 208, 224), .8, .3); toi = vl('o', (20, 24, 34), .4, .4)
-    hop(vang, (0, 0, 0), (1.9, 1.9, 2.7), M, .1); hop(th, (0, 0, 1.45), (1.6, 1.6, .25), M, .05); tron(th, A((0, 0, -1.35)), A((0, 0, -2.5)), [(0, .62), (.7, .62), (.72, .78), (1, .84)], 36); tron(vl('ok', (110, 200, 255), phat=5), A((0, 0, -2.51)), A((0, 0, -2.54)), [(0, .62), (1, .62)], 30); ong(th, [A((0, 0, 1.5)), A((0, 0, 2.3))], .08); dia = loft([[A((r * cos(i * pi / 16), r * sin(i * pi / 16), 2.25 + r * r * .30)) for i in range(32)] for r in (.05, .4, .8, 1.15)], False); dat(dia, th).modifiers.new('s', 'SOLIDIFY').thickness = .05
-    for s in (-1, 1):
-        ong(th, [A((s * .95, 0, 0)), A((s * 1.6, 0, 0))], .09)
-        for j in range(3):
-            x = s * (2.5 + j * 1.85); hop(xp, (x, 0, 0), (1.7, .08, 2.5), M, .02); [hop(lu, (x, -.05, -1.25 + 2.5 * k / 5), (1.72, .03, .035), M, 0) for k in range(6)]; [hop(lu, (x - .86 + 1.72 * k / 4, -.05, 0), (.035, .03, 2.52), M, 0) for k in range(5)]
-    e = bpy.data.materials.new('ch'); e.use_nodes = True; nt = e.node_tree; nt.nodes.clear(); em = N = nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = (*lin((80, 190, 255)), 1); em.inputs[1].default_value = 1.2; tr = nt.nodes.new('ShaderNodeBsdfTransparent'); mx = nt.nodes.new('ShaderNodeMixShader'); mx.inputs[0].default_value = .22; nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(mx.outputs[0], o.inputs[0])
-    a, b = A((0, 0, -2.6)), Vector((3.2, 9, -7.2)); [tron(e, a, b, [(0, .3 * k), (1, 2.9 * k)], 48) for k in (.4, .7, 1.)]
-    den('SUN', (-6, -7, 8), (0, 0, 0), 5., (255, 246, 230), 2); den('AREA', (4, -4, -8), (0, 0, 0), 500, (90, 160, 255), 6); may((.6, -13.4, 1.4), (.25, 0, .15), 46)
+    """vong quet dong tam trum tren ban do nhin tu quy dao, tam sang (loai canh: Satellite Scan)"""
+    troi((10, 14, 34), (26, 36, 74), (6, 8, 22), .5, 2, .4, .6); n = 700; a = fbm(n, n, 4, 21, 7); b = fbm(n, n, 12, 8); dat_ = np.clip((a - .50) / .03, 0, 1)[..., None]; sau = np.array([.10, .15, .30]) + .10 * b[..., None] * np.array([.6, .9, 1.4]); bo = np.array([.30, .34, .42]) * (.55 + .7 * b[..., None]); im = sau * (1 - dat_) + bo * dat_; bien = np.clip(1 - abs(a - .5) / .012, 0, 1)[..., None]; im = im + bien * np.array([.10, .16, .26]); y, x = np.mgrid[-1:1:n * 1j, -1:1:n * 1j]; r = np.hypot(x, y); t = np.arctan2(y, x); q = np.zeros((n, n))
+    for R, w, k in ((.12, .010, 1.), (.24, .008, .8), (.37, .011, 1.), (.52, .008, .8), (.68, .010, .8)): q += k * np.exp(-((r - R) / w)**2) * (.65 + .35 * (np.sin(t * 24) > -.2))
+    q += .55 * (np.exp(-(x / .005)**2) + np.exp(-(y / .005)**2)) * (r < .72); q += 1.2 * np.exp(-(r / .07)**2) + .55 * np.exp(-(r / .25)**2) + .45 * np.clip(1 - ((-t - .6) % (2 * pi)) / 1.1, 0, 1)**1.5 * (r < .7); im = np.clip(im * .40 + q[..., None] * np.array([.70, .84, 1.]), 0, 1); anh([(-13, -9, 0), (13, -9, 0), (13, 17, 0), (-13, 17, 0)], im, phat=1.); may((1.0, -10.4, 9.4), (0, 2.6, -.1), 40)
 
 def mark():
-    """nhin qua kinh nhin dem: Rhino bi tia laser do chieu vao thap phao"""
-    troi((10, 40, 22), (60, 130, 74), (6, 26, 14), .7, 2.2, .7, .9, quang=((150, 230, 150), (-.4, 1, .05)), qk=.8, qr=34); dt = vl('dt', (56, 92, 58), 0, .95, san=.5, go=.7, co=.7); dat_nen(dt, -.05, 90, .3, 140); s1 = vl('s', (255, 40, 24), phat=30); s2 = vl('s2', (255, 90, 60), phat=60)
-    rhino((0, 0, 0), Rz(-122), .1, mau_xe((104, 128, 98), (92, 116, 88), .5)); D = Vector((-.62, -1.05, 2.42)); ong(s1, [(8.5, -7.5, 9.5), D], [.05, .032], 8); cau(s2, D, .16); den('POINT', D + Vector((.1, -.5, .3)), (0, 0, 0), 90, (255, 50, 30), .2)
-    vt = vl('vt', (130, 255, 150), phat=2.2)
-    g = random.Random(3); da = vl('da', (70, 100, 72), 0, .95, san=.4); [cau(da, (g.uniform(-14, 14), g.uniform(5, 22), 0), (g.uniform(.6, 2.2), g.uniform(.6, 1.6), g.uniform(.4, 1.3)), n=14) for _ in range(16)]
-    den('AREA', (-6, -7, 8), (0, 0, 1), 1900, (190, 255, 190), 4); den('SUN', (5, 8, 4), (0, 0, 0), 2.4, (150, 255, 160), 5); may((-.6, -11.6, 3.7), (.1, 0, 1.4), 50)
+    """man hinh ngam dem: xe tang dich trong tam ngam do (loai canh: Target Painter)"""
+    troi((14, 40, 40), (50, 104, 92), (8, 26, 28), .8, 2.2, .7, .95); dat_nen(vl('dt', (56, 92, 78), 0, .95, san=.5, go=.7, co=.7), -.05, 90, .25, 120); rhino((0, 0, 0), Rz(-118), .1, mau_xe((118, 150, 118), (120, 60, 46), .4)); p = Vector((-.5, -11.4, 4.3)); t = Vector((.05, 0, 1.15)); d = (p - t).normalized(); c = t + d * 5.4 + Vector((0, 0, .12)); u = Vector((0, 0, 1)).cross(d).normalized(); w = d.cross(u); do = vl('d', (232, 52, 44), phat=2.2)
+    for R, r in ((1.18, .034), (.62, .028)): vong(do, c, R, r, d)
+    for a in range(4): e = u * cos(a * pi / 2) + w * sin(a * pi / 2); ong(do, [c + e * .40, c + e * 1.62], .03, 6)
+    cau(do, c, .05, n=10); den('AREA', (-6, -7, 8), (0, 0, 1), 1900, (190, 255, 220), 4); den('SUN', (5, 8, 5), (0, 0, 0), 2.4, (140, 236, 190), 5); may(p, t, 47)
 
-CANH = dict(resistance=resistance, flame=flame, smoke=smoke, ambush=ambush, surge=surge, wall=wall, airborne=airborne, vehdrop=vehdrop, chrono=chrono, overdrive=overdrive, rewind=rewind, shield=shield, scan=scan, mark=mark)
+def chu3(m, s, M, co): c = bpy.data.curves.new('t', 'FONT'); c.body = s; c.size = co; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.extrude = .02; c.offset = .012; o = bpy.data.objects.new('t', c); bpy.context.scene.collection.objects.link(o); o.matrix_world = M @ Rx(90); o.data.materials.append(m); return o
+def dong_ho(X, R, mat, bac, den_, so, gio, phut, kieu='la'):
+    A = lambda p: X @ Vector((p[0], p[2], p[1])); n = (X.to_3x3() @ Vector((0, 1, 0))).normalized(); O = [tron(mat, A((0, 0, .1)), A((0, 0, -.05)), [(0, R), (1, R)], 90), vong(bac, A((0, 0, -.2)), R + .28, .42, n), vong(bac, A((0, 0, -.42)), R - .10, .09, n)]
+    for i in range(60):
+        a = i * pi / 30; p = lambda r: A((r * sin(a), r * cos(a), -.09))
+        O.append(ong(den_, [p(R * .885), p(R * .95)], (.075 if i % 5 == 0 else .03) * R / 4, 6))
+    for i, s in enumerate(so): a = i * pi / 6; o = chu3(den_, s, X @ T_(R * .70 * sin(a), -.09, R * .70 * cos(a)) @ (Ry(math.degrees(a)) if kieu == 'la' else Matrix()), R * .27); O.append(o)
+    for g, L, w in ((gio, .50, .15), (phut, .80, .10)): b = X @ T_(0, -.45, 0) @ Ry(g); O.append(dat(loft([[(-w, s, -.16 * R), (w, s, -.16 * R), (w * 1.6, s, L * R * .72), (0, s, L * R), (-w * 1.6, s, L * R * .72)] for s in (-.04, .04)]), den_, False, .01, b))
+    O.append(cau(bac, A((0, 0, -.5)), .06 * R)); return O
+def meo(O, f):
+    """be cong moi vat theo ham f(toa do the gioi)"""
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in O:
+        if o.type == 'FONT': me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); q = bpy.data.objects.new('m', me); bpy.context.scene.collection.objects.link(q); bpy.data.objects.remove(o); o = q
+        for v in o.data.vertices: v.co = f(v.co)
+LM = 'XII I II III IIII V VI VII VIII IX X XI'.split()
+def chrono():
+    """dong ho qua quyt be cong trong nang luong xanh trang (loai canh: Chronoshift)"""
+    troi((20, 80, 170), (60, 150, 220), (8, 36, 100), .9, 1.8, .9, 1., quang=((200, 240, 255), (.05, 1, .15)), qk=1., qr=30); s1 = vl('s', (170, 226, 255), phat=14); O = dong_ho(Rz(-10) @ Rx(-12), 3.7, vl('m', (206, 212, 214), .1, .4, san=.2, go=.1, co=1.2), vl('b', (206, 184, 128), .9, .25, co=2), vl('d', (24, 30, 40), .3, .4), LM, -62, 32)
+    meo(O, lambda v: Vector((v.x * (1.06 + .05 * v.z) + .30 * sin(v.z * .9), v.y, v.z * (.80 - .035 * v.x) - .055 * v.x * abs(v.x) * .6 + .22 * sin(v.x * 1.1)))); g = random.Random(3)
+    for i in range(9): a = i * 2 * pi / 9 + .2; d = Vector((cos(a), 0, sin(a) * .85)); tia(s1, d * 3.9 + Vector((0, -.6, 0)), d * g.uniform(5.2, 6.8) + Vector((g.uniform(-.8, .8), -.4, g.uniform(-.6, .6))), .08, .12, i + 11, 1)
+    den('AREA', (-6, -7, 7), (0, 0, 0), 1300, (236, 246, 255), 4); den('AREA', (6, 5, 5), (0, 0, 0), 1900, (120, 200, 255), 5); den('AREA', (5, -6, -4), (0, 0, 0), 420, (130, 190, 255), 4); may((.6, -11.6, .6), (0, 0, -.35), 45)
+
+def overdrive():
+    """xe tang chau Au trong quang xanh lo, vet toc do keo sau (loai canh: Chronoboost); vet keo lam o make_power_cameos"""
+    troi((10, 60, 90), (40, 150, 180), (4, 30, 52), .8, 2.2, .9, .9, quang=((130, 236, 250), (.1, 1, -.02)), qk=.8, qr=30); vien(lambda: khoi(['allied/euchr', 'allied/euchrtur'], T_(0, 0, -.4) @ Rz(56) @ Matrix.Scale(.092, 4), (60, 110, 190), 1.2, .5, .2, .5)); n = vl('n', (24, 110, 140), .4, .25, san=.5, go=.8, co=.8); dat_nen(n, -.5, 60, .22, 160); s1 = vl('s', (120, 240, 255), phat=6); g = random.Random(4)
+    for i in range(9): y = g.uniform(-2.6, 5); x = g.uniform(-4, 5); ong(s1, [(x + t * .5, y - t * .32, -.35 + .05 * sin(t * 2 + i)) for t in range(6)], .035, 5)
+    den('AREA', (-6, -7, 7), (0, 0, .5), 1500, (220, 244, 255), 4); den('AREA', (6, 4, 4), (0, 0, 1), 1700, (80, 220, 250), 5); may((-.6, -11, 2.9), (.1, 0, .85), 48)
+
+def rewind():
+    """nua mat dong ho ben phai bi keo thanh vet sang ve ben trai (loai canh: Backwarp); vet keo lam o make_power_cameos"""
+    troi((2, 8, 24), (4, 14, 40), (1, 4, 14), .5, 2, .3, .5); dong_ho(T_(3.5, 0, -1.0) @ Rz(-6), 4.3, vl('m', (120, 176, 240), phat=.9), vl('b', (70, 120, 200), .8, .3), vl('d', (6, 16, 44), .2, .5), '12 1 2 3 4 5 6 7 8 9 10 11'.split(), -30, -78, 'so'); den('AREA', (-6, -7, 7), (3, 0, 0), 1300, (150, 200, 255), 4); may((0, -11.6, .2), (0, 0, .2), 45)
+
+def shield():
+    """vom xanh khoi khong lo tren duong chan troi, can cu mo ben trong (loai canh: Force Shield)"""
+    troi((92, 112, 148), (206, 206, 206), (150, 160, 180), .85, 2.2, .7, 1., (1, 1, 2.6)); nha = [vl(f'n{i}', c, .1, .7, san=.25) for i, c in enumerate(((190, 196, 204), (136, 146, 164), (224, 226, 226)))]; xd = vl('x', (36, 74, 150), .1, .5); g = random.Random(4); a = fbm(400, 400, 9, 3); anh([(-90, -14, 0), (90, -14, 0), (90, 160, 0), (-90, 160, 0)], np.clip(np.stack([.33 + .3 * (a - .5), .30 + .28 * (a - .5), .22 + .22 * (a - .5)], -1), 0, 1))
+    for x, y, a, b, h in ((-.4, 1.2, 2.2, 2.2, 3.1), (-3.4, .4, 2.4, 2., 1.7), (2.8, .2, 2.4, 2.4, 1.5), (-1.7, -2.3, 1.8, 1.5, 1.), (1.4, -2.2, 1.9, 1.4, 1.1), (3.6, 3.4, 2, 2, 2.3), (-3.4, 3.8, 2.2, 2, 2.1)): hop(nha[g.randrange(3)], (x, y, h / 2), (a, b, h), None, .08); hop(xd, (x, y, h + .1), (a * .8, b * .8, .2), None, .05); hop(nha[1], (x + .3, y, h + .45), (a * .35, b * .35, .6), None, .05)
+    tron(nha[0], (-.4, 1.2, 3.1), (-.4, 1.2, 5.2), [(0, .22), (1, .06)], 12); m = bpy.data.materials.new('vom'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = lambda t: nt.nodes.new('ShaderNode' + t); L = nt.links; lw = N('LayerWeight'); lw.inputs[0].default_value = .34; mr = N('MapRange'); mr.inputs[3].default_value = .12; mr.inputs[4].default_value = 1.; L.new(lw.outputs['Facing'], mr.inputs[0]); e = N('Emission'); e.inputs[0].default_value = (*lin((50, 124, 236)), 1); e.inputs[1].default_value = 1.5; t = N('BsdfTransparent'); t.inputs[0].default_value = (.62, .80, 1, 1); mx = N('MixShader'); L.new(mr.outputs[0], mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); o = N('OutputMaterial'); L.new(mx.outputs[0], o.inputs[0])
+    cau(m, (0, .6, 0), (7.4, 7.4, 6.2), n=96); vong(vl('s', (170, 214, 255), phat=5), (0, .6, .06), 7.45, .07); den('SUN', (-5, -7, 9), (0, 0, 0), 3., (255, 246, 230), 5); den('POINT', (0, -.5, 4.4), (0, 0, 0), 500, (110, 180, 255), 1); may((-1.3, -16.6, 2.9), (.1, 0, 2.2), 37)
+
+CANH = dict(overload=overload, tankdrop=tankdrop, elitetrain=elite, eftrain=train, reinforce=reinforce, nukedrones=drones, minibots=minibots, enchant=enchant, resistance=resistance, flame=flame, smoke=smoke, surge=surge, wall=wall, airborne=airborne, vehdrop=vehdrop, chrono=chrono, overdrive=overdrive, rewind=rewind, shield=shield, scan=scan, mark=mark)
 if __name__ == '__main__':
-    for n in sys.argv[4].split(','): s = moi(); CANH[n](); s.render.filepath = os.path.join(sys.argv[3], n + '.png'); bpy.ops.render.render(write_still=True); print('xong', n, flush=True)
+    for n in sys.argv[4].split(','): s = moi(); CANH[n](); s.render.filepath = os.path.join(sys.argv[3], n + '.png'); bpy.ops.render.render(write_still=True); MAT_NA and ve_mat_na(os.path.join(sys.argv[3], n + '_m.png')); print('xong', n, flush=True)

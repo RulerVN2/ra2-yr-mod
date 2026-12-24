@@ -193,13 +193,11 @@ def render(pal, vols, bg, yaw, el, span, cx, cy, dist=130, sunx=.8, key=(1.24, 1
 def luu(a, p): Image.fromarray(a.clip(0, 255).astype(np.uint8)).quantize(255, method=Image.MEDIANCUT, dither=0).save(p)
 
 def chu(a, s):
-    """in ten 5 pixel len dai chu va khoet bon goc; ten dai tach hai dong bang dau |"""
-    P = []; D = s.split('|')
-    for n, s in enumerate(D):
-        y = 41 - 7 * (len(D) - 1 - n); w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; assert w <= 58, (s, w); px = (60 - w) // 2
-        for c in s:
-            if c == ' ': px += 3; continue
-            g = G[c].split(','); P += [(y + j, px + i, j) for j, l in enumerate(g) for i, b in enumerate(l) if b == '1']; px += len(g[0]) + 1
+    """in ten 5 pixel len dai chu va khoet bon goc"""
+    w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; assert w <= 58, (s, w); px = (60 - w) // 2; P = []
+    for c in s:
+        if c == ' ': px += 3; continue
+        g = G[c].split(','); P += [(41 + j, px + i, j) for j, l in enumerate(g) for i, b in enumerate(l) if b == '1']; px += len(g[0]) + 1
     for j, i, _ in P: a[j + 1, i] = a[j + 1, min(59, i + 1)] = a[j, min(59, i + 1)] = (6, 7, 12)
     for j, i, r in P: a[j, i] = (255, 252, 246, 232, 214)[r]
     for j, i in ((0, 0), (0, 1), (1, 0), (0, 59), (0, 58), (1, 59), (47, 0), (47, 59), (46, 0), (46, 59), (47, 1), (47, 58)): a[j, i] = 0
@@ -207,10 +205,26 @@ def chu(a, s):
 def dai(a, band=(74, 76, 82), dark=.66):
     for j in range(36, 48): k = np.clip((j - 35.5) / 5, 0, 1); a[j] = a[j] * (1 - dark * k) + V3(*band) * dark * k
 
-def finish(img, s, p, elite=False, arrow=False, band=(12, 15, 24), dark=.80, net=70):
+def dai_mo(a, s):
+    """dai ten cua cameo chieu theo so do cua Mental Omega: mep cat gon o hang 41 (hai dong: 34), toi nua trong suot, chu o hang 42-46, khong vien den day"""
+    D = s.split('|'); y0 = 48 - 7 * len(D); a[y0:] = a[y0:] * .30 + V3(34, 36, 40) * .70
+    for n, t in enumerate(D):
+        y = 42 - 7 * (len(D) - 1 - n) + (len(D) > 1 and n == 0); w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in t) - 1; assert w <= 58, (t, w); px = (60 - w) // 2
+        for c in t:
+            if c == ' ': px += 3; continue
+            g = G[c].split(',')
+            for j, l in enumerate(g):
+                for i, b in enumerate(l):
+                    if b == '1': a[y + j, px + i] = (250, 246, 236, 218, 192)[j]
+            px += len(g[0]) + 1
+    for j, i in ((0, 0), (0, 1), (1, 0), (0, 59), (0, 58), (1, 59), (47, 0), (47, 59), (46, 0), (46, 59), (47, 1), (47, 58)): a[j, i] = 0
+
+def finish(img, s, p, elite=False, arrow=False, band=(12, 15, 24), dark=.80, net=70, mo=False):
     """khung chung: vien kinh mong, dai chu toi dan, chu 5 pixel; PCX 256 mau bang rieng (Ares yeu cau)"""
     a = np.array(Image.fromarray(img.clip(0, 255).astype(np.uint8)).resize((60, 48), Image.LANCZOS).filter(ImageFilter.UnsharpMask(.8, net, 0)), np.float32); a = ((a - 116) * 1.10 + 116).clip(0, 255)
-    dai(a, band, dark)
+    if mo:                                                                    # can sang, tuong phan ve gan muc trung binh cua Mental Omega (125, 54) de ca bo cung nhip
+        l = a[1:41, 1:59] @ V3(.3, .59, .11); a = ((a - l.mean()) * np.clip(54 / l.std(), 1, 1.6) + np.clip(l.mean(), 104, 140)); a = np.where(a > 205, 205 + 50 * (1 - np.exp(-(a - 205) / 60)), a).clip(8, 255)
+    else: dai(a, band, dark)
     e = V3(222, 234, 248)
     for sl, k in ((np.s_[1:47, 59:60], .42), (np.s_[1:47, 58:59], .16), (np.s_[0:1, 1:59], .42), (np.s_[1:2, 1:59], .14), (np.s_[1:47, 0:1], .26)): a[sl] = a[sl] * (1 - k) + e * k
     y, x = np.mgrid[0:48, 0:60]; a += (np.exp(-np.hypot(x - 2.5, y - 1.5)**2 / 5) * 90)[..., None]
@@ -221,7 +235,8 @@ def finish(img, s, p, elite=False, arrow=False, band=(12, 15, 24), dark=.80, net
         a[4:16, 45:57] = (214, 224, 234); a[5:15, 46:56] = (14, 22, 34)
         for j, w in enumerate((0, 1, 2, 3)): a[6 + j, 50 - w:52 + w] = 255
         a[10:14, 50:52] = 255
-    chu(a, s); luu(a, p)
+    dai_mo(a, s) if mo else chu(a, s)
+    luu(a, p)
 
 # ---------- tung don vi ----------
 KEY = (1.24, 1.19, 1.12)                                                 # nang nhat cua troi may, cho moi xe Xo Viet
