@@ -7,13 +7,14 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 ## Bản sắc
 | | America | European Coalition |
 |---|---|---|
-| Lối đánh | cơ động, không quân, thả lính | tầm xa, ngụy trang, phòng thủ |
+| Lối đánh | cơ động, không quân, thả lính | tầm xa, ngụy trang, phòng thủ, nhìn và dò xa |
 | Điểm yếu | xe mỏng hơn | không quân kém tới cuối trận (Prism Gunship đắt và chậm), vào trận chậm |
 
 ## Quân riêng
 | Tầng | Đơn vị | Điều kiện |
 |---|---|---|
 | 1 | GI, Guardian GI, Grizzly Tank, IFV (dùng chung với Hàn Quốc) | như game gốc |
+| 1 | Radar Truck (ID `EURDT`) | War Factory |
 | 2 | Sniper (ID `SNIPE`), Arbalest (tên cũ Tank Destroyer, ID `TNKD`) | Air Force Command |
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
@@ -119,6 +120,29 @@ Xe khống chế bậc 3, **không gây sát thương**: khóa cứng một mụ
 - Hiệu ứng: `EUCHMZ` đầu nòng, `EUCHHT` chỗ trúng, `EUCHFZ` vòng thời gian quanh kẻ bị đóng băng, `EUCHFE` vòng mở ra khi hết giờ, `EUCHDR` và `EUCHDRE` vòng giữ lúc đang xóa (kiêm đồng hồ nhịp hút máu), `EUCHER` biến mất, `EUCHHL` sóng hồi máu, `EUCHHS` đốm sáng trên đơn vị được hồi.
 - Giọng nói tạm dùng của Prism Tank. AI chưa biết đóng xe này.
 - Dựng lại: `python3 tools/make_chrono_tank.py <normals.json> assets/allied`, `tools/make_chrono_tank_fx.py assets/allied`, `tools/make_wrecks.py <data.json> assets/allied assets/die euchr`, `tools/make_cameos.py <pal.json> - chronotank`.
+- Chưa thử trong game.
+
+## Radar Truck (ID `EURDT`)
+Xe dò thám Tier 1, đối xứng với Humvee của America: Humvee chở được 1 lính, Radar Truck đổi chỗ chở lấy khả năng nhìn xa và dò.
+
+| | Humvee | Radar Truck | Sensor Tower (Mental Omega) |
+|---|---|---|---|
+| Giá / máu / giáp | 400 / 230 / nhẹ | 600 / 240 / nhẹ | 800 / công trình đứng yên |
+| Tốc độ | 11 | 10 | |
+| Tầm nhìn | 9 ô | **14 ô** | 15 ô |
+| Dò tàng hình, tàu ngầm | không | **9 ô** | 9 ô |
+| Bóc ngụy trang (Spy, Mirage Tank) | không | **7 ô, mỗi 60 khung hình** | 9 ô |
+| Súng máy | 26 / 20, tầm 6 | 20 / 20, tầm 5,5 | không có |
+| Chở lính | 1 | không | |
+
+- Mental Omega không có xe nào chuyên dò; xe thường của họ nhìn 6 ô, xa nhất trong số xe chế tạo được là 10. Vì vậy vai trò lấy theo Sensor Tower, nhưng chạy được nên nhìn và dò kém hơn một chút.
+- Tầm nhìn 14 hợp với Grand Cannon (tầm 15) và Prism Tank: xe đứng gần tiền tuyến soi, pháo bắn từ xa.
+- **Tầm nhìn quá 10 ô làm sập game gốc.** Ares thay toàn bộ phần mở bản đồ (`Hooks.Sight.cpp`) nên dùng được. Không cho `SIGHT` khi lên cấp để con số không đổi.
+- **Bóc ngụy trang:** `DetectDisguiseRange` chỉ chạy cho công trình (đọc từ mã game), với xe thì `DetectDisguise=yes` chỉ giúp chính nó tự bắn Spy. Muốn cả phe thấy thì `EURDSweepAE` mang một hoạt ảnh trong suốt đếm nhịp, mỗi 60 khung hình phát `EURDScan` (`RemoveDisguise`). Không vòng sáng, không tiếng.
+- **Radar quay thật:** thân xe có hai phần (`body`, `radar`), 24 khung quay trong `eurdt.hva`; `IdleRate=3` cho quay cả lúc đứng yên, một vòng 72 khung hình. Game chỉ nhớ tối đa 32 khung. Bóng của radar vẽ bằng `ShadowIndices=0,1` của Phobos.
+- Hình: xe bọc thép 4x4 gầm chữ V kiểu Châu Âu, dài 63, rộng 30 (xe tải nhẹ của Mental Omega 63 x 25, Humvee của họ 54 x 28). Khi nổ thì tấm radar văng khỏi trụ.
+- Giọng nói dùng chung với Humvee. AI chưa biết đóng.
+- Dựng lại: `python3 tools/make_radar_truck.py <normals.json> <thư mục tạm>`, `tools/blender/to_khoi.py` hệ số 1.0 (cần bảng VPL) rồi chép vào `assets/allied`; xác xe `tools/make_radar_truck.py xac assets/allied <tạm>` rồi `tools/make_wrecks.py <data.json> <tạm> assets/die eurdt`; cameo `tools/make_cameos.py <data.json> - radartruck`; tiếng `EURadarTruckAttack`, `EURadarTruckMove`. Kiểm tra: `tests/test_radar_truck.py`.
 - Chưa thử trong game.
 
 ## Prism Gunship (ID `EUPGS`)

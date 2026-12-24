@@ -3,7 +3,7 @@ import os, re, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from veterancy_table import load
 R, A = (load(os.path.join(ROOT, 'mod', f)) for f in ('rulesmod.ini', 'artmod.ini'))
-SOVIET = 'APOC HTNK HTK SVMDV TTNK V3 HARV SMCV DTRUCK SVWHC SVBRN SVMRZ SVMRZL'.split(); WEST = 'USBDG USBRD USM1 USM1L EUCHT EUCHTL USHMV USROBO USROBOL USSKYH USLBK USLBKL TNKD SREF MGTK MTNK FV CMIN AMCV LTNK'.split()
+SOVIET = 'APOC HTNK HTK SVMDV TTNK V3 HARV SMCV DTRUCK SVWHC SVBRN SVMRZ SVMRZL'.split(); WEST = 'USBDG USBRD USM1 USM1L EUCHT EUCHTL USHMV EURDT USROBO USROBOL USSKYH USLBK USLBKL TNKD SREF MGTK MTNK FV CMIN AMCV LTNK'.split()
 
 
 class Feel(unittest.TestCase):
@@ -14,7 +14,7 @@ class Feel(unittest.TestCase):
 
     def test_turning_is_fair(self):
         """cung hang thi xoay nhanh nhu nhau o moi phe, khong phe nao duoc loi"""
-        for G in (('USBDG', 'MTNK', 'HTNK', 'LTNK'), ('HTK', 'SVMDV', 'FV', 'USBRD'), ('USM1', 'USM1L', 'TTNK', 'EUCHT', 'EUCHTL')): self.assertEqual(len({(R[u]['ROT'], R[u]['TurretROT']) for u in G}), 1, G)
+        for G in (('USBDG', 'MTNK', 'HTNK', 'LTNK'), ('HTK', 'SVMDV', 'FV', 'USBRD', 'EURDT'), ('USM1', 'USM1L', 'TTNK', 'EUCHT', 'EUCHTL')): self.assertEqual(len({(R[u]['ROT'], R[u]['TurretROT']) for u in G}), 1, G)
         t = lambda u: int(R[u]['TurretROT']); self.assertTrue(t('USHMV') > t('HTNK') > t('USM1') > t('APOC') > t('SREF'))
 
     def test_no_sluggish_start(self):

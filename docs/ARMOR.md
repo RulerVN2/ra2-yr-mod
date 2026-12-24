@@ -65,6 +65,7 @@ Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lín
 | Magnetron | 150 → 420 | 1000 → 1300 |
 | Flak Track / Medved | 180 / 240 → 310 / 380 | 500 / 600 → 550 / 650 |
 | IFV / Bradley / Humvee | 200 / 200 / 170 → 260 / 270 / 230 | như cũ |
+| Radar Truck (bản 97) | 240, giáp nhẹ | 600 |
 | Robot Tank | 180 → 310 | như cũ |
 | Skyhammer / Linebacker | 340 / 380 → 360 / 400 | như cũ |
 | Battle Fortress / MCV | 600 / 1000 → 1150 / 2000 | như cũ |

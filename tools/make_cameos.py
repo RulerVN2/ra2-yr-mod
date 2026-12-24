@@ -246,6 +246,12 @@ def u_arbalest(pal):
     return render(pal, m_arbalest(), allied(33, 19), 38, 15, 56, 30, 23.5, sunx=-.8)
 def u_chrono(pal):
     return render(pal, m_chrono(), allied(44, 19, 'co'), 40, 15, 56, 30, 24)
+def m_radartruck():
+    def f(M):
+        import make_radar_truck as T; r, (x, y), z = T.radar(); t, (u, v), w = T.turret(); return [T.hull(), (r, (x + T.RF, y), z + T.RZ), (t, (u + T.OFF, v), w)]
+    return m_allied(f)
+def u_radartruck(pal):
+    return render(pal, m_radartruck(), nen('europe_alpine'), -40, 15, 45, 30, 23.5, sunx=.7, tone=.8, glass=(38, 58, 88), team=(38, 92, 214))
 def m_warminer():
     def f(M): import make_miners as N; C, (x, y), z = N.turret(); return [N.war(), (C, (x + N.OFF, y), z)]
     return m_allied(f)
@@ -427,6 +433,7 @@ def man(n):
 
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
+    'radartruck': ('RADAR TRUCK', 'assets/allied/', 'eurdt', u_radartruck),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
     'morzh': ('MORZH', 'assets/soviet/', 'svmrz', u_morzh), 'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
     'gunship': ('PRISM GUNSHIP', 'assets/allied/', 'eupgs', u_gunship), 'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
@@ -455,7 +462,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = set()                                                             # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'radartruck'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None

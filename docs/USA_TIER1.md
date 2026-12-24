@@ -106,7 +106,7 @@ Mọi chỉ số, 17 kiểu vũ khí và cách đổi tháp chép theo `[FV]` c�
 - Chưa thử trong game.
 
 ## Humvee (ID `USHMV`)
-Xe nhẹ Tier 1: nhanh nhất trong các xe Mỹ mới, tầm nhìn 9 ô, dùng trinh sát và diệt bộ binh. Không chở quân, không cán lính.
+Xe nhẹ Tier 1: nhanh nhất trong các xe Mỹ mới, tầm nhìn 9 ô, dùng trinh sát và diệt bộ binh. Chở 1 lính (bản 97; Humvee của Mental Omega chở 2), lính ngồi trong không bắn ra; xe nổ thì lính thoát được với tỉ lệ 50 / 65 / 80% theo cấp xe, như Mental Omega. Không cán lính. Xe đối xứng bên Châu Âu là Radar Truck, xem `EUROPE.md`.
 - Trạm súng .50 điều khiển từ trong xe (không có xạ thủ trên nóc): 26 sát thương, nhịp 20, tầm 5,5; Elite 32, nhịp 16, tầm 6. Đầu đạn `USHMGWH` mạnh với bộ binh và xe nhẹ, còn 20 đến 30% với giáp nặng.
 - Đủ bộ: VXL thân và tháp, cameo thường và Elite, tiếng súng `USHumveeAttack`, hai hoạt ảnh nổ `USHMVDIE`, `USHMVDI2`.
 - Dựng lại: `python3 tools/make_humvee.py`, cameo bằng `tools/make_cameos.py`.

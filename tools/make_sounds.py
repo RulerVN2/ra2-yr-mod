@@ -139,6 +139,9 @@ def kpv(k):                                                             # cap da
 def dshk(k):                                                            # 12,7 mm tren Flak Track: nhip deu, khan va mong hon cap 14,5 mm cua Medved, it tram hon
     h = [i * k.j(.104, .03) for i in range(4)]
     return weigh(k, add(*[(shot(k, 375, .5, .19, 2.9, .13), q, 1 - .05 * i) for i, q in enumerate(h)], (metal(k, (1250, 2150, 3300), .02), .47, .08)), .32, .48, h)
+def mg3(k):                                                              # 7,62 mm tu ve tren Radar Truck: nhip nhanh, tieng mong va gon hon .50 cua Humvee
+    h = [i * k.j(.056, .04) for i in range(6)]
+    return weigh(k, add(*[(shot(k, 610, .5, .11, 2.4, .1), q, 1 - .04 * i) for i, q in enumerate(h)], (metal(k, (2300, 3700), .01), .4, .05)), .24, .42, h)
 def krechetgun(k):                                                       # phao 152 mm dat tren ba chan: no day va dai nhat phe Soviet, chan de thep rung theo
     return add((weigh(k, cannon(k, 1.4, 1.2, 3.0), .6, .95, size=1.45, room=.26, drive=1.8), 0, 1), (metal(k, (176, 312, 540, 905), .11, .5), .30, .15))
 def krechetmsl(k): return weigh(k, add((rocket(k, .95, 1750, 1., 1.3), 0, 1), (rocket(k, .8, 2150, .85, .6), .07, .5)), .36, .62, (0, .07))            # hai qua roi ong lech nhau mot nhip
@@ -297,6 +300,7 @@ def m_medved(k): return engine(k, 24, 50, 2.6, tracks=.4, rough=.6, dark=760)   
 def m_morzh(k): return engine(k, 21, 44, 2.9, tracks=.55, rough=.55, dark=560)               # may lon, xich nang, tram hon Medved
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
 def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
+def m_radartruck(k): return engine(k, 31, 72, 2.5, rough=.6, dark=1200)                 # diesel tua bin nho, banh lop; em va tram hon Humvee
 def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
 def m_skyhammer(k): return engine(k, 20, 36, 3.1, (260, 520, .22), .42, .4, 520)        # xe nang, mo to dien nap may phong
 def m_gunship(k):
@@ -341,6 +345,7 @@ SOUNDS = {
     'USTankHunterAttack':  (hunter,   'uthna', 3, 60, 4, 8),
     'USMortarAttack':      (mortar,   'umtra', 3, 72, 4, 8),
     'USHumveeAttack':      (hmg,      'uhmga', 4, 56, 4, 6),
+    'EURadarTruckAttack':  (mg3,      'erdta', 4, 50, 4, 6),
     'USApacheGunAttack':   (apgun,    'uapga', 4, 54, 5, 6),
     'USApacheRocketAttack':(aprocket, 'uapra', 3, 58, 4, 8),
     'USApacheLaserAttack': (lair,     'uapla', 3, 62, 4, 5),
@@ -408,6 +413,7 @@ SOUNDS = {
     'SVMorzhMove':         (m_morzh,     'smrzm', 2, 46, 2, 8, MOVE),
     'SVMedvedMove':        (m_medved,    'smdvm', 2, 44, 2, 8, MOVE),
     'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),
+    'EURadarTruckMove':    (m_radartruck, 'erdtm', 2, 40, 2, 8, MOVE),
     'USHumveeMove':        (m_humvee,    'uhmvm', 2, 42, 2, 8, MOVE),
     'USLinebackerMove':    (m_linebacker,'ulbkm', 2, 46, 2, 8, MOVE),
     'ROMinerMove':         (m_miner,     'rminm', 2, 42, 2, 9, MOVE),

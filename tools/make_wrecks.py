@@ -19,6 +19,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'acprs':  dict(out='acprsdie', W=190, H=190, kind='pop', up=5.6, to=(20, 26), spin=(4.4, -1.3), a=.62, fire=1.2),
     'acarb':  dict(out='acarbdie', W=220, H=200, kind='pop', up=4.4, to=(18, 26), spin=(3.8, -1.0), a=.62, fire=1.2),   # ham phao tach roi, xem make_arbalest.py
     'euchr':  dict(out='euchdie', W=210, H=196, kind='pop', up=5.0, to=(-18, 27), spin=(4.4, 1.0), a=.62, fire=1.15),
+    'eurdt':  dict(out='eurdtdie', W=196, H=190, kind='pop', up=5.8, to=(-20, 24), spin=(5.6, 1.3), a=.62, fire=.8),   # tam radar bat khoi tru; tach san bang make_radar_truck.py xac
     'svapx':  dict(out='svapxdie', W=200, H=210, kind='pop', up=3.6, to=(-22, 30), spin=(2.9, .5), a=.62, fire=1.6, boom=26),   # xem make_apocalypse.py
     'svrhn':  dict(out='svrhndie', W=210, H=196, kind='pop', up=4.4, to=(-18, 27), spin=(3.6, .9), a=.62, fire=1.3, boom=22),   # hai thung dau no theo
     'svmdv':  dict(out='svmdvdie', W=196, H=190, kind='pop', up=5.2, to=(18, 26), spin=(5.2, 1.2), a=.62, fire=1.0),

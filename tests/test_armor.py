@@ -4,7 +4,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.
 from veterancy_table import load, power
 from ttk_table import BASE, damage_factor, gun, seconds
 R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini')); SUB = R['ArmorTypes']
-CLASS = dict(medium='HTNK MTNK USBDG LTNK TNKD MGTK HOWI V3 TELE SVMDV EUCHT EUCHTL USLBK USLBKL USSKYH HARV CMIN', heavy='APOC USM1 USM1L BFRT MIND AMCV SMCV PCV SVMRZ SVMRZL SVMRZW', light='HTK FV USBRD USHMV USROBO USROBOL SREF YTNK CAOS', bomb='DTRUCK SVWHC SVBRN',
+CLASS = dict(medium='HTNK MTNK USBDG LTNK TNKD MGTK HOWI V3 TELE SVMDV EUCHT EUCHTL USLBK USLBKL USSKYH HARV CMIN', heavy='APOC USM1 USM1L BFRT MIND AMCV SMCV PCV SVMRZ SVMRZL SVMRZW', light='HTK FV USBRD USHMV EURDT USROBO USROBOL SREF YTNK CAOS', bomb='DTRUCK SVWHC SVBRN',
              insulated='TTNK', aircraft='ORCA BEAG USF22 USF22L USTHBD SCHP USAPCH USAPCHL', airship='ZEP EUPGS', ship='DEST SUB CARRIER DRED', frigate='AEGIS HYD SAPC LCRF YHVR', dock='GAYARD NAYARD YAYARD', super='NAIRON YAGNTC GACSPH GAWEAT NAMISL YAPPET', defense='GAPILL NALASR TESLA ATESLA NASAM NAFLAK YAGGUN GTGCAN NABNKR SVBNKF', flak='E1 GGI FLAKT INIT USRNGR USTHNT', flame='SVBRAND SVFLMT', jetpack='JUMPJET', plate='SHK DESO BRUTE USPTRO EUPRT SVVOLT SVLIQ SVBMB')
 
 
@@ -35,7 +35,7 @@ class Armor(unittest.TestCase):
         """giay de phao Rhino ha tung loai; xe tang thuong dau nhau 20 den 27 giay, xe nhe 11 den 16, xe nang tren 30"""
         t = lambda u, g='SVRhinoGun': seconds(R, g, u)
         for u in 'HTNK MTNK USBDG LTNK TNKD MGTK EUCHT'.split(): self.assertTrue(20 <= t(u) <= 28, (u, t(u)))
-        for u in 'HTK FV USBRD USHMV USROBO SREF YTNK'.split(): self.assertTrue(11 <= t(u) <= 16, (u, t(u)))
+        for u in 'HTK FV USBRD USHMV EURDT USROBO SREF YTNK'.split(): self.assertTrue(11 <= t(u) <= 16, (u, t(u)))
         self.assertTrue(30 < t('USM1') < t('APOC') and t('APOC') < 65); self.assertGreater(t('SVMDV'), t('HTK') * 1.2)
         for u in ('SVRhinoGun', 'US105', '105mm', 'ATGUN'): self.assertTrue(22 <= t('HTNK', u) <= 28, (u, t('HTNK', u)))
 
@@ -68,7 +68,7 @@ class Armor(unittest.TestCase):
     def test_ranks(self):
         """cuu binh trau hon, tinh nhue moi manh hon; khong con quai vat"""
         g = R['General']; self.assertEqual([float(g[k]) for k in ('VeteranRatio', 'VeteranArmor', 'VeteranCombat')], [4.5, 1.4, 1.4])
-        for u in 'HTNK APOC USBDG USM1 HTK USHMV USTHNT USRNGR SVMDV'.split(): v, e = power(R, u); self.assertAlmostEqual(v, 1.4); self.assertTrue(1.5 <= e <= 2.6, (u, e))
+        for u in 'HTNK APOC USBDG USM1 HTK USHMV EURDT USTHNT USRNGR SVMDV'.split(): v, e = power(R, u); self.assertAlmostEqual(v, 1.4); self.assertTrue(1.5 <= e <= 2.6, (u, e))
 
     def test_ai_plays_fair(self):
         for d in ('Easy', 'Normal', 'Difficult'): self.assertEqual((float(R[d]['Armor']), float(R[d]['ROF']), R[d]['BuildTime']), (1., 1., '.6'))

@@ -7,7 +7,7 @@ AIR_ONLY = {'USLBK', 'USLBKL'}                                          # Lineba
 VANILLA = {'SA', 'AP', 'HE', 'SSA', 'Special'}                          # dau dan goc, danh duoc ca ba nhom (Special: Skyhammer phong drone)
 GAME_AIR = {'Invisible4', 'AAHeatSeeker'}                                               # dan goc cua game, AG=no
 GROUPS = {'infantry': slice(0, 3), 'units': slice(3, 6), 'buildings': slice(6, 9)}
-SUPPORT = {'USCMAidWH', 'USCMTickWH', 'USCMHealWH', 'EUOverdriveWH', 'EURewindWH', 'USScanWH', 'USMarkWH', 'M1NullWH', 'EUCHBeamWH', 'EUCHBeamLWH', 'EUCHRiftWH', 'EUCHRiftEWH', 'EUCHPulseWH', 'EUCHMendWH', 'EUCHWaveWH', 'SVRhinoStunWH'}
+SUPPORT = {'EURDScanWH', 'USCMAidWH', 'USCMTickWH', 'USCMHealWH', 'EUOverdriveWH', 'EURewindWH', 'USScanWH', 'USMarkWH', 'M1NullWH', 'EUCHBeamWH', 'EUCHBeamLWH', 'EUCHRiftWH', 'EUCHRiftEWH', 'EUCHPulseWH', 'EUCHMendWH', 'EUCHWaveWH', 'SVRhinoStunWH'}
 
 
 def hits(w):
