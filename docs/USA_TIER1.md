@@ -130,3 +130,11 @@ Ba xe cũ bị lốm đốm khi thu về cỡ trong game, lệch hẳn với Lin
 - Hoạt ảnh nổ của ba xe dựng lại bằng `tools/make_wrecks.py` cho khớp mẫu mới. Cameo dựng bằng `tools/make_cameos.py` (xem `WORKFLOW.md`).
 - Ranger: đứng dang chân, súng đưa ra xa người và dài hơn, điểm bắn `96,10,135`.
 - Chưa thử trong game.
+
+## Dựng lại ba lính Mỹ theo tranh cameo (bản 103)
+Ranger, Tank Hunter, Mortarman dựng bằng `tools/make_us_troops.py`; dáng đứng, nhịp chạy, thứ tự khung, hoạt ảnh chết và tư thế vẫn lấy từ `make_infantry.py` (Combat Medic không đổi).
+- **Ranger:** mũ vải rằn gác kính trên trán, lộ mặt; đai đeo và túi đạn, chăn cuộn dưới ba lô; M4 có tay xách, băng đạn, ốp nòng.
+- **Tank Hunter:** mũ xám có vạch màu phe dọc giữa, giáp vai màu phe, khăn cổ, ba quả đạn dự phòng. Ống phóng dài hơn (`GL = 1.5`; 23 lên 25 px, ống của Guardian GI trong Mental Omega 27 px), miệng bát giác, vòng vàng, kính ngắm. Điểm bắn `76,20,140` thành `83,20,140`.
+- **Mortarman:** mũ sắt M1 thay mũ tai bèo, áo vải xắn tay, hai túi da, cối thép sẫm có vệt sáng và thanh giằng.
+- **Cách tô:** mỗi điểm ảnh lấy một vật liệu chính thay vì trộn đều, mảnh bị che có viền tối, vải có nếp. Đo trên bảy hướng đứng so với G.I., Guardian GI, SEAL và Sniper của Mental Omega: màu phe 14 đến 19% (MO 12 đến 21%), sáng trung bình 56 đến 68 (MO 63 đến 83).
+- Dựng lại: `python3 tools/make_us_troops.py <palette.json> assets/usa_t1`, thêm `draft` để dựng nhanh vài khung. Kiểm tra: `tests/test_us_troops.py`. Chưa thử trong game.
