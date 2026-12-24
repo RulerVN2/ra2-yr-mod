@@ -39,12 +39,12 @@ class IronGarra(unittest.TestCase):
     def test_ai_team(self):
         t = AI['0F71A01B-G']; k = AI[t['TaskForce']]; self.assertEqual((k['0'], k['1']), ('2,LTMST', '3,SVBRAND')); v = AI['AITriggerTypes']['0F71A031-G'].split(','); self.assertEqual((len(v), v[1], v[2], v[5]), (len(AI['AITriggerTypes']['0F71A00C-G'].split(',')), '0F71A01B-G', 'Confederation', 'NATECH')); self.assertIn('0F71A01B-G', AI['TeamTypes'].values()); self.assertIn(t['TaskForce'], AI['TaskForces'].values())
 
-    def test_replaces_apocalypse(self):
-        """nhu MO, Latin khong co Apocalypse; may tinh Latin khong duoc goi doi co xe no khong dong duoc"""
-        self.assertEqual(R['APOC']['RequiredHouses'], 'Russians,Africans,Arabs'); T = AI['AITriggerTypes']; H = {}
-        for k in ('0CAD5AEC-G', '0D2C45DC-G', '0F71A032-G', '0F71A033-G', '0F71A034-G', '0F71A035-G', '0F71A036-G', '0F71A037-G'): v = T[k].split(','); self.assertEqual(len(v), 18); H.setdefault(v[1], []).append(v[2])
-        A3 = ['Russians', 'Africans', 'Arabs']; self.assertEqual(H, {'0CAD3CBC-G': A3, '0CA1614C-G': A3, '0F71A01C-G': ['Confederation'], '0F71A01D-G': ['Confederation']})
-        for t, w in (('0F71A01C-G', '4,LTMST'), ('0F71A01D-G', '1,LTMST')): self.assertEqual(AI[AI[t]['TaskForce']]['0'], w)
+    def test_apocalypse_is_russian(self):
+        """nhu MO, chi Russia co Apocalypse; may tinh hai phe kia khong duoc goi doi co xe no khong dong duoc"""
+        self.assertEqual(R['APOC']['RequiredHouses'], 'Russians'); T = AI['AITriggerTypes']; H = {}
+        for k in ('0CAD5AEC-G', '0D2C45DC-G', *(f'0F71A03{i}-G' for i in range(2, 8))): v = T[k].split(','); self.assertEqual((len(v), v[5]), (18, 'NATECH')); H.setdefault(v[1], []).append(v[2])
+        L, E = ['Confederation'], ['Africans', 'Arabs']; self.assertEqual(H, {'0CAD3CBC-G': ['Russians'], '0CA1614C-G': ['Russians'], '0F71A01C-G': L, '0F71A01D-G': L, '0F71A01E-G': E, '0F71A01F-G': E})
+        for t, w in (('0F71A01C-G', '4,LTMST'), ('0F71A01D-G', '1,LTMST'), ('0F71A01E-G', '2,EBSVG'), ('0F71A01F-G', '1,EBSVG')): self.assertEqual(AI[AI[t]['TaskForce']]['0'], w); self.assertIn(t, AI['TeamTypes'].values()); self.assertIn(AI[t]['TaskForce'], AI['TaskForces'].values())
 
     def test_files_and_sound(self):
         for n in ('ltmst.vxl', 'ltmst.hva', 'ltmsttur.vxl', 'ltmsttur.hva', P['CameoPCX'], P['AltCameoPCX']): self.assertTrue(os.path.isfile(F('latin', n)), n)
