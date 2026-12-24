@@ -47,6 +47,7 @@ class LatinPowers(unittest.TestCase):
 
     def test_wall_destroyer(self):
         """mot phat ha moi nha trong quan duoc (nhieu nhat 2000 mau), gan nhu khong hai gi khac"""
+        q = R['LTWallMissileP']; self.assertNotIn('Trajectory', q); self.assertEqual((q['ROT'], q['Acceleration']), ('20', '10'))                                       # tu dan nhu MO; Bombard bay lo khi ban xa
         u = R['LTNAPS']; w = R['LTWallMissile']; d = float(w['Damage']); h = w['Warhead']; self.assertEqual((u['EMPulseCannon'], u['Turret'], u['Primary'], w['Projectile']), ('yes', 'yes', 'LTWallMissile', 'LTWallMissileP')); self.assertIn('PrimaryFireFLH', A['NANAPS'])
         for a in ('garwood', 'garsteel', 'garconc'): self.assertGreaterEqual(d * f(h, a), 2000, a)
         for b in ('SVBNKF', 'NABNKR'): self.assertGreaterEqual(d * f(h, R[b]['Armor']), float(R[b]['Strength']), b)

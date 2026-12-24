@@ -160,6 +160,10 @@ def main(argv=None):
         if mod and mod not in [x.split()[-1] for x in m.log]: m.include(os.path.join(ROOT, 'mod', mod))
         ini[n] = m.bytes(); print(n, '|', ', '.join(m.log) or 'giu nguyen', f'| {m.count} dong them')
         for x in sorted(set(m.notes)): print('   luu y:', x)
+    if 'aimd.ini' in ini:
+        import make_ai_teams as M                                                                       # doi AI goi quan bi khoa thi phe do dung im
+        hong = M.broken(M.read(M.AIMOD, M.read(os.path.join(o.base, 'aimd.ini'))), M.read(os.path.join(ROOT, 'mod', 'rulesmod.ini'), M.read(os.path.join(o.base, 'rulesmd.ini'))))
+        if hong: raise SystemExit(f'{len(hong)} kich ban AI goi quan khong mua duoc, chay tools/make_ai_teams.py: {hong[:3]}')
     for n, p in A.items(): shutil.copy(p, os.path.join(dev, n))
     for f in ('rulesmod.ini', 'artmod.ini'): shutil.copy(os.path.join(ROOT, 'mod', f), dev)
     for p in glob.glob(os.path.join(ROOT, 'mod', 'dev', '*')): shutil.copy(p, dev)

@@ -31,12 +31,13 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 | Đơn vị | Cách bắn vào xe và công trình | Laser cộng thêm so với vũ khí chính |
 |---|---|---|
 | M1 Abrams (Laser) | pháo, hai loạt laser trong lúc nạp, rồi pháo tiếp | xe 21 đến 31%, công trình 17 đến 18% |
-| Apache (Laser) | hai tên lửa, hai loạt laser, rồi tên lửa tiếp | xe khoảng 20%, công trình khoảng 17 đến 20% |
+| Apache (Laser) | hai tên lửa, các loạt laser, rồi tên lửa tiếp | đo trong game (bản 125): xe nhanh hơn bản thường 24 đến 27%, công trình 21% |
 | F-22 Raptor (Laser) | mỗi tên lửa phóng kèm một tia | xe khoảng 21%, công trình 23 đến 24% |
 
 - Bản 99: tên lửa Apache còn 2 x 48, laser phụ lên xe và công trình giảm theo cùng tỉ lệ.
-- Bắn lính vẫn chỉ dùng laser, sát thương mỗi giây như cũ (Abrams 2 x 32, Apache 2 x 28, nhịp nhanh hơn).
+- Bắn lính vẫn chỉ dùng laser, sát thương mỗi giây như cũ (Abrams 2 x 32 nhịp 18, Apache 2 x 33 nhịp 24).
 - Abrams, Apache: bắn vũ khí chính xong thì `USLaserGapAE` được gắn lên chính xe, khóa vũ khí chính trong lúc nạp nên xe tự chuyển sang laser. Hết hiệu ứng thì vũ khí chính bắn tiếp, nhịp vẫn khoảng 58 đến 66 khung hình như trước. Đổi nhịp: sửa `AttachEffect.DurationOverrides` của `M1LaserGapWH`, `APLaserGapWH`.
+- Bản 125: Apache bản laser từng **chậm hơn** bản thường 18% (158 giây so với 134, bia xe 3000 máu) vì trong game thật khóa kéo dài hơn phép tính tay. Khóa 46 hay 34 khung đều dính; 20 đến 24 khung thì đúng. Đổi số này thì phải đo lại bằng `tools/wine_range.py`.
 - MO làm Abrams bằng `Ammo` và `NoAmmoWeapon`. Ở đây không dùng, vì trong game gốc mỗi lần bắn là đồng hồ nạp đạn chạy lại từ đầu, và xe đổi từ bản súng máy sang bản laser có số đạn không khớp.
 - F-22: Phobos giữ nguyên một vũ khí suốt đợt tấn công, nên tia đi kèm ngay trên tên lửa (`IsLaser`, `ExtraWarheads=F22BeamWH`).
 - Tầm laser phải bằng tầm vũ khí chính: laser Abrams tăng từ 6,5 lên 7,5 cho bằng pháo, để xe không phải tiến lên lùi xuống giữa hai phát.

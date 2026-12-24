@@ -47,8 +47,27 @@ Thiếu `ra2.mix` vẫn thử được phần lớn: đặt MIX rỗng 10 byte v
 | Lỗi tìm ra | `CanTarget=building` (Colibri), `ROWreckFlash` chưa đăng ký |
 
 ## Bẫy đã gặp
+- Thử support power phải bắn cả mục tiêu xa, sát mép map: Wall Destroyer và Nuclear Drones chỉ trượt ở đó.
+- `Trajectory=Bombard` của Phobos 0.4.0.2 làm tròn tốc độ leo về số nguyên mỗi khung hình; đừng dùng cho đường bay dài.
+- Kiểu `EMPulse`: bắn hai phát cách nhau vài giây thì phát sau đè phát trước.
+- Mở trận mới ngay khi trận cũ trên cùng prefix vừa tắt thì game đứng ở màn hình đen lúc nạp (Wine chưa tắt hẳn): chờ khoảng 10 giây.
 - Địch không còn quân thì trận kết thúc ngay, màn hình đen: không phải văng.
 - AI không có Construction Yard thì bán hết nhà; đừng dùng xe MCV của AI làm bia vì nó sẽ đem đi dựng.
 - Thiếu `/run/user/0`: Wine văng ngay (`free(): invalid pointer`).
 - Không có trình quản lý cửa sổ: phím không vào game.
 - File rời cạnh `gamemd.exe` được đọc trước file cùng tên trong MIX, nên một MIX rỗng sẽ che mất MIX thật.
+
+## Bãi bắn tự chấm điểm (bản 125)
+`tools/wine_range.py` dựng trận mà **game tự ghi kết quả**: mỗi bia có một trigger, bia chết thì ghi số giây của trận vào biến Phobos.
+
+- `python3 tools/wine_range.py map <thư mục game> <rulesmd.ini gốc> <lô 0-6>` rồi chạy bằng `run_in_wine.sh`. Lô 0 đến 5 là 65 đơn vị và công trình thủ x 4 loại bia x 2 cấp; lô 6 là phòng không bắn Kirov đang bay.
+- Cần `DebugKeysEnabled=true` trong `[GlobalControls]` của `extenginerules.ini` và phím `Save Variables to File` trong `KEYBOARDMD.INI`; bấm phím đó thì game ghi `locals.ini`.
+- `python3 tools/wine_range.py cham <rulesmd.ini gốc> locals.ini` so số đo với phép tính tay.
+- V3 và Skyhammer không tự bắn khi đứng gác (`CanPassiveAquire=no`, như bản gốc): hai xe này đo bằng cách bấm lệnh.
+
+## Kịch bản tấn công của máy (bản 125)
+Game không bỏ qua đội có quân bị khóa: đội đó vẫn được lập, đứng chờ mãi và chiếm chỗ. Trước bản 125 máy Mỹ có 46 trong 63 kịch bản như vậy (gọi GI, Grizzly, IFV, Harrier), máy Nga 15 trong 51, Châu Âu 6 và Pacific 25 trong 59; đo trong trận thì máy Mỹ 794 giây không ra xe tăng nào.
+
+- `python3 tools/make_ai_teams.py <aimd.ini gốc> <rulesmd.ini gốc>` sinh lại phần cuối `mod/aimod.ini`: giữ chiến thuật, trọng số, sĩ số gốc, chỉ thay quân theo bảng `THAY`.
+- Đổi quân của phe nào (khóa, mở, đổi `RequiredHouses`) thì chạy lại lệnh này. `pack_mod.py` từ chối đóng gói nếu còn kịch bản hỏng.
+

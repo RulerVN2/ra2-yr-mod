@@ -15,7 +15,7 @@ class Apocalypse(unittest.TestCase):
         self.assertFalse({'Speed', 'Weight', 'Owner'} & set(U)); self.assertEqual((U['Strength'], U['Armor'], U['Cost']), ('1000', 'heavy', '2000'))
         for w, b, v in (('SVApocGun', '2', '50%,45%,40%,75%,100%,95%,100%,100%,70%,60%,100%'), ('SVApocGunE', '4', '75%,65%,55%,75%,100%,95%,100%,100%,70%,60%,100%')):
             g = R[w]; h = R[g['Warhead']]; self.assertEqual((g['Damage'], g['ROF'], g['Range'], g['Burst']), ({'2': '110', '4': '82'}[b], '80', '7.5', b)); self.assertEqual((h['Verses'], h['CellSpread'], h['PercentAtMax'], h['InfDeath']), (v, '.3', '.5', '3'))
-        a = R['SVApocAir']; self.assertEqual((a['Damage'], a['ROF'], a['Range'], a['Burst'], a['Speed'], a['Warhead']), ('50', '80', '8', '2', '20', 'HE')); self.assertIn(U['MoveSound'], W)
+        a = R['SVApocAir']; self.assertEqual((a['Damage'], a['ROF'], a['Range'], a['Burst'], a['Speed'], a['Warhead']), ('50', '80', '8', '2', '20', 'HE')); e = R['SVApocAirE']; self.assertEqual(e, {**a, 'Damage': '66'}); self.assertIn(U['MoveSound'], W)
 
     def test_weapon_slots(self):
         n = int(U['WeaponCount']); self.assertEqual((U['IsGattling'], U['Gattling.Cycle'], U['TurretCount'], n), ('yes', 'yes', '1', 2 * int(U['WeaponStages'])))

@@ -59,7 +59,7 @@ class Tanya(Base):
 
     def test_america_only(self):
         self.assertEqual(self.U['RequiredHouses'], 'Americans')
-        T = {k: v for k, v in AI['AITriggerTypes'].items() if 'Tanya' in v or v.startswith('Allied')}
+        T = {k: v for k, v in AI['AITriggerTypes'].items() if 'Tanya' in v or v.startswith('Allied Anti-') and 'Floater' not in v}
         for k, v in T.items(): self.assertEqual((v.split(',')[2], len(v.split(','))), ('Americans', 18), k)
         self.assertEqual(len(T), 5)
 

@@ -44,7 +44,7 @@ class EasternPowers(unittest.TestCase):
         for sw, i, k, n in (('EBDroneSW', '0', 'Primary', 2), ('EBDroneCSW', '1', 'Secondary', 3)):
             s, w = R[sw], R[u[k]]; p = R[w['Projectile']]; self.assertEqual((s['Type'], s['EMPulse.WeaponIndex'], s['SW.AITargeting']), ('EMPulse', i, 'Offensive')); self.assertEqual((w['Damage'], set(L(R[w['Warhead']]['Verses']))), ('0', {'0%'}), 'vien moi no ngay trong nha minh, khong duoc gay hai')
             self.assertEqual((p['Airburst'], p['Airburst.UseCluster'], int(p['Cluster']), p['AroundTarget'], p['AirburstWeapon'], p['Trajectory'], p['Trajectory.Straight.TargetSnapDistance']), ('yes', 'yes', n, 'yes', 'EBDroneStrike', 'Straight', '0')); self.assertGreater(float(p['Trajectory.Straight.DetonationDistance']), 512)
-        d = R['EBDroneStrike']; q = R[d['Projectile']]; self.assertEqual((q['Trajectory'], q['Image']), ('Bombard', 'EBDRN')); self.assertNotIn('ROT', q); self.assertEqual(A['EBDRN']['Voxel'], 'yes'); self.assertIn(d['RadType'], R['RadiationTypes'].values())
+        d = R['EBDroneStrike']; q = R[d['Projectile']]; self.assertNotIn('Trajectory', q); self.assertEqual((q['ROT'], q['Acceleration'], q['Image']), ('20', '10', 'EBDRN')); self.assertEqual(A['EBDRN']['Voxel'], 'yes'); self.assertIn(d['RadType'], R['RadiationTypes'].values())
         for e in ('vxl', 'hva'): self.assertTrue(os.path.isfile(os.path.join(EB, 'ebdrn.' + e)))
 
     def test_drone_damage_is_moderate(self):
