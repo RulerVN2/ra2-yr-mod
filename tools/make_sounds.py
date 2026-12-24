@@ -225,6 +225,21 @@ def gridup(k):                                                           # Emerg
 def overload(k):                                                         # Tesla Overload: dien nap don len roi hai nhip set danh dong loat
     T = .55; t = t_(T); p = 2 * np.pi * np.cumsum(160 * 2**(3.2 * (t / T)**1.4)) / SR; nap = (np.sin(p) + .4 * saw(p * .5)) * (t / T)**1.5 * (1 + .3 * np.sin(2 * np.pi * 38 * t))
     return add((nap, 0, .45), (volt(k), .5, 1.), (volt(k), .66, .7))
+def reinforce(k):                                                       # Armor Reinforcement: ba tam thep ap vao than xe lan luot, chot khoa, tieng rung ngan
+    tam = lambda f, a: add((metal(k, (f, f * 1.72, f * 2.9, f * 4.3), .11, .4), 0, .8), (tone(.3, 150, 62, .035, .09), 0, .9), (k.burst(.09, 900, 7000, lambda f: 1, lambda f: .014), 0, .45))
+    return weigh(k, k.reverb(add((tam(270, 1), .0, .7), (tam(330, 1), .19, .8), (tam(225, 1), .38, 1.1), (metal(k, (820, 1430, 2350), .03, .2), .56, .5)), .5, .2, 3000), .34, .8, (0, .19, .38))
+def enchant(k):                                                         # Nuclear Enchantment: lo phan ung tang cong suat: u tram len dan, do phong xa don dap, mot nhip dam day o cuoi
+    T = 1.5; t = t_(T); q = np.clip(t / 1.05, 0, 1); p = 2 * np.pi * np.cumsum(58 + 104 * q**1.8) / SR; e = np.where(t < 1.05, .2 + .8 * q**1.4, np.exp(-(t - 1.05) / .16)); u = (saw(p) + .6 * saw(p * 1.503) + .5 * np.sin(p * .5)) * e * (1 + .28 * np.sin(2 * np.pi * np.cumsum(7 + 22 * q) / SR))
+    return weigh(k, np.tanh(1.2 * add((u, 0, .55), (geiger(k, T, lambda v: 14 + 60 * min(1, v / 1.05)), 0, .4), (cannon(k, .8, .7, 2.), 1.05, .7))), .4, 1., (1.05,), room=.2, drive=1.25)
+def recruit(k):                                                         # Efficient Training: hoi trong tap hop ngan: day nhanh roi ba tieng dut
+    d = lambda: add((k.burst(.13, 700, 7000, lambda f: (1600 / f)**.3, lambda f: .035), 0, .8), (tone(.14, 262, 176, .02, .05), 0, .9)); hits = [(i * .062, .30 + .045 * i) for i in range(9)] + [(.62, 1.), (.84, 1.), (1.06, 1.25)]
+    return weigh(k, k.reverb(add(*[(d(), a, g) for a, g in hits]), .4, .16, 3600), .2, .7, (.62, .84, 1.06), room=.1)
+def dronelaunch(k):                                                     # Nuclear Drones: may phong day, dong co canh quat nho ru len roi xa dan
+    T = 1.7; t = t_(T); f = 82 + 92 * (1 - np.exp(-t / .3)) - 22 * np.clip((t - .7) / 1., 0, 1); e = np.clip(t / .12, 0, 1) * np.exp(-np.maximum(0, t - .55) / .5); m = lambda c: (saw(2 * np.pi * np.cumsum(f * c) / SR) + .5 * saw(2 * np.pi * np.cumsum(f * c * 2.01) / SR)) * e
+    return weigh(k, add((k.burst(.5, 200, 4200, lambda f: (500 / f)**.4, lambda f: .11), 0, .9), (metal(k, (310, 560, 940), .05, .3), 0, .5), (m(1.), .05, .5), (m(1.043), .16, .42)), .42, 1.0, size=1.1, room=.18, drive=1.35)
+def venom(k):                                                           # Venom Minibot: tia phong xa nho: bat lua nhanh, xeo manh, do phong xa lach tach; gon hon Strazh
+    T = .5; t = t_(T); e = np.minimum(1, t / .008) * np.exp(-t / .15); p = 2 * np.pi * np.cumsum(k.j(260, .03) * (1 + 1.1 * np.exp(-t / .045))) / SR; h = (saw(p) + .5 * np.sin(p * 1.51)) * (1 + .35 * np.sin(2 * np.pi * k.j(41) * t)); z = k.sweep(T, lambda q, f: np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1900 + 2400 * np.exp(-q / .05))) / .7)**2))
+    return weigh(k, np.tanh(1.3 * add((h * e, 0, .5), (z / np.abs(z).max() * e, 0, .6), (geiger(k, .4, lambda q: 50), .04, .35), (shot(k, 330, .25, .15, 2.2, .1), 0, .35))), .3, .45, room=.12, drive=1.3)
 def bunkerdrop(k):                                                       # khoi be tong cham dat: cu dam tram ngan, xich thep rung, bui roi
     return weigh(k, add((cannon(k, 1.25, .8, 1.8), 0, .9), (metal(k, (240, 410, 690, 1180), .09, .5), .03, .4), (metal(k, (520, 930, 1490), .05, .3), .19, .22), (k.burst(.4, 300, 2600, lambda f: 1, lambda f: .1), .05, .35)), .5, 1.0, size=1.3, room=.24, drive=1.5)
 def sentry(k): return weigh(k, add((shot(k, 470, .50, .15, 2.4, .12), 0, 1), (shot(k, 520, .47, .15, 2.4, .12), .055, .85), (shot(k, 490, .48, .15, 2.4, .12), .11, .8)), .34, .42, (0, .055, .11))      # cap dai lien doi: ba phat gat, khan
@@ -417,6 +432,11 @@ SOUNDS = {
     'SVBombardierAttack':  (bombard,  'sbmba', 4, 78, 4, 9),
     'SVGridUp':            (gridup,   'sgrup', 1, 74, 1, 1),
     'SVOverload':          (overload, 'sovld', 1, 78, 1, 1),
+    'EBArmorUp':           (reinforce, 'eamup', 1, 78, 1, 1),
+    'EBEnchantUp':         (enchant,  'eench', 1, 80, 1, 1),
+    'EBTrainUp':           (recruit,  'etrup', 1, 72, 1, 1),
+    'EBDroneLaunch':       (dronelaunch, 'edrla', 2, 80, 2, 3, 'Range=20'),
+    'EBVenomAttack':       (venom,    'evnma', 4, 58, 4, 6),
     'SVBunkerDrop':        (bunkerdrop, 'sbdrp', 2, 80, 2, 5, 'Range=14'),
     'SVSentryAttack':      (sentry,   'ssnta', 4, 58, 4, 6),
     'USHelionAttack':      (helion,   'uhela', 4, 64, 4, 5),

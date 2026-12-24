@@ -422,7 +422,7 @@ Mental Omega để tham chiếu: ba nhà nghiên cứu Xô Viết đều 5000$, 
 - **Điều kiện dùng chung `SVLAB`** (`[GenericPrerequisites]` của Ares) = Citadel, War Lab hoặc Nuclear Heart. Áp dụng cho Boris, Desolator, Kirov, Dreadnought, Giant Squid, Industrial Plant, Nuclear Reactor, Iron Curtain, Nuclear Missile Silo.
 - **Đồ riêng:** Apocalypse cần Ural Secret Center. Iron Garra, Vulcan cần War Lab. Svarog, Strazh, Liquidator cần Nuclear Heart.
 - Phe khác chiếm Construction Yard Soviet vẫn xây được Citadel như bản gốc (`ForbiddenHouses` chỉ chặn Latin Union và Eastern Bastion).
-- **Chiêu hỗ trợ**: xem `SUPPORT_POWERS.md`. Nga đã có từ bản 115; Latin Union và Eastern Bastion làm sau, `SuperWeapon` và `SuperWeapon2` của bốn nhà còn lại vẫn trống.
+- **Chiêu hỗ trợ**: xem `SUPPORT_POWERS.md`. Nga đã có từ bản 115, Eastern Bastion từ bản 116; Latin Union làm sau, `SuperWeapon` và `SuperWeapon2` của hai nhà Latin vẫn trống.
 - Máy tính tự xây cả năm nhà. Các đội Kirov, Dreadnought, Desolator, Svarog, Vulcan, Iron Garra, Strazh đã đổi sang nhìn nhà của đúng phe; đội Apocalypse của Nga nhìn Ural Secret Center.
 
 ### Napalm Storage
