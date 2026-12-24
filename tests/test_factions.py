@@ -35,6 +35,12 @@ class Factions(unittest.TestCase):
             self.assertLess(len(TEXT[R[c]['LoadScreenText.Brief']]), 200); n = R[c]['LoadScreenText.SpecialName'][6:]
             if n not in ('Prism Tank', 'Black Eagle'): self.assertTrue([u for u, v in R.items() if v.get('Name') == n and c in v.get('RequiredHouses', '').split(',')], n)
 
+    def test_american_flag(self):
+        """co My ve theo quy cach: 13 soc bang nhau, 50 sao; ban nho cho danh sach chon phe dung khuon 43x21"""
+        import make_factions as M, numpy as np
+        a = np.asarray(M.america(1248, 657, 2)).astype(int); red = a[int(657 / 26)::int(657 / 13), 900, 1] < 120; c = a[:657, 900, 1] < 120; self.assertEqual(int((c[1:] != c[:-1]).sum()), 12); self.assertTrue(red[0])
+        b = open(A(R['Americans']['File.Flag']), 'rb').read(); x0, y0, x1, y1 = struct.unpack('<4H', b[4:12]); self.assertEqual((x1 - x0 + 1, y1 - y0 + 1), (43, 21))
+
     def test_art(self):
         for c in BLOC:
             b = open(A(R[c]['File.Flag']), 'rb').read(); x0, y0, x1, y1 = struct.unpack('<4H', b[4:12]); self.assertEqual((b[0], b[3], b[65], x1 - x0 + 1, y1 - y0 + 1), (10, 8, 1, 43, 21))

@@ -1,4 +1,4 @@
-"""Co va man hinh nap cua bon phe: European Coalition, Eastern Bloc, Pacific Coalition, Latin Union.
+"""Co va man hinh nap cua bon phe (My chi co co, giu man hinh nap cua game): European Coalition, Eastern Bloc, Pacific Coalition, Latin Union.
 Co do chu mod ve (tools/flags_src/*.webp, ti le 3:2). Game can 43x21 nen noi rong hai ben thay vi bop meo.
 Chay: python3 tools/make_factions.py assets/factions --geo <world-atlas/countries-50m.json> [--client launcher/Resources] [--preview x.png]
 Ban do: Natural Earth (mien cong cong) qua goi npm world-atlas. Chi ve cham dat lien, khong ve duong bien.
@@ -12,7 +12,7 @@ H = os.path.dirname(os.path.abspath(__file__)); W0, H0 = 1248, 832; WIDE = 1706 
 F = {
     'europe': ('eucoal', 'European Coalition', (64, 120, 232), (288, 196, 960, 636), (9, 52, 37), 'France,Germany,United Kingdom,Spain,Portugal,Italy,Netherlands,Belgium,Luxembourg,Denmark,Norway,Sweden,Finland,Iceland,Ireland,Austria,Switzerland,Greece'),
     'eastern': ('ebloc', 'Eastern Bloc', (206, 40, 34), (340, 60, 1126, 700), (22, 48, 24), 'Poland,Czechia,Slovakia,Hungary,Romania,Bulgaria'),
-    'pacific': ('pacif', 'Pacific Coalition', (24, 168, 178), (112, 118, 504, 712), (118, 17, 64), 'Japan,South Korea,Philippines,Indonesia,Malaysia,Thailand,Brunei,Singapore,Timor-Leste'),
+    'pacific': ('pacif', 'Pacific Coalition', (16, 160, 206), (240, 48, 1008, 618), (118, 17, 64), 'Japan,South Korea,Philippines,Indonesia,Malaysia,Thailand,Brunei,Singapore,Timor-Leste'),
     'latin': ('latin', 'Latin Union', (232, 92, 20), (350, 62, 898, 768), (-76, -11, 92), 'Mexico,Guatemala,Belize,Honduras,El Salvador,Nicaragua,Costa Rica,Panama,Cuba,Haiti,Dominican Rep.,Colombia,Venezuela,Ecuador,Peru,Bolivia,Brazil,Paraguay,Uruguay,Argentina,Chile'),
 }
 
@@ -23,13 +23,38 @@ def source(n):
     else: m.paste(m.crop((1010, 680, 1074, 744)), b[:2])
     return m
 
+def rays(m, l):
+    """co Pacific: tia sang noi dai theo dung goc tu tam, hai goc cheo doi ra mep moi, cac dai duoi keo thang"""
+    s = np.asarray(m); X, Y = 624., 333.; y, x = np.mgrid[0:H0, 0:WIDE].astype(float); x -= l; dx, dy = x - X, y - Y; q = np.maximum(np.hypot(dx, dy), 1); ux, uy = dx / q, dy / q
+    # ban kinh xa nhat con nam trong vung tia sang: mep anh, dai duoi (y < 616), duong cheo o hai goc (|dx| - dy < 700)
+    with np.errstate(divide='ignore', invalid='ignore'): k = np.minimum(np.where(ux != 0, 620 / abs(ux), 9e9), np.where(uy > 0, 283 / uy, np.where(uy < 0, -329 / uy, 9e9)))
+    d = np.abs(ux) - uy; k = np.minimum(k, np.where(d > 0, 690 / np.maximum(d, 1e-6), 9e9)); k = np.minimum(k, q); o = s[np.clip(np.rint(Y + uy * k), 0, H0 - 1).astype(int), np.clip(np.rint(X + ux * k), 0, W0 - 1).astype(int)].copy()
+    b = np.concatenate([np.repeat(s[:, :1], l, 1), s, np.repeat(s[:, -1:], WIDE - W0 - l, 1)], 1); o[622:] = b[622:]                                    # dai duoi
+    for c, x0 in ((s[:, :232], 0), (s[:, -232:], WIDE - 232)):                                                                                        # goc cheo
+        yy, xx = np.mgrid[0:H0, 0:232]; w = xx if x0 == 0 else 231 - xx; f = w + yy < 224; o[:, x0:x0 + 232][f] = c[f]
+    return Image.fromarray(o)
+
+def america(w, h, k=8):
+    """co My ve theo quy cach chinh thuc: 13 soc bang nhau, o xanh cao 7 soc rong 0,4 chieu dai, 50 sao"""
+    W, HH = w * k, h * k; m = Image.new('RGB', (W, HH), (255, 255, 255)); d = ImageDraw.Draw(m); s = HH / 13; cw, ch = W * .4, s * 7
+    for i in range(0, 13, 2): d.rectangle((0, round(i * s), W, round((i + 1) * s) - 1), fill=(181, 26, 62))
+    d.rectangle((0, 0, round(cw), round(ch) - 1), fill=(0, 33, 71)); r = s * .4
+    for i in range(9):
+        for j in range(6 - i % 2):
+            x, y = cw / 12 * (1 + 2 * j + i % 2), ch / 10 * (i + 1); d.polygon([(x + r * (1 if a % 2 == 0 else .382) * math.sin(a * math.pi / 5), y - r * (1 if a % 2 == 0 else .382) * math.cos(a * math.pi / 5)) for a in range(10)], fill=(255, 255, 255))
+    return m.resize((w, h), Image.LANCZOS)
+
+def america_small(w, h):
+    """co nho: 13 soc khong chia het so diem anh nen thanh mau hong; dung 7 soc day deu, o xanh 4 soc, sao thanh cham"""
+    a = np.zeros((h, w, 3), np.uint8); s = h / 7; y = np.arange(h); a[:] = np.where((np.floor(y / s) % 2 == 0)[:, None, None], (181, 26, 62), (244, 244, 246)); cw, ch = round(w * .42), round(s * 4); a[:ch, :cw] = (0, 33, 71)
+    for i, q in enumerate(range(1, ch - 1, 2)): a[q, 1 + i % 2 * 1:cw - 1:3 if w > 30 else 2] = (236, 240, 250)
+    return Image.fromarray(a)
+
 def wide(n):
     m = source(n); o = Image.new('RGB', (WIDE, H0)); e = WIDE - W0; l = e // 2
     if n == 'latin':                                                                                      # noi phan do giua lua va hai vien rang cua
         a, b = 300, 950; o.paste(m.crop((0, 0, a, H0)), (0, 0)); o.paste(m.crop((a, 0, a + 1, H0)).resize((l, H0)), (a, 0)); o.paste(m.crop((a, 0, b, H0)), (a + l, 0)); o.paste(m.crop((b, 0, b + 1, H0)).resize((e - l, H0)), (b + l, 0)); o.paste(m.crop((b, 0, W0, H0)), (b + e, 0))
-    elif n == 'pacific':                                                                                  # song lap lai moi 208 px; phan troi keo thang
-        o.paste(m, (0, 0)); o.paste(m.crop((W0 - 1, 0, W0, 344)).resize((e, 344)), (W0, 0))
-        for x in range(W0, WIDE, 208): o.paste(m.crop((1040, 344, 1248, H0)), (x, 344))
+    elif n == 'pacific': o = rays(m, l)
     elif n == 'eastern': o.paste(m.crop((0, 0, 1, H0)).resize((80, H0)), (0, 0)); o.paste(m, (80, 0)); o.paste(m.crop((W0 - 1, 0, W0, H0)).resize((e - 80, H0)), (W0 + 80, 0))
     else: o.paste(m.crop((0, 0, 1, H0)).resize((l, H0)), (0, 0)); o.paste(m, (l, 0)); o.paste(m.crop((W0 - 1, 0, W0, H0)).resize((e - l, H0)), (W0 + l, 0))
     return o
@@ -42,13 +67,19 @@ def emblem(n):
         t = c.copy(); ImageDraw.floodfill(t, (x, y), K, thresh=46); f = (np.asarray(t) == K).all(2); seen |= f; a |= f
     p = np.asarray(c).astype(int)
     if n in ('eastern', 'latin'): a |= np.abs(p - p[2, w // 3]).sum(2) < 60
+    if n == 'pacific':                                                                                    # tia sang cham vao huy hieu nen cat theo hinh: vong tron, tam gai, hai canh
+        q = Image.new('L', (w, h)); d = ImageDraw.Draw(q); X, Y = F[n][3][:2]; P = lambda *v: d.polygon([(x - X, y - Y) for x, y in v], fill=255); d.ellipse((624 - 216 - X, 333 - 216 - Y, 624 + 216 - X, 333 + 216 - Y), fill=255)
+        for u in (1, -1):
+            x = lambda v: 624 + u * v; P((x(150), 280), (x(376), 280), (x(262), 392), (x(150), 392)); P((x(140), 278), (x(280), 333), (x(140), 388)); P((624 - 42, 333 - u * 130), (624, 333 - u * 278), (624 + 42, 333 - u * 130))
+            for t in (1, -1): P((x(74), 333 - t * 128), (x(181), 333 - t * 181), (x(128), 333 - t * 74))
+        a = np.asarray(q) == 0
     if n == 'europe':                                                                                     # bo sao roi va manh soc ket giua sao va canh
         a |= np.abs(p - (104, 222, 255)).sum(2) < 60; X, Y = F[n][3][:2]
         for x, y in ((363, 258), (885, 258), (363, 574), (885, 574), (319, 416), (928, 416)): t = c.copy(); ImageDraw.floodfill(t, (x - X, y - Y), K, thresh=60); a |= (np.asarray(t) == K).all(2)
     return c, Image.fromarray(np.where(a, 0, 255).astype('u1')).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8))
 
 def small(n, w, h):
-    m = wide(n); k = .07; m = m.crop((round(WIDE * k * .5), round(H0 * k * .5), round(WIDE * (1 - k * .5)), round(H0 * (1 - k * .5)))).resize((w, h), Image.LANCZOS); return ImageEnhance.Contrast(m.filter(ImageFilter.UnsharpMask(.6, 60, 0))).enhance(1.06)
+    m = wide(n); k = .07; m = m.crop((161, 40, 1545, 716) if n == 'pacific' else (round(WIDE * k * .5), round(H0 * k * .5), round(WIDE * (1 - k * .5)), round(H0 * (1 - k * .5)))).resize((w, h), Image.LANCZOS); return ImageEnhance.Contrast(m.filter(ImageFilter.UnsharpMask(.6, 60, 0))).enhance(1.06)
 
 def land(geo, n, w, h):
     """hai mat na: dat lien, va vung cua khoi"""
@@ -109,6 +140,8 @@ def main():
         p = (q.getpalette() + [0] * 768)[:765]; open(f'{o.out}/mpls{code}.pal', 'wb').write(bytes([0, 0, 0] + [v >> 2 for v in p])); pv.append(m)
         if o.client:                                                                                      # sanh dau: o 26x16
             i = Image.new('RGB', (26, 16), (8, 9, 12)); i.paste(small(n, 24, 14), (1, 1)); i.save(f'{o.client}/{name}icon.png', optimize=True)
+    america_small(43, 21).quantize(255, method=Image.MEDIANCUT, dither=Image.NONE).save(f'{o.out}/ameri.pcx')
+    if o.client: i = Image.new('RGB', (26, 16), (8, 9, 12)); i.paste(america_small(24, 14), (1, 1)); i.save(f'{o.client}/United Statesicon.png', optimize=True)
     if o.preview:
         s = Image.new('RGB', (1600, 1200))
         for i, m in enumerate(pv): s.paste(m, (800 * (i % 2), 600 * (i // 2)))

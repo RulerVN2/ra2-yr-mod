@@ -234,6 +234,26 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 - Máy tính Eastern Bloc có Battle Lab thì gọi đội một Svarog Cannon và hai Rhino.
 - Kiểm tra: `tests/test_svarog.py`. Chưa thử trong game.
 
+## Vulcan (ID `LTVUL`, chế độ rải rộng `LTVUM`; chỉ Latin Union)
+Xe công thành Tier 3: thân xích và hộp phóng bọc giáp như TTS-1 của Rise of the East, vũ khí và hai chế độ bắn như Buratino của Mental Omega.
+
+| | Vulcan | Buratino (Mental Omega) |
+|---|---|---|
+| Giá, máu, tốc độ | 1350, 360, 5 | 1350, 360, 5 |
+| Tầm | 5 đến 14 | 5 đến 15 |
+| Bắn chụm, mỗi 150 khung hình | 8 x 40, lệch 0,25 đến 0,5 ô | 8 x 45 |
+| Rải rộng | 8 x 50, lệch 1 đến 2 ô | 8 x 60 |
+| Số loạt hạ Pillbox / Tesla Coil / Rhino (chụm) | 3 / 4 / 6 | 2 / 4 / 6 |
+
+- Số loạt tính khi cả tám quả đều trúng; trong game đạn tản nên thường cần nhiều hơn.
+- **Đổi chế độ bằng phím triển khai** (Ares `Convert.Deploy`). Bắn chụm thì hộp phóng nằm thấp, rải rộng thì dựng cao, nên nhìn xe là biết chế độ, không cần biểu tượng nổi.
+- Mỗi quả nhẹ hơn Buratino một chút vì còn để lại vết xăng cháy, dùng chung `SVNapalmRad` và `SVFireSpreadWH` với Blast Runner, Firebrand, Morzh bản Latin.
+- **Mạnh:** bộ binh đông, công trình phòng thủ, chặn đường. **Yếu:** xe tăng (15 đến 40%), mục tiêu sát dưới 5 ô, máy bay; giáp nhẹ.
+- V3 Launcher vẫn giữ cho Latin Union: mở từ Radar, một tên lửa đơn tầm 18 nhưng bắn rơi được. Vulcan mở ở Battle Lab, tầm 14, không bắn rơi được.
+- Hình: `tools/make_vulcan.py`, rồi `tools/blender/to_khoi.py` hệ số .95; tám ống phóng có điểm bắn riêng (`PrimaryFireFLH.BurstN`). Vụ nổ: `tools/make_vulcan_fx.py`. Âm thanh `LTVulcanAttack`, `LTVulcanImpact`, `LTVulcanMode`. Giọng nói mượn V3 Launcher.
+- Máy tính Latin Union có Battle Lab thì gọi đội một Vulcan và ba Rhino, luôn ở chế độ bắn chụm.
+- Kiểm tra: `tests/test_vulcan.py`. Chưa thử trong game.
+
 ## Sentry Gun (ID `NALASR`, hình `NASSNT`, tháp `NASSNL`)
 - Lô cốt gạch thép tròn thấp, tháp nhỏ quay 32 hướng với cặp đại liên nằm ngang. Dùng chung vật liệu với Flak Cannon nhưng khác dáng: Flak Cannon bốn chân, nòng chếch lên trời.
 - Vũ khí riêng `SVSentryGun`: mỗi loạt 2 viên x 25, nhịp 22 khung hình, tầm 6. Mạnh hơn bản gốc 18%, vẫn yếu trước xe tăng (đầu đạn `SA`).

@@ -195,6 +195,14 @@ def svarog(k):                                                           # Svaro
 def svaroghit(k):                                                        # dau dan hat nhan nho: dam gon roi gio gam cuon len, bang mot nua Warhead Carrier
     z = k.sweep(1.6, lambda t, f: min(1, t / .28) * np.exp(-max(0, t - .28) / .45) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (150 + 200 * np.exp(-t / .4))) / 1.2)**2))
     return weigh(k, add((cannon(k, 1.4, 1.5, 3.0), 0, 1), (z / np.abs(z).max(), .06, .55)), .64, 1.5, size=1.7, room=.34, drive=1.8)
+def vulcan(k):                                                           # Vulcan: rocket to roi hop thep, tieng phut khan va dai hon Apocalypse; tam qua noi nhau thanh mot loat gam
+    return weigh(k, add((rocket(k, 1.0, 1350, 1.25, 1.1), 0, 1), (tone(.3, 190, 64, .04, .1), 0, .6), (metal(k, (240, 410, 690), .05, .3), .0, .2)), .42, .62)
+def vulcanhit(k):                                                        # rocket napalm cham dat: mot tieng bup ngan roi gio lua, nhe vi co tam qua lien nhau
+    z = k.sweep(1.0, lambda t, f: min(1, t / .05) * np.exp(-max(0, t - .08) / .26) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (300 + 800 * np.exp(-t / .16))) / 1.2)**2))
+    return weigh(k, add((cannon(k, .8, .7, 2.2), 0, .7), (z / np.abs(z).max(), .015, 1)), .46, .8, size=1.1, room=.2, drive=1.5)
+def vulcanmode(k):                                                       # doi che do: kich thuy luc re len roi chot thep dap
+    n = t_(.55); p = 2 * np.pi * np.cumsum(150 + 130 * n / .55) / SR; h = saw(p, 7) * np.clip(n / .05, 0, 1) * np.clip((.55 - n) / .06, 0, 1)
+    return weigh(k, add((h, 0, .35), (k.burst(.55, 500, 5000, lambda f: (900 / f)**.5, lambda f: .3), 0, .22), (metal(k, (320, 530, 890, 1400), .06, .25), .54, 1), (metal(k, (260, 470), .05, .2), .62, .6)), .2, .5, (.54,))
 def napalmblast(k):                                                      # Blast Runner: tieng phut xang chay, it dam, nhieu gio, lach tach ve cuoi
     z = k.sweep(1.7, lambda t, f: min(1, t / .06) * np.exp(-max(0, t - .1) / .5) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 900 * np.exp(-t / .22))) / 1.25)**2)); c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .5 + .085 * i + k.r.uniform(0, .05), k.r.uniform(.05, .16)) for i in range(12)])
     return weigh(k, add((cannon(k, 1.15, 1.0, 2.4), 0, .8), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .5, 1.3, size=1.3, room=.24, drive=1.6)
@@ -370,6 +378,9 @@ SOUNDS = {
     'SVNukeBlast':         (nukeblast,   'snkbl', 2, 94, 2, 6, 'Range=24'),
     'SVSvarogAttack':      (svarog,      'ebsga', 3, 88, 3, 7, 'Range=15'),
     'SVSvarogImpact':      (svaroghit,   'ebsgh', 3, 86, 3, 8, 'Range=18'),
+    'LTVulcanAttack':      (vulcan,      'ltvla', 4, 66, 8, 9, 'Range=14'),
+    'LTVulcanImpact':      (vulcanhit,   'ltvlh', 4, 62, 6, 10, 'Range=14'),
+    'LTVulcanMode':        (vulcanmode,  'ltvlm', 1, 70, 2, 4),
     'SVNapalmBlast':       (napalmblast, 'snpbl', 3, 84, 3, 9, 'Range=16'),
     'SVMorzhAttack':       (morzhfire, 'smrzf', 4, 62, 4, 6),
     'SVFlameAttack':       (flamejet, 'sflam', 4, 52, 4, 6),

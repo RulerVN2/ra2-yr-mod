@@ -252,6 +252,11 @@ def m_radartruck():
     return m_allied(f)
 def u_radartruck(pal):
     return render(pal, m_radartruck(), nen('europe_alpine'), 34, 15, 45, 30, 23.5, sunx=-.7, tone=.7, glass=(38, 58, 88), team=(38, 92, 214))
+def m_vulcan():
+    def f(M): import make_vulcan as N; return [N.hull(), N.tower(20.)]
+    return m_allied(f)
+def u_vulcan(pal):
+    return render(pal, m_vulcan(), tundra(37, 16), 34, 17, 52, 31, 23, sunx=-.8, team=(206, 26, 22), key=KEY, tone=.84)[:, ::-1]      # quay phai: V3, Rhino, Svarog deu quay trai
 def m_warminer():
     def f(M): import make_miners as N; C, (x, y), z = N.turret(); return [N.war(), (C, (x + N.OFF, y), z)]
     return m_allied(f)
@@ -433,6 +438,7 @@ def man(n):
 
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
+    'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
     'radartruck': ('RADAR TRUCK', 'assets/allied/', 'eurdt', u_radartruck),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
     'morzh': ('MORZH', 'assets/soviet/', 'svmrz', u_morzh), 'medved': ('MEDVED APC', 'assets/soviet/', 'svmdv', u_medved),
@@ -456,13 +462,13 @@ UNITS = {
 
 def job(a):
     os.environ['OMP_NUM_THREADS'] = '1'; pal, out, u, hi = a; name, d, f, fn = UNITS[u][:4]; im = fn(pal); o = out or d; os.makedirs(o, exist_ok=True); sv = dict(band=(74, 76, 82), dark=.66) if d.endswith('soviet/') or fn.__name__[:2] in ('u_', 'b_') else {}
-    if fn.__name__[:2] in ('u_', 'b_') and not d.endswith(('soviet/', 'yuri/')): im = nang(tram(im)); sv['net'] = 105
+    if fn.__name__[:2] in ('u_', 'b_') and not d.endswith(('soviet/', 'yuri/', 'latin/')): im = nang(tram(im)); sv['net'] = 105
     finish(im, name, f'{o}/{f}ic.pcx', **sv, **(UNITS[u][5] if len(UNITS[u]) > 5 else {}))
     if len(UNITS[u]) < 5 or UNITS[u][4]: finish(im, name, f'{o}/{f}el.pcx', True, **sv)
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'radartruck'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'radartruck', 'vulcan'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None

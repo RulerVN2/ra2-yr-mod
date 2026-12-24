@@ -33,5 +33,6 @@ Mỗi khối là **một dòng** trong danh sách chọn phe, có tên, cờ và
 - Game chỉ có sẵn mười nước nên phe mới phải mượn chỗ. Đây là cách đặt kỹ thuật, **không** có ý gắn các nước thật đó với khối nào.
 - Nước ẩn đi (`ListIndex=-1`, `RandomSelectionWeight=0`) vẫn giữ y hệt nước đại diện, vì AI gốc và bản đồ cũ còn gọi tới. Khoá đơn vị phải ghi đủ: `Germans,French,British` và `Africans,Arabs`.
 - Chưa tạo nước mới hẳn (`[Countries] 14=...`): client và bản đồ gọi nước theo số thứ tự, thêm vào giữa là lệch.
+- Cờ Mỹ (`ameri.pcx`) vẽ bằng code đúng quy cách 13 sọc, 50 sao; bản nhỏ rút còn 7 sọc để không nhòe thành màu hồng. Mỹ vẫn dùng màn hình nạp của game.
 - Cờ do chủ mod vẽ, bản gốc ở `tools/flags_src`. Vẽ lại mọi cỡ: `python3 tools/make_factions.py assets/factions --geo <world-atlas/countries-50m.json> --client launcher/Resources`.
 - Bản đồ trên màn hình nạp chỉ là chấm đất liền (Natural Earth, miền công cộng), không vẽ đường biên. Danh sách vùng sáng nằm trong bảng `F` của công cụ đó.
