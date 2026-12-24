@@ -181,7 +181,10 @@ Sửa cảnh JS thì phải chạy lại cả ba bước; chạy thẳng `build.
   - **Hông sáng gấp đôi mặt trên**: mặt trên khoảng 66, hông 134 (Đồng Minh) hoặc 124 (Xô Viết), đo bằng độ sáng nhìn thấy, trung bình 8 hướng quay. Bản 93 làm hai mặt gần bằng nhau (80 và 90) nên xe bị chìm. Công cụ tự đo và tự chỉnh từng xe.
   - **Ba dải màu sạch**: thép 80–95, rêu 64–79, xám 48–63. Để máy chọn tự do cả bảng màu thì ra bẩn, hồng, vàng lẫn. Hông không dùng ô sáng hơn 88 (thép), 72 (rêu): đèn chiếu vào là trắng bệch.
   - Lọc hạt trên mảng giáp; xích, lốp, khe tối hẳn; kính xanh tối thành đen; cánh quạt tối đều.
-  - Tham số độ sáng: .95 cho cả dàn, .89 Abrams, .88 F-22, .82 Apache, .78 Thunderbird.
+  - Mặt vát nhiều bậc voxel (má tháp, mũi xe) thì ra sọc: tên trong `MIN` được lấy pháp tuyến trên vùng rộng hơn và hạ trần sáng của hông.
+  - Vỏ một lớp bị thủng ở bậc chéo, nhìn xuyên vào ruột thành chấm đen: dùng hàm `vo` của `make_abrams.py` cho xe tạc mới có mặt vát.
+  - Ô màu 32–40 là trắng, không phải đỏ. Đèn đỏ dùng 200.
+  - Tham số độ sáng: .95 cho cả dàn, .90 Abrams (hình bản 96), .88 F-22, .82 Apache, .78 Thunderbird.
 - `tools/blender/luoi_xe.py` + một tệp cho mỗi xe (`rhino.py`): dựng lưới thật từ đầu. Đáng làm khi dáng cũ yếu. Đã thử với Bulldog: chi tiết nhỏ hơn một điểm ảnh biến thành hạt nhiễu, thua bản tô lại, nên không dùng.
 
 Các tệp `make_<xe>.py` vẫn dựng dáng; chạy xong phải qua `to_khoi.py` rồi mới chép vào `assets/`. Không chạy `to_khoi.py` chồng lên tệp đã tô. Tháp phụ (`usbrdtur1..4`, `acprstur1..3`) tô chung một lệnh với thân xe (`<thân> <tháp phụ>`), rồi chỉ lấy tệp tháp. Dáng Rhino dựng bằng `tools/blender/rhino.py`, `make_rhino.py` là bản cũ.

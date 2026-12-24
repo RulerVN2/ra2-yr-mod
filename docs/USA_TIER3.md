@@ -13,18 +13,19 @@
 | Phòng không | Không có |
 
 - Nguồn: gói `USA_M1_Abrams_V2`, giữ nguyên thông số. Không dùng `USA_Full` của gói vì trong đó còn sprite bộ binh cũ.
-- Model gốc 16.668 voxel (bản laser 16.888); bản đang dùng 16.828 và 17.048. Điểm bắn trong gói lệch voxel đo được không quá 10 đơn vị (dưới 2 voxel).
 - **Bản laser (ID `USM1L`):** thay súng máy bằng hai tia đỏ, 2 x 32 sát thương, tầm 7,5; bắn cả xe và công trình trong lúc pháo nạp (`LASER.md`). Không mua được trực tiếp; mở khi có Laser Tech Center; trước đây chờ trạm nghiên cứu.
 - Cần Ares và Phobos (`CanTarget`, `Convert.From/To` trên superweapon).
 - Cân bằng cần để ý: tầm 7 và tốc độ 6 hơn Apocalypse (5,75 và 4), nên Abrams có thể vừa lùi vừa bắn.
 - Chưa thử trong game. AI chưa biết sản xuất (`aimd.ini` chưa sửa).
 
-### Nâng màu và chi tiết (`tools/polish_abrams.py`, bản 2)
-- Màu phe trên thân từ khoảng 1,5% lên 6%, trên tháp từ 4% lên 7%: nền phù hiệu đại bàng, chắn bùn, sườn và nóc tháp, cờ đuôi nheo trên ăng-ten.
-- Tông xám xanh trầm; điểm màu lẻ được gộp vào mảng giáp xung quanh và hướng sáng được làm đều.
-- Nòng dựng lại thon hơn (thân nòng dày 3 voxel thay vì 5), giữ nguyên tâm và chiều dài nên điểm bắn không đổi.
-- Chi tiết mới: ống phóng khói, dây cáp kéo hai bên thân, đèn hậu; đồ đạc sau tháp màu cát và xanh lính. Bản 1 có gạch giáp ở má tháp, đã bỏ vì làm rối hình.
-- HVA, cameo và thông số giữ nguyên. File gốc của gói nằm ở commit `c4d211a`, bản 1 ở `5e45f56`.
+### Hình bản 3, dựng lại từ đầu (`tools/make_abrams.py`, bản 96)
+- Mẫu cũ chỉ có 16.800 voxel, mỗi voxel rộng hơn một đơn vị, nên tô lại kiểu gì cũng loang. Bản mới nét gấp đôi (mỗi voxel nửa đơn vị) và là hình tạc riêng.
+- Đối chiếu với chiếc Abrams của Mental Omega (chỉ đo số, không dùng hình): cả xe 89 so với 86, mặt trên 61 so với 63, hông 116 so với 124, hướng chói nhất 100 so với 98.
+- **Giữ của mẫu gốc:** đại bàng trên mũi và hai sườn, hai trạm súng trên nóc, cuộn bạt cát sau tháp, bảy bánh tì, sọc xéo màu phe, đầu nòng màu phe, cờ trên ăng-ten. Kích cỡ và mọi điểm bắn không đổi.
+- **Mới:** tháp dẹt mặt vát hai má, ba tấm thoát nổ trên nóc, kính ngắm pháo thủ và kính toàn cảnh, cụm ống khói, lưới xả rộng ở đuôi, hai quạt tản nhiệt, bánh sao sau để hở, sao trắng hai bên tháp.
+- **Bản laser:** hai trạm súng đổi thành đầu phát đỏ có vòng tản nhiệt.
+- Dựng: `python3 tools/make_abrams.py <normals.json> <tạm>`, rồi `tools/blender/to_khoi.py` hệ số .9, hai lần (bản thường và bản laser), chép vào `assets/usa_t3/`, làm lại xác xe `usm1`.
+- `tools/polish_abrams.py` là bước tô của bản cũ, giữ lại vì các công cụ khác dùng hàm đọc ghi VXL trong đó.
 
 ## Laser Tech Center (ID `USLRLAB`)
 - Cần Allied Construction Yard, Allied Battle Lab và Orbital Uplink. Giá 2.000, tốn 150 điện, 850 máu, 3 x 3 ô, mỗi người chơi một trạm.
