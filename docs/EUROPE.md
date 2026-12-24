@@ -14,7 +14,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | Tầng | Đơn vị | Điều kiện |
 |---|---|---|
 | 1 | GI, Guardian GI (dùng chung với Pacific) | như game gốc, trừ Guardian GI (mục dưới) |
-| 1 | Lancer (ID `EULNC`), Bastion IFV (ID `EUBST`) | War Factory |
+| 1 | Lancer (ID `EULNC`), Halberd IFV (ID `EUBST`) | War Factory |
 | 1 | Radar Truck (ID `EURDT`) | War Factory |
 | 2 | Sniper (ID `SNIPE`), Arbalest (tên cũ Tank Destroyer, ID `TNKD`) | Air Force Command |
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
@@ -27,17 +27,16 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 - Máy bay vẫn là Harrier. Quân riêng của Pacific xem `PACIFIC.md`.
 - Chỉ số chưa đổi, trừ giới hạn số Grand Cannon.
 
-## Lancer và Bastion (bản 126)
+## Lancer và Halberd (bản 126)
 Thay Grizzly và IFV. Ý tưởng, tên và tranh từ gói của tác giả mod; voxel tạc lại theo tranh.
 
 | Đơn vị | Giá / máu / giáp / tốc độ | Vũ khí | Mental Omega đối chiếu |
 |---|---|---|---|
 | **Lancer** | 850 / 410 / vừa / 6 | 62, nhịp 55, tầm 6 | Cavalier 750 / 450 / vừa / 6, 60, nhịp 45, tầm 6 |
-| **Bastion IFV** | 650 / 300 / nhẹ / 8 | tên lửa 28 x2, nhịp 42, tầm 6,5 | Archon AMC 650 / 330 / vừa / 7, 25 x2, nhịp 35, tầm 6 |
+| **Halberd IFV** | 650 / 300 / nhẹ / 8 | tên lửa 28 x2, nhịp 42, tầm 6,5 | Archon AMC 650 / 330 / vừa / 7, 25 x2, nhịp 35, tầm 6 |
 
 - **Lancer nóng dần:** mỗi phát bắn tăng sát thương 8,5%, tối đa 5 nấc (gấp rưỡi), nguội sau 20 giây ngừng bắn. Một mũi tên cam trên xe đầy dần theo nấc (`tools/make_heat_icon.py`). Mới vào trận yếu hơn Grizzly, đánh lâu thì mạnh hơn: hợp phòng thủ.
-- **Bastion** chậm hơn IFV gốc (8 so với 10) nhưng trâu và bắn xa hơn. Bốn kiểu tháp như IFV.
-- Tên Bastion (xe) dễ lẫn với phe Eastern Bastion.
+- **Halberd** chậm hơn IFV gốc (8 so với 10) nhưng trâu và bắn xa hơn. Bốn kiểu tháp như IFV.
 
 ## Công trình chung với America
 - **Armory** (ID `USARMY`): cùng hình, giá và quà 2 Combat Medic khi xây lần đầu. Chi tiết ở `ALLIED_BUILDINGS.md`. Khác nhau ở lính mở khóa: America có Mortarman, Châu Âu có Prism Trooper. Cách chia này theo Arsenal Depot của Mental Omega, nơi mở Siege Cadre.

@@ -1,8 +1,8 @@
-"""Bastion AMC cua European Coalition (ID EUBST), xe boc thep 8x8 theo he IFV, dung lai tu dau theo tranh cua chu mod. Khong dung khoi cua game goc hay cua mod nao.
+"""Halberd AMC cua European Coalition (ID EUBST), xe boc thep 8x8 theo he IFV, dung lai tu dau theo tranh cua chu mod. Khong dung khoi cua game goc hay cua mod nao.
 Giu tu tranh: mui nem hai kinh lon, bon banh moi ben thanh hai cap, vanh chan bun gap khuc, son nguy trang hai mau, dai mau phe chay suot suon, san sau nang cao cho thap, hom do hai ben,
 thap co hai cum ong phong sau canh, moi cum sau ten lua dau mau phe, kinh ngam doi o giua. Thap 1 den 4 (sung, can sua chua, cong nghe cao, ten lua nang) la cua make_bradley.py, dat len chan de cua xe nay.
 Don vi do la don vi game, f huong ra truoc, y duong la ben trai xe; thap co goc rieng o f = OFF (TurretOffset trong artmod.ini). In ra FLH.
-Chay: python3 tools/make_bastion.py <normals.json> <thu_muc_ra>
+Chay: python3 tools/make_halberd.py <normals.json> <thu_muc_ra>
 """
 import json, sys
 import numpy as np

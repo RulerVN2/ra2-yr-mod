@@ -1,4 +1,4 @@
-"""Sau xe rieng cua European Coalition (Lancer, Bastion) va Pacific Coalition (Mizuchi, Tengu, Arashi, Battle Fortress): docs/EUROPE.md, docs/PACIFIC.md. Moc Mental Omega: Cavalier 750$ 450 mau; Kappa 750$ 420 mau; Archon 650$ 330 mau; Battle Tortoise 1900$ 1250 mau, cho 4."""
+"""Sau xe rieng cua European Coalition (Lancer, Halberd) va Pacific Coalition (Mizuchi, Tengu, Arashi, Battle Fortress): docs/EUROPE.md, docs/PACIFIC.md. Moc Mental Omega: Cavalier 750$ 450 mau; Kappa 750$ 420 mau; Archon 650$ 330 mau; Battle Tortoise 1900$ 1250 mau, cho 4."""
 import os, struct, sys, unittest
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -40,7 +40,7 @@ class NewAllies(unittest.TestCase):
             self.assertEqual({k for k in K if R[u].get(k) != R['USBRD'][k]}, own); self.assertEqual((R[u]['Primary'], R[u]['ElitePrimary']), (R[u]['Weapon1'], R[u]['EliteWeapon1'])); self.assertEqual((R[u]['Gunner'], R[u]['Passengers'], R[u]['AirRangeBonus']), ('yes', '1', '4'))
             for i in range(1, 20): self.assertIn(f'Weapon{i}FLH', A[u])
             for w in (R[u]['Weapon1'], R[u]['EliteWeapon1']): self.assertLessEqual(4, float(R[w]['Range']))
-        self.assertLess(num('PATNG', 'Strength'), num('EUBST', 'Strength')); self.assertGreater(rate('PATenguMissile'), rate('EUBastionMissile')); self.assertGreater(num('USBRD', 'Speed'), num('EUBST', 'Speed'))
+        self.assertLess(num('PATNG', 'Strength'), num('EUBST', 'Strength')); self.assertGreater(rate('PATenguMissile'), rate('EUHalberdMissile')); self.assertGreater(num('USBRD', 'Speed'), num('EUBST', 'Speed'))
 
     def test_lancer_heats_up_and_cools(self):
         """choi lai chuoi ban: moi phat manh them 8,5%, bac cao nhat gap ruoi; khong bao gio nguoi giua hai phat, ngung ban thi nguoi"""

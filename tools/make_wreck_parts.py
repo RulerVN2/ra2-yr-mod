@@ -1,4 +1,4 @@
-"""Tach than va thap cho make_wrecks.py: xe co truc thap lech tam (Bastion, Arashi), xe mot khoi (Battle Fortress: be ten lua tren noc bat ra) va nguoi may nhieu khop (Tengu: than tren bat khoi doi chan).
+"""Tach than va thap cho make_wrecks.py: xe co truc thap lech tam (Halberd, Arashi), xe mot khoi (Battle Fortress: be ten lua tren noc bat ra) va nguoi may nhieu khop (Tengu: than tren bat khoi doi chan).
 Chay: python3 tools/make_wreck_parts.py <normals.json> <thu_muc_ra>      roi  python3 tools/make_wrecks.py <normals.json> <thu_muc_ra> assets/die eubst pazep pabfr patng
 """
 import json, os, struct, sys

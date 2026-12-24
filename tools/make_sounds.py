@@ -209,9 +209,9 @@ def arashi(k):                                                           # Arash
     r = k.sweep(.5, lambda t, f: np.sin(np.pi * min(1, t / .5)) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (300 + 500 * t)) / .8)**2)); return add((weigh(k, cannon(k, 1.46, 1.45, 2.9), .6, 1.2, size=1.5, room=.34, drive=1.75), 0, 1), (r / np.abs(r).max(), .42, .06), (metal(k, (196, 330, 560, 880), .09, .45), .9, .16))
 def arashihit(k):                                                        # dau dan no manh cham dat: dam day, dat da roi lat dat
     c = add(*[(k.burst(.04, 700, 4200, lambda f: 1, lambda f: .006), .25 + .07 * i + k.r.uniform(0, .05), k.r.uniform(.03, .09)) for i in range(9)]); return add((weigh(k, cannon(k, 1.3, 1.1, 2.7), .58, .95, size=1.4, room=.26, drive=1.7), 0, 1), (c, 0, 1))
-def bastion(k):                                                          # Bastion: ten lua roi ong sau canh, tieng bat nap dien roi rit; tram hon Bradley
+def halberd(k):                                                          # Halberd: ten lua roi ong sau canh, tieng bat nap dien roi rit; tram hon Bradley
     return weigh(k, add((rocket(k, .85, 1700, 1.05, 1.1), 0, 1), (metal(k, (520, 860, 1420), .03, .16), 0, .12)), .32, .58)
-def tengu(k):                                                            # Tengu: hai qua tu hai vai noi nhau, sac va cao hon Bastion
+def tengu(k):                                                            # Tengu: hai qua tu hai vai noi nhau, sac va cao hon Halberd
     a = rocket(k, .75, 2250, .9, 1.25); return weigh(k, add((a, 0, 1), (rocket(k, .7, 2050, .9, 1), .085, .75)), .28, .52)
 def tengugun(k):                                                         # tay phao nhieu nong cua Tengu khi cho linh sung: loat ngan day, dong co quay rit nhe
     h = [i * k.j(.05, .03) for i in range(6)]; return weigh(k, add(*[(shot(k, 420, .45, .15, 2.7, .12), q, 1 - .04 * i) for i, q in enumerate(h)], (tone(.4, 900, 1400, .1, .2), 0, .05)), .32, .46, h)
@@ -377,7 +377,7 @@ def m_morzh(k): return engine(k, 21, 44, 2.9, tracks=.55, rough=.55, dark=560)  
 def m_lancer(k): return engine(k, 24, 48, 2.6, (380, 900, .20), .55, .4, 700)               # diesel lai dien: mo to u nhe len theo vong
 def m_mizuchi(k): return engine(k, 22, 45, 2.7, (300, 560, .22), .5, .35, 640)            # tua bin va may bom nuoc, bon cum xich nhe
 def m_arashi(k): return engine(k, 17, 31, 3.0, (220, 430, .16), .85, .55, 520)            # phao tu hanh nang, bon cum xich
-def m_bastion(k): return engine(k, 27, 60, 2.6, rough=.65, dark=980)                       # diesel lon, tam banh lop
+def m_halberd(k): return engine(k, 27, 60, 2.6, rough=.65, dark=980)                       # diesel lon, tam banh lop
 def m_fortress(k): return engine(k, 15, 27, 3.2, (170, 330, .14), 1.0, .65, 450)          # hai may lon, xich rong
 def m_tengu(k):                                                          # nguoi may cat buoc: mo to khop rit len xuong, ban chan thep dap hai nhip
     w = lambda a, b: tone(.34, a, b, .12, .3, saw, .05); d = lambda g: weigh(k, add((k.burst(.3, 50, 900, lambda f: 1, lambda f: .04), 0, 1), (metal(k, (210, 350, 590), .06, .3), .004, .4)), .5, .3, size=1.1, room=.12)
@@ -464,7 +464,7 @@ SOUNDS = {
     'LTGarraAttack':       (garra,       'ltgra', 4, 84, 4, 8),
     'LTJaguarAttack':      (jaguar,      'ltjga', 4, 76, 5, 9),
     'EULancerAttack':      (lancer,      'eulna', 4, 79, 4, 8),
-    'EUBastionAttack':     (bastion,     'eubsa', 3, 58, 4, 8),
+    'EUHalberdAttack':     (halberd,     'eubsa', 3, 58, 4, 8),
     'PAMizuchiAttack':     (mizuchi,     'pamza', 4, 79, 4, 8),
     'PATenguAttack':       (tengu,       'patna', 3, 58, 4, 8),
     'PATenguGunAttack':    (tengugun,    'patgu', 3, 58, 4, 8),
@@ -540,7 +540,7 @@ SOUNDS = {
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
     'LTJaguarMove':        (m_jaguar,    'ltjgm', 2, 44, 2, 8, MOVE),
     'EULancerMove':        (m_lancer,    'eulnm', 2, 44, 2, 8, MOVE),
-    'EUBastionMove':       (m_bastion,   'eubsm', 2, 42, 2, 8, MOVE),
+    'EUHalberdMove':       (m_halberd,   'eubsm', 2, 42, 2, 8, MOVE),
     'PAMizuchiMove':       (m_mizuchi,   'pamzm', 2, 44, 2, 8, MOVE),
     'PATenguMove':         (m_tengu,     'patnm', 2, 46, 2, 8, MOVE),
     'PAArashiMove':        (m_arashi,    'pazpm', 2, 46, 2, 8, MOVE),
