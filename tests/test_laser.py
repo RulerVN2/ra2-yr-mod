@@ -8,7 +8,7 @@ import veterancy_table as T  # noqa: E402
 
 load = lambda n: T.load(os.path.join(ROOT, 'mod', n))
 R, A, SND = load('rulesmod.ini'), load('artmod.ini'), load('soundmod.ini')
-RED = ('M1TwinLaser', 'APLaser', 'F22Laser', 'USRoboLaser', 'USLBLaser')
+RED = ('USAegisLaser', 'M1TwinLaser', 'APLaser', 'F22Laser', 'USRoboLaser', 'USLBLaser')
 HELION = ('USHelionLaser', 'USHelionLaserE', 'USHelionCar')
 PRISM = ('PrismShot', 'PrismSupport', 'Comet', 'CometFragment', 'SuperComet', 'SuperCometFragment', 'EUPrismLance', 'EUPrismLanceE', 'EUPrismShard', 'EUPrismCar')
 C = lambda w, k: tuple(map(int, R[w][k].split(',')))
@@ -101,6 +101,14 @@ class SideLaser(unittest.TestCase):
     def test_raptor_missile_carries_a_beam(self):
         for m, l in (('F22MissileL', 'F22Laser'), ('F22MissileLE', 'F22LaserE')):
             w = R[m]; self.assertEqual((w['IsLaser'], w['ExtraWarheads'], w['LaserInnerColor'], w['ExtraWarheads.DamageOverrides']), ('yes', 'F22BeamWH', R[l]['LaserInnerColor'], R[l]['Damage'])); self.assertIn('F22BeamWH', R['Warheads'].values())
+
+
+class Palette(unittest.TestCase):
+    def test_six_bit_channels(self):
+        """kenh mau tren 63 bi game tran ve 0: loi trang cua laser do tung hien thanh xanh ngoc"""
+        import glob
+        L = glob.glob(os.path.join(ROOT, 'assets', '**', '*.pal'), recursive=True); self.assertGreater(len(L), 10)
+        for p in L: b = open(p, 'rb').read(); self.assertEqual(len(b), 768, p); self.assertLessEqual(max(b), 63, p)
 
 
 if __name__ == '__main__': unittest.main()

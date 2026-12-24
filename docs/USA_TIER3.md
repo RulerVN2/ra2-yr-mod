@@ -35,10 +35,26 @@
   - Robot Tank thành `USROBOL`: pháo chính thành laser 72 sát thương (bản 99, cũ 80).
   - Linebacker thành `USLBKL`: bốn nòng súng thành bốn tia laser phòng không.
 - Mất trạm: xe đã nâng cấp giữ laser, xe mới chờ xây lại. Thiếu điện không ảnh hưởng.
-- `AIBuildThis=no`: AI dùng Abrams và Apache bản thường (từ bản 125), chưa cần nâng cấp laser.
+- `AIBuildThis=yes` từ bản 131: AI cần nhà này để có Aegis AI Tank.
 - **Hình bản 2 (chuẩn chung):** dựng lại từ mã nguồn của gói gốc. Giữ dấu nhận diện: tinh thể đỏ giữa hai vòng từ, vòm kính, phù hiệu đại bàng. Thân là pháo đài hai tầng, ba càng thép ôm vòng từ; giàn tản nhiệt và rãnh năng lượng đỏ. Cameo giữ nguyên. Dựng: `node tools/orbital_uplink/build.js <thư mục tạm> laser`, rồi `tools/vanilla_grade.py` (không dùng `--pad`).
 - Nòng laser Apache dựng bằng `tools/make_apache_laser.py`.
 - Chưa thử trong game.
+
+## Aegis AI Tank (ID `USAIT`, bản 131)
+Xe tăng không người lái cấp 4 của riêng America, cần War Factory, Battle Lab và Laser Tech Center. Ý tưởng, tên, tranh và chỉ số ban đầu từ gói của tác giả mod; voxel tạc lại theo tranh (`tools/make_aegis.py`). Tên trùng một phần với Aegis Cruiser nên cameo ghi "AEGIS AI".
+
+| | Gói gốc | Aegis AI Tank | Apocalypse (MO) | Aeroblaze (MO) |
+|---|---|---|---|---|
+| Giá / máu / giáp / tốc độ | 2200 / 880 / nặng / 5 | 2200 / 900 / nặng / 5 | 2000 / 1050 / nặng / 4 | 1450 / 355 / vừa / 6 |
+| Laser mặt đất | 95 x2, nhịp 45, tầm 7,5 | 74 x2, nhịp 60, tầm 7 (tinh nhuệ 90 x2, nhịp 56, tầm 7,5) | pháo 130 x2, nhịp 80, tầm 8 | 60 x2, nhịp 35, tầm 9 |
+| Phòng không | tên lửa 45 x3, nhịp 55, tầm 9,5 | 28 x3, nhịp 70, tầm 8 | tên lửa 75 x2 | không |
+
+- Laser của gói mạnh gấp 1,7 lần bản này: một xe thắng ba, bốn xe tăng thường. Sát thương mỗi giây trên mỗi đồng giờ ngang Abrams.
+- Laser đỏ như mọi laser của America (tranh và gói để xanh, dễ lẫn với Cryo của Pacific và prism của châu Âu).
+- Tên lửa chỉ để tự vệ trước máy bay; Linebacker vẫn mạnh hơn hẳn và bắn xa hơn.
+- Miễn nhiễm điều khiển tâm trí và phóng xạ, tự hồi máu.
+- Thử trong game thật (Wine): một Aegis thắng 2 Rhino sau 29 giây, thua 3 Rhino (hạ được một) và thua một Apocalypse; 5 Conscript hết 34 giây không mất xe; tên lửa bắn Kirov; laser đỏ, xác xe và cameo hiện đúng.
+- AI: đội "America Aegis Column" (1 Aegis, 3 Bulldog, 1 Linebacker).
 
 ## PeaceTrooper (ID `USPTRO`)
 Bộ binh Tier 3 đầu tiên: giáp nặng, shotgun chống bộ binh. Cần Allied Barracks, Allied Battle Lab và Orbital Uplink.

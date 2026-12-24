@@ -35,6 +35,20 @@ Xe tia băng, ID `PAFBK`. Ý tưởng, tranh và chỉ số ban đầu từ gói
 - Đo trong game: Grizzly 430 máu 36 giây (tinh nhuệ 28), lính 7 giây, khí cầu 600 máu 28 giây, lô cốt gần 7 phút.
 - AI: đội "Pacific Frost Column" (3 Fubuki, 4 Mizuchi).
 
+## Hwarang Grenadier (bản 131)
+Lính phóng lựu cấp 2, ID `PAGRN`. Ý tưởng, tên và tranh từ gói của tác giả mod; hình dựng lại theo tranh (`tools/make_hwarang.py`).
+
+| | Gói gốc | Hwarang Grenadier | Siege Cadre (MO) |
+|---|---|---|---|
+| Giá / máu / giáp | 400 / 145 / flak | 400 / 145 / flak | 450 / 155 / plate |
+| Cần | Barracks, Radar | Barracks, Air Force Command | tầng 2 |
+| Súng | 45 x2, nhịp 42, tầm 5,75 | 45, nhịp 44, tầm 6,5, nổ lan 1 ô | 40, nhịp 50, tầm 9 |
+
+- Mạnh với bộ binh đứng cụm và công trình, yếu với xe tăng (30%, 25%). Không bắn được máy bay. Tầm ngắn hơn Siege Cadre vì phe đã có Arashi bắn xa.
+- Có Cryo Nexus Spire thì tự đổi sang lựu đạn Cryo (ID `PAGRNC`): cùng sát thương, thêm làm chậm 30%.
+- Thử trong game thật (Wine): 3 Hwarang hạ 6 Conscript không mất ai; hạ một Rhino sau 48 giây, mất một người (có Nexus còn 42 giây); thua một Flak Track. AI tự mua ở khoảng giây 350.
+- AI: đội "Pacific Hwarang Squad" (4 Hwarang, 3 G.I.).
+
 ## Missile Command (bản 129)
 ID `PAMISC`, 1500$, -150 điện, cần Air Force Command, mỗi người một nhà. Giữ Cryo Strike (hoặc Cryo Storm) và Rocket Rain, xem `SUPPORT_POWERS.md`. Không chiếm được.
 
@@ -47,7 +61,7 @@ ID `PACRYO`, công trình cấp 4, đối xứng với Laser Tech Center (Americ
 | Cần | Battle Lab, War Factory | Battle Lab | Battle Lab |
 
 - Đổi Cryo Strike thành Cryo Storm; tên lửa vẫn phóng từ Missile Command nên phải giữ cả hai nhà. Mất nhà thì về lại Cryo Strike.
-- Tự nâng cấp Arashi (đạn làm chậm) và Fubuki (hơi lạnh lan ra quân đứng cạnh, tầm thêm 0,5 ô).
+- Tự nâng cấp Arashi (đạn làm chậm), Fubuki (hơi lạnh lan ra quân đứng cạnh, tầm thêm 0,5 ô) và Hwarang (lựu đạn làm chậm).
 - Gói đặt Cryo Storm ngay tại nhà này, hồi 5 phút, 120 sát thương. Bản này giữ chiêu đã có, không sát thương, như Cryospear của MO.
 
 ## Đã thử trong game thật (Wine)

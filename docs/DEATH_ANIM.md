@@ -10,6 +10,7 @@
 | Estoc (ID `TNKD`) | Khóa nòng cùng nòng dài bật khỏi thân |
 | Prism Tank (ID `SREF`) | Tháp tinh thể văng ra, xoay trên không |
 | M1 Abrams (ID `USM1`, `USM1L`) | Khoang đạn sau tháp phụt cột lửa lên trời, tháp xô lệch |
+| Aegis AI Tank (ID `USAIT`) | Thân robot hai tay pháo bật khỏi bệ xích, hòm tên lửa nổ theo |
 | Apocalypse (ID `APOC`) | Tháp đổ xuống, nổ lần hai ở khoang máy |
 | Lasher (ID `LTNK`) | Nổ và cháy màu tím |
 

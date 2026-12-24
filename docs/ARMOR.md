@@ -13,7 +13,7 @@ Bản gốc xếp gần như mọi xe bọc thép vào `heavy`, từ Flak Track 
 | `plate` | lính giáp nặng: Tesla Trooper, Desolator, Brute, PeaceTrooper, Prism Trooper, Volt Trooper, Liquidator, Bombardier |
 | `light` | xe nhẹ và hỗ trợ: Flak Track, IFV, Bradley, Humvee, Robot Tank, Prism Tank, Gattling Tank, Halberd, Tengu, Arashi |
 | `medium` | xe tăng thường, pháo tự hành, xe đào quặng, Medved, Chrono Tank |
-| `heavy` | Apocalypse, Abrams, Battle Fortress, Mastermind, MCV |
+| `heavy` | Apocalypse, Abrams, Aegis AI Tank, Battle Fortress, Mastermind, MCV |
 
 Lớp con (Ares `[ArmorTypes]`) chép số từ lớp gốc, chỉ khác ở đầu đạn có ghi `Versus.<lớp>`:
 

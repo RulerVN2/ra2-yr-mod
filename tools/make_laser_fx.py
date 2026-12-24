@@ -22,7 +22,7 @@ RAMP = dict(uslfx=[(70, 0, 4), (178, 8, 10), (246, 30, 26), (255, 124, 104), (25
 def palette(k):
     pal = np.zeros((256, 3)); v = np.linspace(0, 1, 31); K = np.array(k, float)
     for c in range(3): pal[1:32, c] = np.interp(v, [0, .25, .55, .8, 1], K[:, c]); pal[33:64, c] = np.interp(v, [0, 1], [(24, 24, 28)[c], (168, 168, 176)[c]])
-    return (pal / 4).round().astype(np.uint8).tobytes()
+    return (pal / 4).round().clip(0, 63).astype(np.uint8).tobytes()            # 6 bit: 64 bi game tran ve 0, trang thanh xanh ngoc
 
 def muzzle(W=32, N=8):
     """loi trang bung len mot nhip, tach thanh vong mong no rong roi dut doan"""

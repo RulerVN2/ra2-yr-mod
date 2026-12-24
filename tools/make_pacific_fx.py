@@ -4,6 +4,7 @@ palch / palcc  sau dan / mot dan cryo roi gian phong, bay theo huong ong (len ph
 parnm      vong ngam cua Rocket Rain, moi nhip tha mot dan;  parka, parkb  mot dan roi tu troi xuong, cham dat o khung cuoi;  parht  rocket no
 pacst      Cryo Strike: vong ngam xanh chum lai, dau dan cryo roi xuong;  pacbu  no bang;  pacfd, pacfs  mat dat dong bang (ban kinh 2 va 2,5 o), tan o cuoi
 pabmm / pabmh  bui bang o dau phat va cho trung cua tia Cryo
+pagmz      khoi o mieng sung phong luu cua Hwarang
 paice      bong tuyet nho ben phai don vi dang bi lanh (khong trum len than);  pachl  hoi bang khi dan cryo trung;  pafrz  linh chet cong thanh khoi bang roi vo
 Chay: python3 tools/make_pacific_fx.py assets/pacific
 """
@@ -177,7 +178,17 @@ def linh(N=34, W=70, H=70):
         out.append(f)
     return out
 
+def phut(N=7, W=40, H=34):
+    """sung phong luu cua Hwarang: dom lua ngan o mieng nong roi mot cum khoi nho boc len"""
+    x, y = grid(W, H); D = np.random.default_rng(31).random((H, W)); out = []
+    for k in range(N):
+        t = k / N; f = np.zeros((H, W), np.uint8)
+        for a, r in ((.4, 1.), (2.6, .8), (4.4, .9)): c = 3.4 * ease(t * 1.5); hat(f, x, y, D, c * np.cos(a) + 1.2 * t, c * np.sin(a) * .6 - 5 * t, (1.8 + 2.4 * ease(t * 1.4)) * r, KHOI, .95 - .3 * t, 1.1 * (1 - t))
+        if k < 2: m = np.hypot(x, y) < 2.6 - k; f[m] = muc(LUA, 1.02 - .22 * np.hypot(x, y))[m]
+        out.append(f)
+    return out
+
 if __name__ == '__main__':
     o = sys.argv[1]; chi = set(sys.argv[2:]); open(f'{o}/pafx.pal', 'wb').write((palette() / 255 * 63).round().astype(np.uint8).tobytes())
-    for n, fn in (('palch', lambda: phong(6)), ('palcc', lambda: phong(1, True)), ('parnm', ngam), ('parka', lambda: roi(1)), ('parkb', lambda: roi(-1)), ('pacst', cryo), ('pacsu', lambda: cryo(2.5)), ('pacbu', no_bang), ('pacbs', lambda: no_bang(2.5)), ('pacfd', dong), ('pacfs', lambda: dong(2.5)), ('paice', tuyet), ('pachl', hoi), ('pafrz', linh), ('parht', no_dat), ('pabmm', lambda: bui(6, 2.6, 4, 1.15)), ('pabmh', lambda: bui(9, 3.6, 10, 1.1))):
+    for n, fn in (('palch', lambda: phong(6)), ('palcc', lambda: phong(1, True)), ('parnm', ngam), ('parka', lambda: roi(1)), ('parkb', lambda: roi(-1)), ('pacst', cryo), ('pacsu', lambda: cryo(2.5)), ('pacbu', no_bang), ('pacbs', lambda: no_bang(2.5)), ('pacfd', dong), ('pacfs', lambda: dong(2.5)), ('paice', tuyet), ('pachl', hoi), ('pafrz', linh), ('parht', no_dat), ('pabmm', lambda: bui(6, 2.6, 4, 1.15)), ('pabmh', lambda: bui(9, 3.6, 10, 1.1)), ('pagmz', phut)):
         if not chi or n in chi: shp(f'{o}/{n}.shp', fn())

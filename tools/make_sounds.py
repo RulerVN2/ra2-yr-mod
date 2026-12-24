@@ -401,6 +401,14 @@ def m_fubuki(k): return engine(k, 28, 58, 2.5, (520, 1180, .34), .5, .25, 900)  
 def m_kagami(k):                                                         # bon canh quat nho lech nhip: vo ve cao, lap khong moi noi
     T = 2.; N = int(SR * T); t = np.arange(N) / N; f = np.fft.rfftfreq(N, 1 / SR); x = np.fft.irfft((np.maximum(f, 20) / 900)**-.5 / (1 + (f / 4200)**4)**.5 * (f > 200) * np.exp(1j * k.r.uniform(0, 2 * np.pi, len(f))), N); x /= np.abs(x).max()
     y = x * .35 + sum(a * np.sin(2 * np.pi * round(h * i * T) * t + k.r.uniform(0, 6)) for h, a0 in ((186, .3), (193, .26), (201, .24), (178, .22)) for i, a in ((1, a0), (2, a0 * .7), (3, a0 * .5), (5, a0 * .25))); c = np.abs(y[2::2] - y[:-2:2]) + .3 * np.abs(y[2::2]); return np.roll(y, -2 * (int(np.argmin(c)) + 1))      # cat vong o cho song phang nhat
+def laegis(k):                                                          # Aegis AI Tank: laser nang hai vai ban so le, tram hon Abrams, co tieng nap dien ngan truoc khi phong
+    return lbody(k, add((laser(k, 1700, 165, .62, .06, .17, .8, .36), .03, 1), (tone(.10, 260, 620, .07, .03), 0, .22)), .44, .66, (.03,), .78)
+def aegismsl(k): return weigh(k, add((rocket(k, .8, 1750, .95, 1.1), 0, 1), (metal(k, (470, 790, 1300), .03, .16), 0, .14)), .32, .56)          # ba ong phong truoc nguc bat nap roi rit len
+def m_aegis(k): return engine(k, 18, 32, 3.0, (240, 520, .22), .9, .4, 540)                # mo to dien tren hai cum xich doc lap: u tram, it no may
+def hwarang(k):                                                         # sung phong luu o quay: tieng "thup" rong ngan, tach co ngay sau
+    hollow = sum(tone(.35, f * 1.3, f, .025, .075 / i**.7) / i for i, f in ((1, k.j(172)), (2, k.j(355)), (3, k.j(590))))
+    return weigh(k, add((k.reverb(np.tanh(1.8 * add((hollow, 0, 1), (k.burst(.25, 110, 5200, lambda f: (200 / f)**.6, lambda f: .045 * (200 / f)**.5), 0, .5), (crack(.0014), 0, .5))), .35, .14, 1700), 0, 1), (metal(k, (980, 1640, 2600), .018, .05), .13, .12)), .34, .4)
+def hwaranghit(k): return weigh(k, add((cannon(k, .8, .5, 2.6), 0, 1), (metal(k, (620, 1100, 1900), .03, .12), .03, .07)), .4, .5, size=.9)       # 40 mm cham dat: no gon, manh vo nho
 def m_tengu(k):                                                          # nguoi may cat buoc: mo to khop rit len xuong, ban chan thep dap hai nhip
     w = lambda a, b: tone(.34, a, b, .12, .3, saw, .05); d = lambda g: weigh(k, add((k.burst(.3, 50, 900, lambda f: 1, lambda f: .04), 0, 1), (metal(k, (210, 350, 590), .06, .3), .004, .4)), .5, .3, size=1.1, room=.12)
     return add((w(240, 420), 0, .22), (d(1), .27, 1), (w(420, 260), .42, .2), (w(260, 440), .56, .22), (d(1), .84, .9), (w(440, 240), .98, .16))
@@ -543,6 +551,10 @@ SOUNDS = {
     'EUChronoTankMend':    (chronomend, 'ectkm', 2, 46, 2, 3),
     'USAbramsGunAttack':   (coax,     'um1ga', 4, 48, 4, 6),
     'USAbramsLaserAttack': (lheavy,   'um1la', 3, 68, 4, 5),
+    'USAegisLaserAttack':  (laegis,   'uaila', 3, 70, 4, 6),
+    'USAegisMissileAttack':(aegismsl, 'uaima', 3, 58, 4, 7),
+    'PAHwarangAttack':     (hwarang,  'pagra', 4, 64, 4, 7),
+    'PAHwarangHit':        (hwaranghit,'pagrh', 4, 62, 5, 6),
     'USRobotLaserAttack':  (lrobot,   'urbla', 3, 68, 4, 5),
     'USPeaceAttack':       (shotgun,  'uptra', 4, 84, 4, 8),
     'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 8),
@@ -564,6 +576,7 @@ SOUNDS = {
     'SVVehicleHit':        (hurtsv,   'svhit', 4, 44, 3, 10),
     # dong co: phat mot lan khi xe bat dau chay, tre ngau nhien de ca doan khong keu cung luc
     'USBulldogMove':       (m_bulldog,   'ubdgm', 2, 46, 2, 8, MOVE),
+    'USAegisMove':         (m_aegis,     'uaimm', 2, 48, 2, 8, MOVE),
     'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
     'SVGrozaAttack':       (groza,       'sgrza', 4, 82, 4, 6),
     'SVGrozaMove':         (m_groza,     'sgrzm', 2, 44, 2, 8, MOVE),

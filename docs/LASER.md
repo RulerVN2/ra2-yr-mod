@@ -17,7 +17,7 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 ## Bảng màu của mod
 | Loại tia | Màu | Ai dùng |
 |---|---|---|
-| Laser Mỹ | đỏ `212,10,6`, tinh nhuệ `255,24,16` | Abrams, Apache, F-22, Robot Tank, Linebacker (bản laser) |
+| Laser Mỹ | đỏ `212,10,6`, tinh nhuệ `255,24,16` | Abrams, Apache, F-22, Robot Tank, Linebacker (bản laser), Aegis AI Tank |
 | Helion Rifle | xanh ngọc | Tanya, kể cả khi ngồi trong Bradley hoặc IFV |
 | Prism | xanh băng | Prism Trooper, Prism Tank, Prism Tower; Prism Gunship dùng tia dày một màu |
 | Chrono | xanh lam | Chrono Tank |
@@ -61,3 +61,6 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 - Tường không chặn laser: laser của mod không phá được tường, để tường chặn thì xe đứng bắn tường mãi.
 
 Kiểm tra: `tests/test_laser.py`. Chưa thử trong game.
+
+## Palette 6 bit (sửa ở bản 131)
+Mỗi kênh màu trong tệp `.pal` chỉ được từ 0 đến 63. Ba palette `uslfx`, `ustnfx`, `eulfx` từng có ô bằng 64, game tràn về 0 nên lõi sáng nhất của tia đỏ hiện thành xanh ngọc. `tests/test_laser.py` kiểm tra mọi palette.

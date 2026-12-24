@@ -53,7 +53,7 @@ def keo_vet(a, seed=3):
 TRANH = {
     'elitetrain': (24, 34, 432, .70, .74), 'eftrain': (10, 52, 330, .80, 1.25), 'resistance': (52, 30, 384, .70, .88), 'airborne': (62, 8, 400, .92, 1.0), 'ambush': (44, 36, 392, .62, 1.12),
     'flame': (36, 33, 436, .84, 1.08), 'minibots': (28, 16, 436, .80, 1.15), 'smoke': (10, 22, 470, .86, 1.10), 'wall': (40, 6, 400, .72, 1.05), 'overdrive': (16, 20, 450, .74, 1.0), 'shield': (38, 34, 404, .62, .95),
-    'bomber': (46, 27, 366, .78, 1.12),
+    'bomber': (46, 27, 366, .78, 1.12), 'cryo': (58, 0, 420, .80, 1.08), 'cryostorm': (32, 26, 424, .78, 1.12), 'recon': (6, 4, 468, .84, 1.10), 'rain': (44, 4, 428, .82, 1.08),
 }
 def tranh(n):
     x, y, w, ga, bao = TRANH[n]; im = Image.open(os.path.join(ROOT, 'tools', 'cameo_src', 'chieu', n + '.jpg')).convert('RGB'); k = im.width / 480; a = np.pad(np.asarray(im), ((0, 200), (0, 0), (0, 0)), mode='edge'); b = [int(v * k) for v in (x, y, x + w, y + w * .8)]
