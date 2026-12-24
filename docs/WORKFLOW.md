@@ -204,3 +204,9 @@ Sửa cảnh JS thì phải chạy lại cả ba bước; chạy thẳng `build.
 Các tệp `make_<xe>.py` vẫn dựng dáng; chạy xong phải qua `to_khoi.py` rồi mới chép vào `assets/`. Không chạy `to_khoi.py` chồng lên tệp đã tô. Tháp phụ (`usbrdtur1..4`, `acprstur1..3`) tô chung một lệnh với thân xe (`<thân> <tháp phụ>`), rồi chỉ lấy tệp tháp. Dáng Rhino dựng bằng `tools/blender/rhino.py`, `make_rhino.py` là bản cũ.
 
 Đổi voxel xong: làm lại xác xe bằng `make_wrecks.py` và cập nhật dấu trong `tools/fit_units.json`. Bảng VPL lấy từ tệp của game nên không đưa vào repo.
+
+## Xe có chân, đèn sáng và xác xe (bản 126)
+- **Chân bước:** thân là voxel nhiều mảnh, HVA nhiều khung; game chọn khung theo quãng đường đã đi, tối đa 32 khung. Bàn chân phải chạm đất ở mọi khung. `make_tengu.py` là mẫu.
+- **Đèn lơ (cyan):** ô màu 2 của bảng voxel. Tránh 204 đến 254.
+- **Mặt sau xe:** nhìn từ sau lên thì mặt đứng ăn đèn mạnh nhất, tô thép thường là trắng bệch. Dùng 54 đến 58.
+- **Xác xe:** `make_wreck_parts.py` tách thân và tháp cho `make_wrecks.py`.

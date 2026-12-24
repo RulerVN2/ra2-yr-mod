@@ -201,6 +201,22 @@ def jaguar(k):                                                           # Jagua
     return add((weigh(k, add((cannon(k, .98, .5, 2.6), 0, 1), (crack(.0012), .002, .6)), .46, .56, size=1.1, room=.17, drive=1.75), 0, 1), (metal(k, (620, 1040, 1660, 2480), .05, .22), .24, .13))
 def bogatyr(k):                                                          # Bogatyr: nong dai ap suat cao, no danh roi vang dai hon Rhino, may nap dan xoay va khoa nong
     return add((weigh(k, add((cannon(k, 1.24, .92, 3.0), 0, 1), (crack(.0015), 0, .7)), .55, .8, size=1.32, room=.26, drive=1.9), 0, 1), (tone(.2, 150, 210, .05, .08, saw), .36, .07), (metal(k, (300, 505, 860, 1340), .07, .32), .46, .14))
+def lancer(k):                                                           # Lancer: phao nap dien: tu xa cach mot cai roi no danh thep, duoi rit xuong nhanh; khong phai tieng laze
+    return add((weigh(k, add((cannon(k, 1.06, .7, 2.8), 0, 1), (crack(.0013), 0, .75), (tone(.22, 2100, 420, .035, .05, saw), .004, .16)), .5, .66, size=1.15, room=.2, drive=1.8), 0, 1), (tone(.18, 620, 980, .06, .06), .30, .05), (metal(k, (480, 810, 1370), .05, .25), .38, .12))
+def mizuchi(k):                                                          # Mizuchi: phao 115 mm loa xe mieng: than day, tieng phut hoi nuoc uot theo sau
+    return weigh(k, add((cannon(k, 1.14, .8, 2.7), 0, 1), (crack(.0014), 0, .6), (k.burst(.5, 900, 6500, lambda f: (1400 / f)**.4, lambda f: .1 * (1400 / f)**.4), .03, .3)), .53, .76, size=1.24, room=.24, drive=1.8)
+def arashi(k):                                                           # Arashi: luu phao nong dai: no tram, vang rat xa, nong giat lui roi truot ve
+    r = k.sweep(.5, lambda t, f: np.sin(np.pi * min(1, t / .5)) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (300 + 500 * t)) / .8)**2)); return add((weigh(k, cannon(k, 1.46, 1.45, 2.9), .6, 1.2, size=1.5, room=.34, drive=1.75), 0, 1), (r / np.abs(r).max(), .42, .06), (metal(k, (196, 330, 560, 880), .09, .45), .9, .16))
+def arashihit(k):                                                        # dau dan no manh cham dat: dam day, dat da roi lat dat
+    c = add(*[(k.burst(.04, 700, 4200, lambda f: 1, lambda f: .006), .25 + .07 * i + k.r.uniform(0, .05), k.r.uniform(.03, .09)) for i in range(9)]); return add((weigh(k, cannon(k, 1.3, 1.1, 2.7), .58, .95, size=1.4, room=.26, drive=1.7), 0, 1), (c, 0, 1))
+def bastion(k):                                                          # Bastion: ten lua roi ong sau canh, tieng bat nap dien roi rit; tram hon Bradley
+    return weigh(k, add((rocket(k, .85, 1700, 1.05, 1.1), 0, 1), (metal(k, (520, 860, 1420), .03, .16), 0, .12)), .32, .58)
+def tengu(k):                                                            # Tengu: hai qua tu hai vai noi nhau, sac va cao hon Bastion
+    a = rocket(k, .75, 2250, .9, 1.25); return weigh(k, add((a, 0, 1), (rocket(k, .7, 2050, .9, 1), .085, .75)), .28, .52)
+def tengugun(k):                                                         # tay phao nhieu nong cua Tengu khi cho linh sung: loat ngan day, dong co quay rit nhe
+    h = [i * k.j(.05, .03) for i in range(6)]; return weigh(k, add(*[(shot(k, 420, .45, .15, 2.7, .12), q, 1 - .04 * i) for i, q in enumerate(h)], (tone(.4, 900, 1400, .1, .2), 0, .05)), .32, .46, h)
+def fortress(k):                                                         # Pacific Battle Fortress: nong ngan o mui: no cut, day, vo thep lon vang theo
+    return add((weigh(k, cannon(k, 1.2, .72, 3.1), .55, .72, size=1.3, room=.22, drive=1.85), 0, 1), (metal(k, (150, 262, 440, 700), .1, .5), .05, .16))
 def vulcan(k):                                                           # Vulcan: rocket to roi hop thep, tieng phut khan va dai hon Apocalypse; tam qua noi nhau thanh mot loat gam
     return weigh(k, add((rocket(k, 1.0, 1350, 1.25, 1.1), 0, 1), (tone(.3, 190, 64, .04, .1), 0, .6), (metal(k, (240, 410, 690), .05, .3), .0, .2)), .42, .62)
 def sapsan(k):                                                           # Sapsan: rocket phut khoi ong phong khi may bay lao nhanh, gon va sac hon Vulcan; bon tieng noi nhau thanh mot loat
@@ -358,6 +374,14 @@ def minerin(k):                                                          # hien 
 def m_groza(k): return engine(k, 17, 34, whine=(260, 720, .34), tracks=.5, rough=.3, dark=620)                                                     # may dau keo may phat, mo to dien hu len
 def m_medved(k): return engine(k, 24, 50, 2.6, tracks=.4, rough=.6, dark=760)               # may dau xe tai quan su, xich nhe hon xe tang
 def m_morzh(k): return engine(k, 21, 44, 2.9, tracks=.55, rough=.55, dark=560)               # may lon, xich nang, tram hon Medved
+def m_lancer(k): return engine(k, 24, 48, 2.6, (380, 900, .20), .55, .4, 700)               # diesel lai dien: mo to u nhe len theo vong
+def m_mizuchi(k): return engine(k, 22, 45, 2.7, (300, 560, .22), .5, .35, 640)            # tua bin va may bom nuoc, bon cum xich nhe
+def m_arashi(k): return engine(k, 17, 31, 3.0, (220, 430, .16), .85, .55, 520)            # phao tu hanh nang, bon cum xich
+def m_bastion(k): return engine(k, 27, 60, 2.6, rough=.65, dark=980)                       # diesel lon, tam banh lop
+def m_fortress(k): return engine(k, 15, 27, 3.2, (170, 330, .14), 1.0, .65, 450)          # hai may lon, xich rong
+def m_tengu(k):                                                          # nguoi may cat buoc: mo to khop rit len xuong, ban chan thep dap hai nhip
+    w = lambda a, b: tone(.34, a, b, .12, .3, saw, .05); d = lambda g: weigh(k, add((k.burst(.3, 50, 900, lambda f: 1, lambda f: .04), 0, 1), (metal(k, (210, 350, 590), .06, .3), .004, .4)), .5, .3, size=1.1, room=.12)
+    return add((w(240, 420), 0, .22), (d(1), .27, 1), (w(420, 260), .42, .2), (w(260, 440), .56, .22), (d(1), .84, .9), (w(440, 240), .98, .16))
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
 def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
 def m_radartruck(k): return engine(k, 31, 72, 2.5, rough=.6, dark=1200)                 # diesel tua bin nho, banh lop; em va tram hon Humvee
@@ -439,6 +463,14 @@ SOUNDS = {
     'SVSapsanAttack':      (sapsan,      'svspa', 4, 64, 8, 8, 'Range=14'),
     'LTGarraAttack':       (garra,       'ltgra', 4, 84, 4, 8),
     'LTJaguarAttack':      (jaguar,      'ltjga', 4, 76, 5, 9),
+    'EULancerAttack':      (lancer,      'eulna', 4, 79, 4, 8),
+    'EUBastionAttack':     (bastion,     'eubsa', 3, 58, 4, 8),
+    'PAMizuchiAttack':     (mizuchi,     'pamza', 4, 79, 4, 8),
+    'PATenguAttack':       (tengu,       'patna', 3, 58, 4, 8),
+    'PATenguGunAttack':    (tengugun,    'patgu', 3, 58, 4, 8),
+    'PAArashiAttack':      (arashi,      'pazpa', 3, 84, 4, 7),
+    'PAArashiHit':         (arashihit,   'pazph', 3, 74, 4, 8),
+    'PAFortressAttack':    (fortress,    'pabfa', 3, 78, 4, 8),
     'EBBogatyrAttack':     (bogatyr,     'ebbga', 4, 80, 4, 8),
     'EBStrazhAttack':      (strazh,      'ebsta', 4, 50, 2, 5),
     'LTColibriAttack':     (colibri,     'ltcla', 4, 54, 4, 6),
@@ -507,6 +539,12 @@ SOUNDS = {
     'SVApocalypseMove':    (m_apoc,      'sapcm', 2, 48, 2, 7, MOVE),
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
     'LTJaguarMove':        (m_jaguar,    'ltjgm', 2, 44, 2, 8, MOVE),
+    'EULancerMove':        (m_lancer,    'eulnm', 2, 44, 2, 8, MOVE),
+    'EUBastionMove':       (m_bastion,   'eubsm', 2, 42, 2, 8, MOVE),
+    'PAMizuchiMove':       (m_mizuchi,   'pamzm', 2, 44, 2, 8, MOVE),
+    'PATenguMove':         (m_tengu,     'patnm', 2, 46, 2, 8, MOVE),
+    'PAArashiMove':        (m_arashi,    'pazpm', 2, 46, 2, 8, MOVE),
+    'PAFortressMove':      (m_fortress,  'pabfm', 2, 48, 2, 8, MOVE),
     'EBBogatyrMove':       (m_bogatyr,   'ebbgm', 2, 46, 2, 8, MOVE),
     'SVMorzhMove':         (m_morzh,     'smrzm', 2, 46, 2, 8, MOVE),
     'SVMedvedMove':        (m_medved,    'smdvm', 2, 44, 2, 8, MOVE),

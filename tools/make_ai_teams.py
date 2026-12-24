@@ -12,17 +12,19 @@ EU = ('Germans', 'French', 'British'); SOV = ('Russians', 'Confederation', 'Afri
 NHOM = {'US': ('Americans',), 'PA': ('Alliance',), 'EU': EU, 'RU': ('Russians',)}
 THAY = {
     'US': dict(E1='USRNGR', GGI='USTHNT', MTNK='USBDG', FV='USBRD', SREF='USSKYH', MGTK='USM1', ORCA='USF22', ROBO='USROBO', DOG='ADOG'),
-    'PA': dict(ORCA='BEAG', SREF='MTNK', MGTK='MTNK', DOG='ADOG'), 'EU': dict(DOG='ADOG'), 'RU': dict(HTK='SVMDV', SHK='SVVOLT')}
+    'PA': dict(ORCA='BEAG', MTNK='PAMIZ', MGTK='PAMIZ', FV='PATNG', SREF='PAZEP', BFRT='PABFR', DOG='ADOG'), 'EU': dict(MTNK='EULNC', FV='EUBST', DOG='ADOG'), 'RU': dict(HTK='SVMDV', SHK='SVVOLT')}
 # Doi co Battle Fortress: xe cho linh khong co ban tuong duong, dung doi xe tang cap 3 voi kich ban cua doi "2 Battle Forts"
 PHAO_DAI = {'US': {'M': [(2, 'USM1'), (1, 'USSKYH'), (1, 'USLBK')], 'H': [(4, 'USM1'), (2, 'USSKYH'), (1, 'USLBK')]},
             'EU': {'M': [(2, 'EUPGS')], 'H': [(3, 'EUPGS'), (1, 'SREF')]}}
-VAT = {'US': {'GAROBO': 'AMRADR', 'BFRT': 'USORBT', 'GATECH/BF': 'USORBT'}, 'EU': {'BFRT': 'GACWSP', 'GATECH/BF': 'GACWSP'}}
+VAT = {'PA': {'BFRT': 'PABFR'}, 'US': {'GAROBO': 'AMRADR', 'BFRT': 'USORBT', 'GATECH/BF': 'USORBT'}, 'EU': {'BFRT': 'GACWSP', 'GATECH/BF': 'GACWSP'}}
 BF_GOC = '044091AC-G'
 # Doi rieng cua phe: ten, phe, nha phai co, cap, quan, doi goc muon chien thuat, trong so
 THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, 'USTHNT'), (2, 'USMTR'), (1, 'USCMED')], '0617FC8C-G', 50),
         ('America Apaches', NHOM['US'], 'USORBT', 6, [(2, 'USAPCH')], '09B4F12C-G', 60),
         ('America Thunderbirds', NHOM['US'], 'GATECH', 9, [(2, 'USTHBD')], '0CAC9EFC-G', 50),
-        ('Europe Prism Troopers', EU, 'USARMY', 4, [(3, 'EUPRT'), (3, 'GGI')], '0617FC8C-G', 50)]
+        ('Europe Prism Troopers', EU, 'USARMY', 4, [(3, 'EUPRT'), (3, 'GGI')], '0617FC8C-G', 50),
+        ('Europe Lancer Column', EU, 'GAAIRC', 5, [(4, 'EULNC'), (2, 'EUBST')], '0CABE7DC-G', 60),
+        ('Pacific Siege Column', NHOM['PA'], 'GAAIRC', 5, [(2, 'PAZEP'), (3, 'PAMIZ'), (2, 'PATNG')], '0A6E210C-G', 60)]
 
 
 def read(p, o=None):
@@ -71,7 +73,7 @@ def generate(ai, D):
         us = units(ai, team); h = NHOM[g][0]
         if all(buyable(D, u, h) for _, u in us): return team
         goc = team
-        if any(u == 'BFRT' for _, u in us): ds = PHAO_DAI[g][kho]; goc = BF_GOC; khoa = (g, 'BF', kho)
+        if g in PHAO_DAI and any(u == 'BFRT' for _, u in us): ds = PHAO_DAI[g][kho]; goc = BF_GOC; khoa = (g, 'BF', kho)
         else:
             c = {}
             for x, u in us: u = u if buyable(D, u, h) else THAY[g][u]; c[u] = c.get(u, 0) + x
@@ -88,7 +90,7 @@ def generate(ai, D):
             for i, h in enumerate(owners):
                 g = nhom(h) if h in sum(NHOM.values(), ()) else None; x = list(f); x[2] = h
                 if g: x[1], x[14] = thay(f[1], g, kho), thay(f[14], g, kho); x[5] = VAT.get(g, {}).get(f[5] + '/BF' if bf and f[5] == 'GATECH' else f[5], f[5])
-                if f[5] == 'BFRT' and x[5] != 'BFRT': x[6] = '01' + x[6][2:]; x[7:10] = ['60.000000', '10.000000', '70.000000']                              # dem nha thay vi dem 4 phao dai
+                if f[5] == 'BFRT' and x[5] not in ('BFRT', 'PABFR'): x[6] = '01' + x[6][2:]; x[7:10] = ['60.000000', '10.000000', '70.000000']                              # dem nha thay vi dem 4 phao dai
                 kb.append(f"{k if not i else ma()}={','.join(x)}")
     for ten, houses, nha, cap, ds, goc, w in THEM:
         doi[ten] = (ma(), goc, quan.setdefault(tuple(ds), ma()), ten)

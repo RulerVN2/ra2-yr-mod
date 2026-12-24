@@ -14,9 +14,9 @@ class Shots(unittest.TestCase):
 
     def test_weapons(self):
         """phao xe: 32 huong; phao cua Bombardier la bo binh nen chi 8 huong, xem test_bombardier"""
-        T = {w: v for w, v in R.items() if v.get('Projectile') == 'TankShot' and not w.startswith(('SVBmb', 'EBBmb'))}; self.assertEqual(len(T), 33); listed = {l[2:].strip() for l in open(os.path.join(ROOT, 'mod', 'rulesmod.ini'), encoding='utf-8') if l.startswith('+=')}
+        T = {w: v for w, v in R.items() if v.get('Projectile') == 'TankShot' and not w.startswith(('SVBmb', 'EBBmb'))}; self.assertEqual(len(T), 39); listed = {l[2:].strip() for l in open(os.path.join(ROOT, 'mod', 'rulesmod.ini'), encoding='utf-8') if l.startswith('+=')}
         for w, v in T.items():
-            L = v['Anim'].split(','); z = L[0][:2]; self.assertEqual(v['Speed'], '100', w); self.assertEqual(L, [f'{z}{k:02}' for k in range(ND)], w)
+            L = v['Anim'].split(','); z = L[0][:2]; self.assertEqual(R['TankShot']['Acceleration'], '80', 'toc do va gia toc phai la cap da quet trong game, xem docs/TANK_SHOTS.md'); self.assertEqual(v['Speed'], '80', w); self.assertEqual(L, [f'{z}{k:02}' for k in range(ND)], w)
             for a in L: im = A[a].get('Image', a); self.assertEqual(im[2:], a[2:]); self.assertIn(im[:2].lower(), {**SIZE, **APOC}); self.assertIn(a, listed)
 
     def test_shell_is_blank(self):

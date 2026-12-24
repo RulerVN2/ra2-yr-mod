@@ -6,6 +6,7 @@
 - **America**: nhanh, chính xác, không quân, laser.
 - **European Coalition**: phòng thủ, công nghệ chrono, hỗ trợ.
 - **Pacific Coalition** (Nhật Bản, Hàn Quốc và Đông Nam Á; không gồm Việt Nam, Trung Quốc): công nghệ cao, pháo binh, hải quân, tên lửa.
+- Xe riêng (bản 126): America có Bulldog và Bradley; European Coalition có Lancer và Bastion (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Arashi và Battle Fortress (`PACIFIC.md`).
 
 ## Xô Viết
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.

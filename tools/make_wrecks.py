@@ -33,6 +33,12 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'ltmst':  dict(out='ltmstdie', W=224, H=212, kind='pop', up=3.9, to=(20, 30), spin=(3.1, .8), a=.62, fire=1.45, boom=20),   # thap vom bat ra, hai thung dau sau no theo
     'ltjag':  dict(out='ltjagdie', W=200, H=192, kind='pop', up=5.2, to=(-18, 27), spin=(4.8, 1.2), a=.62, fire=1.15, boom=20),   # thap vom nhe bay cao, khoang may no theo
     'ebbgt':  dict(out='ebbgtdie', W=212, H=196, kind='pop', up=4.6, to=(18, 28), spin=(-3.8, .9), a=.62, fire=1.3, boom=22),   # thap bat ra, hai thung dau sau no theo
+    'eulnc':  dict(out='eulncdie', W=208, H=196, kind='pop', up=4.8, to=(-18, 27), spin=(4.2, 1.0), a=.62, fire=1.2, boom=20),   # sau xe cua ban 126: tach than va thap bang make_wreck_parts.py; tu dien nap no theo
+    'eubst':  dict(out='eubstdie', W=204, H=200, kind='pop', up=5.6, to=(20, 25), spin=(5.6, 1.4), a=.62, fire=.95, rockets=6),
+    'pamiz':  dict(out='pamizdie', W=210, H=196, kind='pop', up=4.7, to=(18, 28), spin=(-4.0, 1.0), a=.62, fire=1.2, boom=20),
+    'pazep':  dict(out='pazepdie', W=236, H=220, kind='pop', up=3.8, to=(-22, 30), spin=(2.6, .8), a=.62, fire=1.45, boom=16),   # phao nang bat khoi be, ho dan no theo
+    'pabfr':  dict(out='pabfrdie', W=232, H=212, kind='pop', up=5.0, to=(-20, 32), spin=(4.6, 1.2), a=.62, fire=1.6, boom=18, rockets=5),   # be ten lua tren noc bat ra
+    'patng':  dict(out='patngdie', W=190, H=200, kind='pop', up=3.4, to=(20, 24), spin=(2.2, 1.0), a=.62, fire=.95, rockets=4),   # than tren do nhao khoi doi chan
     'svhrv':  dict(out='svhrvdie', W=214, H=200, kind='pop', up=5.4, to=(18, 28), spin=(5.6, 1.2), a=.62, fire=1.3, boom=18),   # thap sung bat ra, thung quang no theo; tach san bang make_miners.py ... xac
     'alcmn':  dict(out='alcmndie', W=214, H=200, kind='pop', up=4.2, to=(-20, 28), spin=(2.8, .8), a=.62, fire=1.15, boom=14),   # thung hang bat tung khoi lung xe
     'ltnk':   dict(out='ltnkdie', W=150, H=150, kind='pop', up=4.4, to=(8, -26), spin=(4.4, -1.2), a=.62, fire=.8, yuri=True),

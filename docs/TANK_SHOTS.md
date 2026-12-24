@@ -3,15 +3,18 @@
 Theo cách của Mental Omega: không thấy viên đạn bay, chỉ có chớp lửa ở miệng nòng rồi nổ ở mục tiêu. MO chỉ được dùng để xem cách cài; tên, hình và mã dựng hình là của mình.
 
 ## Cách hoạt động
-- Đạn `TankShot` vẫn bay thật nhưng hình trong suốt (`tkshell.shp`), tốc độ 100, bám mục tiêu (`ROT=50`). Từ lúc bắn tới lúc trúng chỉ vài khung hình.
+- Đạn `TankShot` vẫn bay thật nhưng hình trong suốt (`tkshell.shp`), tốc độ 80, bám mục tiêu (`ROT=50`). Từ lúc bắn tới lúc trúng chỉ vài khung hình.
 - Tường vẫn chặn được đạn. Đạn vẫn bay qua công trình như game gốc.
 - **Khác với trước:** đạn cũ bay vòng cung và có thể trượt mục tiêu đang chạy. Đạn mới bám theo nên gần như luôn trúng. Xe nhẹ chạy nhanh (Humvee, IFV) vì thế dễ mất máu hơn.
+
+## Vì sao tốc độ 80 (bản 126)
+Bản trước chép `Speed=100, Acceleration=40` của MO. Bắn thử trong game thật ở 180 khoảng cách thì có hai dải hẹp (đạn bay 470 đến 482 và 691 đến 704 lepton) mà viên đạn vọt qua mục tiêu: nó nổ cách tâm hơn bán kính 77 lepton của đầu đạn nên sát thương bằng 0. Hai xe đứng yên đúng khoảng cách đó thì bắn mãi không chết. `Speed=80, Acceleration=80` không còn dải nào, thời gian bay gần như cũ (khoảng một giây ở tầm 6 ô).
 
 ## Vũ khí đã đổi
 | Cỡ lửa | Xe |
 |---|---|
 | Nhỏ (`TS`) | Robot Tank, War Miner tinh nhuệ (`SVMinerGunE`) |
-| Vừa (`TM`) | Bulldog, Grizzly, Lasher, Jaguar; phát hai nòng của Bogatyr |
+| Vừa (`TM`) | Bulldog, Lancer, Mizuchi, Battle Fortress, Lasher, Jaguar; phát hai nòng của Bogatyr |
 | Lớn (`TH`) | M1 Abrams, Arbalest, Rhino và Bogatyr (dùng tên `KH`); các xe cỡ vừa khi lên tinh nhuệ |
 | Rất lớn (`TX`) | Abrams, Arbalest, Rhino, Bogatyr (`KX`) khi lên tinh nhuệ |
 | Riêng (`VF`, `VX`) | Apocalypse thường và tinh nhuệ, to nhất; xem `docs/SOVIET.md` |
@@ -37,5 +40,5 @@ Theo cách của Mental Omega: không thấy viên đạn bay, chỉ có chớp 
 - **32 hướng (bản 62):** tháp pháo quay được 32 góc, nếu chỉ có 8 ảnh lửa thì lửa lệch nòng tới 22 độ. Ares chọn ảnh theo góc thật của tháp khi `Anim=` có 8, 16 hoặc 32 tên (hook `TechnoClass_Fire_Facings`); Mental Omega dùng 32 tên cho `AthenaStrike`, còn pháo tăng của họ vẫn 8.
 - Trong `Anim=` ghi đủ 32 tên từ `00` tới `31`. `00` là thẳng lên màn hình, mỗi số sau quay 11,25 độ theo chiều kim đồng hồ. Tên giữ 4 ký tự để dòng không quá dài.
 - **Mép nòng:** đo 8 góc của MO, khi nòng quay lên hoặc ngang thì lửa bắt đầu đúng mép nòng, quay xuống thì trùm lên miệng nòng 2 đến 3 điểm ảnh. Bản 62 làm theo, trước đó lửa lùi tới gần 5 điểm ảnh.
-- Xe tăng mới: ghi `Projectile=TankShot`, `Speed=100` và một trong bốn bộ lửa. `tests/test_tank_shots.py` kiểm tra.
-- Chưa thử trong game.
+- Xe tăng mới: ghi `Projectile=TankShot`, `Speed=80` và một trong bốn bộ lửa. `tests/test_tank_shots.py` kiểm tra.
+- Đã thử trong game thật từ bản 125.

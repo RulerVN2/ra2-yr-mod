@@ -54,7 +54,7 @@ class CombatMedic(unittest.TestCase):
 
     def test_heals_from_ifv(self):
         k = int(R['USCMED']['IFVMode']) + 1; self.assertLessEqual(k, 17)                   # IFV goc chi co 17 o vu khi
-        for v in ('USBRD', 'FV'): w = R[R[v]['Weapon%d' % k]]; self.assertLess(int(w['Damage']), 0); self.assertEqual(R[w['Warhead']]['AffectsEnemies'], 'no')
+        for v in ('USBRD', 'FV', 'EUBST', 'PATNG'): w = R[R[v]['Weapon%d' % k]]; self.assertLess(int(w['Damage']), 0); self.assertEqual(R[w['Warhead']]['AffectsEnemies'], 'no')
 
     def test_pistol_is_weak_and_defensive(self):
         w, m4 = R['USCM9'], R['USM4']

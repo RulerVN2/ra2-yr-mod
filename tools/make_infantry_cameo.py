@@ -12,7 +12,8 @@ UNITS = {'ranger': ('RANGER', 'usrng', .84, 1.10, .40), 'hunter': ('TANK HUNTER'
          'tanya': ('TANYA', 'ustny', .82, 1.12, .0), 'volt': ('VOLT TROOPER', 'svvlt', .80, 1.12, .0), 'flame': ('FLAME TROOPER', 'svflm', .80, 1.12, .0), 'firebrand': ('FIREBRAND', 'svfbr', .78, 1.12, .0), 'liquidator': ('LIQUIDATOR', 'svliq', .80, 1.12, .0),
          'bombardier': ('BOMBARDIER', 'svbmb', .84, 1.12, .0), 'camaleon': ('CAMALEON', 'ltcml', .74, 1.14, .0),
          'svarog': ('SVAROG', 'ebsvg', .66, 1.22, .0), 'apoc': ('APOCALYPSE', 'svapx', .66, 1.20, .0), 'irongarra': ('IRON GARRA', 'ltmst', .68, 1.14, .0),
-         'jaguar': ('JAGUAR', 'ltjag', .74, 1.18, .0), 'bogatyr': ('BOGATYR', 'ebbgt', .92, 1.30, .0)}                    # xe, cung lam tu tranh cua chu mod; tranh Apocalypse lat ngang cho xe quay phai
+         'jaguar': ('JAGUAR', 'ltjag', .74, 1.18, .0), 'bogatyr': ('BOGATYR', 'ebbgt', .92, 1.30, .0),
+         'lancer': ('LANCER', 'eulnc', .72, 1.16, .0), 'bastion': ('BASTION', 'eubst', .74, 1.16, .0), 'mizuchi': ('MIZUCHI', 'pamiz', .74, 1.14, .0), 'tengu': ('TENGU', 'patng', .74, 1.16, .0), 'arashi': ('ARASHI', 'pazep', .72, 1.16, .0), 'fortress': ('FORTRESS', 'pabfr', .72, 1.18, .0)}                    # xe, cung lam tu tranh cua chu mod; tranh Apocalypse lat ngang cho xe quay phai
 SNOW = {'volt': 61, 'flame': 62, 'firebrand': 63, 'irongarra': 64, 'jaguar': 65, 'bogatyr': 66}                    # tranh nen toi: tach nguoi bang <ten>_mask.png roi dat len nen chung cua phe Xo Viet (make_cameos.tundra)
 GREY = dict(band=(74, 76, 82), dark=.66)                              # dai ten xam chung cua moi cameo (ban 89)
 

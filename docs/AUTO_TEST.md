@@ -71,3 +71,6 @@ Game không bỏ qua đội có quân bị khóa: đội đó vẫn được l�
 - `python3 tools/make_ai_teams.py <aimd.ini gốc> <rulesmd.ini gốc>` sinh lại phần cuối `mod/aimod.ini`: giữ chiến thuật, trọng số, sĩ số gốc, chỉ thay quân theo bảng `THAY`.
 - Đổi quân của phe nào (khóa, mở, đổi `RequiredHouses`) thì chạy lại lệnh này. `pack_mod.py` từ chối đóng gói nếu còn kịch bản hỏng.
 
+
+## Đạn vọt qua mục tiêu (bản 126)
+Đạn bám (`ROT` lớn) đi mỗi khung một bước dài; bước dài hơn bán kính nổ thì ở vài khoảng cách hẹp nó nổ lệch và gây 0 sát thương. Bắn một khoảng cách không đủ để thấy: phải quét nhiều khoảng cách lẻ. `TankShot` đã quét 180 khoảng cách, xem `TANK_SHOTS.md`.
