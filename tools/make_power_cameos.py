@@ -13,27 +13,27 @@ CANH = {
     'overload':   ('OVERLOAD',    'soviet/svovd', (110, 146, 255), .15, .85, 1.10, .5, None),               # Overcharge
     'tankdrop':   ('TANK DROP',   'soviet/svtdp', (160, 186, 206), .10, .95, 1.04, .1, None),               # Tank Drop
     'terrordrop': ('TERROR DROP', 'soviet/svtrd', (186, 164, 156), .20, .60, 1.12, .2, None),               # Terror Drop
-    'elitetrain': ('ELITE|TRAINING', 'soviet/svetr', (220, 70, 40), .15, .95, 1.10, .3, None),              # Elite Reserves
-    'eftrain':    ('EFFICIENT|TRAINING', 'ebloc/ebtrn', (180, 180, 140), .10, .95, 1.10, .1, None),
+    'elitetrain': ('ELITE|TRAINING', 'soviet/svetr'),              # Elite Reserves
+    'eftrain':    ('EFFICIENT|TRAINING', 'ebloc/ebtrn'),
     'reinforce':  ('REINFORCE',   'ebloc/ebrnf',  (120, 160, 220), .18, .90, 1.05, .3, None),               # Invulnerable
     'nukedrones': ('NUKE DRONES', 'ebloc/ebdrn',  (190, 190, 140), .12, .85, 1.02, .2, None),               # Rad Attack
-    'minibots':   ('MINIBOTS',    'ebloc/ebmbt',  (150, 186, 160), .12, .90, 1.04, .1, None),               # EMP Mines
+    'minibots':   ('MINIBOTS',    'ebloc/ebmbt'),               # EMP Mines
     'enchant':    ('ENCHANTMENT', 'ebloc/ebenc', (190, 236, 60), .15, .90, 1.05, .3, None),             # Nuclear Path
-    'resistance': ('RESISTANCE',  'latin/lttrn',  (226, 170, 110), .10, .95, 1.08, .2, None),
-    'flame':      ('FLAME TURRET', 'latin/ltftu', (200, 186, 170), .08, .95, 1.06, .1, None),               # Flame Tower
-    'smoke':      ('SMOKE BOMBS', 'latin/ltsmk',  (206, 176, 160), .15, .80, 1.06, .1, None),               # Smoke Bombs
-    'ambush':     ('AMBUSH',      'latin/ltamb',  (150, 160, 140), .10, .85, 1.08, .1, None),               # Motor Ambush
+    'resistance': ('RESISTANCE',  'latin/lttrn'),
+    'flame':      ('FLAME TURRET', 'latin/ltftu'),               # Flame Tower
+    'smoke':      ('SMOKE BOMBS', 'latin/ltsmk'),               # Smoke Bombs
+    'ambush':     ('AMBUSH',      'latin/ltamb'),               # Motor Ambush
     'surge':      ('NAPALM SURGE', 'latin/ltsrg', (236, 120, 60),  .10, .90, 1.06, .2, None),               # Nuclear Path
-    'wall':       ('WALL|DESTROYER', 'latin/ltwal', (190, 160, 150), .08, .90, 1.06, .3, None),             # Wallbuster
-    'airborne':   ('AIRBORNE',    'allied/usab',  (150, 180, 214), .10, .90, 1.04, .1, None),               # Airborne
+    'wall':       ('WALL|DESTROYER', 'latin/ltwal'),             # Wallbuster
+    'airborne':   ('AIRBORNE',    'allied/usab'),               # Airborne
     'vehdrop':    ('VEHICLE DROP', 'allied/usvd', (196, 190, 176), .08, .95, 1.04, .1, None),               # Tank Drop
-    'overdrive':  ('OVERDRIVE',   'allied/eucov', (90, 206, 230),  .15, .90, 1.05, .3, None),               # Chronoboost
+    'overdrive':  ('OVERDRIVE',   'allied/eucov'),               # Chronoboost
     'rewind':     ('REWIND',      'allied/eucrw', (80, 150, 240),  .20, .90, 1.10, .5, None),               # Backwarp
-    'shield':     ('FORCE SHIELD', 'allied/eufsh', (140, 176, 220), .12, .90, 1.04, .2, None),              # Force Shield
+    'shield':     ('FORCE SHIELD', 'allied/eufsh'),              # Force Shield
     'scan':       ('ORBITAL SCAN', 'usa_t2/ussc', (140, 164, 226), .20, .90, 1.05, .4, None),               # Satellite Scan
     'mark':       ('TARGET MARK', 'usa_t2/usmk',  (120, 190, 160), .12, .85, 1.12, .2, None),               # Target Painter
 }
-VIEN = {'reinforce': ((150, 208, 255), 1.35), 'overdrive': ((120, 246, 255), 1.15), 'enchant': ((236, 255, 130), .55)}      # quang sang quanh xe: mau, do manh; can mat na <canh>_m.png
+VIEN = {'reinforce': ((150, 208, 255), 1.35), 'enchant': ((236, 255, 130), .55)}      # quang sang quanh xe: mau, do manh; can mat na <canh>_m.png
 
 def quang_vien(a, m, mau, k):
     """vien sang sat mep roi tan dan ra ngoai, khong phu len xe"""
@@ -44,22 +44,14 @@ def keo_vet(a, seed=3):
     for x in range(w - 1, -1, -1): t = np.maximum(a[:, x] * (b if x < w * .62 else 1), t * d); o[:, x] = np.maximum(a[:, x], t * np.array((.75, .92, 1.)) if x < w * .6 else a[:, x])
     return o
 
-def may(co, seed, keo=1.):
-    """nhieu khoi muot 0..1 cung co anh"""
-    g = np.random.default_rng(seed); o = 0
-    for i in range(5): n = int(co * 2**i) + 2; o = o + np.asarray(Image.fromarray((g.random((max(2, int(n * keo)), n)) * 255).astype(np.uint8)).resize((M.W, M.H), Image.BICUBIC), np.float32) / 255 * .5**i
-    return (o - o.min()) / np.ptp(o)
-def phuc_kich():
-    """Ambush: ba Camaleon (tranh cua tac gia mod) buoc ra tu man khoi trong rung; mat na tools/cameo_src/camaleon_mask.png"""
-    src = os.path.join(ROOT, 'tools', 'cameo_src'); t, m = Image.open(f'{src}/camaleon.jpg').convert('RGB'), Image.open(f'{src}/camaleon_mask.png').convert('L'); W, H = M.W, M.H; y = np.mgrid[0:H, 0:W][0] / H; k = may(3, 5)[..., None]; a = np.array((150, 164, 150), np.float32) * (1.12 - .42 * y[..., None]) * (.72 + .5 * k)
-    la = np.clip((may(7, 11, 1.6) - .56) * 9, 0, 1) * np.clip(1.25 - 1.5 * y, 0, 1); a = a * (1 - .62 * la[..., None]) + np.array((34, 50, 34)) * .62 * la[..., None]                                            # tan la mo phia sau
-    def nguoi(cx, dinh, cao, lat, mo):
-        nonlocal a
-        s = cao * H / 384; q = (int(480 * s), int(384 * s)); f, g = t.resize(q, Image.LANCZOS), m.resize(q, Image.LANCZOS); v = 255
-        if lat: f, g = f.transpose(Image.FLIP_LEFT_RIGHT), g.transpose(Image.FLIP_LEFT_RIGHT)
-        L, G = Image.new('RGB', (W, H)), Image.new('L', (W, H)); o = (int(cx * W - q[0] * (.45 if lat else .55)), int(dinh * H - 24 * s)); L.paste(f, o); G.paste(g, o); L, G = np.asarray(L, np.float32) * 1.22 + 10, np.asarray(G, np.float32)[..., None] / 255; L = L * (1 - mo) + np.array((158, 168, 154)) * mo; a = a * (1 - G) + L * G
-    def khoi(seed, duoi, day): nonlocal a; f = np.clip((may(4, seed) - .42 + (y - duoi) * 1.5) * 2.4, 0, 1)[..., None] * day; a = a * (1 - f) + np.array((196, 200, 188), np.float32) * (.82 + .3 * may(6, seed + 1)[..., None]) * f
-    nguoi(.17, .20, .82, False, .30); nguoi(.86, .17, .82, True, .30); khoi(3, .92, .75); nguoi(.52, .05, 1.12, False, 0); khoi(8, 1.16, .8); return a
+# tranh cua chu mod (ban 121), 480x384 don vi: khung cat (trai, tren, rong; cao = rong * .8), gamma nang vung toi, do bao hoa. Cat sao cho chu the nam tren dai ten (hang 41; hai dong: 34)
+TRANH = {
+    'elitetrain': (24, 34, 432, .70, .74), 'eftrain': (10, 52, 330, .80, 1.25), 'resistance': (52, 30, 384, .70, .88), 'airborne': (62, 8, 400, .92, 1.0), 'ambush': (44, 36, 392, .62, 1.12),
+    'flame': (36, 33, 436, .84, 1.08), 'minibots': (28, 16, 436, .80, 1.15), 'smoke': (10, 22, 470, .86, 1.10), 'wall': (40, 6, 400, .72, 1.05), 'overdrive': (16, 20, 450, .74, 1.0), 'shield': (38, 34, 404, .62, .95),
+}
+def tranh(n):
+    x, y, w, ga, bao = TRANH[n]; im = Image.open(os.path.join(ROOT, 'tools', 'cameo_src', 'chieu', n + '.jpg')).convert('RGB'); k = im.width / 480; a = np.pad(np.asarray(im), ((0, 200), (0, 0), (0, 0)), mode='edge'); b = [int(v * k) for v in (x, y, x + w, y + w * .8)]
+    a = np.asarray(Image.fromarray(a[b[1]:b[3], b[0]:b[2]]).resize((M.W, M.H), Image.LANCZOS), np.float32) / 255; l = (a @ M.V3(.3, .59, .11))[..., None]; a = a * ((l + 1e-3)**ga / (l + 1e-3)); l = (a @ M.V3(.3, .59, .11))[..., None]; return (l + (a - l) * bao).clip(0, 1) * 255
 
 def hau_ky(a, tong, ep, bao, sang, quang, tia, seed=0):
     a = a.astype(np.float32); l = (a @ M.V3(.3, .59, .11))[..., None]; g = np.random.default_rng(seed); yy, xx = np.mgrid[0:M.H, 0:M.W].astype(np.float32)
@@ -75,7 +67,9 @@ def hau_ky(a, tong, ep, bao, sang, quang, tia, seed=0):
 if __name__ == '__main__':
     d, out = sys.argv[2:4]
     for i, n in enumerate(sys.argv[4].split(',') if len(sys.argv) > 4 else CANH):
-        ten, f, *k = CANH[n]; doc = lambda q: Image.open(f'{d}/{q}.png').resize((M.W, M.H), Image.LANCZOS); a = phuc_kich() if n == 'ambush' else np.asarray(doc(n).convert('RGB')); p = f'{ROOT}/assets/{f}ic.pcx' if out == '-' else f'{out}/{f.split("/")[1]}ic.pcx'
+        ten, f, *k = CANH[n]; p = f'{ROOT}/assets/{f}ic.pcx' if out == '-' else f'{out}/{f.split("/")[1]}ic.pcx'
+        if n in TRANH: M.finish(tranh(n), ten, p, net=70, mo=True); print(n, 'tranh', p.split('/')[-1]); continue
+        doc = lambda q: Image.open(f'{d}/{q}.png').resize((M.W, M.H), Image.LANCZOS); a = np.asarray(doc(n).convert('RGB'))
         if n in VIEN: a = quang_vien(a.astype(np.float32), np.asarray(doc(n + '_m').convert('RGBA'), np.float32)[..., 3] / 255, *VIEN[n])
         if n == 'rewind': a = keo_vet(a.astype(np.float32))
         M.finish(hau_ky(a, *k, seed=i), ten, p, net=55, mo=True); print(n, p.split('/')[-1])
