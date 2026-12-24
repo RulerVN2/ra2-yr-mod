@@ -31,7 +31,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'ebstr':  dict(out='ebstrdie', W=206, H=196, kind='pop', up=4.8, to=(20, 27), spin=(4.0, 1.1), a=.62, fire=1.2, boom=18),   # thap hai sung bat ra, hai binh dong vi no theo
     'ltvul':  dict(out='ltvuldie', W=222, H=210, kind='pop', up=5.0, to=(20, 28), spin=(3.8, 1.2), a=.62, fire=1.45, boom=15),   # hop phong bat khoi mam, thung napalm no theo
     'ltmst':  dict(out='ltmstdie', W=224, H=212, kind='pop', up=3.9, to=(20, 30), spin=(3.1, .8), a=.62, fire=1.45, boom=20),   # thap vom bat ra, hai thung dau sau no theo
-    'ltjag':  dict(out='ltjagdie', W=200, H=192, kind='pop', up=5.2, to=(-18, 27), spin=(4.8, 1.2), a=.62, fire=1.15, boom=20),   # thap vom nhe bay cao, hai thung dau sau no theo
+    'ltjag':  dict(out='ltjagdie', W=200, H=192, kind='pop', up=5.2, to=(-18, 27), spin=(4.8, 1.2), a=.62, fire=1.15, boom=20),   # thap vom nhe bay cao, khoang may no theo
     'ebbgt':  dict(out='ebbgtdie', W=212, H=196, kind='pop', up=4.6, to=(18, 28), spin=(-3.8, .9), a=.62, fire=1.3, boom=22),   # thap bat ra, hai thung dau sau no theo
     'svhrv':  dict(out='svhrvdie', W=214, H=200, kind='pop', up=5.4, to=(18, 28), spin=(5.6, 1.2), a=.62, fire=1.3, boom=18),   # thap sung bat ra, thung quang no theo; tach san bang make_miners.py ... xac
     'alcmn':  dict(out='alcmndie', W=214, H=200, kind='pop', up=4.2, to=(-20, 28), spin=(2.8, .8), a=.62, fire=1.15, boom=14),   # thung hang bat tung khoi lung xe

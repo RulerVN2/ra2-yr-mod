@@ -1,6 +1,6 @@
 """Jaguar Tank cua Latin Union (ID LTJAG), xe tang chu luc re va nhanh, dung lai tu dau theo tranh cua chu mod. Khong dung khoi cua game goc hay cua mod nao.
 Giu tu tranh: thap vom tron, bat che nong, loa giam giat hai buong, nam banh lo ngoai voi khe rong sau banh dau, vet ran ri, soc do tren chan bun, sao do ben thap, sung may tren cua nap dan,
-cuon bat va thung go, hai thung dau sau duoi, banh du phong. Nong thu ve dung ti le trong game (docs/WORKFLOW.md).
+cuon bat va thung go, banh du phong. Hai thung dau sau duoi trong tranh da bo theo y chu mod. Nong thu ve dung ti le trong game (docs/WORKFLOW.md).
 Don vi do la don vi game, f huong ra truoc, y duong la ben trai xe. In ra diem ban (FLH). Dua qua tools/blender/to_khoi.py roi moi chep vao assets/.
 Chay: python3 tools/make_jaguar.py <normals.json> <thu_muc_ra>
 """
@@ -57,9 +57,11 @@ def hull():
     # san may: luoi toa nhiet, hai cua quat, ong xa ben trai
     q = rf & (f < -15) & (f > -25.6) & (a < 9.6); put(q, 57); put(q & (np.floor((f + 40) / 1.5) % 2 == 0), 92); put(q & (a < .6), 90)
     q = (abs(y - 18.6) < 1.8) & (f > -25.4) & (f < -17.6) & (abs(z - 11.4) < 1.8); put(q, 55); put(q & (np.floor((f + 40) / 1.2) % 2 == 0), 60)
-    # hai thung dau nam ngang sau duoi, dai mau phe; banh du phong dung tren san may
+    # duoi xe de tron (ban 123 bo hai thung dau): soc mau phe tren chan bun sau, den hau; banh du phong tren san may
+    q = h & (f < -27.4); put(q, 95); put(q & (z > top - 1.6), 92); put(q & (z < 5.6), 57); put(q & ((abs(a - 5.6) < .4) | (abs(z - 9.6) < .35)), 57)
+    for s in (-1, 1): put(seg(p, None, (-28.4, s * 8.6, 7.6), (-30.4, s * 8.6, 7), .9), 57)
     for s in (-1, 1):
-        d = np.hypot(f + 29, z - 14.6); q = (d < 3.6) & (y * s > 1.4) & (y * s < 11.4); put(q, 92); put(q & (z > 16.4), 89); put(q & (z < 12.6), 95); w = q & (abs(a - 6.4) < 1.5); put(w, 21); put(w & (z > 16.4), 19); put(q & ((abs(a - 3.4) < .45) | (abs(a - 9.4) < .45)), 57); put(q & ((a < 2) | (a > 10.8)) & (d < 2.4), 57)
+        q = m & (abs(a - 15.4) < 2.1) & (f < -24.6) & (y * s > 0); put(q, 20); put(q & (z < 11.4), 22); put(q & (abs(abs(a - 15.4) - 1.9) < .3), 57)
         t = (abs(y - s * 15) < 1.8) & (f < -30.4) & (f > -32.4) & (abs(z - 9.6) < 1.1); put(t, 57); put(t & (f < -31.6) & (abs(y - s * 15) < 1.3) & (abs(z - 9.6) < .7), 200)
     r = np.hypot(f + 20.6, y - 9.4); q = (r < 4.8) & (z > 13.4) & (z < 16); put(q, 60); put(q & (r > 4.1), 57); put(q & (r < 2.9), 57); put(q & (r < 2.6) & (z > 15), 91); put(q & (r < 1) & (z > 15), 57)
     put((np.hypot(f - TF, y) < 13.4) & (z > 13) & (z < 14.8) & (a < 11.4), 57)
