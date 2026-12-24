@@ -63,23 +63,25 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
 - Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Mọi phe có Apocalypse đều dùng bản này.
-- Hình tự tạc lại (`tools/make_apocalypse.py`) theo mẫu V9 của chủ mod: bốn cụm xích rời, tháp lớn có khối phóng tên lửa cao in búa liềm trên nóc, hai nòng dày có vành màu phe, hai quạt máy, thùng tròn ngang đuôi. Mẫu V9 gốc nằm ở commit `b83a53e`.
-- Khác V9: từ xám đều sang thép ô liu sẫm cùng nhà với Rhino, Medved, Groza; thêm gạch giáp hai hàng, biển sao, mắt xích dự phòng, trục treo giữa hai cụm xích, lưới tản nhiệt, hòm đồ và cuộn bạt, tháp chỉ huy có đại liên, ống phóng khói.
-- Bản 59 cho uy lực hơn: loa giảm giật ba khe (bản 60 thu nòng còn 66% vì trông quá to, xem `docs/WORKFLOW.md`); khối phóng rộng và cao hơn, tám ống miệng lớn thấy đầu đạn đỏ, kính ngắm đỏ; bàn húc thép có tám răng nhọn; tấm thép bắt bu lông ở hông; khe máy và ống xả rực đỏ.
-- Đối chiếu Mental Omega chỉ để so tông màu và mức chi tiết; không dùng hình hay file của MO.
+- Hình tạc lại lần hai ở bản 104 (`tools/make_apocalypse.py`) theo tranh và gói V2 của chủ mod: bốn cụm xích rời bốn bánh, chắn bùn sọc màu phe, biển sao, mũi dốc bốn hàng gạch giáp có cáp kéo vòng quanh, hàng gân húc bùn, sáu ống khói mỗi vai, tháp boong-ke vát cạnh đinh tán có sao hai má, hai khối phóng tên lửa bốn ống ở hai sườn tháp, vòm chỉ huy kính xanh, hộp ngắm, hai ăng-ten, khoang tụ Tesla hai bên thân, hai thùng dầu nằm ngang sau đuôi.
+- Khác gói V2: tạc mới từ đầu chứ không chép voxel của gói (gói có nhiều hạt lạc màu và dài 130 đơn vị). Bản này dài 108, bằng Apocalypse của Mental Omega (106); nòng ngắn và thon theo `docs/WORKFLOW.md`; thép ô liu sẫm cùng nhà với Rhino, Medved, Groza, Svarog. Chỉ số của gói (1150 máu, pháo 130, tầm 8, tên lửa 75) chưa lấy, vì giáp và sát thương đang theo thang chung của mod (`docs/ARMOR.md`).
+- Cuộn Tesla trên nòng và bên thân chỉ là trang trí, vì xe này dùng chung cho cả ba phe Xô Viết.
+- Hình cũ (khối phóng cao in búa liềm trên nóc) nằm ở commit `ffa4915` trở về trước.
+- Cameo từ tranh của chủ mod (`tools/cameo_src/apoc.jpg`, lật ngang cho xe quay phải; `python3 tools/make_infantry_cameo.py assets/soviet apoc`).
+- Đối chiếu Mental Omega chỉ để so cỡ, tông màu và mức chi tiết; không dùng hình hay file của MO.
 - Hiệu ứng riêng (`tools/make_apoc_fx.py`): lửa nòng `VF`/`VX` nhỉnh hơn cỡ của Rhino (bản 61 thu lại theo tỷ lệ của MO, xem `docs/TANK_SHOTS.md`), chỗ trúng `SVAPH`/`SVAPHE` có quả lửa, vòng bụi tạt ngang và mảnh vỡ, chỗ tên lửa rơi `SVAPM`. Lửa nòng giật thân xe (`SVApocKick`), xe trúng đạn lắc mạnh hơn Rhino một bậc (`SVApocHitWH`), đều không thêm sát thương.
-- Điểm bắn: pháo đôi `332,71,174`, tên lửa `6,62,243`.
+- Điểm bắn: pháo đôi `344,46,199`, tên lửa `2,130,215` (mặt hai khối phóng bên sườn).
 
 ### Loạt tên lửa bắn đất
 - Học cách Mental Omega cài: `IsGattling` với `Gattling.Cycle` của Ares. Đồng hồ cộng 1 mỗi khung hình khi xe còn nhắm, bắn hoặc nạp đạn, trừ 1 khi nghỉ (đọc từ gamemd.exe `0x737086`, `0x70DE70`).
 - Nhịp khi bắn liên tục: ba loạt pháo, rồi khoảng tám tên lửa phóng từng cặp, rồi lại pháo. Đổi mục tiêu giữa chừng thì số tên lửa có thể ít hoặc nhiều hơn.
-- Mỗi tên lửa 40 sát thương (tinh nhuệ 50), Mental Omega là 75. Đạn bắn cầu vồng, rơi lệch tối đa 0,6 ô nên dễ trượt mục tiêu đang chạy. Tầm bằng pháo (5,75).
+- Mỗi tên lửa 40 sát thương (tinh nhuệ 50), Mental Omega là 75. Đạn bắn cầu vồng, rơi lệch tối đa 0,6 ô nên dễ trượt mục tiêu đang chạy. Tầm bằng pháo (7,5).
 - Tính theo mô phỏng trong `tests/test_apocalypse.py`, so với bản gốc và coi như tên lửa trúng hết: xe giáp nặng khoảng +10%, xe giáp nhẹ khoảng +20%, lính khoảng +50% (gốc chỉ 25% sát thương lên lính), công trình khoảng -5%. Bản tinh nhuệ gần như không đổi.
 - Xe kiểu này không phát `Report` của vũ khí, nên tiếng pháo và tên lửa đặt ở mục art của lửa đầu nòng.
 - Tên lửa phòng không giữ như gốc.
 
-- Trục y của voxel và FLH: số dương nằm bên trái xe (lính tay phải của game gốc có FLH ngang âm). Phù hiệu có chiều như búa liềm phải tính theo đó; `tests/test_apocalypse.py` canh việc này.
-- Model khoảng 111.000 voxel, gần gấp đôi Rhino. Chưa thử trong game: cần xem FPS khi đông xe, xe đứng sát nhau, đi qua cầu, tên lửa bắn máy bay.
+- Trục y của voxel và FLH: số dương nằm bên trái xe (lính tay phải của game gốc có FLH ngang âm). Phù hiệu có chiều phải tính theo đó.
+- Model khoảng 112.000 voxel, gần gấp đôi Rhino. Chưa thử trong game: cần xem FPS khi đông xe, xe đứng sát nhau, đi qua cầu, tên lửa bắn máy bay.
 
 ## Rhino Tank (ID `HTNK`, hình `SVRHN`)
 - Giữ nguyên giá, máu, giáp, tốc độ, sát thương, tầm và nhịp bắn của bản gốc. Chỉ đổi hình, cameo, tiếng, hiệu ứng và cảm giác bắn.

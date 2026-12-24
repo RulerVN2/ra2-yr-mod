@@ -61,7 +61,6 @@ def m_flaktrack():
     def f(M): import make_flaktrack as F; C, (x, y), z = F.turret(); return [F.hull(), (C, (x + F.OFF, y), z)]
     return m_allied(f)
 def m_groza(): return m_allied(lambda M: [__import__('make_groza').hull(), __import__('make_groza').turret()])
-def m_apoc(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_apocalypse').hull(), __import__('make_apocalypse').turret())])      # doi ben y: trong game +y la ben trai xe, khong thi bua liem nguoc
 def m_v3(): return m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (__import__('make_v3').launcher(TH=.50, top=58),)])
 def m_demo(n): return lambda: m_allied(lambda M: [(C[:, ::-1], q, z) for C, q, z in (getattr(__import__('make_demo_trucks'), n)(),)])
 def m_morzh(): return m_allied(lambda M: [__import__('make_morzh').body()])
@@ -271,11 +270,6 @@ def u_rhino(pal):
     def fx(im, pj): p, d = dirn(pj, (52, 0, 21.2), (68, 0, 21.2)); muzzle(im, p, d, 14, 8, .35)
     def un(im, pj): dust(im, (40 * S, 33 * S), 17, (196, 197, 200), 6)
     return render(pal, m_rhino(), tundra(33, 18), 38, 15, 53, 32, 23.5, sunx=-.8, team=(206, 26, 22), key=KEY, under=un, over=fx, tone=0.81)
-def u_apoc(pal):
-    def fx(im, pj):
-        for s, k in ((-1, 1.), (1, .82)): p, d = dirn(pj, (55, 10.8 * s, 28.6), (72, 10.8 * s, 28.6)); muzzle(im, p, d, 13 * k, 8, .35)
-    def un(im, pj): dust(im, (40 * S, 35 * S), 19, (196, 197, 200), 6)
-    return render(pal, m_apoc(), tundra(47, 18), 37, 21, 49, 33.5, 25, sunx=-.8, team=(206, 26, 22), key=KEY, under=un, over=fx, tone=0.81)
 def u_groza(pal):
     def bolt(im, a, b, w, sd):                          # tia set gay khuc: quang xanh, loi trang
         g = np.random.default_rng(sd); a, b = np.array(a, float), np.array(b, float); d = b - a; m = np.array((-d[1], d[0])); n = 7; t = np.linspace(0, 1, n); o = g.uniform(-.17, .17, n) * np.sin(np.pi * t)**.5; P = a + d * t[:, None] + m * o[:, None]
@@ -445,7 +439,6 @@ UNITS = {
     'gunship': ('PRISM GUNSHIP', 'assets/allied/', 'eupgs', u_gunship), 'krechet': ('KRECHET', 'assets/soviet/', 'svkrc', u_krechet),
     'flaktrack': ('FLAK TRACK', 'assets/soviet/', 'svflt', u_flaktrack),
     'groza': ('TESLA GROZA', 'assets/soviet/', 'svgrz', u_groza),
-    'apoc': ('APOCALYPSE', 'assets/soviet/', 'svapx', u_apoc),
     'demo': ('DEMO TRUCK', 'assets/soviet/', 'svdmt', u_demo), 'warhead': ('WARHEAD', 'assets/soviet/', 'svwhc', u_warhead), 'blastrun': ('BLAST RUNNER', 'assets/soviet/', 'svbrn', u_blastrun),
     'v3': ('V3 LAUNCHER', 'assets/soviet/', 'svv3', u_v3), 'sentry': ('SENTRY GUN', 'assets/soviet/', 'svsnt', b_sentry, False),
     'warminer': ('WAR MINER', 'assets/soviet/', 'svhrv', u_warminer), 'chronominer': ('CHRONO MINER', 'assets/allied/', 'alcmn', u_chronominer),

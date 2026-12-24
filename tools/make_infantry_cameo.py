@@ -11,7 +11,7 @@ SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameo_src')
 UNITS = {'ranger': ('RANGER', 'usrng', .84, 1.10, .40), 'hunter': ('TANK HUNTER', 'usthn', .76, 1.14, .0), 'mortar': ('MORTARMAN', 'usmtr', .84, 1.10, .40), 'medic': ('COMBAT MEDIC', 'uscm', .80, 1.08, .40), 'prism': ('PRISM TROOPER', 'euprt', .84, 1.08, .0), 'peace': ('PEACETROOPER', 'usptr', .62, 1.10, .15),
          'tanya': ('TANYA', 'ustny', .82, 1.12, .0), 'volt': ('VOLT TROOPER', 'svvlt', .80, 1.12, .0), 'flame': ('FLAME TROOPER', 'svflm', .80, 1.12, .0), 'firebrand': ('FIREBRAND', 'svfbr', .78, 1.12, .0), 'liquidator': ('LIQUIDATOR', 'svliq', .80, 1.12, .0),
          'bombardier': ('BOMBARDIER', 'svbmb', .84, 1.12, .0),
-         'svarog': ('SVAROG', 'ebsvg', .66, 1.22, .0)}                    # xe, cung lam tu tranh cua chu mod
+         'svarog': ('SVAROG', 'ebsvg', .66, 1.22, .0), 'apoc': ('APOCALYPSE', 'svapx', .66, 1.20, .0)}                    # xe, cung lam tu tranh cua chu mod; tranh Apocalypse lat ngang cho xe quay phai
 SNOW = {'volt': 61, 'flame': 62, 'firebrand': 63}                    # tranh nen toi: tach nguoi bang <ten>_mask.png roi dat len nen chung cua phe Xo Viet (make_cameos.tundra)
 GREY = dict(band=(74, 76, 82), dark=.66)                              # dai ten xam chung cua moi cameo (ban 89)
 
@@ -24,6 +24,10 @@ def grade(p, gamma, sat, sky):
 
 def portrait(f):
     im = grade(f'{SRC}/{f}.jpg', *UNITS[f][2:])
+    if f == 'apoc':                                                   # troi va tuyet xam nhat nhu ca bo; cuon Tesla xanh dam thi giu
+        H, W, _ = im.shape; y = np.mgrid[0:H, 0:W][0] / H; loc = lambda m, r: np.array(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5)).filter(ImageFilter.GaussianBlur(r)), float)[..., None] / 255
+        g = (im @ [.3, .59, .11])[..., None]; d = (im[..., 2] - im[..., 0]) / np.maximum(g[..., 0], 40); m = loc(np.clip(d * 14 - .6, 0, 1) * np.clip((.62 - d) * 6, 0, 1), 1.2); im = im * (1 - .72 * m) + g * .72 * m
+        t = m * np.clip((.5 - y) * 6, 0, 1)[..., None] * .62; im = im * (1 - t) + (im * .55 + np.array((118, 122, 130))) * t
     if f == 'liquidator':                                             # tranh da co nen tuyet: chi khu anh xanh cua troi cho cung tong xam voi ca bo
         g = (im @ [.3, .59, .11])[..., None]; k = (np.clip((im[..., 2] - im[..., 0]) / 14, 0, 1) * np.clip((im[..., 2] - im[..., 1] + 10) / 12, 0, 1) * np.clip((g[..., 0] - 90) / 50, 0, 1))[..., None]; im = im * (1 - .85 * k) + g * .85 * k
     if f in SNOW:

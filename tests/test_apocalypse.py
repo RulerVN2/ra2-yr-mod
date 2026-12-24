@@ -1,4 +1,4 @@
-"""Apocalypse (APOC): suc manh nhu ban goc, diem ban khop hai nong va ong ten lua, bua liem khong bi soi guong."""
+"""Apocalypse (APOC): suc manh nhu ban goc, diem ban khop hai nong va hai khoi phong ten lua, dang xe theo tranh cua chu mod."""
 import os, struct, sys, unittest
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -54,7 +54,7 @@ class Apocalypse(unittest.TestCase):
         for s in (1, -1): b = tip[tip[:, 1] * s > 0]; self.assertTrue(np.allclose((b.min(0) + b.max(0))[1:] / 2, (s * M.GY, M.GZ), atol=.6))
         self.assertAlmostEqual(q[:, 0].max(), M.GF, delta=.6)
         for k in ('Primary', 'ElitePrimary'): self.assertEqual(P[k + 'FireFLH'], ','.join(str(round(6.034 * v)) for v in (M.GF, M.GY, M.GZ)))
-        for k in ('Secondary', 'EliteSecondary'): self.assertEqual(P[k + 'FireFLH'], ','.join(str(round(6.034 * v)) for v in (M.MF + 2, M.MY, M.MZ - 2.4)))
+        for k in ('Secondary', 'EliteSecondary'): self.assertEqual(P[k + 'FireFLH'], ','.join(str(round(6.034 * v)) for v in (M.MF + 2, M.MY, M.MZ)))
 
     def test_recoil(self):
         """cu giat phai qua nguong 0,01 cua game voi Weight 3,5 goc; cong thuc xem test_rhino.py"""
@@ -71,10 +71,13 @@ class Apocalypse(unittest.TestCase):
                 b = open(os.path.join(SV, f'{z}{d:02}.shp'), 'rb').read()
                 for i in range(struct.unpack_from('<4H', b)[3]): x, y, w, h = struct.unpack_from('<4H', b, 8 + 24 * i); self.assertTrue(not w or (x > 0 and y > 0 and x + w < F.W and y + h < F.W), (z, d, i))
 
-    def test_emblem_is_not_mirrored(self):
-        """+y nam ben trai xe. Nhin tu sau xe: than luoi liem o ben phai (y am), dau bua phia truoc ben trai (y duong)"""
-        q, c = points('svapxtur.vxl'); r = q[(c == 179) & (q[:, 2] > q[(c == 179), 2].max() - 1)]; m = (r.min(0) + r.max(0)) / 2; mid = r[abs(r[:, 0] - m[0]) < 1.5]
-        self.assertLess(mid[:, 1].min(), m[1] - 4); front = r[(r[:, 0] > m[0] + 1) & (r[:, 0] < m[0] + 4)]; self.assertGreater(front[:, 1].max(), m[1] + 5)
+    def test_design(self):
+        """bon cum xich roi; hai khoi phong moi ben bon dau dan do; cuon Tesla xanh tren hai nong va hai ben than; dai bang xe MO (khoang 106), khong dai bang goi V2 (130)"""
+        h, hc = points('svapx.vxl'); q, c = points('svapxtur.vxl'); g = h[(abs(h[:, 1]) > 26) & (h[:, 2] < 6)]; self.assertGreater(len(g), 500); self.assertLess((abs(g[:, 0]) < 1).sum(), 30, 'cum xich truoc va sau phai roi nhau')
+        for s in (1, -1):
+            r = q[np.isin(c, (200, 201, 202)) & (q[:, 1] * s > 0)]; self.assertGreater(len(r), 60); self.assertTrue(np.allclose((r.min(0) + r.max(0))[1:] / 2, (s * M.MY, M.MZ), atol=.8)); self.assertLessEqual(r[:, 0].max(), M.MF + 3)
+            for a, b, m in ((q, c, 20), (h, hc, 10)): self.assertGreater((np.isin(b, (10, *range(192, 200))) & (a[:, 1] * s > 2)).sum(), m)
+        a = np.concatenate([h, q]); self.assertTrue(100 < np.ptp(a[:, 0]) < 112); self.assertLess(np.ptp(a[:, 1]), 64)
 
 
 if __name__ == '__main__': unittest.main()
