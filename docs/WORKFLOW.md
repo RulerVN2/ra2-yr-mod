@@ -72,6 +72,7 @@ Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script
 
 - Dấu `-` là ghi thẳng vào `assets`; thay bằng một thư mục để xem thử. Bỏ trống tên là làm cả bộ (khoảng một phút).
 - **Xe:** nặn lại từ chính script của xe ở độ nét gấp ba, nên sửa model xong chỉ cần chạy lại là cameo khớp. Abrams, Apache, F-22, Stingray lấy từ VXL và bo tròn bớt voxel.
+- **Cameo xe không quay cùng một hướng** (người dùng dặn, bản 98): khoảng nửa quay trái, nửa quay phải, xen kẽ theo từng phe như Mental Omega. Danh sách quay trái là `TRAI` trong `tools/restamp_cameos.py` (lật ảnh trước khi in chữ, vạch tinh nhuệ vẫn ở góc trái). Đơn vị mới: chọn hướng ngược với xe đứng cạnh nó trên thanh bên.
 - **BỘ CAMEO CHUẨN TỪ BẢN 89 là ảnh của tác giả mod** (62 đơn vị, 101 file), chữ và dải tên là của mod. `make_cameos.py` không ghi đè vào `assets/` nữa, trừ đơn vị mới ghi tên trong `MOI`. Nhận bộ ảnh mới có chữ in sẵn thì chạy `python3 tools/restamp_cameos.py <thư mục PCX> -`: công cụ gỡ dải tên cũ và in lại đúng font 5 điểm ảnh, dải xám. Người dùng chọn font cũ; ở font của bộ gốc chữ N trông như M.
 - **Nền theo phe** cho cameo mới: `nen('america_desert' | 'europe_alpine' | 'soviet_tundra' | 'yuri_volcanic')`, ảnh trong `tools/cameo_bg/`. Nhà và xe dùng chung của Đồng Minh lấy nền Châu Âu hoặc sa mạc đều được. Đầu xe hướng ra trước, sang phải.
 - **KHÔNG vẽ hiệu ứng bắn trong cameo** (người dùng dặn, bản 88): không lửa đầu nòng, tia, đạn, tên lửa bay, vệt khói. Chỉ có đơn vị trên nền.

@@ -251,7 +251,7 @@ def m_radartruck():
         import make_radar_truck as T; r, (x, y), z = T.radar(); t, (u, v), w = T.turret(); return [T.hull(), (r, (x + T.RF, y), z + T.RZ), (t, (u + T.OFF, v), w)]
     return m_allied(f)
 def u_radartruck(pal):
-    return render(pal, m_radartruck(), nen('europe_alpine'), -40, 15, 45, 30, 23.5, sunx=.7, tone=.8, glass=(38, 58, 88), team=(38, 92, 214))
+    return render(pal, m_radartruck(), nen('europe_alpine'), 34, 15, 45, 30, 23.5, sunx=-.7, tone=.7, glass=(38, 58, 88), team=(38, 92, 214))
 def m_warminer():
     def f(M): import make_miners as N; C, (x, y), z = N.turret(); return [N.war(), (C, (x + N.OFF, y), z)]
     return m_allied(f)

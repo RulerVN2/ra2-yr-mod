@@ -10,6 +10,17 @@ from make_cameos import UNITS, chu, dai, luu
 PHU = {40: (.323, 7.2), 41: (.322, 10.5), 42: (.301, 10.8), 43: (.324, 9.8), 44: (.353, 10.1), 45: (.389, 9.1), 46: (.396, 8.9), 47: (.282, 6.8)}
 TEN = {e[2]: e[0] for e in UNITS.values()} | {'svbmb': 'BOMBARDIER', 'euprt': 'PRISM TROOPER'}
 
+# Quay dau xe ve ben trai cho thanh ben do deu tam tap (ban 98): Mental Omega cung nua trai nua phai. Chia xen ke theo thu tu nut cua tung phe.
+TRAI = {'svrhn', 'svv3', 'svkrc', 'svdmt', 'svwhc', 'svmrz', 'usbdg', 'usbrd', 'uslbk', 'usapc', 'usf22', 'acprs', 'euchr'}
+
+def quay(a, elite):
+    """lat guong anh da go chu; vach cap tinh nhue ve lai o goc trai tren nhu cu"""
+    a = a[:, ::-1].copy()
+    if elite:
+        for y0 in (3, 6, 9):
+            for i in range(-4, 5): k = y0 + (abs(i) + 1) // 2; a[k + 2, 7 + i] = (30, 20, 0); a[k, 7 + i] = (255, 230, 60); a[k + 1, 7 + i] = (255, 200, 0)
+    return a
+
 def go_chu(a):
     """tra lai phan anh duoi dai ten; diem nam duoi chu va vien chu thi noi suy tu diem sach gan nhat"""
     a = a.copy(); che = np.zeros(a.shape[:2], bool); trang = np.zeros_like(che); trang[41:46] = a[41:46].min(2) > 200
@@ -31,5 +42,8 @@ if __name__ == '__main__':
     for p in sorted(glob.glob(src + '/**/*.pcx', recursive=True)):
         f = os.path.basename(p).lower(); u = f[:-6]
         if chon and u not in chon: continue
-        a = go_chu(np.array(Image.open(p).convert('RGB'), np.float32)); dai(a); u == 'svfbr' and xoa_vet(a); chu(a, TEN[u]); luu(a, nha[f] if out == '-' else f'{out}/{f}'); n += 1
+        el = u in TRAI and f[-6:-4] == 'el'                                                        # ban tinh nhue: lay anh thuong roi ve vach, khong lat vach theo
+        a = go_chu(np.array(Image.open(p[:-6] + 'ic.pcx' if el else p).convert('RGB'), np.float32))
+        if u in TRAI: a = quay(a, el)
+        dai(a); u == 'svfbr' and xoa_vet(a); chu(a, TEN[u]); luu(a, nha[f] if out == '-' else f'{out}/{f}'); n += 1
     print(n, 'cameo')
