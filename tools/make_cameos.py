@@ -449,19 +449,6 @@ def b_drop(pal):
     sky = allied(24, 24, 'co'); return house(pal, 'assets/allied/ggafdc.shp', drops(sky, ((39, 9, 5, 5, 1), (50, 21, 6, 5, 1)), WB), 33, 1, 2, (60, 70, 80), False)
 
 # ---------- support power ----------
-def p_shift(pal):
-    """toan linh tan vao cot sang tren vong luc giac: mot tong xanh ngoc, bong nguoi toi"""
-    img = scene(24, (6, 14, 40), (30, 84, 132), (22, 40, 66), 17, cloud=(.45, (60, 120, 170), .5), far=('hill', (16, 40, 74), 9, 5)); x, y = xx / S, yy / S; c = (30., 31.)
-    col = np.exp(-((x - c[0]) / 11)**4) * (y < 33); add(img, col * (.25 + .5 * y / 33), (40, 150, 205)); add(img, np.exp(-((x - c[0]) / 4.5)**2) * (y < 32), (70, 150, 170))
-    for r, k in ((11.5, .7), (17, 1.), (23, .75)):
-        u, v = x - c[0], (y - c[1]) / .42; h = np.maximum(abs(v), abs(u) * .866 + abs(v) * .5) - r * .866; m = np.exp(-(h / .75)**2); add(img, soft(m, 7) * k, (20, 140, 210)); img[:] = mix(img, (196, 250, 255), m * k)
-    g = np.random.default_rng(5)
-    for i in range(46): a, b, l = g.uniform(17, 43), g.uniform(2, 27), g.uniform(1, 5); add(img, np.exp(-((x - a) / .28)**2) * ((y > b) & (y < b + l)), (110, 200, 220))
-    def man(px, py, k):
-        o = Image.new('L', (W, H)); q = ImageDraw.Draw(o); P = lambda pts: q.polygon([((px + a * k) * S, (py + b * k) * S) for a, b in pts], fill=255)
-        q.ellipse([(px - 1.5 * k) * S, (py - 16.4 * k) * S, (px + 1.5 * k) * S, (py - 13 * k) * S], fill=255); P([(-2.9, -12.8), (2.9, -12.8), (2.1, -6.6), (-2.1, -6.6)]); P([(-2.2, -7), (-.1, -7), (-1, 0), (-3, 0)]); P([(.1, -7), (2.2, -7), (3.2, 0), (1.2, 0)]); P([(-3, -12.4), (-1.9, -12), (-2.6, -7.4), (-3.9, -7.8)]); P([(-3.6, -9.2), (6.6, -11.4), (6.7, -10.4), (-3.4, -7.8)])
-        m = np.array(o, np.float32) / 255; e = np.clip(soft(m, 5) * 2 - m, 0, 1) * (1 - m); add(img, e, (90, 210, 235)); img[:] = mix(img, (8, 26, 48), m * np.clip((y - py + 17 * k) / (9 * k), .35, 1))
-    man(20.5, 31.5, 1.02); man(40., 31.5, 1.02); man(30, 34.5, 1.3); return img
 def p_chrono(fn): return lambda pal: getattr(__import__('make_chrono_cameos'), fn)(sys.modules[__name__], pal)
 def p_airborne(pal): return drops(scene(44, (36, 92, 168), (176, 210, 232), (96, 112, 84), 4, cloud=(.42, (246, 249, 252), .85), far=('hill', (92, 124, 140), 7, 5)), ((49, 8, 5.4, 5, 1), (10, 13, 6.4, 5, 1), (29, 9, 10.5, 7, 1)), WB)
 def p_vehicle(pal):
@@ -497,7 +484,7 @@ UNITS = {
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),
     'patriot': ('PATRIOT', 'assets/allied/', 'alptr', b_patriot, False), 'sovlab': ('CITADEL', 'assets/soviet/', 'svlab', b_sovlab, False), 'commissar': ('COMMISSARIAT', 'assets/soviet/', 'svcom', b_commissar, False), 'flak': ('FLAK CANNON', 'assets/soviet/', 'svflk', b_flak, False),
     'shieldcmd': ('SHIELD CMD', 'assets/allied/', 'eushc', b_shield, False), 'purifier': ('ORE PURIFIER', 'assets/allied/', 'alpur', b_purifier, False), 'force': ('FORCE SHIELD', 'assets/allied/', 'eufsh', p_force, False),
-    'warshop': ('WARSHOP', 'assets/allied/', 'eucws', b_warshop, False), 'shift': ('CHRONO SHIFT', 'assets/allied/', 'eucsh', p_shift, False), 'rewind': ('REWIND', 'assets/allied/', 'eucrw', p_chrono('rewind'), False), 'overdrive': ('OVERDRIVE', 'assets/allied/', 'eucov', p_chrono('overdrive'), False),
+    'warshop': ('WARSHOP', 'assets/allied/', 'eucws', b_warshop, False), 'rewind': ('REWIND', 'assets/allied/', 'eucrw', p_chrono('rewind'), False), 'overdrive': ('OVERDRIVE', 'assets/allied/', 'eucov', p_chrono('overdrive'), False),
     'ranger': ('RANGER', T1, 'usrng', man('ranger')), 'tanya': ('TANYA', T3, 'ustny', man('tanya')), 'volt': ('VOLT TROOPER', 'assets/soviet/', 'svvlt', man('volt')), 'flame': ('FLAME TROOPER', 'assets/soviet/', 'svflm', man('flame')), 'liquidator': ('LIQUIDATOR', 'assets/soviet/', 'svliq', man('liquidator')), 'firebrand': ('FIREBRAND', 'assets/soviet/', 'svfbr', man('firebrand')), 'hunter': ('TANK HUNTER', T1, 'usthn', man('hunter')), 'mortar': ('MORTARMAN', T1, 'usmtr', man('mortar')), 'medic': ('COMBAT MEDIC', T2, 'uscm', man('medic')), 'peace': ('PEACETROOPER', T3, 'usptr', man('peace')),
     'airborne': ('AIRBORNE', 'assets/allied/', 'usab', p_airborne, False), 'vehdrop': ('VEHICLE DROP', 'assets/allied/', 'usvd', p_vehicle, False), 'scan': ('ORBITAL SCAN', T2, 'ussc', p_old('make_orbital_cameos', 'power_scan'), False), 'mark': ('TARGET MARK', T2, 'usmk', p_old('make_orbital_cameos', 'power_mark'), False),
 }

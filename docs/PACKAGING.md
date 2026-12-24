@@ -3,7 +3,7 @@
 `tools/pack_mod.py` tạo hai bản từ cùng một nguồn:
 
 ```bash
-python3 tools/pack_mod.py --base base --out dist --extra <thư mục chứa ltnk*>
+python3 tools/pack_mod.py --base base --out dist --extra <thư mục chứa ltnk* và ggi.shp>
 ```
 
 | Bản | Nội dung | Dùng khi |

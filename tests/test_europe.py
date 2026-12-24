@@ -50,7 +50,7 @@ class Europe(unittest.TestCase):
         # Dich chuyen can du cap ChronoSphere + ChronoWarp, noi bang SW.PostDependent; chi bo binh va khong giet ho
         a = R[b['SuperWeapon']]; w = R[a['SW.PostDependent']]; self.assertEqual((a['Type'], w['Type']), ('ChronoSphere', 'ChronoWarp'))
         self.assertEqual((a['Action'], w['Action']), ('Custom', 'Custom'), 'neu trung Action voi Chronosphere goc, game goi nham chieu')
-        self.assertEqual((a['SW.AffectsTarget'], a['Chronosphere.KillOrganic'], a['SW.AffectsHouse']), ('infantry', 'no', 'owner')); self.assertTrue(F(a['SidebarPCX']))
+        self.assertEqual((a['SW.AffectsTarget'], a['Chronosphere.KillOrganic'], a['SW.AffectsHouse']), ('infantry', 'no', 'owner')); self.assertEqual(a['SidebarImage'], 'CHROICON')
         for n in (b['SuperWeapon'], a['SW.PostDependent']): self.assertIn(n, R['SuperWeaponTypes'].values())
         for n in (a['Chronosphere.BlastSrc'], a['Chronosphere.BlastDest']): self.assertIn(n, R['Animations'].values()); c = struct.unpack_from('<4H', open(os.path.join(ROOT, 'assets', 'allied', A[n]['Image'].lower() + '.shp'), 'rb').read())[3]; self.assertEqual(int(A[n]['End']), c - 1)
         for n in ('GACWSP_A', 'GACWSP_AD'): self.assertNotIn('CustomPalette', A[n])

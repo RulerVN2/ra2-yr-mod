@@ -13,7 +13,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 ## Quân riêng
 | Tầng | Đơn vị | Điều kiện |
 |---|---|---|
-| 1 | GI, Guardian GI, Grizzly Tank, IFV (dùng chung với Hàn Quốc) | như game gốc |
+| 1 | GI, Guardian GI, Grizzly Tank, IFV (dùng chung với Hàn Quốc) | như game gốc, trừ Guardian GI (mục dưới) |
 | 1 | Radar Truck (ID `EURDT`) | War Factory |
 | 2 | Sniper (ID `SNIPE`), Arbalest (tên cũ Tank Destroyer, ID `TNKD`) | Air Force Command |
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
@@ -202,3 +202,18 @@ Bộ binh công thành tầm xa, vai trò như Siege Cadre của Mental Omega: �
 - Model riêng cho Tier 1, Sniper và Grand Cannon.
 - AI: các đội "Nation British" trong `aimd.ini` không còn chạy vì Anh bị ẩn; AI Hàn Quốc vẫn có đội gọi Mirage và Prism mà nó không xây được.
 - Chưa thử trong game.
+
+## Guardian GI (ID `GGI`), bản 120
+Theo ý tác giả: chỉ cầm súng chống tăng và chỉ dùng vũ khí đó, như Mental Omega.
+
+| | Game gốc | Mod | MO |
+|---|---|---|---|
+| Đứng | súng máy | tên lửa 40, nạp 50, tầm 5 | 40 / 50 / 5 |
+| Hạ súng | tên lửa 40, nạp 40, tầm 8 | tên lửa 40, nạp 35, tầm 6 | 40 / 35 / 6 |
+| Bắn máy bay | như trên | tầm cộng 3 ô | cộng 3 ô |
+| Tinh nhuệ | nạp nhanh gấp đôi | sát thương x1,4 | như mod |
+
+- Yếu với bộ binh (đầu đạn `GUARDWH` 20%): luôn cần GI hoặc xe súng máy đi kèm. Mỹ không có đơn vị này (dùng Tank Hunter).
+- **Hình:** `tools/make_ggi.py` ghép nửa người lúc hạ súng của sprite gốc lên đôi chân đang đứng, đi, bắn; vẽ lại ống phóng ở các khung chết, reo mừng, xếp bao cát. Cùng cách với các bản GGI vác tên lửa phổ biến trong cộng đồng, nhưng tự dựng, không lấy file của mod khác.
+- **`ggi.shp` không nằm trong repo** vì là hình gốc của game đã sửa (giống `ltnk*`), chỉ đi kèm bản đóng gói. Tự tạo: `python3 tools/make_ggi.py <ggi.shp gốc> <ggi.shp ra>`. Thiếu file này thì game dùng hình gốc.
+- Cameo Tactical Chrono Shift từ bản 120 là cameo gốc của game (`CHROICON`).

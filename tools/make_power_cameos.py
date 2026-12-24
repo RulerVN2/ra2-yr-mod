@@ -27,7 +27,6 @@ CANH = {
     'wall':       ('WALL|DESTROYER', 'latin/ltwal', (190, 160, 150), .08, .90, 1.06, .3, None),             # Wallbuster
     'airborne':   ('AIRBORNE',    'allied/usab',  (150, 180, 214), .10, .90, 1.04, .1, None),               # Airborne
     'vehdrop':    ('VEHICLE DROP', 'allied/usvd', (196, 190, 176), .08, .95, 1.04, .1, None),               # Tank Drop
-    'chrono':     ('CHRONO SHIFT', 'allied/eucsh', (150, 200, 240), .12, .90, 1.06, .5, None),              # Chronoshift
     'overdrive':  ('OVERDRIVE',   'allied/eucov', (90, 206, 230),  .15, .90, 1.05, .3, None),               # Chronoboost
     'rewind':     ('REWIND',      'allied/eucrw', (80, 150, 240),  .20, .90, 1.10, .5, None),               # Backwarp
     'shield':     ('FORCE SHIELD', 'allied/eufsh', (140, 176, 220), .12, .90, 1.04, .2, None),              # Force Shield

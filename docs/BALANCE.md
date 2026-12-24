@@ -22,17 +22,17 @@ Số giây để **10 lính** (chưa lên cấp trừ khi ghi rõ, bắn liên t
 | Rocketeer | 8 → 11 | 20 → 27 | 2,3 → 2,7 |
 | Rocketeer tinh nhuệ | 3,2 → 4,3 | 8 → 11 | 0,9 → 1,1 |
 
-Để so sánh: 10 Tank Hunter hạ Rhino trong 2 giây, 10 Guardian GI hạ súng trong 2,7 giây (không đổi).
+Để so sánh: 10 Tank Hunter hạ Rhino trong 2 giây, 10 Guardian GI hạ súng trong 2,7 giây (không đổi). Guardian GI đổi vũ khí ở bản 120, xem `EUROPE.md`.
 
 ## Không đổi
 - Sát thương lên bộ binh, công trình; tầm bắn, tốc độ bắn, giá, máu.
 - Lô cốt, Sentry Gun, Gatling, trực thăng: vẫn dùng `SA`/`SSA` gốc.
-- Lính chống tăng: Tank Hunter, Guardian GI hạ súng, Tesla Trooper, Boris, Tanya, SEAL.
+- Lính chống tăng: Tank Hunter, Guardian GI, Tesla Trooper, Boris, Tanya, SEAL.
 
 ## Cách cài
 | Đầu đạn | Vũ khí | Giáp nhẹ / vừa / nặng |
 |---|---|---|
-| `RifleWH` | GI đứng, Guardian GI đứng, Conscript, Ranger, IFV và Bradley chở lính súng máy | 40 / 15 / 12% |
+| `RifleWH` | GI đứng, Conscript, Ranger, IFV và Bradley chở lính súng máy | 40 / 15 / 12% |
 | `RifleDepWH` | GI hạ súng | 25 / 10 / 8% |
 | `RifleBldWH` | GI, Conscript trong nhà | 30 / 12 / 10% |
 | `SAFlame` | Initiate, IFV chở Initiate | 40 / 12 / 10% |

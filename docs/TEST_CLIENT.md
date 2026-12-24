@@ -18,7 +18,7 @@ Nút **English / Tiếng Việt** ở đầu cửa sổ đổi cả giao diện,
 | Vào trận | Đóng trận cũ nếu còn, ghi `spawn.ini` + `spawnmap.ini`, chạy `Syringe.exe "gamemd.exe" -SPAWN -LOG` (thêm `-win` nếu chọn cửa sổ) |
 | Đóng game | Tắt `gamemd.exe` |
 | Mở menu game | Chạy game theo cách thường, có menu |
-| Cập nhật mod | Tải nhánh `main`, chỉ thay file đã đổi, cất bản cũ vào `_mod_client/backup`. Không đụng `ltnk*`. `soundmd.ini`, `aimd.ini` và `test.ini` được trộn thêm phần của mod, giữ phần còn lại |
+| Cập nhật mod | Tải nhánh `main`, chỉ thay file đã đổi, cất bản cũ vào `_mod_client/backup`. Không đụng `ltnk*` và `ggi.shp`. `soundmd.ini`, `aimd.ini` và `test.ini` được trộn thêm phần của mod, giữ phần còn lại |
 | Gói báo lỗi | Gom log, `except.txt`, 4 ảnh chụp mới nhất, `spawn.ini`, phiên bản DLL vào `_mod_client/bao_loi`. Tên tài khoản Windows trong log được thay bằng `USER`; không kèm `.dmp` |
 
 ## Màn hình

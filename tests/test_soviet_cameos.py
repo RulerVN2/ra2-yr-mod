@@ -20,7 +20,7 @@ class SovietCameos(unittest.TestCase):
 
     def test_power_cameos(self):
         """cameo chieu ho tro theo cach Mental Omega: net mem nhu tranh (MO trung binh 19), khong hai chieu nao trung canh"""
-        G = [np.array(Image.open(p).convert('RGB'), float)[3:34, 3:57] for p in [os.path.join(SV, k + 'ic.pcx') for k in CHIEU] + [os.path.join(SV, '..', 'ebloc', k + 'ic.pcx') for k in ('ebtrn', 'ebrnf', 'ebdrn', 'ebmbt', 'ebenc')] + [os.path.join(SV, '..', 'latin', k + 'ic.pcx') for k in ('lttrn', 'ltftu', 'ltsmk', 'ltamb', 'ltsrg', 'ltwal')] + [os.path.join(SV, '..', 'allied', k + 'ic.pcx') for k in ('usab', 'usvd', 'eucsh', 'eucov', 'eucrw', 'eufsh')] + [os.path.join(SV, '..', 'usa_t2', k + 'ic.pcx') for k in ('ussc', 'usmk')]]; T = []
+        G = [np.array(Image.open(p).convert('RGB'), float)[3:34, 3:57] for p in [os.path.join(SV, k + 'ic.pcx') for k in CHIEU] + [os.path.join(SV, '..', 'ebloc', k + 'ic.pcx') for k in ('ebtrn', 'ebrnf', 'ebdrn', 'ebmbt', 'ebenc')] + [os.path.join(SV, '..', 'latin', k + 'ic.pcx') for k in ('lttrn', 'ltftu', 'ltsmk', 'ltamb', 'ltsrg', 'ltwal')] + [os.path.join(SV, '..', 'allied', k + 'ic.pcx') for k in ('usab', 'usvd', 'eucov', 'eucrw', 'eufsh')] + [os.path.join(SV, '..', 'usa_t2', k + 'ic.pcx') for k in ('ussc', 'usmk')]]; T = []
         for a in G: l = a @ (.3, .59, .11); T.append(abs(np.diff(l, axis=1)).mean()); self.assertLess(T[-1], 42); self.assertTrue(60 < l.mean() < 170)
         self.assertLess(np.mean(T), 28)
         for i, a in enumerate(G):

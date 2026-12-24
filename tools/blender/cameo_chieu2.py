@@ -272,20 +272,6 @@ def dong_ho(X, R, mat, bac, den_, so, gio, phut, kieu='la'):
     for i, s in enumerate(so): a = i * pi / 6; o = chu3(den_, s, X @ T_(R * .70 * sin(a), -.09, R * .70 * cos(a)) @ (Ry(math.degrees(a)) if kieu == 'la' else Matrix()), R * .27); O.append(o)
     for g, L, w in ((gio, .50, .15), (phut, .80, .10)): b = X @ T_(0, -.45, 0) @ Ry(g); O.append(dat(loft([[(-w, s, -.16 * R), (w, s, -.16 * R), (w * 1.6, s, L * R * .72), (0, s, L * R), (-w * 1.6, s, L * R * .72)] for s in (-.04, .04)]), den_, False, .01, b))
     O.append(cau(bac, A((0, 0, -.5)), .06 * R)); return O
-def meo(O, f):
-    """be cong moi vat theo ham f(toa do the gioi)"""
-    dg = bpy.context.evaluated_depsgraph_get()
-    for o in O:
-        if o.type == 'FONT': me = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); me.transform(o.matrix_world); q = bpy.data.objects.new('m', me); bpy.context.scene.collection.objects.link(q); bpy.data.objects.remove(o); o = q
-        for v in o.data.vertices: v.co = f(v.co)
-LM = 'XII I II III IIII V VI VII VIII IX X XI'.split()
-def chrono():
-    """dong ho qua quyt be cong trong nang luong xanh trang (loai canh: Chronoshift)"""
-    troi((20, 80, 170), (60, 150, 220), (8, 36, 100), .9, 1.8, .9, 1., quang=((200, 240, 255), (.05, 1, .15)), qk=1., qr=30); s1 = vl('s', (170, 226, 255), phat=14); O = dong_ho(Rz(-10) @ Rx(-12), 3.7, vl('m', (206, 212, 214), .1, .4, san=.2, go=.1, co=1.2), vl('b', (206, 184, 128), .9, .25, co=2), vl('d', (24, 30, 40), .3, .4), LM, -62, 32)
-    meo(O, lambda v: Vector((v.x * (1.06 + .05 * v.z) + .30 * sin(v.z * .9), v.y, v.z * (.80 - .035 * v.x) - .055 * v.x * abs(v.x) * .6 + .22 * sin(v.x * 1.1)))); g = random.Random(3)
-    for i in range(9): a = i * 2 * pi / 9 + .2; d = Vector((cos(a), 0, sin(a) * .85)); tia(s1, d * 3.9 + Vector((0, -.6, 0)), d * g.uniform(5.2, 6.8) + Vector((g.uniform(-.8, .8), -.4, g.uniform(-.6, .6))), .08, .12, i + 11, 1)
-    den('AREA', (-6, -7, 7), (0, 0, 0), 1300, (236, 246, 255), 4); den('AREA', (6, 5, 5), (0, 0, 0), 1900, (120, 200, 255), 5); den('AREA', (5, -6, -4), (0, 0, 0), 420, (130, 190, 255), 4); may((.6, -11.6, .6), (0, 0, -.35), 45)
-
 def overdrive():
     """xe tang chau Au trong quang xanh lo, vet toc do keo sau (loai canh: Chronoboost); vet keo lam o make_power_cameos"""
     troi((10, 60, 90), (40, 150, 180), (4, 30, 52), .8, 2.2, .9, .9, quang=((130, 236, 250), (.1, 1, -.02)), qk=.8, qr=30); vien(lambda: khoi(['allied/euchr', 'allied/euchrtur'], T_(0, 0, -.4) @ Rz(56) @ Matrix.Scale(.092, 4), (60, 110, 190), 1.2, .5, .2, .5)); n = vl('n', (24, 110, 140), .4, .25, san=.5, go=.8, co=.8); dat_nen(n, -.5, 60, .22, 160); s1 = vl('s', (120, 240, 255), phat=6); g = random.Random(4)
@@ -303,6 +289,6 @@ def shield():
     tron(nha[0], (-.4, 1.2, 3.1), (-.4, 1.2, 5.2), [(0, .22), (1, .06)], 12); m = bpy.data.materials.new('vom'); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); N = lambda t: nt.nodes.new('ShaderNode' + t); L = nt.links; lw = N('LayerWeight'); lw.inputs[0].default_value = .34; mr = N('MapRange'); mr.inputs[3].default_value = .12; mr.inputs[4].default_value = 1.; L.new(lw.outputs['Facing'], mr.inputs[0]); e = N('Emission'); e.inputs[0].default_value = (*lin((50, 124, 236)), 1); e.inputs[1].default_value = 1.5; t = N('BsdfTransparent'); t.inputs[0].default_value = (.62, .80, 1, 1); mx = N('MixShader'); L.new(mr.outputs[0], mx.inputs[0]); L.new(t.outputs[0], mx.inputs[1]); L.new(e.outputs[0], mx.inputs[2]); o = N('OutputMaterial'); L.new(mx.outputs[0], o.inputs[0])
     cau(m, (0, .6, 0), (7.4, 7.4, 6.2), n=96); vong(vl('s', (170, 214, 255), phat=5), (0, .6, .06), 7.45, .07); den('SUN', (-5, -7, 9), (0, 0, 0), 3., (255, 246, 230), 5); den('POINT', (0, -.5, 4.4), (0, 0, 0), 500, (110, 180, 255), 1); may((-1.3, -16.6, 2.9), (.1, 0, 2.2), 37)
 
-CANH = dict(overload=overload, tankdrop=tankdrop, elitetrain=elite, eftrain=train, reinforce=reinforce, nukedrones=drones, minibots=minibots, enchant=enchant, resistance=resistance, flame=flame, smoke=smoke, surge=surge, wall=wall, airborne=airborne, vehdrop=vehdrop, chrono=chrono, overdrive=overdrive, rewind=rewind, shield=shield, scan=scan, mark=mark)
+CANH = dict(overload=overload, tankdrop=tankdrop, elitetrain=elite, eftrain=train, reinforce=reinforce, nukedrones=drones, minibots=minibots, enchant=enchant, resistance=resistance, flame=flame, smoke=smoke, surge=surge, wall=wall, airborne=airborne, vehdrop=vehdrop, overdrive=overdrive, rewind=rewind, shield=shield, scan=scan, mark=mark)
 if __name__ == '__main__':
     for n in sys.argv[4].split(','): s = moi(); CANH[n](); s.render.filepath = os.path.join(sys.argv[3], n + '.png'); bpy.ops.render.render(write_still=True); MAT_NA and ve_mat_na(os.path.join(sys.argv[3], n + '_m.png')); print('xong', n, flush=True)
