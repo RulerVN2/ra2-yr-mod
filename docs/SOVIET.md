@@ -130,7 +130,7 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 | Máu | 180 | 240 |
 | Chở lính | 2 | 3 |
 | Tốc độ | 8 | 7 |
-| Bắn đất | một súng máy 12,7 mm, tầm 5 | cặp đại liên 14,5 mm, tầm 5,5 |
+| Bắn đất (số từ bản 100) | một súng máy 12,7 mm, 36 mỗi 20 khung hình, tầm 6 | cặp đại liên 14,5 mm, 40 mỗi 20 khung hình, tầm 6 |
 | Bắn máy bay | flak | flak, y hệt |
 
 - So với phát flak bắn đất của Flak Track gốc: đại liên ngang về sát thương một mục tiêu là lính không giáp, mất phần nổ lan, bù lại ăn được xe nhẹ. Súng máy của Flak Track mới yếu hơn cặp này khoảng 17%. `OpportunityFire=yes`: vừa chạy vừa tự bắn mục tiêu trong tầm.
@@ -141,7 +141,7 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 ## Flak Track (ID `HTK`, hình `SVFLT`; mọi nước Soviet trừ Nga)
 - Chở 2 lính (bản gốc 5), Medved chở 3. `mod/aimod.ini` hạ ba đội của máy đi bằng xe này cho vừa chỗ: 5 Terrorist, 5 Engineer, 3 Crazy Ivan thành 2 mỗi loại.
 - Đổi hình, cameo, hoạt ảnh phá hủy và vũ khí bắn đất. Giá, máu, flak bắn máy bay và giọng nói giữ nguyên bản gốc.
-- **Súng máy tự vệ 12,7 mm** thay cho phát flak bắn đất của bản gốc: 25 sát thương mỗi 20 khung hình, tầm 5, trúng ngay và không lan. Với một lính thấp hơn flak cũ khoảng 17% (1,25 so với 1,5 mỗi khung hình) và mất phần nổ lan, đổi lại không còn bắn tản; với xe nhẹ và xe tăng thì khá hơn. Vẫn yếu hơn cặp 14,5 mm của Medved.
+- **Súng máy tự vệ 12,7 mm** thay cho phát flak bắn đất của bản gốc: 36 sát thương mỗi 20 khung hình (bản 100, cũ 25), tầm 5, trúng ngay và không lan. Với một lính thấp hơn flak cũ khoảng 17% (1,25 so với 1,5 mỗi khung hình) và mất phần nổ lan, đổi lại không còn bắn tản; với xe nhẹ và xe tăng thì khá hơn. Vẫn yếu hơn cặp 14,5 mm của Medved.
 - Hình tự tạc (`tools/make_flaktrack.py`): giữ dáng xe tải nửa xích mũi dài, ca bin trước, thùng hở sau và một khẩu flak trên thùng. Thêm ca bin bọc thép, vách thùng loe có tấm màu phe, lá chắn hai cánh mang sao, súng máy nằm ngang bên phải lá chắn, băng đạn đứng, tời cáp ở cản trước.
 - Không lẫn với Medved: Medved là hộp giáp kín, nhiều nòng ở giữa xe; Flak Track là thùng hở, một nòng dài có lá chắn ở phía sau.
 - `TurretOffset=-80` giữ như bản gốc, điểm bắn nằm đúng đầu nòng mới: súng máy `123,40,173`, flak `139,0,207`.
@@ -160,7 +160,7 @@ Bộ binh pháo nặng có khiên, tier 2. Mẫu gốc và tranh cameo do tác g
 | Giây để hạ (chưa lên cấp) | Rhino | Abrams | Apocalypse | Tesla Coil | GI |
 |---|---|---|---|---|---|
 | Bombardier (650$) | 20 | 25 | 46 | 40 | 17 |
-| Tank Hunter của Mỹ (400$) | 24 | 31 | 58 | 68 | 41 |
+| Tank Hunter của Mỹ (300$) | 27 | 36 | 67 | 79 | 51 |
 | Volt Trooper của Nga (550$) | 29 | 32 | 60 | 161 | 10 |
 
 - Hình: `tools/make_bombardier.py`, 197 khung, không bò. Khi rảnh thì quỳ, chống khiên xuống đất và nạp đạn. Vụ nổ `svbmh`: `tools/make_bombardier_fx.py`. Âm thanh `SVBombardierAttack`. Cameo: `tools/cameo_src/bombardier.jpg`. Giọng nói mượn Conscript.

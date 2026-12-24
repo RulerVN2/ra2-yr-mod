@@ -14,7 +14,7 @@ class Medved(unittest.TestCase):
 
     def test_numbers(self):
         q = {k: int(U[k]) / v for k, v in HTK.items()}; self.assertTrue(1.1 <= q['Cost'] <= 1.25 and 1.2 <= q['Strength'] <= 1.4 and 1.2 <= q['Passengers'] <= 1.5 and q['Speed'] < 1, q); self.assertEqual(U['Passengers'], '3')
-        g, e, w = R[U['Primary']], R[U['ElitePrimary']], R['SVMedvedWH']; dps = lambda x: int(x['Damage']) / int(x['ROF']); self.assertLessEqual(dps(g), 25 * 1.5 / 25, 'khong manh hon flak goc voi linh'); self.assertTrue(1.3 < dps(e) / dps(g) < 1.6)
+        g, e, w = R[U['Primary']], R[U['ElitePrimary']], R['SVMedvedWH']; dps = lambda x: int(x['Damage']) / int(x['ROF']); self.assertLessEqual(dps(g), 42 / 20, 'khong qua sung Tigr APC cua Mental Omega'); self.assertTrue(1.3 < dps(e) / dps(g) < 1.6)
         v = [float(x.rstrip('%')) for x in w['Verses'].split(',')]; self.assertLessEqual(v[5], 20); self.assertLessEqual(max(v[6:9]), 35); self.assertEqual((U['Secondary'], U['EliteSecondary']), ('FlakTrackAAGun', 'FlakTrackAAGunE'))
         self.assertNotIn('ROF', U['VeteranAbilities'].split(','))
 

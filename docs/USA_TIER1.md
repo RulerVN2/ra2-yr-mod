@@ -6,8 +6,8 @@ Thay 4 lựa chọn cũ của nước **Americans** bằng 4 đơn vị mới. C
 
 | Đơn vị mới (ID) | Thay cho | Giá | Máu | Tốc độ | Cần |
 |---|---|---|---|---|---|
-| US Ranger (`USRNGR`) | G.I. (`E1`) | 225 | 140 | 5 | Barracks (`GAPILE`) |
-| Tank Hunter (`USTHNT`) | Guardian GI (`GGI`) | 400 | 150 | 4 | Barracks (`GAPILE`) |
+| US Ranger (`USRNGR`) | G.I. (`E1`) | 140 | 145 | 5 | Barracks (`GAPILE`) |
+| Tank Hunter (`USTHNT`) | Guardian GI (`GGI`) | 300 | 165 | 4 | Barracks (`GAPILE`) |
 | Bulldog Battle Tank (`USBDG`) | Grizzly (`MTNK`) | 750 | 350 | 7 | War Factory (`GAWEAP`) |
 | Bradley IFV (`USBRD`) | IFV (`FV`) | 600 | 200 | 10 | War Factory (`GAWEAP`) |
 | Humvee (`USHMV`) | thêm mới | 400 | 170 | 11 | War Factory (`GAWEAP`) |

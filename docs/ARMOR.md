@@ -37,7 +37,7 @@ Công thức của game không đổi và giống Mental Omega: sát thương v�
 | Vai | Lính `none/flak/plate` | Xe `light/medium/heavy` | Nhà `wood/steel/concrete` |
 |---|---|---|---|
 | Súng trường | 100 / 80 / 60 | 40 / 15 / 12 | 20 / 10 / 10 (cũ 75 / 50 / 25) |
-| Đại liên xe, lô cốt | 100 / 80 / 60 | 45 / 22 / 20 | 20 / 10 / 10 (cũ 75 / 50 / 25) |
+| Đại liên xe, lô cốt | 100 / 80 / 60 | 45 / 22 / 20 (Flak Track, Medved từ bản 100: 40 / 18 / 14) | 20 / 10 / 10 (cũ 75 / 50 / 25) |
 | Shotgun PeaceTrooper | 140 / 130 / 120 | 8 / 5 / 5 | 5 / 5 / 5 |
 | Pháo tăng | 25 / 25 / 20 | 100 / 90 / 80 | 60 / 35 / 55 |
 | Lính chống tăng | 20 / 20 / 20 | 100 / 90 / 80 | 35 / 20 / 18, phòng thủ 70 |
@@ -67,7 +67,38 @@ Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lín
 | Mirage Tank | 115 mỗi 70: 25 | 115 mỗi 58: 30 | bằng Mirage của MO, cùng giá 1000 |
 | Robot Tank (Laser) | 80: giáp vừa 24 | 72: 22 | xe 600$ vượt quá xa Bulldog 750$ (17); vẫn hơn bản pháo 26% |
 
-Còn khác MO, chưa sửa: **giá bộ binh** vẫn như bản gốc (GI 200, Conscript 100, Flak Trooper 300; MO là 120, 60, 150), và súng máy trên xe nhẹ yếu hơn MO khoảng 30% khi bắn lính. Hai việc này phải sửa cùng nhau.
+### Bộ binh và súng chống lính (bản 100)
+Lính rẻ hơn thì đông hơn, nên giá lính, súng máy trên xe và lô cốt được sửa cùng lúc.
+
+| Bộ binh | Giá cũ → mới | Máu cũ → mới | MO |
+|---|---|---|---|
+| Conscript | 100 → 60 | 125 | 60 |
+| GI | 200 → 120 | 125 → 135 | 120 |
+| US Ranger | 225 → 140 | 140 → 145 | không có |
+| Flak Trooper | 300 → 150 | 125 → 145 | 150 |
+| Initiate | 200 → 150 | 125 → 150 | 150 |
+| Guardian GI | 400 → 250 | 150 → 170 | 250 |
+| Tank Hunter | 400 → 300, bắn chậm hơn 15% | 150 → 165 | Archer 200, yếu và ngắn hơn |
+| Combat Medic | 450 → 300 | 130 | 300 |
+| Engineer | 500 → 300 | 90 | 300 |
+| Chó | 200 → 100 | 100 → 75 | 100 |
+| Rocketeer, Tesla Trooper gốc (`SHK`) | 600, 500 → 450 | 135, 270 | 450 |
+| Prism Trooper | 600 → 450 | 155 | Siege Cadre 450 |
+| Crazy Ivan | 600 → 500 | như cũ | 500 |
+| SEAL | 1000 → 600, súng 125 / 10 → 50 / 12 | 170 | 600 |
+| Spy, Chrono Legionnaire | 1000, 1500 → 800, 1250 | 140, 210 | 800, 1250 |
+
+| Bắn lính thường, dps | Cũ → mới | MO |
+|---|---|---|
+| Humvee | 17 → 20 (rẻ hơn MO 100$) | 25 |
+| Flak Track / Medved | 16 / 19 → 23 / 26 | 25 / 25 |
+| Gattling Tank | 42 → 54 | 58 |
+| Pillbox (500 → 400$) | 23 → 32 | 32 |
+| Sentry Gun (500 → 400$) | 27 → 40 | 50 |
+| GI hạ súng | 20 → 15 | 15 |
+| Initiate trong nhà | 54 → 20 | 19 |
+
+Lên xe tăng thì các súng này gần như không đổi. Giữ nguyên giá: Flame Trooper, Firebrand, Volt Trooper, PeaceTrooper, Bombardier, Mortarman, Desolator, Liquidator, Brute, Virus, Yuri, anh hùng. Tốc độ chạy cũng giữ (mod 4, MO 6), vì đổi tốc độ phải chỉnh lại nhịp bước chân.
 
 ## Máu và giá
 | Đơn vị | Máu cũ → mới | Giá |
@@ -126,14 +157,14 @@ Số giây để vũ khí ở hàng hạ mục tiêu ở cột, một chọi m�
 
 | | Rhino | Abrams | Apocalypse | Flak Track | IFV | Prism Tank | V3 | War Miner | GI | Tesla Trooper | Tesla Coil |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Rhino | 25 | 32 | 60 | 15 | 13 | 15 | 18 | 62 | 24 | 60 | 124 |
-| Bulldog | 27 | 36 | 67 | 17 | 14 | 17 | 20 | 69 | - | - | 138 |
-| Abrams | 16 | 18 | 33 | 14 | 12 | 14 | 12 | 40 | - | - | 40 |
-| Apocalypse | 11 | 14 | 26 | 10 | 8 | 10 | 8 | 28 | 7 | 15 | 22 |
-| Tesla Groza | 20 | 21 | 40 | 15 | 13 | 15 | 15 | 50 | 5 | 10 | 125 |
-| Flak Track | 98 | 160 | 296 | 33 | 28 | 33 | 73 | 245 | 8 | 19 | 320 |
-| Tank Hunter | 24 | 31 | 58 | 15 | 13 | 15 | 18 | 60 | 41 | 82 | 68 |
-| GI | 273 | 400 | 741 | 69 | 58 | 69 | 201 | 681 | 14 | 37 | 800 |
+| Rhino | 25 | 32 | 60 | 15 | 13 | 15 | 18 | 64 | 26 | 65 | 124 |
+| Bulldog | 27 | 36 | 67 | 17 | 14 | 17 | 20 | 72 | - | - | 138 |
+| Abrams | 16 | 18 | 33 | 14 | 12 | 14 | 12 | 42 | - | - | 40 |
+| Apocalypse | 11 | 14 | 26 | 10 | 8 | 10 | 8 | 29 | 7 | 16 | 22 |
+| Tesla Groza | 20 | 21 | 40 | 15 | 13 | 15 | 15 | 53 | 5 | 11 | 125 |
+| Flak Track | 95 | 143 | 265 | 29 | 24 | 29 | 70 | 247 | 6 | 14 | 222 |
+| Tank Hunter | 27 | 36 | 67 | 18 | 15 | 18 | 20 | 72 | 51 | 102 | 79 |
+| GI | 273 | 400 | 741 | 69 | 58 | 69 | 201 | 711 | 15 | 40 | 800 |
 
 ## Nhịp xây và AI
 - Mọi thứ xây nhanh gần gấp đôi: `BuildSpeed` 0,7 → 0,6 và `BuildTime` 1,0 → 0,6. Thu nhập từ quặng không đổi, nên tiền là thứ giới hạn. Thấy nhanh quá thì chỉnh `BuildTime` ở `[Easy]`, `[Normal]`, `[Difficult]`.

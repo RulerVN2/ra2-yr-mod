@@ -46,7 +46,7 @@ class V3(Base):
 
 class Sentry(Base):
     def test_gun(self):
-        b, w = R['NALASR'], R[R['NALASR']['Primary']]; dps = int(w['Damage']) * int(w['Burst']) / int(w['ROF']); self.assertTrue(1.0 < dps / (50 / 26) < 1.25, dps)   # nhinh hon ban goc
+        b, w = R['NALASR'], R[R['NALASR']['Primary']]; dps = int(w['Damage']) * int(w['Burst']) / int(w['ROF']); self.assertTrue(1.1 < dps / (80 / 30) < 1.35, dps)   # nhinh hon Pillbox
         self.assertEqual((b['Powered'], b['Armor']), ('no', 'defense')); self.assertIn(w['Report'], SND); self.assertIn(b['Primary'], R['WeaponTypes'].values())
 
     def test_art(self):

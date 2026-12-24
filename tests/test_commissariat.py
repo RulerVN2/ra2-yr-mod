@@ -56,7 +56,7 @@ class BunkerDrop(unittest.TestCase):
 
 class Troops(unittest.TestCase):
     def test_volt_is_better_but_dearer(self):
-        self.assertGreater(int(V['Cost']), 500); self.assertGreater(int(V['Strength']), int(R['SHK']['Strength'])); self.assertTrue(1.1 < dps('SVVoltBolt') / (50 / 60) < 1.4)
+        self.assertGreater(int(V['Cost']), int(R['SHK']['Cost'])); self.assertGreater(int(V['Strength']), int(R['SHK']['Strength'])); self.assertTrue(1.1 < dps('SVVoltBolt') / (50 / 60) < 1.4)
         self.assertGreater(dps('SVVoltBoltE'), dps('SVVoltBolt')); self.assertEqual((R['SVVoltP']['ShrapnelWeapon'], R['SVVoltP']['ShrapnelCount'], R['SVVoltPE']['ShrapnelCount']), ('SVVoltArc', '1', '2')); self.assertLess(int(R['SVVoltArc']['Damage']), 30)
         f = lambda h, a: damage_factor(R, h, a); self.assertGreater(f('SVVoltWH', 'medium'), f('Shock', 'medium')); self.assertLess(f('SVVoltWH', 'none'), f('Shock', 'none')); self.assertEqual((V['Sensors'], V['SensorsSight']), ('yes', '7')); self.assertIn('SVVTH', R['Animations'].values()); self.assertEqual(int(A['SVVTH']['End']), len(G.load(os.path.join(SV, 'svvth.shp'))) - 1)
 

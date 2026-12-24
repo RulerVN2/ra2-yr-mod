@@ -132,7 +132,7 @@ Xe dò thám Tier 1, đối xứng với Humvee của America: Humvee chở đư
 | Tầm nhìn | 9 ô | **14 ô** | 15 ô |
 | Dò tàng hình, tàu ngầm | không | **9 ô** | 9 ô |
 | Bóc ngụy trang (Spy, Mirage Tank) | không | **7 ô, mỗi 60 khung hình** | 9 ô |
-| Súng máy | 26 / 20, tầm 6 | 20 / 20, tầm 5,5 | không có |
+| Súng máy (bản 100) | 32 / 20, tầm 6 | 24 / 20, tầm 5,5 | không có |
 | Chở lính | 1 | không | |
 
 - Mental Omega không có xe nào chuyên dò; xe thường của họ nhìn 6 ô, xa nhất trong số xe chế tạo được là 10. Vì vậy vai trò lấy theo Sensor Tower, nhưng chạy được nên nhìn và dò kém hơn một chút.

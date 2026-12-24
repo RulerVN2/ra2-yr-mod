@@ -33,25 +33,25 @@ Cựu binh **trâu hơn**, tinh nhuệ mới **mạnh hơn**. Vũ khí tinh nhu�
 
 | Đơn vị | Giá | Số Rhino cần diệt: cựu binh / tinh nhuệ | Số Conscript cần diệt: cựu binh / tinh nhuệ | Sức mạnh cựu binh | Sức mạnh tinh nhuệ |
 |---|---|---|---|---|---|
-| US Ranger (`USRNGR`) | 225 | 2 / 3 | 11 / 21 | x1.40 | x2.45 |
-| Tank Hunter (`USTHNT`) | 400 | 2 / 4 | 18 / 36 | x1.40 | x2.45 |
-| PeaceTrooper (`USPTRO`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x1.91 |
-| US Combat Medic (`USCMED`) | 450 | 3 / 5 | 21 / 41 | x1.40 | x2.02 |
-| US Mortarman (`USMTR`) | 500 | 3 / 5 | 23 / 45 | x1.40 | x1.93 |
-| Bulldog Battle Tank (`USBDG`) | 750 | 4 / 8 | 34 / 68 | x1.40 | x2.40 |
-| Bradley IFV (`USBRD`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x2.13 |
-| Apache (`USAPCH`) | 1350 | 7 / 14 | 61 / 122 | x1.40 | x2.38 |
-| M1 Abrams (`USM1`) | 1600 | 8 / 16 | 72 / 144 | x1.40 | x1.94 |
-| M1 Abrams (Laser) (`USM1L`) | 1600 | 8 / 16 | 72 / 144 | x1.40 | x1.92 |
-| Apache (Laser) (`USAPCHL`) | 1350 | 7 / 14 | 61 / 122 | x1.40 | x2.49 |
-| Humvee (`USHMV`) | 400 | 2 / 4 | 18 / 36 | x1.40 | x2.15 |
-| Robot Tank (`USROBO`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x1.96 |
-| Robot Tank (Laser) (`USROBOL`) | 600 | 3 / 6 | 27 / 54 | x1.40 | x1.96 |
-| Skyhammer (`USSKYH`) | 1600 | 8 / 16 | 72 / 144 | x1.40 | x2.49 |
-| Linebacker (`USLBK`) | 1200 | 6 / 12 | 54 / 108 | x1.40 | x2.43 |
-| Linebacker (Laser) (`USLBKL`) | 1200 | 6 / 12 | 54 / 108 | x1.40 | x2.43 |
-| F-22 Raptor (`USF22`) | 1400 | 7 / 14 | 63 / 126 | x1.40 | x1.87 |
-| F-22 Raptor (Laser) (`USF22L`) | 1400 | 7 / 14 | 63 / 126 | x1.40 | x1.87 |
-| Thunderbird (`USTHBD`) | 2000 | 10 / 20 | 90 / 180 | x1.40 | x2.35 |
+| US Ranger (`USRNGR`) | 140 | 1 / 2 | 11 / 21 | x1.40 | x2.45 |
+| Tank Hunter (`USTHNT`) | 300 | 2 / 3 | 23 / 45 | x1.40 | x2.43 |
+| PeaceTrooper (`USPTRO`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x2.11 |
+| US Combat Medic (`USCMED`) | 300 | 2 / 3 | 23 / 45 | x1.40 | x2.02 |
+| US Mortarman (`USMTR`) | 500 | 3 / 5 | 38 / 75 | x1.40 | x1.93 |
+| Bulldog Battle Tank (`USBDG`) | 750 | 4 / 8 | 57 / 113 | x1.40 | x2.40 |
+| Bradley IFV (`USBRD`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x2.06 |
+| Apache (`USAPCH`) | 1350 | 7 / 14 | 102 / 203 | x1.40 | x2.42 |
+| M1 Abrams (`USM1`) | 1600 | 8 / 16 | 120 / 240 | x1.40 | x1.94 |
+| M1 Abrams (Laser) (`USM1L`) | 1600 | 8 / 16 | 120 / 240 | x1.40 | x1.89 |
+| Apache (Laser) (`USAPCHL`) | 1350 | 7 / 14 | 102 / 203 | x1.40 | x2.37 |
+| Humvee (`USHMV`) | 400 | 2 / 4 | 30 / 60 | x1.40 | x2.13 |
+| Robot Tank (`USROBO`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x1.96 |
+| Robot Tank (Laser) (`USROBOL`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x1.96 |
+| Skyhammer (`USSKYH`) | 1600 | 8 / 16 | 120 / 240 | x1.40 | x2.49 |
+| Linebacker (`USLBK`) | 1200 | 6 / 12 | 90 / 180 | x1.40 | x2.43 |
+| Linebacker (Laser) (`USLBKL`) | 1200 | 6 / 12 | 90 / 180 | x1.40 | x2.43 |
+| F-22 Raptor (`USF22`) | 1400 | 7 / 14 | 105 / 210 | x1.40 | x1.87 |
+| F-22 Raptor (Laser) (`USF22L`) | 1400 | 7 / 14 | 105 / 210 | x1.40 | x1.87 |
+| Thunderbird (`USTHBD`) | 2000 | 10 / 20 | 150 / 300 | x1.40 | x2.35 |
 
 Chưa thử trong game.

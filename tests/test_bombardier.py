@@ -21,7 +21,7 @@ class Bombardier(unittest.TestCase):
         for w in GUNS:
             self.assertLess(dps(w, 'flak'), dps(w, 'medium') * .4); self.assertGreater(dps(w, 'defense'), dps(w, 'steel') * 2)
             for a in ('aircraft', 'airship'): self.assertEqual(dps(w, a), 0)
-        self.assertTrue(1.1 < dps('SVBmbGun', 'medium') / dps('USAT', 'medium') < 1.3); self.assertTrue(1.2 < dps('SVBmbGunE', 'medium') / dps('SVBmbGun', 'medium') < 1.45); self.assertNotIn('FIREPOWER', B['EliteAbilities']); self.assertLess(dps('SVBmbHouse', 'medium'), dps('SVBmbGun', 'medium') * .75)
+        self.assertTrue(1.2 < dps('SVBmbGun', 'medium') / dps('USAT', 'medium') < 1.5); self.assertTrue(1.2 < dps('SVBmbGunE', 'medium') / dps('SVBmbGun', 'medium') < 1.45); self.assertNotIn('FIREPOWER', B['EliteAbilities']); self.assertLess(dps('SVBmbHouse', 'medium'), dps('SVBmbGun', 'medium') * .75)
 
     def test_weapons(self):
         for w in GUNS: self.assertIn(w, R['WeaponTypes'].values()); self.assertEqual((R[w]['Warhead'], R[w]['Projectile'], R[w]['Report']), ('SVBmbWH', 'TankShot', 'SVBombardierAttack'))
