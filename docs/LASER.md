@@ -31,9 +31,10 @@ Rút ra từ 118 vũ khí tia đang dùng trong Mental Omega 3.3.6. Chỉ học 
 | Đơn vị | Cách bắn vào xe và công trình | Laser cộng thêm so với vũ khí chính |
 |---|---|---|
 | M1 Abrams (Laser) | pháo, hai loạt laser trong lúc nạp, rồi pháo tiếp | xe 21 đến 31%, công trình 17 đến 18% |
-| Apache (Laser) | hai tên lửa, hai loạt laser, rồi tên lửa tiếp | xe khoảng 20%, công trình 17 đến 19% |
+| Apache (Laser) | hai tên lửa, hai loạt laser, rồi tên lửa tiếp | xe khoảng 20%, công trình khoảng 17 đến 20% |
 | F-22 Raptor (Laser) | mỗi tên lửa phóng kèm một tia | xe khoảng 21%, công trình 23 đến 24% |
 
+- Bản 99: tên lửa Apache còn 2 x 48, laser phụ lên xe và công trình giảm theo cùng tỉ lệ.
 - Bắn lính vẫn chỉ dùng laser, sát thương mỗi giây như cũ (Abrams 2 x 32, Apache 2 x 28, nhịp nhanh hơn).
 - Abrams, Apache: bắn vũ khí chính xong thì `USLaserGapAE` được gắn lên chính xe, khóa vũ khí chính trong lúc nạp nên xe tự chuyển sang laser. Hết hiệu ứng thì vũ khí chính bắn tiếp, nhịp vẫn khoảng 58 đến 66 khung hình như trước. Đổi nhịp: sửa `AttachEffect.DurationOverrides` của `M1LaserGapWH`, `APLaserGapWH`.
 - MO làm Abrams bằng `Ammo` và `NoAmmoWeapon`. Ở đây không dùng, vì trong game gốc mỗi lần bắn là đồng hồ nạp đạn chạy lại từ đầu, và xe đổi từ bản súng máy sang bản laser có số đạn không khớp.

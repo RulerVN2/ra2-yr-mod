@@ -51,6 +51,24 @@ Công thức của game không đổi và giống Mental Omega: sát thương v�
 
 Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lính; Arbalest chỉ săn xe; Krechet bắn được cả xe lẫn nhà.
 
+## Thang sát thương (bản 99, đối chiếu Mental Omega)
+Đo cùng một công thức cho cả hai bên: sát thương mỗi giây (dps) khi mọi phát đều trúng. Bảng của mod in ra bằng `tools/damage_ladder.py`.
+
+1. **Xe tăng Tier 1 cùng một bậc.** Bắn giáp vừa: MO 16 đến 22 (riêng Qilin 27), mod 17 đến 20. Khác nhau ở nhịp, máu, giá và khả năng riêng, không ở sát thương.
+2. **Bậc cao trả tiền cho tầm, giáp và khả năng, không phải sát thương.** Xe 1500 đến 1600$ của MO chỉ hơn xe tăng thường 1,1 đến 1,5 lần; riêng Apocalypse 2000$ hơn khoảng 2 lần. Tính trên 1000$ (giáp vừa), bậc cao thua Tier 1: MO 15 đến 18 so với 23 đến 31, mod 15 đến 21 so với 22 đến 24.
+3. **Chỉ xe chuyên săn xe mới vượt thang** (Mirage 30, Arbalest 28), đổi lại bắn lính và nhà rất kém.
+4. **Tầm xa thì dps thấp.** Pháo MO tầm 14 đến 15 chỉ 5 đến 14 lên giáp vừa.
+5. **Một đơn vị giỏi một việc, khá một việc, còn lại kém.** Trực thăng MO giỏi bắn lính thì bắn xe chỉ 12 đến 17; loại săn xe thì phá nhà yếu.
+6. **Lên cấp nhân đều:** cựu binh bền x1,4, tinh nhuệ thêm sát thương x1,4 (`VETERANCY.md`).
+
+| Đã sửa ở bản 99 | Trước | Sau | Vì sao |
+|---|---|---|---|
+| Apache, tên lửa | 2 x 70; giáp vừa 36, nhà 27, phòng thủ 30 | 2 x 48; 24, 8, 8 | giỏi cả lính, xe lẫn nhà; Wolfhound của MO đắt hơn mà chỉ 28, 14, 6 |
+| Mirage Tank | 115 mỗi 70: 25 | 115 mỗi 58: 30 | bằng Mirage của MO, cùng giá 1000 |
+| Robot Tank (Laser) | 80: giáp vừa 24 | 72: 22 | xe 600$ vượt quá xa Bulldog 750$ (17); vẫn hơn bản pháo 26% |
+
+Còn khác MO, chưa sửa: **giá bộ binh** vẫn như bản gốc (GI 200, Conscript 100, Flak Trooper 300; MO là 120, 60, 150), và súng máy trên xe nhẹ yếu hơn MO khoảng 30% khi bắn lính. Hai việc này phải sửa cùng nhau.
+
 ## Máu và giá
 | Đơn vị | Máu cũ → mới | Giá |
 |---|---|---|

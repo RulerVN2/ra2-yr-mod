@@ -9,7 +9,7 @@
 | Mở khóa | War Factory + Orbital Uplink (ID `USORBT`) |
 | Giá / máu / giáp | 1.350 / 310 / light |
 | Vũ khí 1 | Súng máy, 4 viên một loạt, chỉ bắn bộ binh |
-| Vũ khí 2 | 2 tên lửa từ hai cánh, bắn xe và công trình |
+| Vũ khí 2 | 2 tên lửa x 48 (bản 99, cũ 70) từ hai cánh, chuyên bắn xe; bắn công trình yếu |
 | Phòng không | Không có |
 
 - Nguồn: gói `USA_Apache_V3`. Chỉ hai giá trị khác gói gốc:

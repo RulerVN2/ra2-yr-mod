@@ -38,7 +38,7 @@ class Balance(unittest.TestCase):
 class LaserUpgrade(unittest.TestCase):
     def test_robot_laser_beats_its_gun(self):
         """Laser Tech Center phai lam Robot Tank manh len ca tung phat lan tung giay (phao goc: 65 / nhip 60 / tam 5)"""
-        w = R['USRoboLaser']; d = float(w['Damage'].split(';')[0]); self.assertGreater(d, 65 * 1.15); self.assertTrue(1.3 < d * .95 / float(w['ROF']) / (65 / 60) < 1.6); self.assertGreater(float(w['Range']), 5)
+        w = R['USRoboLaser']; d = float(w['Damage'].split(';')[0]); self.assertGreater(d, 65 * 1.1); self.assertTrue(1.2 < d * .95 / float(w['ROF']) / (65 / 60) < 1.35); self.assertGreater(float(w['Range']), 5)
 
 
 if __name__ == '__main__': unittest.main()
