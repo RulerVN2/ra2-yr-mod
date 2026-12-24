@@ -12,6 +12,7 @@
 - **Eastern Bastion**: hạt nhân, máy bay không người lái, bộ binh chất lượng.
 - **Latin Union** (Mỹ Latinh): phục kích, tốc độ, khói và napalm, rẻ.
 - Nhà nghiên cứu (bản 113): Russia có Red Star Citadel rồi Ural Secret Center; Latin Union có Latin War Lab rồi Napalm Storage; Eastern Bastion có Nuclear Heart rồi Nuclear Converter. Chi tiết ở `SOVIET.md`.
+- Xe tăng chủ lực (bản 122): Russia có Rhino, Latin Union có Jaguar, Eastern Bastion có Bogatyr.
 - Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
 
 ## Khối xã hội chủ nghĩa Châu Á (dự kiến)

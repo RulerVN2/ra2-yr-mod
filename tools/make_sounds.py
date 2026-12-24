@@ -197,6 +197,10 @@ def svaroghit(k):                                                        # dau d
     return weigh(k, add((cannon(k, 1.4, 1.5, 3.0), 0, 1), (z / np.abs(z).max(), .06, .55)), .64, 1.5, size=1.7, room=.34, drive=1.8)
 def garra(k):                                                            # Iron Garra: mot nong day bo dan toc do cao: nut xe gat, than tram, hoi rit ngan qua loa xe ranh, khoa nong thep dap lai
     w = k.sweep(.5, lambda t, f: min(1, t / .01) * np.exp(-t / .11) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (700 + 2600 * np.exp(-t / .06))) / .7)**2)); return add((weigh(k, np.tanh(1.5 * add((cannon(k, 1.28, .85, 3.0), 0, 1), (crack(.0016), 0, .85), (w / np.abs(w).max(), .012, .32))), .58, .84, size=1.4, room=.25, drive=1.9), 0, 1), (metal(k, (214, 356, 610, 980), .08, .38), .41, .18))
+def jaguar(k):                                                           # Jaguar: nong nhe ban day, no sac va cut, hai buong loa phut nhanh, vo dan dong keng ra
+    return add((weigh(k, add((cannon(k, .98, .5, 2.6), 0, 1), (crack(.0012), .002, .6)), .46, .56, size=1.1, room=.17, drive=1.75), 0, 1), (metal(k, (620, 1040, 1660, 2480), .05, .22), .24, .13))
+def bogatyr(k):                                                          # Bogatyr: nong dai ap suat cao, no danh roi vang dai hon Rhino, may nap dan xoay va khoa nong
+    return add((weigh(k, add((cannon(k, 1.24, .92, 3.0), 0, 1), (crack(.0015), 0, .7)), .55, .8, size=1.32, room=.26, drive=1.9), 0, 1), (tone(.2, 150, 210, .05, .08, saw), .36, .07), (metal(k, (300, 505, 860, 1340), .07, .32), .46, .14))
 def vulcan(k):                                                           # Vulcan: rocket to roi hop thep, tieng phut khan va dai hon Apocalypse; tam qua noi nhau thanh mot loat gam
     return weigh(k, add((rocket(k, 1.0, 1350, 1.25, 1.1), 0, 1), (tone(.3, 190, 64, .04, .1), 0, .6), (metal(k, (240, 410, 690), .05, .3), .0, .2)), .42, .62)
 def sapsan(k):                                                           # Sapsan: rocket phut khoi ong phong khi may bay lao nhanh, gon va sac hon Vulcan; bon tieng noi nhau thanh mot loat
@@ -337,6 +341,8 @@ def engine(k, idle, rev, T=2.6, whine=None, tracks=0, rough=.35, dark=700):
 def m_bulldog(k): return engine(k, 26, 52, tracks=.6)
 def m_abrams(k): return engine(k, 22, 40, 3.0, (780, 1750, .24), .55, .5, 620)          # tua bin khi: gio va tieng rit, khong phai tieng no phut
 def m_rhino(k): return engine(k, 19, 37, 2.9, tracks=.75, rough=.6, dark=560)              # may dau V12 lon: no phut cham va nang
+def m_jaguar(k): return engine(k, 23, 47, 2.6, tracks=.65, rough=.55, dark=680)            # may dau nhe hon, vong nhanh, xich lach cach
+def m_bogatyr(k): return engine(k, 20, 40, 2.9, (330, 640, .10), .7, .5, 580)             # may dau V12 co tang ap, xich nang
 def m_apoc(k): return engine(k, 15, 29, 3.2, tracks=1.0, rough=.7, dark=460)               # hai may dau ghep: cham, tram, bon cum xich nghien dat
 def m_miner(k): return engine(k, 16, 27, 2.9, tracks=.8, rough=.5, dark=480)             # xe dao quang: may to chay cham, thung rong rung
 def m_chronominer(k): return engine(k, 19, 30, 2.8, (210, 470, .30), .6, .3, 620)             # may dao Dong Minh: tu tru chrono u deu tren nen may lon, xich nhe
@@ -432,6 +438,8 @@ SOUNDS = {
     'SVSvarogImpact':      (svaroghit,   'ebsgh', 3, 86, 3, 8, 'Range=18'),
     'SVSapsanAttack':      (sapsan,      'svspa', 4, 64, 8, 8, 'Range=14'),
     'LTGarraAttack':       (garra,       'ltgra', 4, 84, 4, 8),
+    'LTJaguarAttack':      (jaguar,      'ltjga', 4, 76, 5, 9),
+    'EBBogatyrAttack':     (bogatyr,     'ebbga', 4, 80, 4, 8),
     'EBStrazhAttack':      (strazh,      'ebsta', 4, 50, 2, 5),
     'LTColibriAttack':     (colibri,     'ltcla', 4, 54, 4, 6),
     'LTColibriMove':       (m_colibri,   'ltclm', 1, 38, 3, 4, LOOP),
@@ -498,6 +506,8 @@ SOUNDS = {
     'SVGrozaMove':         (m_groza,     'sgrzm', 2, 44, 2, 8, MOVE),
     'SVApocalypseMove':    (m_apoc,      'sapcm', 2, 48, 2, 7, MOVE),
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),
+    'LTJaguarMove':        (m_jaguar,    'ltjgm', 2, 44, 2, 8, MOVE),
+    'EBBogatyrMove':       (m_bogatyr,   'ebbgm', 2, 46, 2, 8, MOVE),
     'SVMorzhMove':         (m_morzh,     'smrzm', 2, 46, 2, 8, MOVE),
     'SVMedvedMove':        (m_medved,    'smdvm', 2, 44, 2, 8, MOVE),
     'USBradleyMove':       (m_bradley,   'ubrdm', 2, 42, 2, 8, MOVE),

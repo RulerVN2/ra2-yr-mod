@@ -116,6 +116,31 @@ Máy bay cường kích chung của Airbase, vai trò như Foxtrot của Mental 
 - Trục y của voxel và FLH: số dương nằm bên trái xe (lính tay phải của game gốc có FLH ngang âm). Phù hiệu có chiều phải tính theo đó.
 - Model khoảng 112.000 voxel, gần gấp đôi Rhino. Chưa thử trong game: cần xem FPS khi đông xe, xe đứng sát nhau, đi qua cầu, tên lửa bắn máy bay.
 
+## Xe tăng chủ lực riêng của từng phe (bản 122)
+Giống Mental Omega, mỗi phe Xô Viết một chiếc: Russia giữ Rhino, Latin Union có Jaguar, Eastern Bastion có Bogatyr. Cả ba chỉ cần War Factory.
+
+| | Rhino (`HTNK`) | Jaguar (`LTJAG`) | Bogatyr (`EBBGT`) | Mental Omega: Rhino / Jaguar / Qilin |
+|---|---|---|---|---|
+| Phe | Russia | Latin Union | Eastern Bastion | |
+| Giá | 900 | 700 | 900 | 850 / 750 / 900 |
+| Máu, giáp | 460, medium | 360, medium | 440, medium | 480 / 435 / 510, medium |
+| Tốc độ | 6 | 7 | 6 | 5 / 6 / 4 |
+| Xoay thân / tháp | 7 / 10 | 8 / 14 | 7 / 10 | 8 / 9 |
+| Sát thương / nhịp / tầm | 90 / 65 / 6 | 60 / 48 / 5,75 | 85 / 60 / 6 | 95 / 65 / 6; 85 / 65 / 6; 2 x 65 / 65 / 6 |
+| Tinh nhuệ | 2 x 68 / 65 / 6 | 78 / 42 / 6,25 | 110 / 52 / 6,5 | |
+| Nét riêng | phát thứ ba là đạn Tesla | rẻ, nhanh, tháp quay lẹ, bắn dày | phát thứ tư có nòng phụ bắn kèm, tổng +50% | |
+| Pháo Rhino hạ trong | 25 giây | 19 giây | 24 giây | |
+
+- **Số đã chỉnh so với bản chủ mod đưa:** Jaguar 650 → 700$, 340 → 360 máu, 65 → 60 sát thương; Bogatyr 850 → 900$, 420 → 440 máu, nhịp 58 → 60. Tốc độ tăng một bậc vì Rhino của mod chạy 6 chứ không phải 5. Tính máu nhân hỏa lực chia bình phương giá thì hai xe lời hơn Rhino khoảng 17% và 10% (bản đầu lời tới 38%); bù lại Rhino làm choáng được. `tests/test_mbt.py` giữ mức này dưới 25%.
+- **Nòng phụ của Bogatyr** đếm bằng `SVRhinoCountAE` như Rhino. Đủ ba viên thì đổi sang `EBBogatyrPair`: nòng chính rồi 5 khung hình sau tới nòng phụ, mỗi viên 64. Không được xóa số đếm ngay trong loạt hai viên, vì xe sẽ đổi vũ khí giữa chừng; `EBBogatyrRestAE` chờ 15 khung hình rồi mới xóa.
+- **Nuclear Enchantment** tác động lên mọi xe của người chơi nên Bogatyr nhận đủ: +30% sát thương, bắn nhanh hơn 10%, chạy nhanh hơn 15%, đổi lại giáp yếu đi, trong 20 giây.
+- **Hình:** `tools/make_jaguar.py`, `tools/make_bogatyr.py`, rồi `tools/blender/to_khoi.py` hệ số .93 và .92. Dựng lại từ tranh, vì tháp pháo trong gói gốc bị sọc màu. Cỡ (dài kể cả nòng x ngang x cao): Jaguar 79 x 40 x 39, Bogatyr 89 x 45 x 40, Rhino 87 x 44 x 35. Khung thanh uran xanh sau tháp Bogatyr là phần thêm vào cho hợp phe hạt nhân.
+- **Cameo:** tranh của chủ mod (`tools/cameo_src/jaguar.jpg`, `bogatyr.jpg` kèm mặt nạ), nền trời xám chung của khối. Tên hai tranh trong gói bị đảo: tranh rừng cọ là Jaguar, tranh khu nhà máy là Bogatyr. Bogatyr lật ngang để nhìn về phía ngược với Svarog.
+- Âm thanh `LTJaguarAttack`, `EBBogatyrAttack`, `LTJaguarMove`, `EBBogatyrMove`; giọng nói mượn xe Xô Viết.
+- **Máy tính:** năm đội Rhino dùng chung của mọi phe Xô Viết chia thành ba bộ, mỗi phe gọi xe của mình; đội đi kèm Vulcan, Svarog, Strazh cũng đổi theo.
+- Muốn trả Rhino cho cả ba phe: xóa hai dòng `Owner`, `RequiredHouses` trong `[HTNK]`.
+- Chưa thử trong game.
+
 ## Rhino Tank (ID `HTNK`, hình `SVRHN`)
 - Giữ nguyên giá, máu, giáp, tốc độ, sát thương, tầm và nhịp bắn của bản gốc. Chỉ đổi hình, cameo, tiếng, hiệu ứng và cảm giác bắn.
 - Giữ nét nhận ra ngay: thân thấp bè ngang, tháp vòm, cặp thùng dầu màu phe ở hai góc sau, một khẩu pháo. Lấy cảm hứng từ tông ô liu và cách đặt màu phe của Rhino trong Mental Omega; khối tự dựng, không lấy file của Mental Omega hay game gốc.
@@ -259,7 +284,7 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 | Nổ lan, phóng xạ | 2 ô, 80 | không | 2 ô, 100 |
 | Giây hạ Rhino / Abrams / Tesla Coil | 15 / 19 / 30 | 11 / 14 / 22 | |
 
-- **Thay chỗ Apocalypse ở Eastern Bastion** từ bản 109 (Apocalypse chỉ còn ở Russia). Hai đội Apocalypse của máy tính đổi thành hai Svarog kèm hai Rhino (khó) và một Svarog (vừa).
+- **Thay chỗ Apocalypse ở Eastern Bastion** từ bản 109 (Apocalypse chỉ còn ở Russia). Hai đội Apocalypse của máy tính đổi thành hai Svarog kèm hai Bogatyr (khó) và một Svarog (vừa).
 - **Vai trò:** phá đội hình đông và công trình từ xa. Đấu tay đôi vẫn thua Apocalypse. Một phát hạ một GI; nổ lan trúng cả quân mình.
 - **Điểm yếu:** pháo cố định nên phải xoay cả xe (`ROT=3`), đạn bay cầu vồng nên xe đang chạy có thể né, không bắn được mục tiêu sát dưới 2 ô, sợ máy bay và tâm linh.
 - Bị phá thì lò phản ứng rò rỉ: nổ nhẹ 65, phóng xạ 80 (Nuwa Cannon cũng vậy).
@@ -267,7 +292,7 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 - Hình tự dựng (`tools/make_svarog.py`, rồi `tools/blender/to_khoi.py` hệ số .95). Model trong gói dài khoảng 50 đơn vị và dùng bảng màu khác nên vào game sẽ nhỏ và sai màu. Loa giảm giật rộng 20% thân xe, hơn mức 15% của xe tăng, vì khẩu pháo lớn là nét riêng của xe này.
 - Xác nổ hai kiểu, pháo bật khỏi bệ: thêm `xac` vào lệnh rồi `make_wrecks.py`. Đạn, vệt và vụ nổ: `tools/make_svarog_fx.py`. Âm thanh `SVSvarogAttack`, `SVSvarogImpact`. Giọng nói mượn Apocalypse.
 - Cameo từ tranh của chủ mod (`tools/cameo_src/svarog.jpg`).
-- Máy tính Eastern Bastion có Nuclear Heart thì gọi đội một Svarog Cannon và hai Rhino.
+- Máy tính Eastern Bastion có Nuclear Heart thì gọi đội một Svarog Cannon và hai Bogatyr.
 - Kiểm tra: `tests/test_svarog.py`. Chưa thử trong game.
 
 ## Strazh (ID `EBSTR`; chỉ Eastern Bastion)
@@ -290,7 +315,7 @@ Xe phòng không phóng xạ. "Strazh" (страж) là lính canh, người gá
 - **Cách làm:** game lấy điểm bắn của tia từ vũ khí `Primary`, nên súng này phải nằm ở `Primary`; hai điểm bắn đặt bằng `Burst0/Burst1`, các phát sau game tự đổi bên theo số lẻ chẵn. Tiếng bắn gọi theo từng phát nên phải để `Limit=2`. Đạn có `AA=yes, AG=no`. Vùng nổ chỉ nửa ô để không ăn mòn nhầm máy bay phe mình bay cạnh.
 - **Hình:** `tools/make_strazh.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cỡ 75 x 34 x 44, Sentinel 67 x 32 x 29 (Strazh cao hơn vì súng nâng sẵn và có chảo dẫn bắn), Rhino 87 x 44 x 35. Màu xanh của ống phóng dùng số 173 đến 175: các số 168 đến 172 bị bảng đổ sáng của game đẩy thành trắng.
 - Xác nổ hai kiểu, cameo dựng từ chính khối này (`make_cameos.py`, mục `strazh`), mũi tên `tools/make_strazh_fx.py`, âm thanh `EBStrazhAttack`. Giọng nói mượn Flak Track.
-- Máy tính Eastern Bastion có Nuclear Heart thì cho Strazh đi cùng Rhino, và thêm một chiếc vào đội hai Svarog Cannon.
+- Máy tính Eastern Bastion có Nuclear Heart thì cho Strazh đi cùng Bogatyr, và thêm một chiếc vào đội hai Svarog Cannon.
 - Kiểm tra: `tests/test_strazh.py`. Chưa thử trong game.
 
 ## Camaleon (ID `LTCML`, lúc cải trang `LTCMLD`; chỉ Latin Union)
@@ -371,7 +396,7 @@ Xe công thành Tier 3: thân xích và hộp phóng bọc giáp như TTS-1 củ
 - **Mạnh:** bộ binh đông, công trình phòng thủ, chặn đường. **Yếu:** xe tăng (15 đến 40%), mục tiêu sát dưới 5 ô, máy bay; giáp nhẹ.
 - V3 Launcher vẫn giữ cho Latin Union: mở từ Radar, một tên lửa đơn tầm 18 nhưng bắn rơi được. Vulcan mở ở Latin War Lab, tầm 14, không bắn rơi được.
 - Hình: `tools/make_vulcan.py`, rồi `tools/blender/to_khoi.py` hệ số .95; tám ống phóng có điểm bắn riêng (`PrimaryFireFLH.BurstN`). Vụ nổ: `tools/make_vulcan_fx.py`. Âm thanh `LTVulcanAttack`, `LTVulcanImpact`, `LTVulcanMode`. Giọng nói mượn V3 Launcher.
-- Máy tính Latin Union có Latin War Lab thì gọi đội một Vulcan và ba Rhino, luôn ở chế độ bắn chụm.
+- Máy tính Latin Union có Latin War Lab thì gọi đội một Vulcan và ba Jaguar, luôn ở chế độ bắn chụm.
 - Kiểm tra: `tests/test_vulcan.py`. Chưa thử trong game.
 
 ## Sentry Gun (ID `NALASR`, hình `NASSNT`, tháp `NASSNL`)
