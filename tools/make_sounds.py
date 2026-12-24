@@ -190,6 +190,11 @@ def bombard(k):                                                          # Bomba
 def nukeblast(k):                                                        # Warhead Carrier: hut hoi mot nhip, dam tram nhat trong ba xe, roi gio gam cuon len theo cot nam
     z = k.sweep(2.6, lambda t, f: min(1, t / .5) * np.exp(-max(0, t - .5) / .8) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (120 + 160 * np.exp(-t / .6))) / 1.2)**2)); s = k.sweep(.12, lambda t, f: (t / .12)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 900) / 1.2)**2))
     return weigh(k, add((s / np.abs(s).max(), 0, .22), (cannon(k, 2.2, 2.2, 3.2), .11, 1), (z / np.abs(z).max(), .16, .7)), .72, 2.5, (.11,), size=2.2, room=.42, drive=1.9)
+def svarog(k):                                                           # Svarog Cannon: phao lon do nong: cu dam tram, thep nong dai rung lau, hoi phut qua khe loa giam giat
+    return weigh(k, add((cannon(k, 1.5, 1.6, 3.0), 0, 1), (metal(k, (175, 290, 470, 760), .09, .8), .01, .16), (k.burst(.8, 240, 4200, lambda f: (500 / f)**.5, lambda f: .2 * (400 / f)**.4), .05, .3)), .62, 1.25, size=1.6, room=.26, drive=1.8)
+def svaroghit(k):                                                        # dau dan hat nhan nho: dam gon roi gio gam cuon len, bang mot nua Warhead Carrier
+    z = k.sweep(1.6, lambda t, f: min(1, t / .28) * np.exp(-max(0, t - .28) / .45) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (150 + 200 * np.exp(-t / .4))) / 1.2)**2))
+    return weigh(k, add((cannon(k, 1.4, 1.5, 3.0), 0, 1), (z / np.abs(z).max(), .06, .55)), .64, 1.5, size=1.7, room=.34, drive=1.8)
 def napalmblast(k):                                                      # Blast Runner: tieng phut xang chay, it dam, nhieu gio, lach tach ve cuoi
     z = k.sweep(1.7, lambda t, f: min(1, t / .06) * np.exp(-max(0, t - .1) / .5) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 900 * np.exp(-t / .22))) / 1.25)**2)); c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .5 + .085 * i + k.r.uniform(0, .05), k.r.uniform(.05, .16)) for i in range(12)])
     return weigh(k, add((cannon(k, 1.15, 1.0, 2.4), 0, .8), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .5, 1.3, size=1.3, room=.24, drive=1.6)
@@ -363,6 +368,8 @@ SOUNDS = {
     'SVV3Impact':          (v3blast,  'sv3im', 3, 90, 3, 9, 'Range=18'),
     'SVDemoBlast':         (demoblast,   'sdmbl', 3, 92, 2, 9, 'Range=20'),
     'SVNukeBlast':         (nukeblast,   'snkbl', 2, 94, 2, 6, 'Range=24'),
+    'SVSvarogAttack':      (svarog,      'ebsga', 3, 88, 3, 7, 'Range=15'),
+    'SVSvarogImpact':      (svaroghit,   'ebsgh', 3, 86, 3, 8, 'Range=18'),
     'SVNapalmBlast':       (napalmblast, 'snpbl', 3, 84, 3, 9, 'Range=16'),
     'SVMorzhAttack':       (morzhfire, 'smrzf', 4, 62, 4, 6),
     'SVFlameAttack':       (flamejet, 'sflam', 4, 52, 4, 6),

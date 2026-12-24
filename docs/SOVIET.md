@@ -214,6 +214,26 @@ Mỗi nước Soviet một bản. Eastern Bloc và Latin Union chưa tách thàn
 - Máy tính: đội cảm tử của Libya chuyển sang Warhead Carrier. Máy chơi Nga, Iraq, Cuba chưa biết dùng xe mới.
 - Kiểm tra: `tests/test_demo_trucks.py`. Chưa thử trong game.
 
+## Svarog Cannon (ID `EBSVG`, chỉ Eastern Bloc)
+Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn được bộ binh, xe, tàu và công trình; không bắn được máy bay.
+
+| | Svarog Cannon | Apocalypse | Nuwa Cannon (Mental Omega) |
+|---|---|---|---|
+| Giá, máu, tốc độ | 2100, 1250, 3 | 2000, 1000, 4 | 2000, 1180, 4 |
+| Vũ khí | 200 mỗi 120 khung hình, tầm 2 đến 9 | 2 x 110 mỗi 80, tầm 7,5 | 130 mỗi 120, tầm 1 đến 8,5 |
+| Nổ lan, phóng xạ | 2 ô, 80 | không | 2 ô, 100 |
+| Giây hạ Rhino / Abrams / Tesla Coil | 15 / 19 / 30 | 11 / 14 / 22 | |
+
+- **Vai trò:** phá đội hình đông và công trình từ xa. Đấu tay đôi vẫn thua Apocalypse. Một phát hạ một GI; nổ lan trúng cả quân mình.
+- **Điểm yếu:** pháo cố định nên phải xoay cả xe (`ROT=3`), đạn bay cầu vồng nên xe đang chạy có thể né, không bắn được mục tiêu sát dưới 2 ô, sợ máy bay và tâm linh.
+- Bị phá thì lò phản ứng rò rỉ: nổ nhẹ 65, phóng xạ 80 (Nuwa Cannon cũng vậy).
+- So với gói gốc của chủ mod: bỏ khiên ERA 350 máu, hiệu ứng làm mềm giáp 25% và diệt lính trong nhà, vì cộng dồn thì quá mạnh so với Nuwa Cannon; giữ giá, máu, mã `EBSVG`.
+- Hình tự dựng (`tools/make_svarog.py`, rồi `tools/blender/to_khoi.py` hệ số .95). Model trong gói dài khoảng 50 đơn vị và dùng bảng màu khác nên vào game sẽ nhỏ và sai màu. Loa giảm giật rộng 20% thân xe, hơn mức 15% của xe tăng, vì khẩu pháo lớn là nét riêng của xe này.
+- Xác nổ hai kiểu, pháo bật khỏi bệ: thêm `xac` vào lệnh rồi `make_wrecks.py`. Đạn, vệt và vụ nổ: `tools/make_svarog_fx.py`. Âm thanh `SVSvarogAttack`, `SVSvarogImpact`. Giọng nói mượn Apocalypse.
+- Cameo từ tranh của chủ mod (`tools/cameo_src/svarog.jpg`).
+- Máy tính Eastern Bloc có Battle Lab thì gọi đội một Svarog Cannon và hai Rhino.
+- Kiểm tra: `tests/test_svarog.py`. Chưa thử trong game.
+
 ## Sentry Gun (ID `NALASR`, hình `NASSNT`, tháp `NASSNL`)
 - Lô cốt gạch thép tròn thấp, tháp nhỏ quay 32 hướng với cặp đại liên nằm ngang. Dùng chung vật liệu với Flak Cannon nhưng khác dáng: Flak Cannon bốn chân, nòng chếch lên trời.
 - Vũ khí riêng `SVSentryGun`: mỗi loạt 2 viên x 25, nhịp 22 khung hình, tầm 6. Mạnh hơn bản gốc 18%, vẫn yếu trước xe tăng (đầu đạn `SA`).
