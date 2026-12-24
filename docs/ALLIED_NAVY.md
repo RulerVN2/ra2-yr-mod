@@ -1,4 +1,4 @@
-# Hải quân Đồng Minh (bản 132)
+# Hải quân Đồng Minh (bản 132, đường băng vẽ lại ở bản 133)
 
 Cả ba phe Đồng Minh dùng chung. Ý tưởng và ba bức tranh là của tác giả mod (gói chỉ có INI và cameo tạm, không có model); model dựng lại theo tranh bằng `tools/make_allied_navy.py`, cameo cắt từ tranh (`tools/cameo_src/khutruc.jpg`, `sanbay.jpg`, `dobo.jpg`).
 
@@ -17,6 +17,7 @@ Cả ba phe Đồng Minh dùng chung. Ý tưởng và ba bức tranh là của t
 - **Tháp pháo và sàn trống cùng lúc:** chú thích gốc của Westwood nói không dùng chung `Turret=yes` với `NoSpawnAlt=yes`. Có Ares thì được, vì Ares giữ model `...WO` riêng. Đã thử trong game.
 - **Tàu sân bay tự vệ:** `GuardRange=6`. CIWS tự bắn máy bay vào gần, Hornet không tự bay đi đánh mục tiêu xa. MO tắt hẳn việc tự bắn vì tàu của họ không có súng.
 - CIWS chặn tên lửa đạn đạo thường (Apache, F-22, Aegis AI Tank...) khi không bận bắn máy bay. Tên lửa V3 và Dreadnought bị game coi là máy bay, chuyện đó là của Aegis Cruiser.
+- **Vạch trên sàn tàu sân bay** dày ít nhất 1,6 đơn vị (một điểm ảnh trong game) và không vẽ lưới hay vạch đôi: nét mảnh hơn bị vỡ thành răng cưa. Sàn sáng hơn đường băng như tàu của MO.
 - Osprey (`ALASW`) và Hornet (`ALHRN`) bay ra cùng kiểu với chiếc đậu trên sàn.
 
 ## Đo trong game thật (Wine, bản đồ nước)

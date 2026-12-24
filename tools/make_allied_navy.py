@@ -108,14 +108,16 @@ def carrier(may=1):
     for x0, x1 in ((-52, -39), (-32, -18), (-9, 5), (12, 25)): m = s & (f > x0) & (f < x1) & (z > 6) & (z < 12); put(m, 94); put(m & (f > x0 + 1) & (f < x1 - 1) & (z > 7) & (z < 11.2), TOI)                                  # cua khoang chua may bay
     put(q & (z >= 13) & (np.mod(f + 80, 7) < 1.1), 94); put(q & (f < -71.6) & (a < 9) & (z > 7) & (z < 14), TOI); put(q & (f < -71.6) & (a < 9) & (z > 7) & (z < 14) & (np.floor(z * .8) % 2 == 0), 94)
     # san bay
-    tr = (y > yr) & (y < yl) & (f > -74) & (f < 74); q = tr & (z > ZS - 2.8) & (z < ZS); put(q, 90); m = np.minimum(np.minimum(y - yr, yl - y), np.minimum(f + 74, 74 - f)); put(q & (m < 1.2) & (z < ZS - 1.6), 93); T = q & (z > ZS - .8); put(T, 55); put(T & ((np.mod(f + 80, 12) < .7) | (np.mod(y + 60, 10) < .7)), 57); put(T & (m < 1.3), 90)
+    tr = (y > yr) & (y < yl) & (f > -74) & (f < 74); q = tr & (z > ZS - 2.8) & (z < ZS); put(q, 90); m = np.minimum(np.minimum(y - yr, yl - y), np.minimum(f + 74, 74 - f)); put(q & (m < 1.2) & (z < ZS - 1.6), 93); T = q & (z > ZS - .8); put(T, 52); put(T & (m < 1.3), 90)
     put(q & (m < 1.3) & (z < ZS - .6) & (z > ZS - 2.2) & (((f > -50) & (f < -30)) | ((f > 0) & (f < 20))), 19)
-    ct = -3.4 + (f + 72) * .2; d = y - ct; L = T & (f < 34) & (m > 1.3); put(L & (abs(d) < 9.6), 58); put(L & (abs(abs(d) - 9.6) < .55), SANG); put(L & (abs(abs(d) - 6.6) < .5), SANG); put(L & (abs(d) > 6.6) & (abs(d) < 9.6) & (np.mod(f + 80, 7) < 1.1), SANG); put(L & (abs(d) < .6), np.where(np.mod(f + 80, 12) < 6, VANG, SANG)[L & (abs(d) < .6)])
-    put(L & (abs(d + 12) < .5) & (f > -66), np.where(np.mod(f + 80, 4) < 2, DO, SANG)[L & (abs(d + 12) < .5) & (f > -66)]); put(L & (abs(d) < 6) & (f < -44) & (f > -60) & (np.mod(f + 80, 5) < .7), 94)                                           # vach do trang, day ham
+    # vach it va day (1,6 don vi = mot diem anh trong game): net manh hon se vo thanh rang cua
+    def vach(g, k, mau, r=.8): put(g & (abs(k) < r + .55), 45 if mau == 34 else 55); put(g & (abs(k) < r), mau)
+    ct = -3.4 + (f + 72) * .2; d = y - ct; L = T & (f < 36) & (m > 1.3); put(L & (abs(d) < 8.6), 57)
+    for x0, x1, y0, y1 in ((22, 37, -20.6, -9), (-54, -40, -24.8, -13.4)): g = T & (f > x0) & (f < x1) & (y > y0) & (y < y1) & (m > 1.2); put(g, 50); put(g & ((f < x0 + 1.4) | (f > x1 - 1.4) | (y > y1 - 1.4)), 183)                        # thang nang: tam sang hon, vien vang
+    for k in (-8.6, 8.6): vach(L, d - k, 34)
+    vach(L & (np.mod(f + 80, 16) < 10), d, 183, .9)
     for y0 in (-5.6, 5.6):                                                                                          # hai duong phong o mui
-        g = T & (f > 34) & (f < 73) & (abs(y - y0) < 1.3); put(g, 92); put(g & (abs(y - y0) < .5), TOI); put((f > 72) & (f < 74.8) & (abs(y - y0) < 1.8) & (z > ZS - 1.8) & (z < ZS - .2), 90)
-    put(T & (f > 38) & (f < 70) & (abs(a - 2) < .4) & (np.mod(f + 80, 4.4) < 2.4), SANG)
-    for x0, x1, y0, y1 in ((25, 36, -20.4, -9.6), (-52, -40, -24.6, -14), (-10, -1, 20, 28)): g = T & (f > x0) & (f < x1) & (y > y0) & (y < y1) & (m > 1.2); put(g & ((f < x0 + .9) | (f > x1 - .9) | (y > y1 - .9) | (y < y0 + .9)), VANG)                                # o vach vang cua thang nang
+        g = T & (f > 38) & (f < 73); vach(g, y - y0, 92, .8); put((f > 72) & (f < 74.8) & (abs(y - y0) < 1.8) & (z > ZS - 1.8) & (z < ZS - .2), 90)
     # dai chi huy lech phai: de nho, hai tang kinh xanh loe ra, vom ra-da, cot hai xa ngang
     o = (f, y, z); u = y + 20; q = hop(put, o, -36, -15, -25.6, -14.4, ZS - .4, 28, .05, (92, 92, 94)); put(q & (y > -15.6) & (abs(z - 24.4) < .8) & (np.mod(f, 4) < 1.4), TOI); put(q & (y < -24.4) & (f > -32) & (f < -20) & (z > 22.4) & (z < 26.6), 19); put(q & (y > -15.6) & (f > -34) & (f < -29) & (z > 22) & (z < 26.6), 19)
     q = (f > -31) & (f < -12.4 + (z - 28) * .2) & (abs(u) < 6 + (z - 28) * .16) & (f + abs(u) < -9) & (z > 28) & (z < 34.6); put(q, 91); e = (abs(u) > 5 + (z - 28) * .16) | (f > -13.4 + (z - 28) * .2) | (f + abs(u) > -10.2); k = q & e & (((z > 28.8) & (z < 30.6)) | ((z > 32) & (z < 33.8))) & (f > -27); put(k, KINH); put(k & (np.mod(f * .7 + u * .7 + 60, 2.2) < .4), TOI); put(q & (abs(z - 31.3) < .5), 89); put(q & (z > 33.8), 90)
