@@ -9,7 +9,7 @@ def points(p):
 
 #        than, thap (rong = nong lien than), nong lech tam (hai nong)
 TANKS = {'Abrams': ('usa_t3/usm1.vxl', 'usa_t3/usm1tur.vxl', 0), 'Bulldog': ('usa_t1/usbdg.vxl', 'usa_t1/usbdgtur.vxl', 0), 'Rhino': ('soviet/svrhn.vxl', 'soviet/svrhntur.vxl', 0), 'Apocalypse': ('soviet/svapx.vxl', 'soviet/svapxtur.vxl', 1),
-         'Jaguar': ('latin/ltjag.vxl', 'latin/ltjagtur.vxl', 0), 'Bogatyr': ('ebloc/ebbgt.vxl', 'ebloc/ebbgttur.vxl', 0), 'Strazh': ('ebloc/ebstr.vxl', 'ebloc/ebstrtur.vxl', 1), 'Lancer': ('allied/eulnc.vxl', 'allied/eulnctur.vxl', 0), 'Mizuchi': ('pacific/pamiz.vxl', 'pacific/pamiztur.vxl', 0), 'Iron Garra': ('latin/ltmst.vxl', 'latin/ltmsttur.vxl', 0), 'Chrono': ('allied/euchr.vxl', 'allied/euchrtur.vxl', 0), 'Arbalest': ('allied/acarb.vxl', None, 0), 'Mirage': ('allied/acmir.vxl', None, 0)}
+         'Jaguar': ('latin/ltjag.vxl', 'latin/ltjagtur.vxl', 0), 'Bogatyr': ('ebloc/ebbgt.vxl', 'ebloc/ebbgttur.vxl', 0), 'Strazh': ('ebloc/ebstr.vxl', 'ebloc/ebstrtur.vxl', 1), 'Lancer': ('allied/eulnc.vxl', 'allied/eulnctur.vxl', 0), 'Mizuchi': ('pacific/pamiz.vxl', 'pacific/pamiztur.vxl', 0), 'Iron Garra': ('latin/ltmst.vxl', 'latin/ltmsttur.vxl', 0), 'Chrono': ('allied/euchr.vxl', 'allied/euchrtur.vxl', 0), 'Estoc': ('allied/euest.vxl', None, 0), 'Mirage': ('allied/acmir.vxl', None, 0)}
 
 
 class Barrels(unittest.TestCase):

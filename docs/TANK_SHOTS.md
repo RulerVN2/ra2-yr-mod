@@ -15,8 +15,8 @@ Bản trước chép `Speed=100, Acceleration=40` của MO. Bắn thử trong ga
 |---|---|
 | Nhỏ (`TS`) | Robot Tank, War Miner tinh nhuệ (`SVMinerGunE`) |
 | Vừa (`TM`) | Bulldog, Lancer, Mizuchi, Battle Fortress, Lasher, Jaguar; phát hai nòng của Bogatyr |
-| Lớn (`TH`) | M1 Abrams, Arbalest, Rhino và Bogatyr (dùng tên `KH`); các xe cỡ vừa khi lên tinh nhuệ |
-| Rất lớn (`TX`) | Abrams, Arbalest, Rhino, Bogatyr (`KX`) khi lên tinh nhuệ |
+| Lớn (`TH`) | M1 Abrams, Rhino và Bogatyr (dùng tên `KH`); các xe cỡ vừa khi lên tinh nhuệ |
+| Rất lớn (`TX`) | Abrams, Rhino, Bogatyr (`KX`) khi lên tinh nhuệ |
 | Riêng (`VF`, `VX`) | Apocalypse thường và tinh nhuệ, to nhất; xem `docs/SOVIET.md` |
 
 - Flak bắn đất (Flak Track, Flak Trooper) cũng ẩn viên đạn tròn; độ tản mát và tốc độ giữ nguyên.

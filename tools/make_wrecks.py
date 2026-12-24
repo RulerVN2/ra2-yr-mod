@@ -17,7 +17,6 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'usm1':   dict(out='usm1die', W=196, H=196, kind='jet', a=.62, fire=1.25),
     'acmir':  dict(out='acmirdie', W=210, H=196, kind='pop', up=4.8, to=(-20, 26), spin=(4.8, 1.2), a=.62, fire=1.1),   # ham sung tach roi, xem make_allied_tanks.py
     'acprs':  dict(out='acprsdie', W=190, H=190, kind='pop', up=5.6, to=(20, 26), spin=(4.4, -1.3), a=.62, fire=1.2),
-    'acarb':  dict(out='acarbdie', W=220, H=200, kind='pop', up=4.4, to=(18, 26), spin=(3.8, -1.0), a=.62, fire=1.2),   # ham phao tach roi, xem make_arbalest.py
     'euchr':  dict(out='euchdie', W=210, H=196, kind='pop', up=5.0, to=(-18, 27), spin=(4.4, 1.0), a=.62, fire=1.15),
     'eurdt':  dict(out='eurdtdie', W=196, H=190, kind='pop', up=5.8, to=(-20, 24), spin=(5.6, 1.3), a=.62, fire=.8),   # tam radar bat khoi tru; tach san bang make_radar_truck.py xac
     'svapx':  dict(out='svapxdie', W=200, H=210, kind='pop', up=3.6, to=(-22, 30), spin=(2.9, .5), a=.62, fire=1.6, boom=26),   # xem make_apocalypse.py
@@ -34,6 +33,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'ltjag':  dict(out='ltjagdie', W=200, H=192, kind='pop', up=5.2, to=(-18, 27), spin=(4.8, 1.2), a=.62, fire=1.15, boom=20),   # thap vom nhe bay cao, khoang may no theo
     'ebbgt':  dict(out='ebbgtdie', W=212, H=196, kind='pop', up=4.6, to=(18, 28), spin=(-3.8, .9), a=.62, fire=1.3, boom=22),   # thap bat ra, hai thung dau sau no theo
     'eulnc':  dict(out='eulncdie', W=208, H=196, kind='pop', up=4.8, to=(-18, 27), spin=(4.2, 1.0), a=.62, fire=1.2, boom=20),   # sau xe cua ban 126: tach than va thap bang make_wreck_parts.py; tu dien nap no theo
+    'euest':  dict(out='euestdie', W=212, H=200, kind='pop', up=4.2, to=(18, 26), spin=(3.8, -1.0), a=.62, fire=1.2, boom=20),   # khoa nong cung nong tach roi, xem make_estoc.py
     'eubst':  dict(out='eubstdie', W=204, H=200, kind='pop', up=5.6, to=(20, 25), spin=(5.6, 1.4), a=.62, fire=.95, rockets=6),
     'pamiz':  dict(out='pamizdie', W=210, H=196, kind='pop', up=4.7, to=(18, 28), spin=(-4.0, 1.0), a=.62, fire=1.2, boom=20),
     'pazep':  dict(out='pazepdie', W=236, H=220, kind='pop', up=3.8, to=(-22, 30), spin=(2.6, .8), a=.62, fire=1.45, boom=16),   # phao nang bat khoi be, ho dan no theo

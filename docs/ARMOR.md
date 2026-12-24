@@ -49,14 +49,14 @@ Công thức của game không đổi và giống Mental Omega: sát thương v�
 | Prism Tank | 100 / 95 / 90 | 40 / 30 / 25 (cũ 75 / 50 / 50) | 200 / 200 / 190 |
 | Grand Cannon | 40 / 40 / 35 (cũ 100) | 110 / 105 / 75 | 20 / 20 / 20 |
 
-Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lính; Arbalest chỉ săn xe; Krechet bắn được cả xe lẫn nhà.
+Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lính; Estoc chỉ săn xe; Krechet bắn được cả xe lẫn nhà.
 
 ## Thang sát thương (bản 99, đối chiếu Mental Omega)
 Đo cùng một công thức cho cả hai bên: sát thương mỗi giây (dps) khi mọi phát đều trúng. Bảng của mod in ra bằng `tools/damage_ladder.py`.
 
 1. **Xe tăng Tier 1 cùng một bậc.** Bắn giáp vừa: MO 16 đến 22 (riêng Qilin 27), mod 17 đến 20. Khác nhau ở nhịp, máu, giá và khả năng riêng, không ở sát thương.
 2. **Bậc cao trả tiền cho tầm, giáp và khả năng, không phải sát thương.** Xe 1500 đến 1600$ của MO chỉ hơn xe tăng thường 1,1 đến 1,5 lần; riêng Apocalypse 2000$ hơn khoảng 2 lần. Tính trên 1000$ (giáp vừa), bậc cao thua Tier 1: MO 15 đến 18 so với 23 đến 31, mod 15 đến 21 so với 22 đến 24.
-3. **Chỉ xe chuyên săn xe mới vượt thang** (Mirage 30, Arbalest 28), đổi lại bắn lính và nhà rất kém.
+3. **Chỉ xe chuyên săn xe mới vượt thang** (Mirage 30, Estoc 28), đổi lại bắn lính và nhà rất kém.
 4. **Tầm xa thì dps thấp.** Pháo MO tầm 14 đến 15 chỉ 5 đến 14 lên giáp vừa.
 5. **Một đơn vị giỏi một việc, khá một việc, còn lại kém.** Trực thăng MO giỏi bắn lính thì bắn xe chỉ 12 đến 17; loại săn xe thì phá nhà yếu.
 6. **Lên cấp nhân đều:** cựu binh bền x1,4, tinh nhuệ thêm sát thương x1,4 (`VETERANCY.md`).
@@ -104,7 +104,7 @@ Lên xe tăng thì các súng này gần như không đổi. Giữ nguyên giá:
 | Đơn vị | Máu cũ → mới | Giá |
 |---|---|---|
 | Rhino / Bulldog / Grizzly / Lasher | 400 / 350 / 300 / 300 → 460 / 430 / 430 / 400 | như cũ |
-| Arbalest | 400 → 480 | như cũ |
+| Estoc (thay Arbalest) | 400 → 460 | như cũ |
 | Apocalypse | 800 → 1000 | 1750 → 2000 |
 | Abrams | 650 → 540 | như cũ |
 | Tesla Groza | 300 → 510 | 1200 → 1500 |
@@ -151,7 +151,7 @@ MO có hơn 20 lớp giáp nhà, nhưng với vũ khí thường chúng cho kế
 - **Khác:** Crazy Ivan 420 lan 2 ô, Mastermind quá tải nhẹ hơn, sát thương khi rơi nhân 0,1 (cũ 1,0), nhà và xe bốc khói từ 67% máu (cũ 50%), cầu 2500 máu, đĩa bay hút 20 mỗi 25 khung hình.
 
 ## Tầm bắn
-Xe tăng thường 6 ô, Arbalest 6,5, Tesla Groza 6,5 (cũ 4), Abrams và Apocalypse 7,5. GI, Conscript, Tesla Trooper 5 (cũ 4 và 3). Tesla Coil 8, Prism Trooper 9 để vẫn đứng ngoài tầm Tesla Coil.
+Xe tăng thường 6 ô, Estoc 6,75, Tesla Groza 6,5 (cũ 4), Abrams và Apocalypse 7,5. GI, Conscript, Tesla Trooper 5 (cũ 4 và 3). Tesla Coil 8, Prism Trooper 9 để vẫn đứng ngoài tầm Tesla Coil.
 
 ## Nhịp giao tranh hiện tại
 Số giây để vũ khí ở hàng hạ mục tiêu ở cột, một chọi một, trúng hết. Tính trên giấy bằng `tools/ttk_table.py`.

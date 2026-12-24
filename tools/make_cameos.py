@@ -51,7 +51,7 @@ def m_allied(fn):
     import make_linebacker as L; L.VOX = 6; import make_allied_tanks as M; return [dense(q, 6) for q in fn(M)]
 def m_mirage(): return m_allied(lambda M: [M.mirage()])
 def m_prism(): return m_allied(lambda M: [M.prism_body(), M.prism_turret(0)])
-def m_arbalest(): return m_allied(lambda M: [__import__('make_arbalest').arbalest()])
+def m_estoc(): return m_allied(lambda M: [__import__('make_estoc').estoc()])
 def m_chrono(): return m_allied(lambda M: [__import__('make_chrono_tank').hull(), __import__('make_chrono_tank').turret()])
 def m_medved(): return m_allied(lambda M: [__import__('make_medved').hull(), __import__('make_medved').turret()])
 def m_gunship(): return m_allied(lambda M: [__import__('make_prism_gunship').hull(), __import__('make_prism_gunship').turret()])
@@ -259,8 +259,6 @@ def u_prism(pal):
     return render(pal, m_prism(), allied(15, 19), -36, 13, 55, 30, 24.5)
 def u_abrams(pal):
     return render(pal, m_abrams(), allied(62, 18, 'cat'), 42, 13, 56, 30, 23.5, sunx=-.8)
-def u_arbalest(pal):
-    return render(pal, m_arbalest(), allied(33, 19), 38, 15, 56, 30, 23.5, sunx=-.8)
 def u_chrono(pal):
     return render(pal, m_chrono(), allied(44, 19, 'co'), 40, 15, 56, 30, 24)
 def m_radartruck():
@@ -479,7 +477,6 @@ UNITS = {
     'v3': ('V3 LAUNCHER', 'assets/soviet/', 'svv3', u_v3), 'sentry': ('SENTRY GUN', 'assets/soviet/', 'svsnt', b_sentry, False),
     'warminer': ('WAR MINER', 'assets/soviet/', 'svhrv', u_warminer), 'chronominer': ('CHRONO MINER', 'assets/allied/', 'alcmn', u_chronominer),
     'rhino': ('RHINO TANK', 'assets/soviet/', 'svrhn', u_rhino),
-    'arbalest': ('ARBALEST', 'assets/allied/', 'acarb', u_arbalest),
     'abrams': ('M1 ABRAMS', T3, 'usm1', u_abrams), 'linebacker': ('LINEBACKER', T3, 'uslbk', u_linebacker), 'robot': ('ROBOT TANK', T2, 'usrob', u_robot, False), 'skyhammer': ('SKYHAMMER', T3, 'ussky', u_skyhammer), 'apache': ('APACHE', T2, 'usapc', u_apache), 'raptor': ('F-22 RAPTOR', T2, 'usf22', u_raptor), 'thunderbird': ('THUNDERBIRD', T3, 'usthb', u_thunderbird), 'stingray': ('STINGRAY', 'assets/yuri/', 'yustr', u_stingray),
     'armory': ('ARMORY', T1, 'usarm', b_armory, False), 'laser': ('LASER TECH', T3, 'uslrt', b_laser, False), 'uplink': ('UPLINK', T2, 'usorb', b_uplink, False), 'airhq': ('AIR FORCE', 'assets/allied/', 'gaafh', b_airhq, False), 'drop': ('DROP CONTROL', 'assets/allied/', 'gafdc', b_drop, False, dict(arrow=True)),
     'patriot': ('PATRIOT', 'assets/allied/', 'alptr', b_patriot, False), 'sovlab': ('CITADEL', 'assets/soviet/', 'svlab', b_sovlab, False), 'commissar': ('COMMISSARIAT', 'assets/soviet/', 'svcom', b_commissar, False), 'flak': ('FLAK CANNON', 'assets/soviet/', 'svflk', b_flak, False),

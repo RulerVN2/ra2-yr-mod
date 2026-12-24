@@ -16,7 +16,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | 1 | GI, Guardian GI (dùng chung với Pacific) | như game gốc, trừ Guardian GI (mục dưới) |
 | 1 | Lancer (ID `EULNC`), Halberd IFV (ID `EUBST`) | War Factory |
 | 1 | Radar Truck (ID `EURDT`) | War Factory |
-| 2 | Sniper (ID `SNIPE`), Arbalest (tên cũ Tank Destroyer, ID `TNKD`) | Air Force Command |
+| 2 | Sniper (ID `SNIPE`), Estoc (thay Arbalest, ID `TNKD`) | Air Force Command |
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
 | 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`), Chrono Tank (ID `EUCHT`) | Battle Lab |
@@ -78,7 +78,7 @@ Công trình cuối trận, vai trò là mở khóa support power cấp cao củ
 - **Mỗi chiêu một việc:** Overdrive không hồi máu, Rewind không tăng sức. Cả hai bỏ qua công trình và ngừng hồi khi thiếu điện.
 - Mức số tham khảo Mental Omega (chỉ học con số): chiêu tăng tốc của họ 800 / 7 phút / bán kính 4 / 450 khung / nhanh 1,5 lần; chiêu hồi sức 800 đến 1.000 / khoảng 5 phút / bán kính 2,5 và chỉ cho lính. Rewind lo cả xe nên hồi lâu hơn.
 - Hai chiêu phải khác nhau về **hình và hướng**, không chỉ khác màu, để không bấm nhầm:
-  - **Overdrive bùng ra ngoài:** lõi gai năng lượng, mạng điện nứt và vệt tốc độ loang tới 4 ô. Xanh thép lên vàng trắng. Cameo: Arbalest lao đi, kéo bóng mờ thời gian. Tiếng động cơ rồ. Mỗi đơn vị một biểu tượng tĩnh.
+  - **Overdrive bùng ra ngoài:** lõi gai năng lượng, mạng điện nứt và vệt tốc độ loang tới 4 ô. Xanh thép lên vàng trắng. Cameo: xe tăng lao đi, kéo bóng mờ thời gian. Tiếng động cơ rồ. Mỗi đơn vị một biểu tượng tĩnh.
   - **Rewind hút vào trong:** mảnh kính xoáy ngược, ghép thành mặt đồng hồ La Mã, kim quay ngược, lóe sáng rồi tan. Ngọc bạc. Cameo: đồng hồ quả quýt vỡ đang tự ghép lại, lộ bánh răng. Tiếng ba nốt đi lên. Không gắn gì lên đơn vị.
 - Học từ Mental Omega (chỉ học cách làm, hình tự vẽ): cameo support power là tranh vật thật, tông thép lạnh, ít bão hòa; hiệu ứng là năng lượng bùng từ tâm rồi rỗng giữa, tắt nhanh, không dùng nét hình học phẳng.
 - Tranh cameo ở `tools/make_chrono_cameos.py`, gọi qua `make_cameos.py`. Bảng màu hiệu ứng `euchfx.pal`.
@@ -90,14 +90,25 @@ Công trình cuối trận, vai trò là mở khóa support power cấp cao củ
 - Dựng lại: `node tools/orbital_uplink/build.js <thư mục tạm> chrono`, lọc `ggcwsp.shp` và `ggcwspmk.shp` bằng `tools/vanilla_grade.py` (không lọc `ggcwsp_a.shp`), rồi chạy `tools/fix_building_anims.py` kèm thư mục có `eucwsp.pal` vừa dựng vào `assets/allied`; hiệu ứng `python3 tools/make_chrono_fx.py assets/allied`; cameo `python3 tools/make_cameos.py <data.json> - warshop,shift,overdrive,rewind`; âm thanh `EUChronoOverdrive`, `EUChronoRewind` trong `tools/make_sounds.py`.
 - Chưa thử trong game.
 
-## Arbalest
-Pháo chống tăng cố định, không tháp. Tên lấy từ nỏ thép châu Âu thời trung cổ: nạp chậm, một phát rất mạnh.
+## Estoc (bản 128)
+Pháo chống tăng điện từ, không tháp xoay. Thay Arbalest, vẫn dùng ID `TNKD` nên AI và khóa phe giữ nguyên. Estoc là kiếm châu Âu chuyên đâm xuyên giáp. Ý tưởng và tranh của chủ mod (tên trong gói là Halberd, đã dùng cho xe IFV); voxel tạc lại theo tranh (`tools/make_estoc.py`).
 
-- Model tạc từ đầu (`tools/make_arbalest.py`), không dùng khối của game gốc. Giữ cấu trúc cổ điển: gốc nòng và đầu nòng màu phe, kính ngắm lệch một bên. Nét riêng: khiên giáp uốn hình cánh nỏ, hai thanh giằng chạy về khóa nòng như dây nỏ.
-- Học Mental Omega (Paladin Tank Hunter): tên gợi thời hiệp sĩ, nòng rất dài. Đầu nòng cách tâm xe 334 (xe gốc 210); hình, tên và tiếng tự làm.
-- Tiếng súng riêng `EUArbalestAttack`, lửa đầu nòng cỡ lớn (`TH`, xem `TANK_SHOTS.md`), xác xe `ACARBDIE`, `ACARBDI2`, cameo riêng. Vũ khí `SABOT`, `SABOTE` chỉ xe này dùng.
-- Chỉ số giữ nguyên: máu 400, sát thương 150, tầm 5, giá 900.
-- Dựng lại: `python3 tools/make_arbalest.py <normals.json> assets/allied <thu_muc_tam>`, `tools/make_wrecks.py <data.json> <thu_muc_tam> assets/die acarb`, `tools/make_cameos.py <pal.json> - arbalest`.
+| | Arbalest cũ | Gói gốc | Estoc | Mental Omega (Paladin Tank Hunter) |
+|---|---|---|---|---|
+| Giá / máu / giáp / tốc độ | 900 / 480 / vừa / 5 | 950 / 380 / nặng / 6 | 950 / 460 / vừa / 5 | 1300 / 520 / nặng / 5 |
+| Pháo | 130, nhịp 70, tầm 6,5 | 115, nhịp 68, tầm 6,75 | 130, nhịp 70, tầm 6,75 | 180, nhịp 70, tầm 8,5 |
+
+- **Pháo điện từ:** trúng ngay, vạch sáng mảnh rất ngắn. Không bắn lính, phá nhà rất kém (15%). Tinh nhuệ mạnh gấp rưỡi.
+- **Laser phòng thủ trên nóc:** lo lính và máy bay (yếu), và **bắn rụng tên lửa địch** trong 5,5 ô (Phobos `Interceptor`). Mỗi nhịp 60 khung hạ một quả. Chỉ chặn khi xe không có mục tiêu khác: đang đấu pháo thì không chặn.
+- Chặn được tên lửa của xe, lính, máy bay (`Interceptable=yes`). Không chặn đạn pháo, bom, ngư lôi, drone, siêu vũ khí. Quả bị bắn trúng nổ giữa trời, không gây sát thương.
+- Đo trong game thật, xe tên lửa bắn bia 600 máu: xem bảng.
+
+| Xe tên lửa bắn | Không có Estoc | 1 Estoc canh | 3 Estoc canh |
+|---|---|---|---|
+| Halberd IFV | 61 giây | 80 | 164 |
+| Tengu | 57 | 76 | 114 |
+| Bradley | 68 | 89 | 133 |
+- Dựng lại: `python3 tools/make_estoc.py <normals.json> <thư mục> [thư mục xác]`, qua `to_khoi.py` với độ sáng .84, rồi `tools/make_wrecks.py ... euest`.
 
 ## Chrono Tank
 Xe khống chế bậc 3, **không gây sát thương**: khóa cứng một mục tiêu cho đơn vị khác kết liễu; có Chrono Warshop thì mục tiêu bị đồng đội bắn xuống còn nửa máu sẽ bị xóa hẳn khỏi thời gian. Ý tưởng và dáng xe từ gói của tác giả mod; hình, hiệu ứng, tiếng và luật dựng lại.
@@ -197,7 +208,7 @@ Bộ binh công thành tầm xa, vai trò như Siege Cadre của Mental Omega: �
 | Tinh nhuệ | sát thương 145 | tia khúc xạ thêm 2 mảnh 25 sát thương sang mục tiêu gần |
 
 - Tầm 8 hơn Tesla Coil (7), Gattling Cannon (6), Pillbox và Sentry Gun (5,5); bằng Prism Tower.
-- Yếu với xe tăng, cùng hướng với `docs/BALANCE.md`. Bắn hạ xe tăng là việc của Arbalest và Guardian GI.
+- Yếu với xe tăng, cùng hướng với `docs/BALANCE.md`. Bắn hạ xe tăng là việc của Estoc và Guardian GI.
 - Không vào nhà dân. Trong IFV: bắn cùng loại tia, tầm 7 (ô vũ khí 18, `IFVMode=17`, tháp 3). Game gốc chỉ có 17 ô; Ares cho thêm bằng `WeaponCount` và `WeaponTurretIndex18`.
 - Hiệu ứng cố ý gọn: một tia mảnh tắt sau 12 khung hình, chớp nhỏ ở đầu nòng (6 khung) và ở chỗ trúng (9 khung). Không `Bright`, không `LaserThickness`, không vòng nổ.
 - Tiếng `EUPrismLanceAttack` tự tổng hợp. Giọng nói tạm dùng của GI.

@@ -21,10 +21,15 @@ class Europe(unittest.TestCase):
             for k in ('RequiredHouses', 'ForbiddenHouses', 'SW.RequiredHouses'):
                 if k in v: self.assertIn(H(u, k) & EU, (set(), EU), (u, k))
 
-    def test_arbalest(self):
-        A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); t = R['TNKD']; self.assertEqual((t['UIName'], t['Image']), ('NOSTR:Arbalest', 'ACARB')); self.assertIn('VeteranAbilities', t)
-        for n in ('acarb.vxl', 'acarb.hva', A['ACARB']['CameoPCX'], A['ACARB']['AltCameoPCX']): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)), n)
+    def test_estoc(self):
+        """phao dien tu diet xe: khong ban linh bang phao, tinh nhue gap ruoi; laser phong thu ban rung ten lua, khong dung toi dan phao"""
+        A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); t = R['TNKD']; self.assertEqual((t['UIName'], t['Image']), ('NOSTR:Estoc', 'EUEST')); self.assertIn('VeteranAbilities', t)
+        for n in ('euest.vxl', 'euest.hva', A['EUEST']['CameoPCX'], A['EUEST']['AltCameoPCX']): self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'allied', n)), n)
         for n in t['DestroyAnim'].split(','): self.assertIn(n, A); self.assertTrue(os.path.isfile(os.path.join(ROOT, 'assets', 'die', n.lower() + '.shp')))
+        a, b = (R[t[k]] for k in ('Primary', 'ElitePrimary')); v = R[a['Warhead']]['Verses'].split(','); self.assertEqual(v[:3], ['0%'] * 3); self.assertEqual(v[3:6], ['100%', '100%', '90%']); d = lambda w: float(w['Damage']) / float(w['ROF']); self.assertAlmostEqual(d(b) / d(a), 1.5, delta=.05)
+        p, q = R[t['Secondary']], R[t['EliteSecondary']]; self.assertEqual((t['Interceptor'], t['Interceptor.Weapon'], t['Interceptor.CanTargetHouses']), ('yes', '1', 'enemies')); self.assertLess(d(p), d(a) / 2.5)
+        for w, r in ((p, 'Interceptor.GuardRange'), (q, 'Interceptor.EliteGuardRange')): self.assertEqual((w['OmniFire'], w['Projectile'], w['Range']), ('yes', 'InvisibleAll', t[r])); self.assertGreaterEqual(int(w['ROF']), 48, 'nhanh hon thi ba xe chan sach ten lua, xem docs/EUROPE.md')
+        self.assertEqual(set(R[R[t['Interceptor.WeaponOverride']]['Warhead']]['Verses'].split(',')), {'0%'}); I = {k for k, x in R.items() if x.get('Interceptable') == 'yes'}; self.assertGreater(len(I), 12); self.assertFalse({k for k in I if any(z in k for z in ('Shell', 'TankShot', 'Bomb', 'Torpedo', 'Drone', 'Arc'))})
 
     def test_armory_shared_with_america(self):
         both = EU | {'Americans'}

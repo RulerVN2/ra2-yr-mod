@@ -4,10 +4,10 @@ Chay: python3 tools/make_strings.py assets/allied/stringtable50.csf
 import struct, sys
 
 TEXT = {
-    'LoadBrief:EUCoalition': 'One command for all of Europe. Mirage Tanks ambush from cover while Prism Troopers, Prism Tanks and Grand Cannons strike from long range. Weak in the air.',
-    'STT:EUCoalition': 'European Coalition: Prism Trooper, Mirage Tank, Prism Tank, Arbalest, Sniper, Grand Cannon.',
-    'LoadBrief:PCCoalition': 'Trade fleets and high technology from Korea to the southern seas. Black Eagles strike hard from the air, and Robot Tanks cross water with ease. More artillery and missiles are on the way.',
-    'STT:PCCoalition': 'Pacific Coalition: Black Eagle, Robot Tank. Work in progress.',
+    'LoadBrief:EUCoalition': 'One command for all of Europe. Lancers grow deadlier the longer they fire, and Estocs shoot down missiles before they land. Prism Tanks and Grand Cannons strike from long range. Weak in the air.',
+    'STT:EUCoalition': 'European Coalition: Lancer, Halberd IFV, Estoc, Prism Trooper, Mirage Tank, Prism Tank, Grand Cannon.',
+    'LoadBrief:PCCoalition': 'Trade fleets and high technology from Japan and Korea to the southern seas. Mizuchi tanks swim ashore, Tengu walkers swap weapons, and Arashi guns shell from far away. Slow and costly.',
+    'STT:PCCoalition': 'Pacific Coalition: Mizuchi, Tengu, Arashi, Battle Fortress, Black Eagle.',
     'LoadBrief:EasternBloc': 'Few soldiers, all of them well trained. Bombardiers break armor from behind a shield, Liquidators poison the ground, and a nuclear truck ends the argument.',
     'STT:EasternBloc': 'Eastern Bastion: Bombardier, Liquidator, Flame Trooper, nuclear truck.',
     'LoadBrief:LatinUnion': 'Cheap, fast and hard to pin down. Firebrands burn garrisons out, light trucks race in to explode, and Terrorists wait where nobody looks.',

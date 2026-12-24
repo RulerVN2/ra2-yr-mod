@@ -1,5 +1,5 @@
 """Hai tranh cameo cua Chrono Warshop, kieu Mental Omega: vat that, nhieu chat lieu, tong thep lanh it bao hoa. Hinh tu dung.
-rewind: dong ho qua quyt bac, mat kinh vo dang tu ghep lai, lo banh rang dong. overdrive: Arbalest lao qua con bao dien, keo bong mo thoi gian.
+rewind: dong ho qua quyt bac, mat kinh vo dang tu ghep lai, lo banh rang dong. overdrive: Estoc lao qua con bao dien, keo bong mo thoi gian.
 Goi tu tools/make_cameos.py (ten rewind, overdrive).
 """
 import numpy as np
@@ -60,7 +60,7 @@ def rewind(C, pal):
 def overdrive(C, pal):
     S, W, H, V3 = C.S, C.W, C.H, C.V3; x, y = C.xx / S, C.yy / S; rng = np.random.default_rng(6); ref = [None]
     # xe quay mat sang trai: bong mo keo ve ben phai
-    A, a = C.render(pal, C.m_arbalest(), np.zeros((H, W, 3), np.float32), 38, 14, 44, 25.5, 24, sunx=-.8, shade=0, tone=.70, steel=.66, rim=(120, 150, 190), key=(1.20, 1.14, 1.02), sky=(.46, .52, .64), team=(40, 78, 168), paintc=(.96, 1., 1.05), matte=True); lum = A @ V3(.3, .59, .11)
+    A, a = C.render(pal, C.m_estoc(), np.zeros((H, W, 3), np.float32), 38, 14, 44, 25.5, 24, sunx=-.8, shade=0, tone=.70, steel=.66, rim=(120, 150, 190), key=(1.20, 1.14, 1.02), sky=(.46, .52, .64), team=(40, 78, 168), paintc=(.96, 1., 1.05), matte=True); lum = A @ V3(.3, .59, .11)
     img = C.scene(20, (16, 24, 38), (92, 112, 138), (50, 56, 66), 31, cloud=(.45, (150, 176, 208), .8), far=('hill', (34, 46, 74), 8, 4)); n1 = C.noise((H, W), 5, 5, 26); C.add(img, np.clip(n1 - .5, 0, 1) * np.clip((x - 8) / 30, 0, 1) * (y > 6) * 1.6, (96, 122, 160))          # gio cuon ngang
     for i in range(54): px, py, l, w = rng.uniform(-4, 62), rng.uniform(2, 38), rng.uniform(8, 30), rng.uniform(.12, .42); f = rng.random() < .3; C.add(img, np.exp(-((y - py) / w)**2) * np.clip((px + l - x) / l, 0, 1) * (x > px) * .75, (196, 156, 92) if f else (84, 114, 152))
     for dx, k in ((21, .30), (14, .46), (7, .66)):

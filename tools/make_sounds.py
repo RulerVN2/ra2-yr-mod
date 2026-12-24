@@ -109,9 +109,11 @@ def weigh(k, x, low, tail, hits=(0,), size=1, room=.2, drive=1.35):
 
 def bulldog(k): return weigh(k, cannon(k, .88, .75), .45, .62)
 def abrams(k): return add((weigh(k, cannon(k, 1.32, 1.15, 2.7), .56, .85, size=1.35, room=.24, drive=1.7), 0, 1), (metal(k, (410, 655, 1130, 1720), .05, .3), .42, .12))      # khoa nong lui ve
-def arbalest(k):                                                         # phao chong tang nong dai: nut xe gat, than tram, roi hai thanh giang bat ve nhu day no
-    t = t_(.5); s = tone(.5, 196, 118, .16, .1) * (1 + .5 * np.sin(2 * np.pi * 46 * t)) / 1.5
-    return add((weigh(k, add((cannon(k, 1.22, 1.1, 3.0), 0, 1), (crack(.0014), .0, .9)), .54, .8, size=1.3, room=.24, drive=1.8), 0, 1), (s, .13, .13), (metal(k, (520, 910, 1480), .06, .3), .34, .1))
+def estoc(k):                                                            # Estoc: phao dien tu. Tu xa bat len, dan be gay khong khi rat danh, than tram ngan, roi hai ray con rung nho dan
+    t = t_(.42); ray = np.sin(2 * np.pi * (1320 * t - 760 * t**2)) * np.exp(-t / .11) * (1 + .6 * np.sin(2 * np.pi * 61 * t)) / 1.6; up = np.sin(2 * np.pi * (180 * t_(.05) + 9000 * t_(.05)**2)) * (t_(.05) / .05)**1.5
+    return add((up, 0, .12), (weigh(k, add((cannon(k, 1.2, .8, 3.0), 0, 1), (crack(.0011), 0, 1.0), (k.burst(.16, 2200, 9500, lambda f: 1, lambda f: .03), .004, .4)), .52, .74, size=1.25, room=.24, drive=1.8), .045, 1), (ray, .075, .17))
+def estoclaze(k):                                                        # tia laser phong thu tren noc Estoc: chop ngan, mong, nghe ro nhung khong at phao
+    return lbody(k, laser(k, 3400, 1500, .11, .02, .05, .4, .5), .12, .2, body=.4)
 def rhino(k):                                                            # phao xe tang Soviet: than tram, day, cut hon phao Dong Minh; khoa nong thep lon dap lai
     return add((weigh(k, cannon(k, 1.18, .72, 3.1), .56, .74, size=1.25, room=.22, drive=1.9), 0, 1), (metal(k, (238, 402, 690, 1080), .07, .35), .36, .17))
 def rhinotesla(k):                                                       # phat Tesla: van la phao nang, them tieng phong dien xe toac roi lach tach tat dan
@@ -445,7 +447,8 @@ SOUNDS = {
     'USApacheRocketAttack':(aprocket, 'uapra', 3, 58, 4, 8),
     'USApacheLaserAttack': (lair,     'uapla', 3, 62, 4, 5),
     'USAbramsAttack':      (abrams,   'um1aa', 4, 90, 3, 10, 'Range=15'),
-    'EUArbalestAttack':    (arbalest, 'earba', 4, 88, 3, 10, 'Range=15'),
+    'EUEstocAttack':       (estoc,       'euesa', 4, 88, 3, 10, 'Range=15'),
+    'EUEstocLaser':        (estoclaze,   'euesl', 3, 56, 3, 5),
     'SVRhinoAttack':       (rhino,    'srhna', 4, 80, 4, 10),
     'SVApocalypseAttack':  (apoc,     'sapca', 4, 86, 4, 7),
     'SVApocalypseMissile': (apocrocket, 'sapcr', 4, 66, 5, 8),
