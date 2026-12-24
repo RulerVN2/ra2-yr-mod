@@ -1,4 +1,4 @@
-"""Bombardier: linh phao nang co khien, tier 2, chi Eastern Bloc co (docs/SOVIET.md)."""
+"""Bombardier: linh phao nang co khien, tier 2, chi Eastern Bastion co (docs/SOVIET.md)."""
 import os, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import vanilla_grade as G
@@ -9,7 +9,7 @@ B = R['SVBMB']; GUNS = ('SVBmbGun', 'SVBmbGunE', 'SVBmbHouse', 'SVBmbHouseE'); d
 
 
 class Bombardier(unittest.TestCase):
-    def test_eastern_bloc_tier_2(self):
+    def test_eastern_bastion_tier_2(self):
         self.assertEqual((B['RequiredHouses'], B['Prerequisite'], B['TechLevel'], B['Cost']), ('Africans,Arabs', 'NAHAND,NARADR', '5', '650')); self.assertLessEqual(set(B['RequiredHouses'].split(',')), set(B['Owner'].split(',')))
 
     def test_slow_and_tough(self):

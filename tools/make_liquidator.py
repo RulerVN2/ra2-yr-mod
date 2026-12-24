@@ -1,4 +1,4 @@
-"""Liquidator (svliq): ban nang cap cua Desolator, chi Eastern Bloc co (docs/SOVIET.md).
+"""Liquidator (svliq): ban nang cap cua Desolator, chi Eastern Bastion co (docs/SOVIET.md).
 Giu dang cua Desolator: vac may phat phong xa tren vai phai, khi trien khai thi quy xuong cam may xuong dat. Rieng: do bao ho than, tap de chi va giap vai sang mau, mat na hai mat kinh xanh, lo phong xa sau lung co cua so sang.
 Chay: python3 tools/make_liquidator.py <palette.json> <thu_muc_ra> [draft]
 Khung: dung 0, chay 8 (6x8), ban 56 (8x8), nhin quanh 120 (14), do phong xa 134 (14), an mung 148 (8), chet 156 va 176 (20), nhay du 196, trien khai 197 (15), phat xa 212 (7), da trien khai 219, thu may 220 (8).

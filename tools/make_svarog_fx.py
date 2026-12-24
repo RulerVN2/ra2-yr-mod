@@ -17,20 +17,21 @@ def shell():
     for R, c in ((5.4, 189), (4.6, 187), (3.8, 185), (2.9, 181), (1.9, 176)): g[r < R] = c
     return g
 
-def burst(part=slice(None), N=26, seed=31):
-    W, H = 190, 170; o = []; g = np.random.default_rng(seed); by = 46; TAU = 6.2832
+def burst(part=slice(None), N=26, seed=31, Z=1.):
+    """Z: ti le khong gian; ban nho cua Bombardier dung Z=.5 (make_nuclear_fx.py)"""
+    W, H = (2 * round(v * Z / 2) for v in (190, 170)); o = []; g = np.random.default_rng(seed); by = 46 * Z; TAU = 6.2832
     R = [(j * TAU / 26 + g.uniform(-.1, .1), g.uniform(.84, 1.1), g.uniform(.7, 1.25)) for j in range(26)]; CAP = [(j * TAU / 8 + g.uniform(-.25, .25), g.uniform(.8, 1.15)) for j in range(8)]
     for t in range(N)[part]:
-        k = Ink(W, H); q = t / (N - 1); C = []; up = ease(min(1, q * 1.7)); h = 50 * up; cr = 12 + 17 * up; cy = by - 10 - h; x = 14 + 52 * ease(min(1, q * 2))
-        if t and q < .6: C += [(x * r * np.cos(a), by + x * r * np.sin(a) * .46 - 4 * q, 10 * s * (.6 + .5 * up) * max(0, 1 - 1.6 * q)**.45) for a, r, s in R]
+        k = Ink(W, H); q = t / (N - 1); C = []; up = ease(min(1, q * 1.7)); h = 50 * Z * up; cr = (12 + 17 * up) * Z; cy = by - 10 * Z - h; x = (14 + 52 * ease(min(1, q * 2))) * Z
+        if t and q < .6: C += [(x * r * np.cos(a), by + x * r * np.sin(a) * .46 - 4 * Z * q, 10 * Z * s * (.6 + .5 * up) * max(0, 1 - 1.6 * q)**.45) for a, r, s in R]
         if t > 1:
-            C += [(np.sin(i * 2.1 + 5 * q) * 2, by - 3 - h * i / 5, (10 + 7 * (1 - i / 5)**2) * (.6 + .5 * up)) for i in range(6)] + [(cr * .72 * np.cos(a), cy + cr * .3 * np.sin(a), cr * .5 * s) for a, s in CAP] + [(0, cy - cr * .2, cr * .62)]
+            C += [(np.sin(i * 2.1 + 5 * q) * 2 * Z, by - 3 * Z - h * i / 5, (10 + 7 * (1 - i / 5)**2) * Z * (.6 + .5 * up)) for i in range(6)] + [(cr * .72 * np.cos(a), cy + cr * .3 * np.sin(a), cr * .5 * s) for a, s in CAP] + [(0, cy - cr * .2, cr * .62)]
         C = [c for c in C if c[2] > 1]; f = smoke(k, C, seed, 1.35, 24 * q, 1.35 * max(0, q - .45)**1.05) if C else np.zeros((H, W), np.uint8); n = noise(k, seed + 40, 1.1, 28 * q)
-        if t < 5: k.a = np.maximum(k.a, np.clip(1.25 - np.hypot(k.x, (k.y - by + 6 + 4 * t) * 1.1) / (20, 31, 32, 28, 22)[t] + (n - .5) * .5, 0, 1)**.8 * (1.8, 1.8, 1.5, 1.25, 1.)[t])
+        if t < 5: k.a = np.maximum(k.a, np.clip(1.25 - np.hypot(k.x, (k.y - by + (6 + 4 * t) * Z) * 1.1) / Z / (20, 31, 32, 28, 22)[t] + (n - .5) * .5, 0, 1)**.8 * (1.8, 1.8, 1.5, 1.25, 1.)[t])
         if t > 1:
             z = max(0, 1 - (t - 2) / 13); k.a = np.maximum(k.a, np.clip(1.15 - np.hypot(k.x / (cr * .85), (k.y - cy - cr * .3) / (cr * .42)) + (n - .5) * 1.3, 0, 1) * 1.35 * z**1.1)
-            k.a = np.maximum(k.a, np.clip((n - .56 + .18 * z) * 4, 0, 1) * (abs(k.x) < 8 + 6 * n) * (k.y > cy) * (k.y < by) * 1.05 * z)
-        if 1 <= t < 9: u = (t - 1) / 8; r = 14 + 66 * ease(u); k.ring((0, by - 1), r, r * .46, 2.8 - .2 * t, 1.2 * (1 - u)**.8)
+            k.a = np.maximum(k.a, np.clip((n - .56 + .18 * z) * 4, 0, 1) * (abs(k.x) < (8 + 6 * n) * Z) * (k.y > cy) * (k.y < by) * 1.05 * z)
+        if 1 <= t < 9: u = (t - 1) / 8; r = (14 + 66 * ease(u)) * Z; k.ring((0, by - 1), r, r * .46, max(1.2, (2.8 - .2 * t) * Z**.5), 1.2 * (1 - u)**.8)
         E = k.out(.25); o.append(np.where(E > 0, E, f))
     return o
 

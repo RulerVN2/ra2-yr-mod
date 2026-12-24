@@ -1,4 +1,4 @@
-"""Bombardier (svbmb): bo binh phao nang co khien cua Eastern Bloc (docs/SOVIET.md). Mau goc va tranh cameo cua tac gia mod.
+"""Bombardier (svbmb): bo binh phao nang co khien cua Eastern Bastion (docs/SOVIET.md). Mau goc va tranh cameo cua tac gia mod.
 Giu tu mau goc: mu o liu sao do, ao xam, giap vai thep vien mau phe, phao khong giat vac vai. Them tu tranh: khien thep xe khe chu U, nong co loa ham giat chia qua khien, dan dong deo cheo nguoi.
 Chay: python3 tools/make_bombardier.py <palette.json> <thu_muc_ra> [draft]
 Khung (nhu SVTroopSeq): dung 0, chay 8 (6x8), ban 56 (8x8), nhin quanh 120 (14), chong khien nap dan 134 (14), an mung 148 (8), chet 156 va 176 (20), nhay du 196.

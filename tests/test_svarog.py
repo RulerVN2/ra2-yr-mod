@@ -1,4 +1,4 @@
-"""Svarog Cannon cua Eastern Bloc: phao hat nhan cham, trau, ban moi thu tren mat dat. Doi chieu Nuwa Cannon cua Mental Omega (130 / 120 khung, no lan 2 o, mau 1180, gia 2000)."""
+"""Svarog Cannon cua Eastern Bastion: phao hat nhan cham, trau, ban moi thu tren mat dat. Doi chieu Nuwa Cannon cua Mental Omega (130 / 120 khung, no lan 2 o, mau 1180, gia 2000)."""
 import os, struct, sys, unittest
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -15,7 +15,7 @@ def points(p):
 
 class Svarog(unittest.TestCase):
     def test_bloc_only_and_registered(self):
-        self.assertEqual((U['Owner'], U['RequiredHouses'], U['Prerequisite']), ('Africans,Arabs', 'Africans,Arabs', 'NAWEAP,NATECH'))
+        self.assertEqual((U['Owner'], U['RequiredHouses'], U['Prerequisite']), ('Africans,Arabs', 'Africans,Arabs', 'NAWEAP,EBNHRT'))
         for k, V in (('VehicleTypes', ['EBSVG']), ('WeaponTypes', [U['Primary'], U['ElitePrimary'], U['DeathWeapon']]), ('Warheads', [G['Warhead']]), ('Animations', [W['AnimList'], A[R[G['Projectile']]['Image']]['Trailer'], *U['DestroyAnim'].split(',')])):
             for v in V: self.assertIn(v, R[k].values())
 
@@ -33,7 +33,7 @@ class Svarog(unittest.TestCase):
 
     def test_ai_team(self):
         t = AI['0F71A017-G']; self.assertEqual(AI[t['TaskForce']]['0'], '1,EBSVG'); n = len(AI['AITriggerTypes']['0F71A009-G'].split(','))
-        for k in ('0F71A00A-G', '0F71A00B-G'): v = AI['AITriggerTypes'][k].split(','); self.assertEqual((len(v), v[1], v[5]), (n, '0F71A017-G', 'NATECH'))
+        for k in ('0F71A00A-G', '0F71A00B-G'): v = AI['AITriggerTypes'][k].split(','); self.assertEqual((len(v), v[1], v[5]), (n, '0F71A017-G', 'EBNHRT'))
 
     def test_files_and_muzzle(self):
         for n in ('ebsvg.vxl', 'ebsvg.hva', 'ebsgs.shp', 'ebsgt.shp', 'ebsgx.shp', P['CameoPCX'], P['AltCameoPCX']): self.assertTrue(os.path.isfile(F('ebloc', n)), n)

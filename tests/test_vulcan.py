@@ -9,7 +9,7 @@ salvo = lambda g, a: float(R[g]['Damage']) * int(R[g]['Burst']) * damage_factor(
 
 class Vulcan(unittest.TestCase):
     def test_latin_tier3(self):
-        for u in (U, V): self.assertEqual((u['Owner'], u['RequiredHouses'], u['Prerequisite']), ('Confederation', 'Confederation', 'NAWEAP,NATECH'))
+        for u in (U, V): self.assertEqual((u['Owner'], u['RequiredHouses'], u['Prerequisite']), ('Confederation', 'Confederation', 'NAWEAP,LTWLAB'))
         self.assertEqual((V['TechLevel'], V['GroupAs']), ('-1', 'LTVUL'), 'che do hai khong hien tren thanh xay dung')
         for k, L in (('VehicleTypes', ['LTVUL', 'LTVUM']), ('WeaponTypes', [u[p] for u in (U, V) for p in ('Primary', 'ElitePrimary')]), ('Warheads', ['LTVulcanWH']), ('Animations', ['LTVHX', *U['DestroyAnim'].split(',')])):
             for v in L: self.assertIn(v, R[k].values())
@@ -40,7 +40,7 @@ class Vulcan(unittest.TestCase):
         self.assertEqual(struct.unpack('<4H', open(F('latin', 'ltvhx.shp'), 'rb').read(8))[3], int(A['LTVHX']['End']) + 1)
 
     def test_ai_team(self):
-        t = AI['0F71A018-G']; self.assertEqual(AI[t['TaskForce']]['0'], '1,LTVUL'); T = AI['AITriggerTypes']; v = T['0F71A00C-G'].split(','); self.assertEqual((len(v), v[1], v[2], v[5]), (len(T['0F71A009-G'].split(',')), '0F71A018-G', 'Confederation', 'NATECH'))
+        t = AI['0F71A018-G']; self.assertEqual(AI[t['TaskForce']]['0'], '1,LTVUL'); T = AI['AITriggerTypes']; v = T['0F71A00C-G'].split(','); self.assertEqual((len(v), v[1], v[2], v[5]), (len(T['0F71A009-G'].split(',')), '0F71A018-G', 'Confederation', 'LTWLAB'))
 
 
 if __name__ == '__main__': unittest.main()

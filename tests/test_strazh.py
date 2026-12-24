@@ -1,4 +1,4 @@
-"""Strazh cua Eastern Bloc: xe phong khong hai sung phong xa, tia trung thi an mon vo giap may bay. Doi chieu Sentinel cua Mental Omega (1500, 540 mau, 70 x 6 moi 121 khung hinh, tam 10,5, chi ban may bay)."""
+"""Strazh cua Eastern Bastion: xe phong khong hai sung phong xa, tia trung thi an mon vo giap may bay. Doi chieu Sentinel cua Mental Omega (1500, 540 mau, 70 x 6 moi 121 khung hinh, tam 10,5, chi ban may bay)."""
 import os, sys, unittest
 import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -11,8 +11,8 @@ YEU = 1 / float(E['ArmorMultiplier'])
 
 
 class Strazh(unittest.TestCase):
-    def test_eastern_bloc_only(self):
-        self.assertEqual((U['Owner'], U['RequiredHouses'], U['Prerequisite'], U['UIName']), ('Africans,Arabs', 'Africans,Arabs', 'NAWEAP,NATECH', 'NOSTR:Strazh'))
+    def test_eastern_bastion_only(self):
+        self.assertEqual((U['Owner'], U['RequiredHouses'], U['Prerequisite'], U['UIName']), ('Africans,Arabs', 'Africans,Arabs', 'NAWEAP,EBNHRT', 'NOSTR:Strazh'))
         for k, V in (('VehicleTypes', ['EBSTR']), ('WeaponTypes', GUN), ('Warheads', ['EBStrazhWH']), ('AttachEffectTypes', ['EBStrazhAE']), ('Animations', U['DestroyAnim'].split(','))):
             for v in V: self.assertIn(v, R[k].values(), v)
 
@@ -55,7 +55,7 @@ class Strazh(unittest.TestCase):
     def test_ai_brings_it(self):
         T = AI['AITriggerTypes']
         for h, a, b in (('Africans', '0F71A03A-G', '0F71A040-G'), ('Arabs', '0F71A03B-G', '0F71A041-G')):
-            for t, team, n in ((a, '0F71A042-G', '2,EBSTR'), (b, '0F71A043-G', '1,EBSTR')): v = T[t].split(','); self.assertEqual((len(v), v[1], v[2], v[5]), (18, team, h, 'NATECH')); self.assertIn(team, AI['TeamTypes'].values()); f = AI[team]['TaskForce']; self.assertIn(f, AI['TaskForces'].values()); self.assertEqual(AI[f]['0'], n)
+            for t, team, n in ((a, '0F71A042-G', '2,EBSTR'), (b, '0F71A043-G', '1,EBSTR')): v = T[t].split(','); self.assertEqual((len(v), v[1], v[2], v[5]), (18, team, h, 'EBNHRT')); self.assertIn(team, AI['TeamTypes'].values()); f = AI[team]['TaskForce']; self.assertIn(f, AI['TaskForces'].values()); self.assertEqual(AI[f]['0'], n)
         self.assertIn('1,EBSTR', AI[AI['0F71A01E-G']['TaskForce']].values(), 'di kem Svarog vi Svarog khong ban duoc may bay')
 
     def test_files_and_sound(self):

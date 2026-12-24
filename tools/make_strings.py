@@ -9,7 +9,7 @@ TEXT = {
     'LoadBrief:PCCoalition': 'Trade fleets and high technology from Korea to the southern seas. Black Eagles strike hard from the air, and Robot Tanks cross water with ease. More artillery and missiles are on the way.',
     'STT:PCCoalition': 'Pacific Coalition: Black Eagle, Robot Tank. Work in progress.',
     'LoadBrief:EasternBloc': 'Few soldiers, all of them well trained. Bombardiers break armor from behind a shield, Liquidators poison the ground, and a nuclear truck ends the argument.',
-    'STT:EasternBloc': 'Eastern Bloc: Bombardier, Liquidator, Flame Trooper, nuclear truck.',
+    'STT:EasternBloc': 'Eastern Bastion: Bombardier, Liquidator, Flame Trooper, nuclear truck.',
     'LoadBrief:LatinUnion': 'Cheap, fast and hard to pin down. Firebrands burn garrisons out, light trucks race in to explode, and Terrorists wait where nobody looks.',
     'STT:LatinUnion': 'Latin Union: Firebrand, Desolator, Terrorist, light demolition truck.',
     # de len chuoi tieng Trung va dong nhac do cua bo INI nen; Ares lay tep so lon hon

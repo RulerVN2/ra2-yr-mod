@@ -1,4 +1,4 @@
-"""Co va man hinh nap cua bon phe (My chi co co, giu man hinh nap cua game): European Coalition, Eastern Bloc, Pacific Coalition, Latin Union.
+"""Co va man hinh nap cua bon phe (My chi co co, giu man hinh nap cua game): European Coalition, Eastern Bastion, Pacific Coalition, Latin Union.
 Co do chu mod ve (tools/flags_src/*.webp, ti le 3:2). Game can 43x21 nen noi rong hai ben thay vi bop meo.
 Chay: python3 tools/make_factions.py assets/factions --geo <world-atlas/countries-50m.json> [--client launcher/Resources] [--preview x.png]
 Ban do: Natural Earth (mien cong cong) qua goi npm world-atlas. Chi ve cham dat lien, khong ve duong bien.
@@ -11,7 +11,7 @@ H = os.path.dirname(os.path.abspath(__file__)); W0, H0 = 1248, 832; WIDE = 1706 
 # ma ngan, ten hien o client, mau chu dao, khung emblem tren anh goc, tam ban do (kinh, vi, so do vi tuyen), cac nuoc lam noi
 F = {
     'europe': ('eucoal', 'European Coalition', (64, 120, 232), (288, 196, 960, 636), (9, 52, 37), 'France,Germany,United Kingdom,Spain,Portugal,Italy,Netherlands,Belgium,Luxembourg,Denmark,Norway,Sweden,Finland,Iceland,Ireland,Austria,Switzerland,Greece'),
-    'eastern': ('ebloc', 'Eastern Bloc', (206, 40, 34), (340, 60, 1126, 700), (22, 48, 24), 'Poland,Czechia,Slovakia,Hungary,Romania,Bulgaria'),
+    'eastern': ('ebloc', 'Eastern Bastion', (206, 40, 34), (340, 60, 1126, 700), (22, 48, 24), 'Poland,Czechia,Slovakia,Hungary,Romania,Bulgaria'),
     'pacific': ('pacif', 'Pacific Coalition', (16, 160, 206), (240, 48, 1008, 618), (118, 17, 64), 'Japan,South Korea,Philippines,Indonesia,Malaysia,Thailand,Brunei,Singapore,Timor-Leste'),
     'latin': ('latin', 'Latin Union', (232, 92, 20), (350, 62, 898, 768), (-76, -11, 92), 'Mexico,Guatemala,Belize,Honduras,El Salvador,Nicaragua,Costa Rica,Panama,Cuba,Haiti,Dominican Rep.,Colombia,Venezuela,Ecuador,Peru,Bolivia,Brazil,Paraguay,Uruguay,Argentina,Chile'),
 }

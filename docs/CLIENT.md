@@ -14,9 +14,9 @@ Nếu có `cncnet5.dll` trong thư mục game thì client báo xung đột: file
 ## Có gì
 | Phần | Ghi chú |
 |---|---|
-| Giao diện | Soviet, Allied, Eastern Bloc. Đổi ở Options, Client Theme |
+| Giao diện | Soviet, Allied, Eastern Bastion. Đổi ở Options, Client Theme |
 | Ngôn ngữ | English, Tiếng Việt. Tự theo Windows, đổi ở Options |
-| Sáu phe + Yuri | United States, European Coalition, Pacific Coalition, Russia, Eastern Bloc, Latin Union |
+| Sáu phe + Yuri | United States, European Coalition, Pacific Coalition, Russia, Eastern Bastion, Latin Union |
 | Test Range | Mở Test Client cũ: thao trường dựng sẵn, chọn từng đơn vị |
 | Update Mod, Bug Report | Gọi Test Client với `update`, `report`. Cập nhật mod cũng cập nhật cả giao diện client |
 

@@ -15,13 +15,13 @@ def points(p):
 
 class IronGarra(unittest.TestCase):
     def test_latin_only_and_registered(self):
-        self.assertEqual((U['Owner'], U['RequiredHouses'], U['Prerequisite'], U['UIName']), ('Confederation', 'Confederation', 'NAWEAP,NATECH', 'NOSTR:Iron Garra')); W = [U[k] for k in ('Primary', 'ElitePrimary', 'Secondary', 'EliteSecondary')]
+        self.assertEqual((U['Owner'], U['RequiredHouses'], U['Prerequisite'], U['UIName']), ('Confederation', 'Confederation', 'NAWEAP,LTWLAB', 'NOSTR:Iron Garra')); W = [U[k] for k in ('Primary', 'ElitePrimary', 'Secondary', 'EliteSecondary')]
         for k, V in (('VehicleTypes', ['LTMST']), ('WeaponTypes', W), ('Warheads', ['LTGarraWH', 'LTGarraEWH']), ('Animations', [*U['DestroyAnim'].split(','), *(R[R[w]['Warhead']]['AnimList'] for w in W[:2]), *G['Anim'].split(','), *R['LTGarraGunE']['Anim'].split(',')])):
             for v in V: self.assertIn(v, R[k].values())
 
     def test_only_firebrand_rides(self):
         """khoa Passengers.Allowed cua Ares chi co mot ten; Firebrand vua cho, dung vu khi chinh khi ngoi trong, cung phe voi xe"""
-        self.assertEqual((U['Passengers.Allowed'], U['Passengers'], U['OpenTopped'], U['PipScale']), ('SVBRAND', '1', 'yes', 'Passengers')); self.assertLessEqual(int(B['Size']), int(U['SizeLimit'])); self.assertEqual((B['OpenTransportWeapon'], B['RequiredHouses']), ('0', U['RequiredHouses'])); self.assertNotEqual(R[B['Primary']].get('FireInTransport'), 'no')
+        self.assertEqual((U['Passengers.Allowed'], U['Passengers'], U['OpenTopped'], U['PipScale']), ('SVBRAND,SVBRANDN', '1', 'yes', 'Passengers')); self.assertLessEqual(int(B['Size']), int(U['SizeLimit'])); self.assertEqual((B['OpenTransportWeapon'], B['RequiredHouses']), ('0', U['RequiredHouses'])); self.assertNotEqual(R[B['Primary']].get('FireInTransport'), 'no')
         self.assertEqual([k for k, d in R.items() if 'SVBRAND' in d.get('Passengers.Allowed', '')], ['LTMST'])
 
     def test_rider_does_not_shorten_gun(self):
@@ -37,12 +37,12 @@ class IronGarra(unittest.TestCase):
         a, h = R['APOC'], R['HTNK']; self.assertTrue(int(h['Strength']) < int(U['Strength']) < .7 * int(a['Strength'])); self.assertTrue(.75 < int(U['Cost']) / int(a['Cost']) < .85); self.assertTrue(.6 < dps('LTGarraGun', 'heavy') / dps('SVApocGun', 'heavy') < .8); self.assertGreater(dps('LTGarraGun', 'medium'), 1.2 * dps('SVRhinoGun', 'medium'))
 
     def test_ai_team(self):
-        t = AI['0F71A01B-G']; k = AI[t['TaskForce']]; self.assertEqual((k['0'], k['1']), ('2,LTMST', '3,SVBRAND')); v = AI['AITriggerTypes']['0F71A031-G'].split(','); self.assertEqual((len(v), v[1], v[2], v[5]), (len(AI['AITriggerTypes']['0F71A00C-G'].split(',')), '0F71A01B-G', 'Confederation', 'NATECH')); self.assertIn('0F71A01B-G', AI['TeamTypes'].values()); self.assertIn(t['TaskForce'], AI['TaskForces'].values())
+        t = AI['0F71A01B-G']; k = AI[t['TaskForce']]; self.assertEqual((k['0'], k['1']), ('2,LTMST', '3,SVBRAND')); v = AI['AITriggerTypes']['0F71A031-G'].split(','); self.assertEqual((len(v), v[1], v[2], v[5]), (len(AI['AITriggerTypes']['0F71A00C-G'].split(',')), '0F71A01B-G', 'Confederation', 'LTWLAB')); self.assertIn('0F71A01B-G', AI['TeamTypes'].values()); self.assertIn(t['TaskForce'], AI['TaskForces'].values())
 
     def test_apocalypse_is_russian(self):
         """nhu MO, chi Russia co Apocalypse; may tinh hai phe kia khong duoc goi doi co xe no khong dong duoc"""
         self.assertEqual(R['APOC']['RequiredHouses'], 'Russians'); T = AI['AITriggerTypes']; H = {}
-        for k in ('0CAD5AEC-G', '0D2C45DC-G', *(f'0F71A03{i}-G' for i in range(2, 8))): v = T[k].split(','); self.assertEqual((len(v), v[5]), (18, 'NATECH')); H.setdefault(v[1], []).append(v[2])
+        for k in ('0CAD5AEC-G', '0D2C45DC-G', *(f'0F71A03{i}-G' for i in range(2, 8))): v = T[k].split(','); self.assertEqual((len(v), v[5]), (18, {'Russians': 'SVURAL', 'Confederation': 'LTWLAB'}.get(v[2], 'EBNHRT'))); H.setdefault(v[1], []).append(v[2])
         L, E = ['Confederation'], ['Africans', 'Arabs']; self.assertEqual(H, {'0CAD3CBC-G': ['Russians'], '0CA1614C-G': ['Russians'], '0F71A01C-G': L, '0F71A01D-G': L, '0F71A01E-G': E, '0F71A01F-G': E})
         for t, w in (('0F71A01C-G', '4,LTMST'), ('0F71A01D-G', '1,LTMST'), ('0F71A01E-G', '2,EBSVG'), ('0F71A01F-G', '1,EBSVG')): self.assertEqual(AI[AI[t]['TaskForce']]['0'], w); self.assertIn(t, AI['TeamTypes'].values()); self.assertIn(AI[t]['TaskForce'], AI['TaskForces'].values())
 

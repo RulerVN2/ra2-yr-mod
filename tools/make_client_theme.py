@@ -103,7 +103,7 @@ def flags():
     a = np.zeros((h, w, 3), np.uint8); a[:] = (8, 9, 12); a[1:15, 1:25] = (236, 238, 242); a[1:15:2, 1:25] = (190, 30, 44); a[1:9, 1:12] = (34, 52, 120)
     for r, y in enumerate(range(2, 9, 2)): a[y, (2 if r % 2 == 0 else 3):11:2] = (240, 243, 248)
     o['United Statesicon'] = Image.fromarray(a)
-    # European Coalition, Pacific Coalition, Eastern Bloc, Latin Union: tools/make_factions.py --client
+    # European Coalition, Pacific Coalition, Eastern Bastion, Latin Union: tools/make_factions.py --client
     mk('Russia', (170, 28, 26), lambda d, W_, H_: d.polygon([(W_ * .56, H_ * .1), (W_ * .36, H_ * .56), (W_ * .5, H_ * .56), (W_ * .42, H_ * .92), (W_ * .66, H_ * .42), (W_ * .52, H_ * .42)], fill=(150, 220, 255)))
     mk('Yuri', (84, 34, 118), lambda d, W_, H_: (d.line((W_ * .5, H_ * .14, W_ * .5, H_ * .88), fill=wh, width=int(K * 1.6)), d.arc((W_ * .5 - H_ * .3, -H_ * .1, W_ * .5 + H_ * .3, H_ * .62), 0, 180, fill=wh, width=int(K * 1.6))))
     q = lambda c: lambda d, W_, H_: d.text((W_ / 2, H_ * .52), '?', font=fnt(int(H_ * .9)), fill=c, anchor='mm')

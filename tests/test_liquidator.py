@@ -1,4 +1,4 @@
-"""Desolator dung chung cho Nga va Latin Union; Liquidator la ban nang cap chi Eastern Bloc co (docs/SOVIET.md)."""
+"""Desolator dung chung cho Nga va Latin Union; Liquidator la ban nang cap chi Eastern Bastion co (docs/SOVIET.md)."""
 import os, sys, unittest
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import vanilla_grade as G
@@ -9,7 +9,7 @@ D, L = R['DESO'], R['SVLIQ']; dps = lambda w: float(w['Damage']) / float(w['ROF'
 
 class Liquidator(unittest.TestCase):
     def test_every_soviet_house_has_exactly_one(self):
-        d, l = S(D['RequiredHouses']), S(L['RequiredHouses']); self.assertEqual((d, l), ({'Russians', 'Confederation'}, {'Africans', 'Arabs'})); self.assertEqual(S(L['Owner']), d | l); self.assertEqual(D['Prerequisite'], L['Prerequisite']); self.assertIn('SVLIQ', R['InfantryTypes'].values())
+        d, l = S(D['RequiredHouses']), S(L['RequiredHouses']); self.assertEqual((d, l), ({'Russians', 'Confederation'}, {'Africans', 'Arabs'})); self.assertEqual(S(L['Owner']), d | l); self.assertEqual((D['Prerequisite'], L['Prerequisite']), ('NAHAND,SVLAB', 'NAHAND,EBNHRT')); self.assertIn('SVLIQ', R['InfantryTypes'].values())
 
     def test_better_but_dearer(self):
         for k in ('Cost', 'Strength'): self.assertTrue(1.2 < int(L[k]) / int(D[k]) < 1.35, k)
@@ -41,7 +41,7 @@ class Liquidator(unittest.TestCase):
     def test_computer_teams_only_ask_for_what_the_house_can_train(self):
         T = AI['AITriggerTypes']; self.assertEqual(AI['0EC7C19C-G']['0'], '2,SVLIQ', 'doi goc cua Iraq')
         for t, h, u in (('0F71A005-G', 'Russians', 'DESO'), ('0F71A006-G', 'Confederation', 'DESO'), ('0F71A007-G', 'Africans', 'SVLIQ')):
-            v = T[t].split(','); self.assertEqual((len(v), v[2], v[5]), (18, h, 'NATECH')); f = AI[v[1]]['TaskForce']; self.assertIn(v[1], AI['TeamTypes'].values()); self.assertIn(f, AI['TaskForces'].values()); self.assertEqual(AI[f]['0'], '2,' + u); self.assertIn(h, S(R[u]['RequiredHouses']))
+            v = T[t].split(','); self.assertEqual((len(v), v[2], v[5]), (18, h, {'Russians': 'NATECH', 'Confederation': 'LTWLAB'}.get(h, 'EBNHRT'))); f = AI[v[1]]['TaskForce']; self.assertIn(v[1], AI['TeamTypes'].values()); self.assertIn(f, AI['TaskForces'].values()); self.assertEqual(AI[f]['0'], '2,' + u); self.assertIn(h, S(R[u]['RequiredHouses']))
 
 
 if __name__ == '__main__': unittest.main()

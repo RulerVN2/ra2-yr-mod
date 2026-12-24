@@ -442,7 +442,7 @@ namespace RA2TestClient
 
     class MainForm : Form
     {
-        static string[] Sides { get { return new[] { L.S("Mỹ (America)", "America"), L.S("Châu Âu (EU Coalition)", "European Coalition"), L.S("Thái Bình Dương (Pacific)", "Pacific Coalition"), L.S("Nga (Russia)", "Russia"), L.S("Đông Âu (Eastern Bloc)", "Eastern Bloc"), L.S("Mỹ Latinh (Latin Union)", "Latin Union"), "Yuri" }; } }
+        static string[] Sides { get { return new[] { L.S("Mỹ (America)", "America"), L.S("Châu Âu (EU Coalition)", "European Coalition"), L.S("Thái Bình Dương (Pacific)", "Pacific Coalition"), L.S("Nga (Russia)", "Russia"), L.S("Đông Âu (Eastern Bastion)", "Eastern Bastion"), L.S("Mỹ Latinh (Latin Union)", "Latin Union"), "Yuri" }; } }
         static string[] Colors { get { return new[] { L.S("Vàng", "Yellow"), L.S("Đỏ", "Red"), L.S("Xanh dương", "Blue"), L.S("Xanh lá", "Green"), L.S("Cam", "Orange"), L.S("Xanh trời", "Sky blue"), L.S("Tím", "Purple"), L.S("Hồng", "Pink") }; } }
         static readonly int[] Money = { 10000, 30000, 100000, 500000 }, Hp = { 256, 110, 50 };
         readonly Game game; readonly Units units; readonly Dictionary<string, Control> inputs = new Dictionary<string, Control>(); readonly RadioButton[] modes = new RadioButton[3];

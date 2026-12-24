@@ -58,7 +58,7 @@ class FlakCannon(unittest.TestCase):
         self.assertGreater(int(A['NASFLK']['PrimaryFireFLH'].split(',')[1]), 30)
 
     def test_soviet_buildings_keep_their_stats(self):
-        self.assertEqual(set(self.R['NATECH']), {'Image', 'UIName', 'Strength', 'SuperWeapon'}); self.assertFalse({'Cost', 'Strength', 'Power'} & set(self.R['NAFLAK']))
+        self.assertEqual(set(self.R['NATECH']), {'Image', 'UIName', 'Strength', 'SuperWeapon', 'ForbiddenHouses'}); self.assertFalse({'Cost', 'Strength', 'Power'} & set(self.R['NAFLAK']))
 
 class Patriot(unittest.TestCase):
     R = T.load(os.path.join(ROOT, 'mod', 'rulesmod.ini'))

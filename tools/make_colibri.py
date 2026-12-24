@@ -15,10 +15,11 @@ from make_rhino import star
 RF, RY, RZ, BL = 3., 26., 33., 18.6                      # truc canh quat: f, cach tam, cao; canh dai
 GF, GY, GZ = 38.5, 8.7, 10.6                            # mieng sung may
 NAPY, NAPZ = (0., 7.4, -7.4), (3.2, 4.6, 4.6)             # ba binh napalm, thu tu tha: giua, trai, phai
+NAPN = ((3.6, -3.6, 10.6, -10.6), (3.3, 3.3, 5.6, 5.6))     # ban sau Napalm Storage (ltcln): bon binh, hai binh trong tha truoc
 PF = 4.6                                                 # cho ngoi phi cong
 DA, KINH = (156, 154, 158), 195                          # mu da: than, dinh dau, duong khau
 
-def body():
+def body(nap=(NAPY, NAPZ)):
     p = f, y, z = grid(47, 43, 33, -3, 40); a = abs(y); s_ = np.sign(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
     F = [-23, -19, -10, 4, 16, 24, 28.4]; w = I(f, F, [3.6, 6.4, 8.8, 9.6, 9.2, 7.8, 5.6]); zb = I(f, F, [12, 9.6, 7.6, 6.8, 6.8, 7.6, 9.2]); zt = I(f, F, [21, 24, 25, 23.4, 21.6, 19.4, 17.4])
     r = oct_(a, z, w, zb, zt, 1.42); b = (f > -23) & (f < 28.4) & (r < 1); c = (zb + zt) / 2; k = (z - c) / ((zt - zb) / 2); sk = b & (r > 1 - 1.3 / np.maximum(np.minimum(w, (zt - zb) / 2), 1))
@@ -61,8 +62,8 @@ def body():
     q = (f < -20) & (f > -41) & (np.hypot(y, z - 18.4) < I(f, [-41, -20], [1.7, 3.8])); put(q, 92); put(q & (z > 19.8), 89); put(q & (z < 16.8), 94); put(q & (np.floor(f / 5) * 5 - f > -.9), 57)
     q = (a < 13) & (f < -33 - a * .16) & (f > -41.4 - a * .05) & (abs(z - 19) < .95); put(q, 92); put(q & (z > 19), 89); put(q & (f < -39.6) & (np.floor(a / 3) * 3 - a > -.7), 57)
     q = (abs(a - 13) < .95) & (f < -31.6 - np.clip(z - 19, 0, 20) * .42) & (f > -42.6) & (z > 13.8) & (z < 29) & (f < -30 - np.clip(19 - z, 0, 9) * .9); put(q, 94); put(q & (f > -33 - np.clip(z - 19, 0, 20) * .42), 89); t = q & (z > 23.6); put(t, 21); put(t & (z > 28), 19); put(q & (abs(z - 23.4) < .45), 57)
-    # ba binh napalm: vo reu, dai cam, canh on dinh, moc treo
-    for y0, z0 in zip(NAPY, NAPZ):
+    # binh napalm: vo reu, dai cam, canh on dinh, moc treo
+    for y0, z0 in zip(*nap):
         d = np.hypot(y - y0, z - z0); R = I(f, [-13, -9, 6, 11.4, 13.4], [1.2, 3., 3.2, 2.3, .7]); q = (f > -13) & (f < 13.4) & (d < R); put(q, 95); put(q & (z > z0 + 1.6), 93); t = q & (f > 2.8) & (f < 8.4); put(t, 187); put(t & (z > z0 + 1), 186); put(q & (f > 10.2), 200); put(q & ((abs(f - 2.4) < .5) | (abs(f + 6) < .5)), 57)
         for v in (0, np.pi / 2): u = (y - y0) * np.cos(v + .785) + (z - z0) * np.sin(v + .785); e = -(y - y0) * np.sin(v + .785) + (z - z0) * np.cos(v + .785); put((abs(u) < 3.4) & (abs(e) < .5) & (f < -9.4) & (f > -14.4 + abs(u) * .2), 57)
         put((abs(y - y0) < .8) & (abs(abs(f - 1) - 5) < 1) & (z > z0 + 2.4) & (z < 9.6), 57)
@@ -102,4 +103,5 @@ def flh(): return [tuple(round(6.034 * v) for v in q) for q in [(GF + 1, s * GY,
 
 if __name__ == '__main__':
     nj, out = sys.argv[1:3]; nn = np.array(json.load(open(nj))['nn'])
-    write(out, nn, 'ltclb', [('Body', *body()), ('RotorL', *rotor(1)), ('RotorR', *rotor(-1))], [spin(i) for i in range(NF)]); write(out, nn, 'ltnap', [('Bomb', *bomb())], [[(np.eye(3), (0, 0, 0))]]); print(*(','.join(map(str, q)) for q in flh()))
+    for n, v in (('ltclb', (NAPY, NAPZ)), ('ltcln', NAPN)): write(out, nn, n, [('Body', *body(v)), ('RotorL', *rotor(1)), ('RotorR', *rotor(-1))], [spin(i) for i in range(NF)])
+    write(out, nn, 'ltnap', [('Bomb', *bomb())], [[(np.eye(3), (0, 0, 0))]]); print(*(','.join(map(str, q)) for q in flh()))

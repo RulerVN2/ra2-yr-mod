@@ -4,7 +4,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.
 from veterancy_table import load
 from make_strings import TEXT
 R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini')); O = load(os.path.join(ROOT, 'launcher', 'Resources', 'GameOptions.ini'))['General']; A = lambda n: os.path.join(ROOT, 'assets', 'factions', n)
-IDX = ['Americans', 'Alliance', 'French', 'Germans', 'British', 'Africans', 'Arabs', 'Confederation', 'Russians', 'YuriCountry']; BLOC = {'Germans': ('European Coalition', ['French', 'British']), 'Alliance': ('Pacific Coalition', []), 'Africans': ('Eastern Bloc', ['Arabs']), 'Confederation': ('Latin Union', [])}
+IDX = ['Americans', 'Alliance', 'French', 'Germans', 'British', 'Africans', 'Arabs', 'Confederation', 'Russians', 'YuriCountry']; BLOC = {'Germans': ('European Coalition', ['French', 'British']), 'Alliance': ('Pacific Coalition', []), 'Africans': ('Eastern Bastion', ['Arabs']), 'Confederation': ('Latin Union', [])}
 
 
 class Factions(unittest.TestCase):

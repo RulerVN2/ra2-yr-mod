@@ -7,7 +7,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 
 - 800$, 1000 máu, giáp `wood`, tốn 50 điện, cần Construction Yard và Barracks, chỉ xây một.
 - **Mở khóa:** Tesla Trooper, lính riêng của từng phe và chiêu Bunker Drop. Tesla Trooper vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
-- **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper) và Flame Trooper; Eastern Bloc có Tesla Trooper và Flame Trooper; Latin Union có Tesla Trooper, Firebrand và Camaleon.
+- **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper) và Flame Trooper; Eastern Bastion có Tesla Trooper và Flame Trooper; Latin Union có Tesla Trooper, Firebrand và Camaleon.
 - Máy tính tự xây (`AIBuildThis=yes`). Có thêm đội lính riêng cho máy từng phe. Các đội cũ có Tesla Trooper của máy chơi Nga sẽ thiếu phần lính đó.
 - Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> commissariat`, lọc bằng `vanilla_grade.py --warm` (trừ `ngscom_a`). Cờ bay, đèn pha quét, đèn báo nháy. Khi hỏng: cờ rách, cột loa gãy, đèn tắt.
 
@@ -19,7 +19,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 ### Lính riêng từng phe
 | | Tesla Trooper | Volt Trooper (`SVVOLT`) | Flame Trooper (`SVFLMT`) | Firebrand (`SVBRAND`) |
 |---|---|---|---|---|
-| Phe | Eastern Bloc, Latin Union | chỉ Nga | Nga, Eastern Bloc | chỉ Latin Union |
+| Phe | Eastern Bastion, Latin Union | chỉ Nga | Nga, Eastern Bastion | chỉ Latin Union |
 | Giá, máu, tốc độ | 500, 250, 4 | 550, 300, 4 | 350, 225, 5 | 400, 200, 6 |
 | Vũ khí | tia 50 mỗi 60 khung hình, tầm 5 | tia 80 mỗi 75 khung hình, tầm 5,5, nhảy sang một mục tiêu gần (20) | lửa 20 mỗi 20 khung hình, tầm 5, lan 1 ô | lửa 18 mỗi 20 khung hình, để lại vết cháy trên đất |
 | Mạnh với | xe | xe, và đám đông nhờ tia nhảy | lính (125 đến 150%), nhà (55%) | lính đứng yên, chặn đường, đánh úp |
@@ -35,8 +35,8 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 ### Desolator và Liquidator
 | | Desolator (`DESO`) | Liquidator (`SVLIQ`) |
 |---|---|---|
-| Phe | Nga, Latin Union | chỉ Eastern Bloc |
-| Điều kiện | Barracks, Battle Lab | Barracks, Battle Lab |
+| Phe | Nga, Latin Union | chỉ Eastern Bastion |
+| Điều kiện | Barracks, nhà nghiên cứu của phe (`SVLAB`) | Barracks, Nuclear Heart |
 | Giá, máu, tốc độ | 700, 190, 4 | 900, 240, 4 |
 | Tia phóng xạ | 125 mỗi 50 khung hình, tầm 6 | 125 mỗi 45 khung hình, tầm 6,5, mạnh với xe hơn một chút, để lại một ô nhiễm xạ nhỏ |
 | Tinh nhuệ | 160, tầm 7 | 170 mỗi 45, tầm 7,5 |
@@ -62,7 +62,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Kiểm tra: `tests/test_commissariat.py`. Chưa thử trong game.
 
 ## Airbase (ID `SVAIRB`, hình `NASAPB`; mọi nước Soviet)
-Sân bay dùng chung cho Russia, Eastern Bloc và Latin Union, theo đúng cách của Mental Omega (Soviet Airbase). Đóng vai trò tách khỏi Radar: không cho bản đồ nhỏ, bù lại rẻ hơn Air Force Command.
+Sân bay dùng chung cho Russia, Eastern Bastion và Latin Union, theo đúng cách của Mental Omega (Soviet Airbase). Đóng vai trò tách khỏi Radar: không cho bản đồ nhỏ, bù lại rẻ hơn Air Force Command.
 
 | | Air Force Command (Đồng Minh) | Airbase | Soviet Airbase của Mental Omega |
 |---|---|---|---|
@@ -94,7 +94,7 @@ Máy bay cường kích chung của Airbase, vai trò như Foxtrot của Mental 
 - Kiểm tra: `tests/test_airbase.py`. Chưa thử trong game.
 
 ## Apocalypse Tank (ID `APOC`, hình `SVAPX`)
-- Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Từ bản 109 chỉ Russia có xe này, giống Mental Omega: Latin Union dùng Iron Garra, Eastern Bloc dùng Svarog Cannon.
+- Giá, máu, giáp, tốc độ và sức mạnh mỗi phát pháo giữ như bản gốc; thêm loạt tên lửa bắn đất. Từ bản 109 chỉ Russia có xe này, giống Mental Omega: Latin Union dùng Iron Garra, Eastern Bastion dùng Svarog Cannon.
 - Hình tạc lại lần hai ở bản 104 (`tools/make_apocalypse.py`) theo tranh và gói V2 của chủ mod: bốn cụm xích rời bốn bánh, chắn bùn sọc màu phe, biển sao, mũi dốc bốn hàng gạch giáp có cáp kéo vòng quanh, hàng gân húc bùn, sáu ống khói mỗi vai, tháp boong-ke vát cạnh đinh tán có sao hai má, hai khối phóng tên lửa bốn ống ở hai sườn tháp, vòm chỉ huy kính xanh, hộp ngắm, hai ăng-ten, khoang tụ Tesla hai bên thân, hai thùng dầu nằm ngang sau đuôi.
 - Khác gói V2: tạc mới từ đầu chứ không chép voxel của gói (gói có nhiều hạt lạc màu và dài 130 đơn vị). Bản này dài 108, bằng Apocalypse của Mental Omega (106); nòng ngắn và thon theo `docs/WORKFLOW.md`; thép ô liu sẫm cùng nhà với Rhino, Medved, Groza, Svarog. Chỉ số của gói (1150 máu, pháo 130, tầm 8, tên lửa 75) chưa lấy, vì giáp và sát thương đang theo thang chung của mod (`docs/ARMOR.md`).
 - Cuộn Tesla trên nòng và bên thân hiện chỉ là trang trí.
@@ -179,10 +179,10 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Hình tự tạc (`tools/make_flaktrack.py`): giữ dáng xe tải nửa xích mũi dài, ca bin trước, thùng hở sau và một khẩu flak trên thùng. Thêm ca bin bọc thép, vách thùng loe có tấm màu phe, lá chắn hai cánh mang sao, súng máy nằm ngang bên phải lá chắn, băng đạn đứng, tời cáp ở cản trước.
 - Không lẫn với Medved: Medved là hộp giáp kín, nhiều nòng ở giữa xe; Flak Track là thùng hở, một nòng dài có lá chắn ở phía sau.
 - `TurretOffset=-80` giữ như bản gốc, điểm bắn nằm đúng đầu nòng mới: súng máy `123,40,173`, flak `139,0,207`.
-- Hai phe Eastern Bloc và Latin Union theo thiết kế sẽ dùng chung xe này; khi tách phe có thể sơn riêng.
+- Hai phe Eastern Bastion và Latin Union theo thiết kế sẽ dùng chung xe này; khi tách phe có thể sơn riêng.
 - Kiểm tra: `tests/test_flaktrack.py`. Chưa thử trong game.
 
-## Bombardier (ID `SVBMB`; chỉ Eastern Bloc, tạm: Libya, Iraq)
+## Bombardier (ID `SVBMB`; chỉ Eastern Bastion, tạm: Libya, Iraq)
 Bộ binh pháo nặng có khiên, tier 2. Mẫu gốc và tranh cameo do tác giả mod làm.
 
 - 650$, 260 máu, giáp `plate`, tốc độ 3, không bị xe cán, chiếm 2 chỗ trong xe chở quân. Cần Barracks và Radar.
@@ -229,12 +229,12 @@ Tên tiếng Nga nghĩa là hải mã. Xe lội nước bọc thép chở lính 
 - Kiểm tra: `tests/test_v3_sentry_tanya.py`. Chưa thử trong game.
 
 ## Ba xe cảm tử: Demolition Truck, Warhead Carrier, Blast Runner
-Mỗi nước Soviet một bản. Eastern Bloc và Latin Union chưa tách thành nước riêng nên **tạm** đặt vào chỗ của Libya, Iraq và Cuba; không có ý gắn các nước đó với hai khối này.
+Mỗi nước Soviet một bản. Eastern Bastion và Latin Union chưa tách thành nước riêng nên **tạm** đặt vào chỗ của Libya, Iraq và Cuba; không có ý gắn các nước đó với hai khối này.
 
 | | Bản gốc | Demolition Truck | Warhead Carrier | Blast Runner |
 |---|---|---|---|---|
 | ID, hình | `DTRUCK` | `DTRUCK`, `SVDMT` | `SVWHC` | `SVBRN` |
-| Phe | Libya | Nga | Eastern Bloc (tạm: Libya, Iraq) | Latin Union (tạm: Cuba) |
+| Phe | Libya | Nga | Eastern Bastion (tạm: Libya, Iraq) | Latin Union (tạm: Cuba) |
 | Giá, máu, tốc độ | 1500, 150, 5 | 1300, 350, 6 | 1600, 480, 5 | 800, 200, 9 |
 | Sát thương ở tâm, bán kính | 300, 8 ô | 180, 8 ô | 210, 8 ô | 130, 5 ô |
 | Lính ăn | 100% | 15 đến 20% | 20 đến 25% | 40 đến 55% |
@@ -248,7 +248,7 @@ Mỗi nước Soviet một bản. Eastern Bloc và Latin Union chưa tách thàn
 - Máy tính: đội cảm tử của Libya chuyển sang Warhead Carrier. Máy chơi Nga, Iraq, Cuba chưa biết dùng xe mới.
 - Kiểm tra: `tests/test_demo_trucks.py`. Chưa thử trong game.
 
-## Svarog Cannon (ID `EBSVG`, chỉ Eastern Bloc)
+## Svarog Cannon (ID `EBSVG`, chỉ Eastern Bastion)
 Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn được bộ binh, xe, tàu và công trình; không bắn được máy bay.
 
 | | Svarog Cannon | Apocalypse | Nuwa Cannon (Mental Omega) |
@@ -258,7 +258,7 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 | Nổ lan, phóng xạ | 2 ô, 80 | không | 2 ô, 100 |
 | Giây hạ Rhino / Abrams / Tesla Coil | 15 / 19 / 30 | 11 / 14 / 22 | |
 
-- **Thay chỗ Apocalypse ở Eastern Bloc** từ bản 109 (Apocalypse chỉ còn ở Russia). Hai đội Apocalypse của máy tính đổi thành hai Svarog kèm hai Rhino (khó) và một Svarog (vừa).
+- **Thay chỗ Apocalypse ở Eastern Bastion** từ bản 109 (Apocalypse chỉ còn ở Russia). Hai đội Apocalypse của máy tính đổi thành hai Svarog kèm hai Rhino (khó) và một Svarog (vừa).
 - **Vai trò:** phá đội hình đông và công trình từ xa. Đấu tay đôi vẫn thua Apocalypse. Một phát hạ một GI; nổ lan trúng cả quân mình.
 - **Điểm yếu:** pháo cố định nên phải xoay cả xe (`ROT=3`), đạn bay cầu vồng nên xe đang chạy có thể né, không bắn được mục tiêu sát dưới 2 ô, sợ máy bay và tâm linh.
 - Bị phá thì lò phản ứng rò rỉ: nổ nhẹ 65, phóng xạ 80 (Nuwa Cannon cũng vậy).
@@ -266,10 +266,10 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 - Hình tự dựng (`tools/make_svarog.py`, rồi `tools/blender/to_khoi.py` hệ số .95). Model trong gói dài khoảng 50 đơn vị và dùng bảng màu khác nên vào game sẽ nhỏ và sai màu. Loa giảm giật rộng 20% thân xe, hơn mức 15% của xe tăng, vì khẩu pháo lớn là nét riêng của xe này.
 - Xác nổ hai kiểu, pháo bật khỏi bệ: thêm `xac` vào lệnh rồi `make_wrecks.py`. Đạn, vệt và vụ nổ: `tools/make_svarog_fx.py`. Âm thanh `SVSvarogAttack`, `SVSvarogImpact`. Giọng nói mượn Apocalypse.
 - Cameo từ tranh của chủ mod (`tools/cameo_src/svarog.jpg`).
-- Máy tính Eastern Bloc có Battle Lab thì gọi đội một Svarog Cannon và hai Rhino.
+- Máy tính Eastern Bastion có Nuclear Heart thì gọi đội một Svarog Cannon và hai Rhino.
 - Kiểm tra: `tests/test_svarog.py`. Chưa thử trong game.
 
-## Strazh (ID `EBSTR`; chỉ Eastern Bloc)
+## Strazh (ID `EBSTR`; chỉ Eastern Bastion)
 Xe phòng không phóng xạ. "Strazh" (страж) là lính canh, người gác. Ý tưởng của chủ mod: dựa trên Sentinel của Mental Omega, hai khẩu súng bắn tia phóng xạ, vừa gây sát thương vừa làm yếu giáp máy bay địch.
 
 | | Strazh | Sentinel (Mental Omega) | Linebacker (mod này) |
@@ -289,7 +289,7 @@ Xe phòng không phóng xạ. "Strazh" (страж) là lính canh, người gá
 - **Cách làm:** game lấy điểm bắn của tia từ vũ khí `Primary`, nên súng này phải nằm ở `Primary`; hai điểm bắn đặt bằng `Burst0/Burst1`, các phát sau game tự đổi bên theo số lẻ chẵn. Tiếng bắn gọi theo từng phát nên phải để `Limit=2`. Đạn có `AA=yes, AG=no`. Vùng nổ chỉ nửa ô để không ăn mòn nhầm máy bay phe mình bay cạnh.
 - **Hình:** `tools/make_strazh.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cỡ 75 x 34 x 44, Sentinel 67 x 32 x 29 (Strazh cao hơn vì súng nâng sẵn và có chảo dẫn bắn), Rhino 87 x 44 x 35. Màu xanh của ống phóng dùng số 173 đến 175: các số 168 đến 172 bị bảng đổ sáng của game đẩy thành trắng.
 - Xác nổ hai kiểu, cameo dựng từ chính khối này (`make_cameos.py`, mục `strazh`), mũi tên `tools/make_strazh_fx.py`, âm thanh `EBStrazhAttack`. Giọng nói mượn Flak Track.
-- Máy tính Eastern Bloc có Battle Lab thì cho Strazh đi cùng Rhino, và thêm một chiếc vào đội hai Svarog Cannon.
+- Máy tính Eastern Bastion có Nuclear Heart thì cho Strazh đi cùng Rhino, và thêm một chiếc vào đội hai Svarog Cannon.
 - Kiểm tra: `tests/test_strazh.py`. Chưa thử trong game.
 
 ## Camaleon (ID `LTCML`, lúc cải trang `LTCMLD`; chỉ Latin Union)
@@ -327,7 +327,7 @@ Xe tăng hạng nặng Tier 3 theo tranh và khối mẫu của chủ mod. "Garr
 - Pháo chỉ còn 15 đến 20% sát thương với bộ binh, nên xe không người rất sợ lính đông; lửa của Firebrand bù đúng chỗ đó.
 - Xe nổ thì Firebrand có 90% cơ hội thoát ra, cựu binh 95%, tinh nhuệ 100%. Xe lên cấp thì người trong xe cũng lên theo.
 - **Thay chỗ Apocalypse:** từ bản 108 Latin Union không đóng được Apocalypse, giống Mental Omega. Hai đội Apocalypse của máy tính Latin đổi thành bốn Iron Garra (khó) và một Iron Garra (vừa).
-- Máy tính Latin Union có Battle Lab còn gọi đội hai Iron Garra và ba Firebrand; Firebrand của máy chạy bộ, không tự lên xe.
+- Máy tính Latin Union có Latin War Lab còn gọi đội hai Iron Garra và ba Firebrand; Firebrand của máy chạy bộ, không tự lên xe.
 - Hình: `tools/make_irongarra.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cameo: `tools/cameo_src/irongarra.jpg` kèm mặt nạ. Âm thanh `LTGarraAttack`. Giọng nói và tiếng động cơ mượn Apocalypse.
 - Kiểm tra: `tests/test_irongarra.py`. Chưa thử trong game.
 
@@ -368,9 +368,9 @@ Xe công thành Tier 3: thân xích và hộp phóng bọc giáp như TTS-1 củ
 - **Đổi chế độ bằng phím triển khai** (Ares `Convert.Deploy`). Bắn chụm thì hộp phóng nằm thấp, rải rộng thì dựng cao, nên nhìn xe là biết chế độ, không cần biểu tượng nổi.
 - Mỗi quả nhẹ hơn Buratino một chút vì còn để lại vết xăng cháy, dùng chung `SVNapalmRad` và `SVFireSpreadWH` với Blast Runner, Firebrand, Morzh bản Latin.
 - **Mạnh:** bộ binh đông, công trình phòng thủ, chặn đường. **Yếu:** xe tăng (15 đến 40%), mục tiêu sát dưới 5 ô, máy bay; giáp nhẹ.
-- V3 Launcher vẫn giữ cho Latin Union: mở từ Radar, một tên lửa đơn tầm 18 nhưng bắn rơi được. Vulcan mở ở Battle Lab, tầm 14, không bắn rơi được.
+- V3 Launcher vẫn giữ cho Latin Union: mở từ Radar, một tên lửa đơn tầm 18 nhưng bắn rơi được. Vulcan mở ở Latin War Lab, tầm 14, không bắn rơi được.
 - Hình: `tools/make_vulcan.py`, rồi `tools/blender/to_khoi.py` hệ số .95; tám ống phóng có điểm bắn riêng (`PrimaryFireFLH.BurstN`). Vụ nổ: `tools/make_vulcan_fx.py`. Âm thanh `LTVulcanAttack`, `LTVulcanImpact`, `LTVulcanMode`. Giọng nói mượn V3 Launcher.
-- Máy tính Latin Union có Battle Lab thì gọi đội một Vulcan và ba Rhino, luôn ở chế độ bắn chụm.
+- Máy tính Latin Union có Latin War Lab thì gọi đội một Vulcan và ba Rhino, luôn ở chế độ bắn chụm.
 - Kiểm tra: `tests/test_vulcan.py`. Chưa thử trong game.
 
 ## Sentry Gun (ID `NALASR`, hình `NASSNT`, tháp `NASSNL`)
@@ -398,12 +398,58 @@ Hai chế độ tách hẳn nhau: đang bay chỉ bắn máy bay, hạ xuống c
 - Kiểm tra: `tests/test_krechet.py`. Chưa thử trong game.
 
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
-- Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Mọi nước Soviet dùng chung.
+- Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Từ bản 113 chỉ Russia xây; hai phe kia có nhà nghiên cứu riêng, xem mục dưới.
 - Giữ dáng quen thuộc: thân gạch chia tầng, vòm củ hành nan vàng, ngôi sao đỏ trên đỉnh, hai cuộn Tesla ở hai góc.
 - Chất quân sự: tường vát có trụ chống, lỗ châu mai bọc thép thay cửa sổ, cổng thép chống nổ có sọc cảnh báo ở góc trước, ụ chắn trên mép tường, rào bê tông, tên lửa trên giá và thùng đạn trong sân.
 - Phần chuyển động (`ngslab_a`, 16 khung): lõi plasma trong vòm, tia điện nhảy luân phiên sang hai cuộn dây, đèn báo cổng. Khi hư hại: vòm gãy hai nan, mất ngôi sao, một cánh cổng vỡ, đèn tắt, lõi chỉ còn chớp.
 - Bản đầu giống cung điện quá (ý người dùng), bản hai thử bốn càng thép và ống khói thì xa bản gốc quá; bản này là điểm giữa. Khi làm nhà khác: giữ đường nét nhận ra ngay của bản gốc, chỉ đổi vật liệu và chi tiết.
 - Học từ Mental Omega: tông gạch nâu hồng, chia tầng, đai màu phe. Hình và bố cục tự dựng, không lấy sprite của Mental Omega hay game gốc.
+
+## Nhà nghiên cứu riêng từng phe (bản 113)
+Theo cách của Mental Omega: mỗi phe một nhà nghiên cứu, đồ dùng chung cả khối nhận nhà nào cũng được. Dáng, tên và hình tự làm.
+
+| | Ural Secret Center | Latin War Lab | Napalm Storage | Nuclear Heart | Nuclear Converter |
+|---|---|---|---|---|---|
+| ID, hình | `SVURAL`, `NAURAL` | `LTWLAB`, `NALWAR` | `LTNAPS`, `NANAPS` | `EBNHRT`, `NANHRT` | `EBNCNV`, `NANCNV` |
+| Phe | Russia | Latin Union | Latin Union | Eastern Bastion | Eastern Bastion |
+| Cần | Red Star Citadel | War Factory, Radar | Latin War Lab | War Factory, Radar | Nuclear Heart |
+| Giá, máu, điện | 1500, 1250, -150 | 2000, 1500, -100 | 1200, 900, -50 | 2000, 1500, -100 | 1500, 1000, -150 |
+| Số ô, tối đa | 3x3, 1 | 3x3 | 2x2, 1 | 3x3 | 2x2, 1 |
+| Tác dụng | mở Apocalypse Tank | mở tier 3 | nâng cấp Colibri, Firebrand | mở tier 3 | nâng cấp Bombardier, Liquidator |
+
+Mental Omega để tham chiếu: ba nhà nghiên cứu Xô Viết đều 5000$, 1500 máu, -300 điện, 3x3; Nuclear Converter là nâng cấp 800$ gắn vào lò phản ứng. Ở đây giữ giá Citadel để ba phe Xô Viết cân nhau.
+
+- **Điều kiện dùng chung `SVLAB`** (`[GenericPrerequisites]` của Ares) = Citadel, War Lab hoặc Nuclear Heart. Áp dụng cho Boris, Desolator, Kirov, Dreadnought, Giant Squid, Industrial Plant, Nuclear Reactor, Iron Curtain, Nuclear Missile Silo.
+- **Đồ riêng:** Apocalypse cần Ural Secret Center. Iron Garra, Vulcan cần War Lab. Svarog, Strazh, Liquidator cần Nuclear Heart.
+- Phe khác chiếm Construction Yard Soviet vẫn xây được Citadel như bản gốc (`ForbiddenHouses` chỉ chặn Latin Union và Eastern Bastion).
+- **Chiêu hỗ trợ** của Ural Secret Center, Napalm Storage và Nuclear Converter: thiết kế sau. `SuperWeapon` và `SuperWeapon2` của ba nhà còn trống để gắn vào.
+- Máy tính tự xây cả năm nhà. Các đội Kirov, Dreadnought, Desolator, Svarog, Vulcan, Iron Garra, Strazh đã đổi sang nhìn nhà của đúng phe; đội Apocalypse của Nga nhìn Ural Secret Center.
+
+### Napalm Storage
+- Colibri thành `LTCLBN`: 4 bình napalm thay vì 3, hình `ltcln` treo đủ bốn bình. Chiếc đang mang 3 quả thì nạp thêm quả thứ tư.
+- Firebrand thành `SVBRANDN`: sát thương 18 → 24, tinh nhuệ 24 → 31 (khoảng +30%), vết cháy mạnh hơn, dễ bén lửa hơn. Vẫn lên được Iron Garra.
+- Nâng cấp đổi mọi chiếc đang có và mọi chiếc ra sau, mỗi 45 khung hình (3 giây). Mất kho thì quân đã nâng cấp vẫn giữ, quân ra sau thì không có.
+- Bị phá thì kho cháy lan quanh chân (`LTNapsBurst`), nhẹ hơn nhiều so với Nuclear Reactor.
+
+### Nuclear Converter
+- Bombardier thành `SVBMBN`: sát thương mỗi phát giữ nguyên, vùng nổ 0,8 → 1,2 ô, để lại một ô nhiễm xạ mức 30 (tinh nhuệ 40), vụ nổ nấm nhỏ `EBNBX` bằng nửa cỡ của Svarog. Miễn nhiễm phóng xạ để không tự hại mình.
+- Liquidator tỏa phóng xạ: mỗi 45 khung hình, 20 sát thương lên địch trong 2 ô, giảm dần ra rìa, không đụng quân mình và máy bay. Mất Converter thì ngừng.
+- Cách làm: chiêu ẩn `EBLiqAuraSW` nổ một đầu đạn `DetonateOnAllMapObjects` của Phobos tại mọi Liquidator của mình. Hình `EBLQA` là vòng mỏng và vài hạt sáng sát đất, vẽ dưới lớp đơn vị nên không trùm lên người.
+
+### Hình
+| | Kích thước (px) | Màu phe | Tham chiếu Mental Omega |
+|---|---|---|---|
+| Ural Secret Center | 160 x 166 | 4,3% | |
+| Latin War Lab | 163 x 172 | 5,5% | nhà nghiên cứu Latin 174 x 164, 8,4% |
+| Nuclear Heart | 158 x 136 | 8,1% | Atomheart 156 x 141, 6,8% |
+| Napalm Storage (2x2) | 108 x 106 | 5,8% | |
+| Nuclear Converter (2x2) | 105 x 123 | 6,7% | |
+
+- Độ sáng trung bình 94 đến 99, nằm trong khoảng của Mental Omega (83 đến 103) và gần Citadel (101); chỉnh bằng `dich` trong `build.js`.
+- Ánh xanh hạt nhân: bảng màu game chỉ có vài màu xanh lá, nên `ghep.py` trộn hạt theo lưới cố định để lõi có khối.
+- Mẫu: `tools/orbital_uplink/{ural,warlab,napalm,heart,converter}.js`, vật liệu chung `sovkit.js`. Dựng như mọi nhà khác: `build.js`, `dump.js`, `tools/blender/nha.py`, `tools/blender/ghep.py`. Nhà hạt nhân đặt `green:true` để ánh xanh lá không bị ép về gạch.
+- Hiệu ứng: `python3 tools/make_nuclear_fx.py assets/ebloc`. Cameo: `python3 tools/make_cameos.py <data.json> - ural,warlab,napalm,heart,converter`.
+- Kiểm tra: `tests/test_faction_labs.py`. Chưa thử trong game.
 
 ## Flak Cannon (ID `NAFLAK`, hình `NASFLK`, tháp `NASFLT`)
 - Bệ gạch thép bốn chân hình chữ thập trong 1 ô, tháp pháo hai khẩu nòng kép và kính ngắm tròn.

@@ -4,13 +4,21 @@ Chay: python3 tools/blender/ghep.py <unit.pal> <thu muc dump> <thu muc anh> <ass
 import json,os; from multiprocessing import Pool
 import sys, numpy as np; from PIL import Image
 UP=np.frombuffer(open(sys.argv[1],'rb').read(),np.uint8).reshape(256,3).astype(float)*255/63
-OK=np.array([i for i in range(32,200) if not 96<=i<112 and not 144<=i<162 and not 168<=i<176 and not 192<=i]); OKG=np.array([9,10,*range(32,204)]); OKW=np.array([i for i in range(32,192) if not 168<=i<176 and not 80<=i<96]); LW=np.array([.3,.59,.11])       # nha Soviet duoc dung gach hong va dong vang
+OK=np.array([i for i in range(32,200) if not 96<=i<112 and not 144<=i<162 and not 168<=i<176 and not 192<=i]); OKG=np.array([9,10,*range(32,204)]); OKW=np.array([i for i in range(32,192) if not 168<=i<176 and not 80<=i<96]); LW=np.array([.3,.59,.11]); OKX=np.union1d(OKW,np.arange(168,176)); OKGX=np.union1d(OKG,[3,4,5])   # nha Soviet duoc dung gach hong va dong vang; hai bang sau cho nha hat nhan: co xanh la
 def near(c,ok):
     if not len(c): return np.zeros(0,int)
     k=np.clip(np.round(c/3),0,85).astype(int); u,inv=np.unique(k,axis=0,return_inverse=True); q=u*3.; d=q[:,None]-UP[ok][None]; m=d.mean(2,keepdims=True); return ok[(((d-m)**2@np.array([.34,.45,.21]))*1.2+(d**2)@np.array([.34,.45,.21])).argmin(1)][inv.ravel()]
 DO=np.array([6,*range(200,204),111,*range(33,63)])
+XANH=np.array([175,174,173,172,171,170,169,168,245,4,176,33]); BAY=(np.array([[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]])+.5)/16-.5
+def sang_xanh(C,q):
+    """anh sang xanh la: bang mau game chi co vai mau xanh, nen tron hat theo luoi co dinh (khong nhap nhay giua cac khung) cho loi co khoi thay vi mot mang bet"""
+    def lam(a,n):
+        for _ in range(n): a=(a+np.roll(a,1,0)+np.roll(a,-1,0)+np.roll(a,1,1)+np.roll(a,-1,1))/5
+        return a
+    m=q.astype(float); N=lam(m,14); c=np.stack([lam(C[...,i]*m,14) for i in range(3)],-1)/np.maximum(N,.05)[...,None]; c=(.35*C+.65*c)*np.clip(.42+.80*N,.5,1.08)[...,None]      # xoa mieng da giac, toi dan ra mep
+    y,x=np.nonzero(q); b=BAY[y%4,x%4][:,None]; c=c[q]+b*np.array([84,44,60.]); d=c[:,None]-UP[XANH][None]; return XANH[((d**2)@np.array([.30,.45,.25])).argmin(1)]
 def box(a,ss): h,w=a.shape[:2]; return a.reshape(h//ss,ss,w//ss,ss,-1).mean((1,3))
-def frame(c,m,ss,gain=.95,gam=1.22,net=1.0,anim=False,team=.86,burn=None,warm=False):
+def frame(c,m,ss,gain=.95,gam=1.22,net=1.0,anim=False,team=.86,burn=None,warm=False,green=False):
     c=np.array(Image.open(c),float); m=np.array(Image.open(m),float); al=c[...,3:]/255; C=box(c[...,:3]*al,ss); A=box(al,ss)[...,0]; M=box(m[...,:3]*(m[...,3:]/255),ss)/255; s=A>.44; C=C/np.maximum(A,.01)[...,None]; M=M/np.maximum(A,.01)[...,None]
     tm=s&(M[...,0]>.43); gl=s&(M[...,2]>.4)&~tm; bd=s&~tm&~gl; L=C@LW
     bl=lambda a:sum(np.roll(a,(i,j),(0,1)) for i in(-1,0,1) for j in(-1,0,1)); N=s.astype(float); loc=L-bl(L*N)/np.maximum(bl(N),1); B=255*np.clip(C/255*gain,0,1)**gam; B=B*np.clip(1+net*loc/np.maximum(L,26),.5,1.5)[...,None]
@@ -22,14 +30,14 @@ def frame(c,m,ss,gain=.95,gam=1.22,net=1.0,anim=False,team=.86,burn=None,warm=Fa
         h,w=s.shape; y,x=np.mgrid[0:h,0:w]; x=x-w/2; y=y-h/2+22; n=np.random.default_rng(7); no=n.uniform(-.5,.5,s.shape); no=(no+bl(no)/9*2)/1.6; bt=np.zeros(s.shape)
         for X,Y,A_,D in burn: a=np.hypot((x-X)/A_,(y-Y)/D); bt=np.maximum(bt,np.clip((1.15-a+no*.5)*1.3,0,1))
         B=B*(.80-.66*bt)[...,None]+np.array([9,7,5.])*bt[...,None]; lua=(bt>.8)&(no>.36)&bd; B[lua]=(210,96,20); sm=tm&(bt>.4); tm=tm&~sm; bd=bd|sm; B[sm]=(24,22,20); L=L*(1-.4*bt)
-    f=np.zeros(s.shape,np.uint8); f[bd]=near(B[bd],OKW if warm else OK); f[gl]=near(C[gl],OKG)
+    f=np.zeros(s.shape,np.uint8); f[bd]=near(B[bd],OKX if green else OKW if warm else OK); f[gl]=near(C[gl],OKGX if green else OKG); xa=gl&(C[...,1]>=C[...,0])&(C[...,1]>1.12*C[...,2]) if green else gl&False; f[xa]=sang_xanh(C,xa)
     if not warm:                                                             # do hat tu loi laser: chi dung do that va xam, bang mau khong co hong nen de quy ra cam nau
         for q,X in ((bd,B),(gl,C)): q=q&(X[...,0]>1.3*X[...,1])&(abs(X[...,1]-X[...,2])<.16*X[...,0]); f[q]=near(X[q],DO)
     lt=np.clip(L*team*np.clip(1+net*loc/np.maximum(L,26),.6,1.4),0,255); f[tm]=np.clip(np.round(31.5-lt[tm]/14.2+3*(ed[tm]&(not anim))),16,31); return f,s&(M[...,1]>.5)
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); from vanilla_grade import load,save
 _,_,D,R,T,O=sys.argv; os.makedirs(O,exist_ok=True); inf=json.load(open(D+'/info.json')); ss=3; TEN=os.path.basename(T)
 def do(a):
-    n,bad,anim,gain=a; f,l=frame(f'{R}/{n}_c.png',f'{R}/{n}_m.png',ss,gain=gain,anim=anim,burn=inf['burn'] if bad else None,warm=inf['warm'])
+    n,bad,anim,gain=a; f,l=frame(f'{R}/{n}_c.png',f'{R}/{n}_m.png',ss,gain=gain,anim=anim,burn=inf['burn'] if bad else None,warm=inf['warm'],green=inf.get('green',False))
     b=box(np.array(Image.open(q).convert('RGBA'),float),ss) if os.path.exists(q:=f'{R}/{n}_s.png') else None
     return f,l,(b[...,1]*b[...,3]/255>127) if b is not None else None
 sang=lambda f:(UP[f]@LW)[(f>=32)].mean()

@@ -390,6 +390,12 @@ def b_airbase(pal):
     bg = render(pal, m_sapsan(), tundra(), -44, 18, 24, 45.5, 9.5, sunx=-.8, shade=0, team=RED, key=(.86, .82, .74))                  # thap va ham ben trai, duong bang cheo xuong, mot Sapsan nho tren troi
     im = sprite(pal, 'assets/soviet/ngsapbbb.shp', False, 0, team=RED); im.alpha_composite(sprite(pal, 'assets/soviet/ngsapb.shp', True, 1, team=RED)); im = im.crop((62, 72, 212, 214))
     im = Image.fromarray((np.array(im, np.float32) * (.86, .86, .86, 1)).astype(np.uint8)); return house(pal, None, bg, 60, -5, 1, (60, 46, 36), im=im)
+def b_lab(ten, k, x=0, y=-1, w=60, glow=(110, 70, 60), sang=1.):
+    """nha nghien cuu rieng tung phe (ban 113)"""
+    def b_nha(pal):
+        from make_orbital_cameos import sprite
+        im = sprite(pal, ten, True, k, team=RED); im = Image.fromarray((np.array(im, np.float32) * (sang, sang, sang, 1)).clip(0, 255).astype(np.uint8)); return house(pal, None, tundra(), w, x, y, glow, im=im)
+    return b_nha
 def b_flak(pal):
     from vanilla_grade import load
     from make_orbital_cameos import sprite
@@ -456,6 +462,8 @@ UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
     'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
     'colibri': ('COLIBRI', 'assets/latin/', 'ltclb', u_colibri), 'strazh': ('STRAZH', 'assets/ebloc/', 'ebstr', u_strazh),
+    'ural': ('URAL CENTER', 'assets/soviet/', 'svura', b_lab('assets/soviet/ngural.shp', 1, 7, 0, 46, sang=.92), False), 'warlab': ('WAR LAB', 'assets/latin/', 'ltwla', b_lab('assets/latin/nglwar.shp', 2, 6, 0, 46, glow=(140, 84, 40)), False), 'napalm': ('NAPALM STORE', 'assets/latin/', 'ltnas', b_lab('assets/latin/ngnaps.shp', 2, 7, 0, 46, glow=(150, 84, 36)), False),
+    'heart': ('NUKE HEART', 'assets/ebloc/', 'ebnhe', b_lab('assets/ebloc/ngnhrt.shp', 2, 4, 0, 52, glow=(70, 120, 40)), False), 'converter': ('CONVERTER', 'assets/ebloc/', 'ebnco', b_lab('assets/ebloc/ngncnv.shp', 2, 9, 0, 42, glow=(70, 120, 40)), False),
     'airbase': ('AIRBASE', 'assets/soviet/', 'svabs', b_airbase, False), 'sapsan': ('SAPSAN', 'assets/soviet/', 'svsps', u_sapsan),
     'radartruck': ('RADAR TRUCK', 'assets/allied/', 'eurdt', u_radartruck),
     'chronotank': ('CHRONO TANK', 'assets/allied/', 'euchr', u_chrono),
@@ -485,7 +493,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None

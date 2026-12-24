@@ -1,6 +1,6 @@
 """Dung ba bo binh rieng cua phe Xo Viet, mo khoa tu Commissariat (docs/SOVIET.md):
 svvolt  Volt Trooper (Nga): mu tron mau phe co khe nhin sang, giap nguc va giay thep sang tren do lot o liu, hai cuon Tesla ngan sau vai, cap dien vong tu may phat sang thuong Tesla hai chau
-svflmt  Flame Trooper (Nga va Eastern Bloc): ao choang chong chay, mat na phong doc, mu sat, hai binh nhien lieu sang, sung phun lua dai
+svflmt  Flame Trooper (Nga va Eastern Bastion): ao choang chong chay, mat na phong doc, mu sat, hai binh nhien lieu sang, sung phun lua dai
 svbrand Firebrand (Latin Union): du kich mu noi mau phe, tay tran, khan che mat, mot thung napalm tron tren lung, sung phun lua ngan co hop nhien lieu
 Chay: python3 tools/make_soviet_troops.py <palette.json> <thu_muc_ra> [draft] [ten ...]
 Khung: dung 0, chay 8 (6x8), ban 56 (8x8), nhin quanh 120 (14), dong tac rieng 134 (14), an mung 148 (8), chet 156 va 176 (20), nhay du 196.

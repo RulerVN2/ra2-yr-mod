@@ -9,8 +9,9 @@
 
 ## Xô Viết
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.
-- **Eastern Bloc**: hạt nhân, máy bay không người lái, bộ binh chất lượng.
+- **Eastern Bastion**: hạt nhân, máy bay không người lái, bộ binh chất lượng.
 - **Latin Union** (Mỹ Latinh): phục kích, tốc độ, khói và napalm, rẻ.
+- Nhà nghiên cứu (bản 113): Russia có Red Star Citadel rồi Ural Secret Center; Latin Union có Latin War Lab rồi Napalm Storage; Eastern Bastion có Nuclear Heart rồi Nuclear Converter. Chi tiết ở `SOVIET.md`.
 - Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
 
 ## Khối xã hội chủ nghĩa Châu Á (dự kiến)
@@ -18,7 +19,7 @@
 - **Việt Nam**: phòng thủ răn đe, bất đối xứng, khắc chế đối phương, quân đoàn cân bằng.
 - **Triều Tiên**: pháo binh, tên lửa tầm rất xa, xe rẻ.
 
-## Phe trong game (ban 84)
+## Phe trong game (bản 84)
 Mỗi khối là **một dòng** trong danh sách chọn phe, có tên, cờ và màn hình nạp riêng.
 
 | Phe | Chỗ mượn trong rules | Ẩn đi | Cờ, màn hình nạp |
@@ -27,7 +28,7 @@ Mỗi khối là **một dòng** trong danh sách chọn phe, có tên, cờ và
 | European Coalition | Germans | French, British | `eucoal` |
 | Pacific Coalition | Alliance | | `pacif` |
 | Russia | Russians | | gốc |
-| Eastern Bloc | Africans | Arabs | `ebloc` |
+| Eastern Bastion | Africans | Arabs | `ebloc` |
 | Latin Union | Confederation | | `latin` |
 | Yuri | YuriCountry | | gốc |
 
@@ -35,5 +36,6 @@ Mỗi khối là **một dòng** trong danh sách chọn phe, có tên, cờ và
 - Nước ẩn đi (`ListIndex=-1`, `RandomSelectionWeight=0`) vẫn giữ y hệt nước đại diện, vì AI gốc và bản đồ cũ còn gọi tới. Khoá đơn vị phải ghi đủ: `Germans,French,British` và `Africans,Arabs`.
 - Chưa tạo nước mới hẳn (`[Countries] 14=...`): client và bản đồ gọi nước theo số thứ tự, thêm vào giữa là lệch.
 - Cờ Mỹ (`ameri.pcx`) vẽ bằng code đúng quy cách 13 sọc, 50 sao; bản nhỏ rút còn 7 sọc để không nhòe thành màu hồng. Mỹ vẫn dùng màn hình nạp của game.
+- Eastern Bastion trước bản 113 tên là Eastern Bloc; mã nội bộ (`ebloc`, `EasternBloc`) giữ nguyên.
 - Cờ do chủ mod vẽ, bản gốc ở `tools/flags_src`. Vẽ lại mọi cỡ: `python3 tools/make_factions.py assets/factions --geo <world-atlas/countries-50m.json> --client launcher/Resources`.
 - Bản đồ trên màn hình nạp chỉ là chấm đất liền (Natural Earth, miền công cộng), không vẽ đường biên. Danh sách vùng sáng nằm trong bảng `F` của công cụ đó.
