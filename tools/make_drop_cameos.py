@@ -52,4 +52,4 @@ if __name__ == '__main__':
     dj, c, u, o = sys.argv[1:5]; cam = {int(k): v for k, v in json.load(open(dj))['cam'].items() if int(k) > 0}; ks = np.array(list(cam)); cs = np.array([cam[k] for k in ks], float); R = lambda n: open(f'assets/usa_t2/{n}.shp', 'rb').read()
     car = Image.open(c); finish(humvee(car), ['HUMVEE'], ks, cs, R('uapcic')[:32], f'{o}/uhmvic.shp')
     a, e, n = (bytearray(q) for q in (R('uapcic')[32:], R('uapcel')[32:], open(f'{o}/uhmvic.shp', 'rb').read())); [n.__setitem__(32 + i, e[i]) for i in range(len(a)) if a[i] != e[i]]; open(f'{o}/uhmvel.shp', 'wb').write(n)       # phu hieu Elite giong cac xe khac
-    power(infantry(), 'AIRBORNE', f'{o}/usabic.pcx'); power(vehicle(car), 'VEHICLE DROP', f'{o}/usvdic.pcx'); power(upgrade(sprite(json.load(open(dj))['pal'], u, False)), 'DROP CONTROL', f'{o}/gafdcic.pcx'); badge(f'{o}/gafdcic.pcx')
+    power(upgrade(sprite(json.load(open(dj))['pal'], u, False)), 'DROP CONTROL', f'{o}/gafdcic.pcx'); badge(f'{o}/gafdcic.pcx')

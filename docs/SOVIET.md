@@ -12,6 +12,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 - Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> commissariat`, lọc bằng `vanilla_grade.py --warm` (trừ `ngscom_a`). Cờ bay, đèn pha quét, đèn báo nháy. Khi hỏng: cờ rách, cột loa gãy, đèn tắt.
 
 ### Instant Shelter (trước bản 115 tên là Bunker Drop; chiêu `SVFieldBunkerSW`, công trình `SVBNKF`)
+- Từ bản 118 chỉ Nga có chiêu này; Eastern Bastion và Latin Union có chiêu huấn luyện riêng ở Commissariat (`docs/SUPPORT_POWERS.md`).
 - 800$ mỗi lần, hồi 5,5 phút, thả một Battle Bunker kèm hai Conscript. Chỉ đặt được trong 9 ô quanh Commissariat hoặc Construction Yard, trên đất liền. Mất điện thì không dùng được. Máy tính không dùng.
 - Hầm thả xuống là Battle Bunker gốc: cùng tên, hình, cảnh dựng, hiệu ứng nổ, 950 máu, giáp `defense`, 5 chỗ. Tách ID chỉ để có sẵn lính bên trong. Không xây được từ thanh bên (`TechLevel=11`).
 - Từ bản 77 bỏ hầm bê tông riêng của mod (Field Bunker) theo ý tác giả. Cameo của chiêu là cameo Battle Bunker gốc của game (`SidebarImage=BNKRICON`).

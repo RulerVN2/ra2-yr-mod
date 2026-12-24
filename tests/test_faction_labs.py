@@ -38,10 +38,8 @@ class Labs(unittest.TestCase):
                 self.assertEqual(len(v), 18); h = next(q for q in LAB if v[2] in q.split(',')); self.assertIn(v[5], {LAB[h], 'SVURAL'} if h == RU else {LAB[h]}, k); n.setdefault(v[0].split(' ')[1] if v[0].startswith('Soviet') else v[0], set()).add(v[2])
         for q in ('Navy', 'Kirov'): self.assertLessEqual({'Confederation', 'Africans', 'Arabs'}, n[q])
 
-    def test_support_power_slots_left_free(self):
-        """chieu cua Latin Union lam sau: SuperWeapon va SuperWeapon2 con trong, nang cap an nam o SuperWeapons cua Ares. Chieu cua Nga va Eastern Bastion: test_russia_powers.py, test_eastern_powers.py"""
-        for k in ('LTWLAB', 'LTNAPS'):
-            self.assertIn(R[k].get('SuperWeapon', 'none'), ('none',), k); self.assertNotIn('SuperWeapon2', R[k])
+    def test_hidden_upgrades_sit_beside_the_powers(self):
+        """nang cap an nam o SuperWeapons cua Ares, canh cac chieu thay duoc (test_russia_powers.py, test_eastern_powers.py, test_latin_powers.py)"""
         for k in ('LTNapalmUpgradeSW', 'EBNuclearUpgradeSW'):
             s = R[k]; self.assertEqual((s['SW.AutoFire'], s['SW.ShowCameo'], s['SW.AlwaysGranted'], s['IsPowered']), ('yes', 'no', 'no', 'no')); self.assertIn(k, R['SuperWeaponTypes'].values()); self.assertIn(k, L(R['LTNAPS']['SuperWeapons']) + L(R['EBNCNV']['SuperWeapons']))
 

@@ -85,7 +85,9 @@ Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script
   - Một vật thể to, nhìn gần, được phép bị khung cắt bớt; có chất liệu thật (thép xước, vải dù, vải nhung), nền mờ.
   - KHÔNG viền đen, KHÔNG biểu tượng phẳng, mũi tên, đồng xu, tấm khiên vẽ kiểu icon.
   - Số đo trung bình của MO: sáng 125, tương phản 54, độ gắt giữa hai điểm ảnh cạnh nhau 19. Kiểu dán icon cũ (bản 115, 116) là 72 và 36.
-  - Dựng cảnh: `tools/blender/cameo_chieu.py` (Blender Cycles), rồi `tools/make_power_cameos.py` thêm nét cọ, ép tông, in chữ.
+  - Dựng cảnh: `tools/blender/cameo_chieu.py` (Blender Cycles), rồi `tools/make_power_cameos.py` thêm nét cọ, ép tông, in chữ. Latin Union và cả phe Đồng Minh: `tools/blender/cameo_chieu2.py` (bản 118).
+  - Bản 118 đo lại 94 cameo của MO: độ gắt trung bình 18,5, cao nhất 36. Cảnh nhiều chi tiết mảnh (súng nằm ngang, xoáy nhiều vạch) đẹp ở cỡ lớn nhưng vỡ ở 60x48: luôn thu nhỏ rồi mới duyệt.
+  - Tên dài tách hai dòng bằng dấu `|` trong bảng `CANH`.
 - **Phe Xô Viết có nền riêng:** đồng tuyết công nghiệp do tác giả mod vẽ (`tools/cameo_bg/soviet_tundra.png`), dải tên xám. Bộ cameo trong `assets/soviet` do tác giả mod làm lại là bản chuẩn: `make_cameos.py` từ chối vẽ đè (danh sách `BY_HAND`). Cameo mới của phe dùng `tundra()` thay cho `scene(...)`, `key=KEY`; dải tên xám tự áp dụng khi file nằm trong `assets/soviet`. Lửa trên nền sáng thì giảm quầng (`glow=.35`).
 - Tranh bộ binh Xô Viết có nền tối thì tách người bằng mặt nạ `tools/cameo_src/<tên>_mask.png` rồi đặt lên nền chung (bảng `SNOW` trong `make_infantry_cameo.py`). Tranh mới nên vẽ sẵn trên nền tuyết hoặc trời xám như Liquidator.
 - Thêm đơn vị: một hàm dựng cảnh và một dòng trong bảng `UNITS`.

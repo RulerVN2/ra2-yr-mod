@@ -14,7 +14,7 @@ class EasternPowers(unittest.TestCase):
         for k, b in O.items():
             s = R[k]; self.assertIn(k, R['SuperWeaponTypes'].values()); own = [n for n, v in R.items() if k in sum((L(v.get(q, '')) for q in ('SuperWeapon', 'SuperWeapon2', 'SuperWeapons')), [])]; self.assertEqual(own, [b], k)
             self.assertEqual(s['SW.RequiredHouses'], 'Africans,Arabs', k); self.assertTrue(os.path.exists(os.path.join(EB, s['SidebarPCX'])), k); self.assertNotIn('SW.AutoFire', s)
-        self.assertEqual(set(L(R['SVFieldBunkerSW']['SW.RequiredHouses'])), {'Russians', 'Confederation'}); self.assertIn('EBNuclearUpgradeSW', L(R['EBNCNV']['SuperWeapons']))
+        self.assertEqual(set(L(R['SVFieldBunkerSW']['SW.RequiredHouses'])), {'Russians'}); self.assertIn('EBNuclearUpgradeSW', L(R['EBNCNV']['SuperWeapons']))
 
     def test_cost_and_recharge(self):
         """gia va hoi da chot voi tac gia mod, so theo Mental Omega"""

@@ -51,7 +51,7 @@ if __name__=='__main__':
     b=load(T+'.shp'); m=load(T+'mk.shp'); h=len(b)//2; nb=b.copy(); nm=m.copy()
     with Pool(4) as p:
         if inf['turret']:                                                       # thap phao: than 3 khung, thap 32 huong
-            q=os.path.join(os.path.dirname(T),inf['turret']+'.shp'); t=load(q); g=khop('than',sang(b[0])); gt=khop('a8',sang(t[8])); nb[0]=do(('than',0,0,g))[0]; nb[1]=nb[2]=do(('thanhong',1,0,g))[0]
+            q=os.path.join(os.path.dirname(T),inf['turret']+'.shp'); t=load(q); g=khop('than',sang(b[0])*inf.get('dich',1)); gt=khop('a8',sang(t[8])*inf.get('dich',1)); nb[0]=do(('than',0,0,g))[0]; nb[1]=nb[2]=do(('thanhong',1,0,g))[0]
             t=t.copy(); t[:32]=np.stack([x[0] for x in p.map(do,[(f'a{k}',0,0,gt) for k in range(32)])]); save(O+'/'+os.path.basename(q),t); nm[:25]=np.stack([x[0] for x in p.map(do,[(f'mk{k}',0,0,g) for k in range(25)])])
         else:
             a=load(T+'_a.shp'); N=inf['loop']; na=a.copy(); assert len(a)==4*N; cu=np.where(a[0]>0,a[0],b[0]); bib=load(T+'bb.shp') if inf['bib'] else None

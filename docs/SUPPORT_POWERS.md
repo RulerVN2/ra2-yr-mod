@@ -17,7 +17,7 @@ Cách xếp theo Mental Omega: nhà đầu trận có một chiêu nhẹ, nhà n
 - **Elite Training** dùng Academy của Ares: cấp bậc đặt lúc đơn vị *bắt đầu* sản xuất. Áp dụng cho Conscript, Flak Trooper, Rhino, Medved APC, War Miner. Chó, Engineer và Terror Drone không lên cấp được theo luật game. Xe thả bằng Tank Drop trong lúc này cũng là tinh nhuệ, vì cũng là đơn vị mới tạo.
 - **Tesla Overload** không cộng dồn; mũi tên xanh nhỏ chỉ lên (`SVOVA`) hiện cạnh từng đơn vị.
 - Bấm nút là chạy ngay, không phải chọn chỗ, với Emergency Grid, Tesla Overload, Elite Training (`SW.UseAITargeting=yes`, như Elite Reserves của MO). Máy tính cũng dùng các chiêu này.
-- Instant Shelter còn dùng chung với Latin Union tới khi phe đó có chiêu riêng ở Commissariat. Eastern Bastion đã chuyển sang Efficient Training từ bản 116.
+- Instant Shelter chỉ còn ở Nga: Eastern Bastion có Efficient Training từ bản 116, Latin Union có Resistance Training từ bản 118.
 
 ## Eastern Bastion (đã có từ bản 116)
 | Công trình | Chiêu | Giá, hồi | Có Nuclear Converter | Mental Omega |
@@ -35,12 +35,18 @@ Cách xếp theo Mental Omega: nhà đầu trận có một chiêu nhẹ, nhà n
 - **Nuclear Enchantment**: giáp x 0,7 nghĩa là nhận thêm 43% sát thương; sát thương gây ra theo thời gian cũng tăng 43% (1,3 x 1,1). Dùng để đánh nhanh, không dùng để chống đỡ.
 - Biểu tượng trạng thái: khiên xanh dương nhỏ bên trái (Armor Reinforcement), mũi tên xanh lá chỉ lên bên phải (Nuclear Enchantment). Hai chiêu dùng cùng lúc thì hiện cả hai, không đè nhau.
 
-## Latin Union (đã chốt, chưa làm)
+## Latin Union (đã có từ bản 118)
 | Công trình | Chiêu | Giá, hồi | Mental Omega |
 |---|---|---|---|
-| Commissariat | Resistance Training: bộ binh ra nhanh hơn 50%, 45 giây | miễn phí, 5 | không có |
-| Radar Tower | Flame Turret | 500$, 4,5 | Flame Tower 500$, 4,5 |
-| Latin War Lab | Smoke Bombs: địch giảm 50% sát thương, 12 giây | 1000$, 6 | Smoke Bombs 1000$, 6 |
-| Latin War Lab | Ambush: 3 Camaleon | 2200$, 6 | Motor Ambush: 3 lính, 2000$, 5,5 |
-| Napalm Storage | Napalm Surge: Vulcan, Firebrand, Camaleon, Colibri gây thêm cháy, 20 giây | 800$, 5,5 | không có |
-| Napalm Storage | Wall Destroyer: tên lửa phá một nhà trú quân hoặc tường | 1200$, 8,5 | Wallbuster 1200$, 8,5 |
+| Commissariat | Resistance Training (`LTTrainSW`): bộ binh ra nhanh hơn 50%, 45 giây | miễn phí, 5 | không có |
+| Radar Tower | Flame Turret (`LTFlameTurretSW`): một tháp phun lửa 650 máu, tầm 6,5 | 500$, 4,5 | Flame Tower 500$, 4,5 |
+| Latin War Lab | Smoke Bombs (`LTSmokeSW`): địch trong khói gây ít hơn 50% sát thương, 12 giây | 1000$, 6 | Smoke Bombs 1000$, 6, cùng mức giảm và thời gian |
+| Latin War Lab | Ambush (`LTAmbushSW`): 3 Camaleon hiện ra từ màn khói | 2200$, 6 | Motor Ambush: 3 lính, 2000$, 5,5 |
+| Napalm Storage | Napalm Surge (`LTSurgeSW`): Vulcan, Firebrand, Camaleon, Colibri đốt thêm ở mỗi phát trúng, 20 giây | 800$, 5,5 | không có |
+| Napalm Storage | Wall Destroyer (`LTWallSW`): tên lửa phá một nhà trú quân hoặc tường trong 3 ô | 1200$, 8,5 | Wallbuster 1200$, 8,5 |
+
+- **Resistance Training** đặt hai công trình vô hình (`LTTRAINB`, ô `0x0`) có `Factory=InfantryType`, tự mất sau 45 giây. Game nhân thời gian với `BuildTime.MultipleFactory` cho mỗi nhà lính thêm; bộ binh Latin dùng .8165 nên hai nhà cho 1 / .8165² = 1,5 lần. Không dùng `LimboDelivery` như Efficient Training: game chỉ cộng số nhà lính khi nhà đặt thật xuống bản đồ, nhưng lại trừ khi nhà ẩn mất đi, nên số nhà lính sẽ sai. `Factory.ExplicitOnly=yes` để không lính nào ra từ đó. Vì hệ số này ghi trên từng lính, Barracks thứ hai thật giờ rút thời gian 18% thay vì 15% cho bộ binh Conscript, Engineer, chó, Desolator, Flak Trooper, Terrorist, Crazy Ivan của cả ba phe Xô Viết.
+- **Smoke Bombs** là một máy bay (`SpyPlane`) thả bom dọc đường bay. Công trình, phòng thủ và máy bay không bị; quân mình và đồng minh không bị. Không cộng dồn, mỗi đơn vị một biểu tượng nhỏ.
+- **Napalm Surge** dùng Crit của Phobos: các đầu đạn có `Crit.Chance=0`, chỉ đơn vị mang `LTSurgeAE` mới được `Crit.ExtraChance=1`, nên lúc thường không đổi gì.
+- **Wall Destroyer** kiểu `EMPulse`, phóng từ Napalm Storage, lao từ trên xuống. Các nhà dân trú quân được mang lớp giáp riêng (`garwood`, `garsteel`, `garconc`), Battle Bunker mang lớp `bunker`; với mọi vũ khí khác các lớp này tính y như lớp gốc. Xe mất khoảng 90 máu, công trình thường khoảng 90, tháp phòng thủ khoảng 220.
+- **Flame Turret** không cần điện, không tính là công trình của căn cứ nên không xây lan từ nó được.

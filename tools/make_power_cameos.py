@@ -1,4 +1,4 @@
-"""Cameo chieu ho tro cua Nga va Eastern Bastion theo cach Mental Omega ve (docs/WORKFLOW.md): lay canh cua tools/blender/cameo_chieu.py, them quang sang, net co, hat, ep ve mot tong mau roi in chu va khung.
+"""Cameo chieu ho tro cua moi phe theo cach Mental Omega ve (docs/WORKFLOW.md): lay canh cua tools/blender/cameo_chieu.py va cameo_chieu2.py, them quang sang, net co, hat, ep ve mot tong mau roi in chu va khung.
 Chay: python3 tools/make_power_cameos.py <normals.json, chua bang mau> <thu muc canh> <thu muc ra | - de ghi vao assets> [canh,...]
 """
 import os, sys
@@ -19,6 +19,20 @@ CANH = {
     'nukedrones': ('NUKE DRONES', 'ebloc/ebdrn',  (190, 206, 120), .15, 1.0, 1.02, .2, None),
     'minibots':   ('MINIBOTS',    'ebloc/ebmbt',  (120, 200, 130), .15, 1.0, 1.0, .2, None),
     'enchant':    ('ENCHANTMENT', 'ebloc/ebenc',  (190, 255, 70),  .45, .90, 1.05, .5, (.55, .50, .55)),
+    'resistance': ('RESISTANCE',  'latin/lttrn',  (236, 176, 88),  .22, 1.0, 1.02, .15, None),
+    'flame':      ('FLAME TURRET', 'latin/ltftu', (170, 176, 196), .06, 1.1, 1.08, .2, None),
+    'smoke':      ('SMOKE BOMBS', 'latin/ltsmk',  (214, 178, 140), .15, .95, 1.06, .1, None),
+    'ambush':     ('AMBUSH',      'latin/ltamb',  (96, 180, 104),  .15, .95, 1.12, .2, None),
+    'surge':      ('NAPALM SURGE', 'latin/ltsrg', (255, 116, 36),  .10, .95, 1.06, .3, None),
+    'wall':       ('WALL|DESTROYER', 'latin/ltwal',  (176, 170, 168), .06, 1.05, 1.06, .1, None),
+    'airborne':   ('AIRBORNE',    'allied/usab',  (120, 176, 240), .08, 1.0, 1.0, .1, None),
+    'vehdrop':    ('VEHICLE DROP', 'allied/usvd', (236, 186, 140), .10, 1.05, 1.08, .3, None),
+    'chrono':     ('CHRONO SHIFT', 'allied/eucsh', (70, 150, 255), .15, 1.0, 1.25, .8, None),
+    'overdrive':  ('OVERDRIVE',   'allied/eucov', (110, 160, 255), .12, .95, 1.05, .6, None),
+    'rewind':     ('REWIND',      'allied/eucrw', (100, 210, 196), .15, .95, 1.05, .3, None),
+    'shield':     ('FORCE SHIELD', 'allied/eufsh', (110, 160, 240), .12, 1.0, 1.10, .7, None),
+    'scan':       ('ORBITAL SCAN', 'usa_t2/ussc', (70, 120, 220),  .08, 1.0, 1.10, .3, None),
+    'mark':       ('TARGET MARK', 'usa_t2/usmk',  (110, 220, 120), .20, .90, 1.12, .5, None),
 }
 
 def hau_ky(a, tong, ep, bao, sang, quang, tia, seed=0):

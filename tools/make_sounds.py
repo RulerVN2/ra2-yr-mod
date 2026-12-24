@@ -240,6 +240,21 @@ def dronelaunch(k):                                                     # Nuclea
 def venom(k):                                                           # Venom Minibot: tia phong xa nho: bat lua nhanh, xeo manh, do phong xa lach tach; gon hon Strazh
     T = .5; t = t_(T); e = np.minimum(1, t / .008) * np.exp(-t / .15); p = 2 * np.pi * np.cumsum(k.j(260, .03) * (1 + 1.1 * np.exp(-t / .045))) / SR; h = (saw(p) + .5 * np.sin(p * 1.51)) * (1 + .35 * np.sin(2 * np.pi * k.j(41) * t)); z = k.sweep(T, lambda q, f: np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1900 + 2400 * np.exp(-q / .05))) / .7)**2))
     return weigh(k, np.tanh(1.3 * add((h * e, 0, .5), (z / np.abs(z).max() * e, 0, .6), (geiger(k, .4, lambda q: 50), .04, .35), (shot(k, 330, .25, .15, 2.2, .1), 0, .35))), .3, .45, room=.12, drive=1.3)
+def resist(k):                                                           # Resistance Training: trong tay go dap don, bon nhip roi hai nhip chac
+    d = lambda f, q: add((tone(.26, f * 1.5, f, .02, .10), 0, 1), (k.burst(.05, 900, 5200, lambda f: (1400 / f)**.4, lambda f: .012), 0, .5)); H = [(0, 150, .9), (.17, 235, .55), (.27, 235, .6), (.42, 150, .9), (.59, 235, .55), (.69, 300, .7), (.86, 150, 1.1), (1.02, 150, 1.2)]
+    return weigh(k, k.reverb(add(*[(d(k.j(f, .02), 1), a, g) for a, f, g in H]), .35, .14, 3200), .28, .6, (0, .42, .86, 1.02), room=.12)
+def ambushup(k):                                                         # Ambush: la soat, khoa nong len dan, bup khoi nhe
+    z = k.sweep(.5, lambda t, f: np.clip(t / .12, 0, 1) * np.exp(-max(0, t - .2) / .12) * (.6 + .4 * np.sin(2 * np.pi * 17 * t)) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 3400) / .9)**2))
+    return weigh(k, add((z / np.abs(z).max(), 0, .55), (metal(k, (1250, 2100, 3300), .022, .12), .40, .55), (metal(k, (900, 1500, 2600), .03, .16), .52, .8), (smokepop(k), .60, .6)), .26, .8, (.60,), room=.16)
+def smokepop(k):                                                         # bom khoi: tieng bup duc roi khoi xi dai, khong phai tieng no
+    z = k.sweep(1.6, lambda t, f: min(1, t / .06) * np.exp(-max(0, t - .1) / .55) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1500 + 1700 * np.exp(-t / .3))) / 1.0)**2))
+    return weigh(k, add((tone(.3, 210, 74, .03, .08), 0, .9), (k.burst(.2, 120, 1600, lambda f: 1, lambda f: .04), 0, .5), (z / np.abs(z).max(), .02, .55)), .34, 1.0, size=1.0, room=.16)
+def napalmup(k):                                                         # Napalm Surge: van dau mo rit, dau chay, lua bat phut lon
+    z = k.sweep(1.7, lambda t, f: (.18 * np.clip(t / .5, 0, 1) if t < .62 else np.exp(-(t - .62) / .42)) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (2600 if t < .62 else 320 + 900 * np.exp(-(t - .62) / .14))) / 1.15)**2))
+    return weigh(k, add((metal(k, (410, 690, 1130), .04, .2), .02, .5), (z / np.abs(z).max(), 0, 1), (cannon(k, .8, .6, 2.), .62, .5)), .42, 1.0, (.62,), size=1.2, room=.2, drive=1.4)
+def wallhit(k):                                                          # Wall Destroyer cham dich: cu no dam gon roi gach da do
+    c = add(*[(k.burst(.10, 260, 3200, lambda f: (700 / f)**.5, lambda f: .022), .16 + .075 * i + k.r.uniform(0, .05), .8 * .84**i) for i in range(14)])
+    return weigh(k, add((cannon(k, 1.4, 1.35, 2.7), 0, 1), (c, 0, .5), (metal(k, (300, 520, 860), .06, .3), .05, .1)), .58, 1.3, size=1.5, room=.3, drive=1.7)
 def bunkerdrop(k):                                                       # khoi be tong cham dat: cu dam tram ngan, xich thep rung, bui roi
     return weigh(k, add((cannon(k, 1.25, .8, 1.8), 0, .9), (metal(k, (240, 410, 690, 1180), .09, .5), .03, .4), (metal(k, (520, 930, 1490), .05, .3), .19, .22), (k.burst(.4, 300, 2600, lambda f: 1, lambda f: .1), .05, .35)), .5, 1.0, size=1.3, room=.24, drive=1.5)
 def sentry(k): return weigh(k, add((shot(k, 470, .50, .15, 2.4, .12), 0, 1), (shot(k, 520, .47, .15, 2.4, .12), .055, .85), (shot(k, 490, .48, .15, 2.4, .12), .11, .8)), .34, .42, (0, .055, .11))      # cap dai lien doi: ba phat gat, khan
@@ -435,6 +450,12 @@ SOUNDS = {
     'EBArmorUp':           (reinforce, 'eamup', 1, 78, 1, 1),
     'EBEnchantUp':         (enchant,  'eench', 1, 80, 1, 1),
     'EBTrainUp':           (recruit,  'etrup', 1, 72, 1, 1),
+    'LTTrainUp': (resist, 'lttrn', 1, 74, 1, 1),
+    'LTSurgeUp': (napalmup, 'ltsrg', 1, 76, 1, 1),
+    'LTAmbush': (ambushup, 'ltamb', 1, 78, 1, 1),
+    'LTSmokePop': (smokepop, 'ltsmk', 3, 58, 4, 9, 'Range=14'),
+    'LTWallLaunch': (v3launch, 'ltwll', 2, 78, 2, 3, 'Range=20'),
+    'LTWallImpact': (wallhit, 'ltwli', 2, 88, 2, 3, 'Range=24'),
     'EBDroneLaunch':       (dronelaunch, 'edrla', 2, 80, 2, 3, 'Range=20'),
     'EBVenomAttack':       (venom,    'evnma', 4, 58, 4, 6),
     'SVBunkerDrop':        (bunkerdrop, 'sbdrp', 2, 80, 2, 5, 'Range=14'),

@@ -1,4 +1,4 @@
-// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|airbase|ural|warlab|napalm|heart|converter|flak|sentry|patriot>
+// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|airbase|ural|warlab|napalm|heart|converter|flak|sentry|flametower|patriot>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const K=[212,213,240,241,242,243,244,245,246,250,251,252,253,254,255]                                        // nhu tren, cho cac nha dung sovkit.js
 const SCENES={
@@ -18,6 +18,7 @@ const SCENES={
  converter:{name:'ngncnv',dich:.85,loop:16,W:200,T:220,CY:30,top:80,ss:4,ao:.05,warm:true,green:true,glow:K,burn:[[-28,12,10,9],[24,10,10,9],[2,38,10,7],[34,28,8,7],[-4,-22,9,10]]},      // 2x2 o
  flak:{name:'ngsflk',W:130,T:130,CY:15,top:17,ss:5,ao:.05,warm:true,grow:.5,turret:'ngsflt',burn:[[-14,18,9,7],[12,10,8,7],[2,30,8,6]]},      // 1x1 o, thap phao xoay la file rieng
  sentry:{name:'ngssnt',W:130,T:130,CY:15,top:15,ss:5,ao:.05,warm:true,grow:.5,turret:'ngssnl',burn:[[-14,16,9,7],[12,10,8,7],[2,28,8,6]]},      // 1x1 o, thap sung xoay la file rieng
+ flametower:{name:'nglftw',dich:.8,W:130,T:150,CY:15,top:28,ss:5,ao:.05,warm:true,grow:.5,glow:K,turret:'nglftt',burn:[[-14,14,9,7],[12,10,8,7],[2,26,8,6]]},      // 1x1 o, thap phun lua xoay la file rieng
  patriot:{name:'ggptrt',W:130,T:140,CY:15,top:16,ss:5,ao:.05,turret:'ggptrl',grow:.5,burn:[[-14,18,9,6],[13,10,8,6],[2,29,8,5]]}}
 const scene=process.argv[3]||'orbital',SC=global.SCENE=SCENES[scene],NAME=SC.name,LOOP=SC.loop||24
 require('./'+scene)

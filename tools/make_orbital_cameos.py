@@ -78,4 +78,4 @@ def finish(a, lines, ks, cs, hdr, p):
 if __name__ == '__main__':
     dj, b, h, o = sys.argv[1:5]; cam = {int(k): c for k, c in json.load(open(dj))['cam'].items() if int(k) > 0}; ks = np.array(list(cam)); cs = np.array([cam[k] for k in ks], float); hdr = open(h, 'rb').read()[:32]
     finish(building(sprite(json.load(open(dj))['pal'], b)), ['UPLINK'], ks, cs, hdr, f'{o}/usorbic.shp')
-    power(power_scan(), 'ORBITAL SCAN', f'{o}/usscic.pcx'); power(power_mark(), 'TARGET MARK', f'{o}/usmkic.pcx')
+    # cameo chieu Orbital Scan, Target Mark: tu ban 118 dung bang tools/make_power_cameos.py

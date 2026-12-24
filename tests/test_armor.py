@@ -5,7 +5,7 @@ from veterancy_table import load, power
 from ttk_table import BASE, damage_factor, gun, seconds
 R = load(os.path.join(ROOT, 'mod', 'rulesmod.ini')); SUB = R['ArmorTypes']
 CLASS = dict(medium='EBSTR HTNK MTNK USBDG LTNK TNKD MGTK HOWI V3 TELE SVMDV EUCHT EUCHTL USLBK USLBKL USSKYH HARV CMIN', heavy='APOC EBSVG LTMST USM1 USM1L BFRT MIND AMCV SMCV PCV SVMRZ SVMRZL SVMRZW', light='LTVUL LTVUM HTK FV USBRD USHMV EURDT USROBO USROBOL SREF YTNK CAOS', bomb='DTRUCK SVWHC SVBRN',
-             insulated='TTNK', aircraft='ORCA BEAG USF22 USF22L USTHBD SVSPS SCHP USAPCH USAPCHL LTCLB', airship='ZEP EUPGS', ship='DEST SUB CARRIER DRED', frigate='AEGIS HYD SAPC LCRF YHVR', dock='GAYARD NAYARD YAYARD', super='NAIRON YAGNTC GACSPH GAWEAT NAMISL YAPPET', defense='GAPILL NALASR TESLA ATESLA NASAM NAFLAK YAGGUN GTGCAN NABNKR SVBNKF', flak='E1 GGI FLAKT INIT USRNGR USTHNT', flame='SVBRAND SVFLMT', jetpack='JUMPJET', plate='SHK DESO BRUTE USPTRO EUPRT SVVOLT SVLIQ SVBMB')
+             insulated='TTNK', aircraft='ORCA BEAG USF22 USF22L USTHBD SVSPS SCHP USAPCH USAPCHL LTCLB', airship='ZEP EUPGS', ship='DEST SUB CARRIER DRED', frigate='AEGIS HYD SAPC LCRF YHVR', dock='GAYARD NAYARD YAYARD', super='NAIRON YAGNTC GACSPH GAWEAT NAMISL YAPPET', defense='GAPILL NALASR TESLA ATESLA NASAM NAFLAK YAGGUN GTGCAN LTFTUR', bunker='NABNKR SVBNKF', flak='E1 GGI FLAKT INIT USRNGR USTHNT', flame='SVBRAND SVFLMT', jetpack='JUMPJET', plate='SHK DESO BRUTE USPTRO EUPRT SVVOLT SVLIQ SVBMB')
 
 
 class Armor(unittest.TestCase):
@@ -15,7 +15,7 @@ class Armor(unittest.TestCase):
 
     def test_every_armor_exists(self):
         """giap go sai ten thi Ares am tham coi la khong giap"""
-        for a, b in SUB.items(): self.assertIn(b, BASE, a); self.assertNotIn(a, BASE)
+        for a, b in SUB.items(): self.assertIn(b, [*BASE, *SUB], a); self.assertNotIn(a, BASE)
         for u, d in R.items():
             if 'Armor' in d and 'Strength' in d: self.assertIn(d['Armor'].lower(), [*BASE, *SUB], u)
         for h, d in R.items():

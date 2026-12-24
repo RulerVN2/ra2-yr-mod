@@ -193,11 +193,13 @@ def render(pal, vols, bg, yaw, el, span, cx, cy, dist=130, sunx=.8, key=(1.24, 1
 def luu(a, p): Image.fromarray(a.clip(0, 255).astype(np.uint8)).quantize(255, method=Image.MEDIANCUT, dither=0).save(p)
 
 def chu(a, s):
-    """in ten 5 pixel len dai chu va khoet bon goc"""
-    w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; assert w <= 58, (s, w); px = (60 - w) // 2; P = []
-    for c in s:
-        if c == ' ': px += 3; continue
-        g = G[c].split(','); P += [(41 + j, px + i, j) for j, l in enumerate(g) for i, b in enumerate(l) if b == '1']; px += len(g[0]) + 1
+    """in ten 5 pixel len dai chu va khoet bon goc; ten dai tach hai dong bang dau |"""
+    P = []; D = s.split('|')
+    for n, s in enumerate(D):
+        y = 41 - 7 * (len(D) - 1 - n); w = sum(len(G[c].split(',')[0]) + 1 if c != ' ' else 3 for c in s) - 1; assert w <= 58, (s, w); px = (60 - w) // 2
+        for c in s:
+            if c == ' ': px += 3; continue
+            g = G[c].split(','); P += [(y + j, px + i, j) for j, l in enumerate(g) for i, b in enumerate(l) if b == '1']; px += len(g[0]) + 1
     for j, i, _ in P: a[j + 1, i] = a[j + 1, min(59, i + 1)] = a[j, min(59, i + 1)] = (6, 7, 12)
     for j, i, r in P: a[j, i] = (255, 252, 246, 232, 214)[r]
     for j, i in ((0, 0), (0, 1), (1, 0), (0, 59), (0, 58), (1, 59), (47, 0), (47, 59), (46, 0), (46, 59), (47, 1), (47, 58)): a[j, i] = 0
