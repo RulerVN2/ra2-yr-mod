@@ -320,6 +320,13 @@ def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)             
 def m_radartruck(k): return engine(k, 31, 72, 2.5, rough=.6, dark=1200)                 # diesel tua bin nho, banh lop; em va tram hon Humvee
 def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
 def m_skyhammer(k): return engine(k, 20, 36, 3.1, (260, 520, .22), .42, .4, 520)        # xe nang, mo to dien nap may phong
+def m_colibri(k):
+    """hai dong co piston nho lech nhip nhau, canh quat ngan dap nhanh: tieng vo ve gion, lap khong moi noi"""
+    T = 2.4; N = int(SR * T); t = np.arange(N) / N; f = np.fft.rfftfreq(N, 1 / SR); w = (np.maximum(f, 20) / 300)**-.9 / (1 + (f / 3200)**4)**.5 * (f > 60); x = np.fft.irfft(w * np.exp(1j * k.r.uniform(0, 2 * np.pi, len(f))), N); x /= np.abs(x).max()
+    no = lambda h, a, s: a * np.maximum(0, np.sin(2 * np.pi * round(h * T) * t + s))**6; e = no(54, 1, 0) + no(57.5, .8, 1.3); c = sum(a * np.sin(2 * np.pi * round(108 * i * T) * t + k.r.uniform(0, 6)) for i, a in ((1, .30), (2, .2), (3, .12), (5, .06)))
+    y = np.tanh(1.3 * (x * (.25 + .75 * e) + c * (.7 + .3 * np.sin(2 * np.pi * round(3.5 * T) * t)))); return np.roll(y, -int(np.argmin(np.abs(np.diff(y)) + np.abs(y[1:]))) - 1)      # bat dau o cho song phang nhat de diem noi khong lach cach
+def colibri(k):                                                         # hai sung 14,5 mm ban so le: hai cu tram gon, vo dan leng keng
+    h = (0, .062); return weigh(k, add(*[(shot(k, (330, 300)[i], .4, .22, 2.9, .17), q, (1, .92)[i]) for i, q in enumerate(h)], (metal(k, (1500, 2550), .012), .2, .05)), .38, .5, h, size=1.1)
 def m_gunship(k):
     """hai dong co ong: on gio va tieng rit tua bin, lap khong moi noi (pho roi rac, moi tan so la boi cua 1 / do dai)"""
     N = int(SR * 2.4); f = np.fft.rfftfreq(N, 1 / SR); w = (np.maximum(f, 20) / 160)**-1.05 / (1 + (f / 2600)**4)**.5 * (f > 38); w += .55 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 620) / .22)**2) + .28 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 1240) / .12)**2)
@@ -384,6 +391,8 @@ SOUNDS = {
     'SVSvarogImpact':      (svaroghit,   'ebsgh', 3, 86, 3, 8, 'Range=18'),
     'SVSapsanAttack':      (sapsan,      'svspa', 4, 64, 8, 8, 'Range=14'),
     'LTGarraAttack':       (garra,       'ltgra', 4, 84, 4, 8),
+    'LTColibriAttack':     (colibri,     'ltcla', 4, 54, 4, 6),
+    'LTColibriMove':       (m_colibri,   'ltclm', 1, 38, 3, 4, LOOP),
     'LTVulcanAttack':      (vulcan,      'ltvla', 4, 66, 8, 9, 'Range=14'),
     'LTVulcanImpact':      (vulcanhit,   'ltvlh', 4, 62, 6, 10, 'Range=14'),
     'LTVulcanMode':        (vulcanmode,  'ltvlm', 1, 70, 2, 4),

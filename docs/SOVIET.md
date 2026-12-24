@@ -308,6 +308,28 @@ Xe tăng hạng nặng Tier 3 theo tranh và khối mẫu của chủ mod. "Garr
 - Hình: `tools/make_irongarra.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cameo: `tools/cameo_src/irongarra.jpg` kèm mặt nạ. Âm thanh `LTGarraAttack`. Giọng nói và tiếng động cơ mượn Apocalypse.
 - Kiểm tra: `tests/test_irongarra.py`. Chưa thử trong game.
 
+## Colibri (ID `LTCLB`; chỉ Latin Union)
+Trực thăng nhẹ đột kích, đóng ở War Factory khi đã có Radar. "Colibri" là chim ruồi: nhỏ, nhanh, đứng yên được trên không. Ý tưởng của chủ mod: máy bay nhỏ hai cánh quạt, buồng lái hở, có người lái.
+
+**Lai lịch.** Quân Nga từng đặt làm trực thăng trinh sát rồi loại khỏi biên chế: vỏ mỏng, buồng lái hở, không hợp với lối đánh thiết giáp nặng. Latin Union mua lại cả lô, treo thêm hai súng 14,5 mm và ba bình napalm, rồi lấy nó làm nòng cốt đột kích trên không.
+
+| | Colibri | Vulture (Mental Omega) | Apache (mod này) |
+|---|---|---|---|
+| Giá, máu, tốc độ | 1100, 260, 38 | 1450, 380, 34 | 1350, 310, 34 |
+| Súng | 2 x 22 mỗi 16 khung hình, tầm 6,5 | 2 x 20 mỗi 12 khung hình, tầm 7,5 | 4 x 17 mỗi 32 khung hình, tầm 6,5 |
+| Bắn máy bay | có, nửa sát thương | có, 30 đến 50% | không |
+| Bom | tích 3 quả, mỗi quả 110, nạp 200 khung hình | 1 lượt, 80 trên 3 ô, nạp 195 khung hình | không |
+| Cách thả | tự thả khi đánh công trình | người chơi bấm phím triển khai | |
+
+- **Tích bom:** ba vạch dưới thanh máu là ba bình treo dưới bụng. Mỗi 200 khung hình nạp thêm một quả, kể cả khi đang bay hay đang bắn; không cần về sân bay.
+- **Đánh công trình:** bay tới đỉnh đầu và thả liên tiếp tới khi hết bom, sau đó bắn súng cho tới lúc nạp xong quả kế. Gặp lính, xe, máy bay thì chỉ dùng súng. Bắn cưỡng bức xuống đất cũng dùng súng.
+- **Sát thương ba quả:** khoảng 280 lên nhà gỗ, 250 lên thép, 200 lên bê tông, 265 lên công trình phòng thủ. Một chiếc không sập nổi Power Plant, bốn chiếc thì sập. Vết napalm `SVNapalmRad` đốt lính và thợ sửa đứng cạnh.
+- **Khắc chế:** mỏng nhất trong các trực thăng, phải bay thẳng lên đầu mục tiêu mới thả được bom, nên cụm phòng không nào cũng chặn được.
+- **Cách làm:** bom ở `Primary` với `CanTarget=building` (Phobos), súng ở `Secondary` với `Ammo=0` (Ares), hết bom thì `NoAmmoWeapon=1` ép dùng súng. Đừng đổi chỗ hai vũ khí: để súng ở `Primary` thì nó bắn luôn cả nhà và bom không bao giờ rơi.
+- Máy tính Latin Union có Radar thì gọi hai chiếc (dễ) hoặc bốn chiếc (vừa, khó) đánh War Factory.
+- Hình: `tools/make_colibri.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cameo dựng từ chính khối này (`make_cameos.py`, mục `colibri`). Âm thanh `LTColibriAttack`, `LTColibriMove`. Giọng nói mượn Siege Chopper gốc.
+- Kiểm tra: `tests/test_colibri.py`. Chưa thử trong game.
+
 ## Vulcan (ID `LTVUL`, chế độ rải rộng `LTVUM`; chỉ Latin Union)
 Xe công thành Tier 3: thân xích và hộp phóng bọc giáp như TTS-1 của Rise of the East, vũ khí và hai chế độ bắn như Buratino của Mental Omega.
 
