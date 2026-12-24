@@ -7,7 +7,7 @@ Công trình đầu trận, đối xứng với Armory của Mỹ và Châu Âu.
 
 - 800$, 1000 máu, giáp `wood`, tốn 50 điện, cần Construction Yard và Barracks, chỉ xây một.
 - **Mở khóa:** Tesla Trooper, lính riêng của từng phe và chiêu Bunker Drop. Tesla Trooper vì vậy ra muộn hơn và tốn thêm 800$, đúng như Mental Omega.
-- **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper) và Flame Trooper; Eastern Bloc có Tesla Trooper và Flame Trooper; Latin Union có Tesla Trooper và Firebrand.
+- **Lính riêng:** Nga có Volt Trooper (thay Tesla Trooper) và Flame Trooper; Eastern Bloc có Tesla Trooper và Flame Trooper; Latin Union có Tesla Trooper, Firebrand và Camaleon.
 - Máy tính tự xây (`AIBuildThis=yes`). Có thêm đội lính riêng cho máy từng phe. Các đội cũ có Tesla Trooper của máy chơi Nga sẽ thiếu phần lính đó.
 - Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> commissariat`, lọc bằng `vanilla_grade.py --warm` (trừ `ngscom_a`). Cờ bay, đèn pha quét, đèn báo nháy. Khi hỏng: cờ rách, cột loa gãy, đèn tắt.
 
@@ -235,6 +235,26 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 - Cameo từ tranh của chủ mod (`tools/cameo_src/svarog.jpg`).
 - Máy tính Eastern Bloc có Battle Lab thì gọi đội một Svarog Cannon và hai Rhino.
 - Kiểm tra: `tests/test_svarog.py`. Chưa thử trong game.
+
+## Camaleon (ID `LTCML`, lúc cải trang `LTCMLD`; chỉ Latin Union)
+Du kích rừng: nửa SEAL (biệt kích bắn lính), nửa Arsonist (cải trang đốt nhà) của Mental Omega. Mẫu gốc và tranh cameo do tác giả mod làm.
+
+| | Camaleon | SEAL (MO) | Arsonist (MO) |
+|---|---|---|---|
+| Giá, máu | 800, 160 | 600, 170 | 1000, 140 |
+| Bắn lính (giáp `flak`, mỗi giây) | 38, gấp 2,5 lần GI của mod | 72, gấp 8 lần GI của MO | không có súng |
+| Đánh nhà | bom cháy, nổ sau 540 khung hình, kỹ sư gỡ được | C4 1000, nổ sau 100, không gỡ được | bom cháy, 540, gỡ được |
+| Cải trang | có, nhưng khi đó không bắn được | không | luôn luôn |
+| Lội nước | không | có | không |
+
+- **Phím triển khai đổi chế độ.** Cầm súng: AK tầm 6, chỉ giỏi bắn lính. Cải trang: bấm vào một lính bất kỳ để lấy hình của người đó, bấm vào nhà địch để đặt bom.
+- **Đặt bom xong là lộ mặt**, tự trở lại cầm súng. Muốn đốt nhà nữa phải triển khai và cải trang lại từ đầu.
+- **Một quả bom:** nổ 150, rồi đám lửa đốt thêm 10 lần 50: 650 lên nhà gỗ và thép, 520 lên bê tông, 390 lên công trình phòng thủ. Nhà nhỏ thì sập, nhà lớn như Construction Yard hay War Factory cần hai quả. Để lại vết xăng cháy `SVNapalmRad`.
+- **Khắc chế:** chó và mọi đơn vị nhận ra gián điệp (`DetectDisguise`), Radar Truck; kỹ sư gỡ bom; xe tăng.
+- **Cách đổi chế độ:** `Convert.Deploy` của Ares chỉ chạy với xe. Lính thì "triển khai để bắn", phát bắn có `FeedbackWeapon` (Phobos, từ 0.4.0.1) nổ lên chính người bắn bằng đầu đạn có `Convert.From/To`. Ghi chú chi tiết nằm ngay trên `[LTCML]` trong `mod/rulesmod.ini`. Đừng bỏ loại trung gian `LTCMLX`: thiếu nó thì hai chế độ đổi qua đổi lại mãi.
+- Hình: `tools/make_camaleon.py`, 221 khung mỗi chế độ, không bò. Cải trang thì khăn che mặt, súng khoác lưng, tay xách bình cháy; chỉ người chơi sở hữu mới thấy hình này. Cameo: `tools/cameo_src/camaleon.jpg`. Giọng nói và tiếng AK mượn Conscript.
+- Máy tính Latin Union có Radar thì gọi đội hai Camaleon và năm Conscript, chỉ dùng chế độ cầm súng.
+- Kiểm tra: `tests/test_camaleon.py`. Chưa thử trong game.
 
 ## Vulcan (ID `LTVUL`, chế độ rải rộng `LTVUM`; chỉ Latin Union)
 Xe công thành Tier 3: thân xích và hộp phóng bọc giáp như TTS-1 của Rise of the East, vũ khí và hai chế độ bắn như Buratino của Mental Omega.
