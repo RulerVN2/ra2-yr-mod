@@ -29,6 +29,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'svflt':  dict(out='svfltdie', W=190, H=180, kind='pop', up=5.6, to=(-22, 25), spin=(6.2, 1.3), a=.62, fire=.95),   # thap doi san ra sau, xem make_flaktrack.py
     'ebsvg':  dict(out='ebsvgdie', W=226, H=214, kind='pop', up=3.8, to=(-20, 30), spin=(2.6, .6), a=.62, fire=1.5, boom=24),   # phao bat khoi tai do, lo phan ung no theo; tach san bang make_svarog.py xac
     'ltvul':  dict(out='ltvuldie', W=222, H=210, kind='pop', up=5.0, to=(20, 28), spin=(3.8, 1.2), a=.62, fire=1.45, boom=15),   # hop phong bat khoi mam, thung napalm no theo
+    'ltmst':  dict(out='ltmstdie', W=224, H=212, kind='pop', up=3.9, to=(20, 30), spin=(3.1, .8), a=.62, fire=1.45, boom=20),   # thap vom bat ra, hai thung dau sau no theo
     'svhrv':  dict(out='svhrvdie', W=214, H=200, kind='pop', up=5.4, to=(18, 28), spin=(5.6, 1.2), a=.62, fire=1.3, boom=18),   # thap sung bat ra, thung quang no theo; tach san bang make_miners.py ... xac
     'alcmn':  dict(out='alcmndie', W=214, H=200, kind='pop', up=4.2, to=(-20, 28), spin=(2.8, .8), a=.62, fire=1.15, boom=14),   # thung hang bat tung khoi lung xe
     'ltnk':   dict(out='ltnkdie', W=150, H=150, kind='pop', up=4.4, to=(8, -26), spin=(4.4, -1.2), a=.62, fire=.8, yuri=True),

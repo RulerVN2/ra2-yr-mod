@@ -195,6 +195,8 @@ def svarog(k):                                                           # Svaro
 def svaroghit(k):                                                        # dau dan hat nhan nho: dam gon roi gio gam cuon len, bang mot nua Warhead Carrier
     z = k.sweep(1.6, lambda t, f: min(1, t / .28) * np.exp(-max(0, t - .28) / .45) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (150 + 200 * np.exp(-t / .4))) / 1.2)**2))
     return weigh(k, add((cannon(k, 1.4, 1.5, 3.0), 0, 1), (z / np.abs(z).max(), .06, .55)), .64, 1.5, size=1.7, room=.34, drive=1.8)
+def garra(k):                                                            # Iron Garra: mot nong day bo dan toc do cao: nut xe gat, than tram, hoi rit ngan qua loa xe ranh, khoa nong thep dap lai
+    w = k.sweep(.5, lambda t, f: min(1, t / .01) * np.exp(-t / .11) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (700 + 2600 * np.exp(-t / .06))) / .7)**2)); return add((weigh(k, np.tanh(1.5 * add((cannon(k, 1.28, .85, 3.0), 0, 1), (crack(.0016), 0, .85), (w / np.abs(w).max(), .012, .32))), .58, .84, size=1.4, room=.25, drive=1.9), 0, 1), (metal(k, (214, 356, 610, 980), .08, .38), .41, .18))
 def vulcan(k):                                                           # Vulcan: rocket to roi hop thep, tieng phut khan va dai hon Apocalypse; tam qua noi nhau thanh mot loat gam
     return weigh(k, add((rocket(k, 1.0, 1350, 1.25, 1.1), 0, 1), (tone(.3, 190, 64, .04, .1), 0, .6), (metal(k, (240, 410, 690), .05, .3), .0, .2)), .42, .62)
 def sapsan(k):                                                           # Sapsan: rocket phut khoi ong phong khi may bay lao nhanh, gon va sac hon Vulcan; bon tieng noi nhau thanh mot loat
@@ -381,6 +383,7 @@ SOUNDS = {
     'SVSvarogAttack':      (svarog,      'ebsga', 3, 88, 3, 7, 'Range=15'),
     'SVSvarogImpact':      (svaroghit,   'ebsgh', 3, 86, 3, 8, 'Range=18'),
     'SVSapsanAttack':      (sapsan,      'svspa', 4, 64, 8, 8, 'Range=14'),
+    'LTGarraAttack':       (garra,       'ltgra', 4, 84, 4, 8),
     'LTVulcanAttack':      (vulcan,      'ltvla', 4, 66, 8, 9, 'Range=14'),
     'LTVulcanImpact':      (vulcanhit,   'ltvlh', 4, 62, 6, 10, 'Range=14'),
     'LTVulcanMode':        (vulcanmode,  'ltvlm', 1, 70, 2, 4),

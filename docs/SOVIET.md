@@ -288,6 +288,24 @@ Du kích rừng: nửa SEAL (biệt kích bắn lính), nửa Arsonist (cải tr
 - Máy tính Latin Union có Radar thì gọi đội hai Camaleon và năm Conscript, chỉ dùng chế độ cầm súng.
 - Kiểm tra: `tests/test_camaleon.py`. Chưa thử trong game.
 
+## Iron Garra (ID `LTMST`; chỉ Latin Union)
+Xe tăng hạng nặng Tier 3 theo tranh và khối mẫu của chủ mod. "Garra" là "vuốt" trong tiếng Tây Ban Nha, theo dãy vuốt trước mũi và vết cào trên giáp. Đối chiếu Catastrophe Tank của Mental Omega.
+
+| | Iron Garra | Catastrophe Tank (Mental Omega) | Apocalypse (mod này) |
+|---|---|---|---|
+| Giá, máu, tốc độ | 1600, 640, 5 | 1600, 620, 4 | 2000, 1000, 4 |
+| Pháo | 150 mỗi 80 khung hình, tầm 7,5 | 150 mỗi 80 khung hình, tầm 7,5 | 2 x 110 mỗi 80 khung hình, tầm 7,5 |
+| Phòng không | 4 tên lửa x 30 mỗi 70 khung hình, tầm 8 | 55 mỗi 25 khung hình, tầm 8,5 | có |
+| Chỗ ngồi | 1, chỉ Firebrand | 1, mọi bộ binh | không |
+
+- **Chỉ Firebrand lên được** (`Passengers.Allowed=SVBRAND` của Ares). Ngồi trong thì phun lửa qua ống cạnh nòng (`AlternateFLH0`), tầm 6 ô thay vì 5, sát thương nhân 1,1 như mọi xe hở nóc.
+- `OpenTopped.IgnoreRangefinding=yes` (Phobos): xe giữ tầm bắn của pháo. Thiếu nó thì có Firebrand trong xe là xe chỉ tự bắn trong tầm súng phun lửa.
+- Pháo chỉ còn 15 đến 20% sát thương với bộ binh, nên xe không người rất sợ lính đông; lửa của Firebrand bù đúng chỗ đó.
+- Xe nổ thì Firebrand có 90% cơ hội thoát ra, cựu binh 95%, tinh nhuệ 100%. Xe lên cấp thì người trong xe cũng lên theo.
+- Máy tính Latin Union có Battle Lab thì gọi đội hai Iron Garra và ba Firebrand; Firebrand của máy chạy bộ, không tự lên xe.
+- Hình: `tools/make_irongarra.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cameo: `tools/cameo_src/irongarra.jpg` kèm mặt nạ. Âm thanh `LTGarraAttack`. Giọng nói và tiếng động cơ mượn Apocalypse.
+- Kiểm tra: `tests/test_irongarra.py`. Chưa thử trong game.
+
 ## Vulcan (ID `LTVUL`, chế độ rải rộng `LTVUM`; chỉ Latin Union)
 Xe công thành Tier 3: thân xích và hộp phóng bọc giáp như TTS-1 của Rise of the East, vũ khí và hai chế độ bắn như Buratino của Mental Omega.
 
