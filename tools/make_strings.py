@@ -12,6 +12,7 @@ TEXT = {
     'STT:EasternBloc': 'Eastern Bastion: Bombardier, Liquidator, Flame Trooper, nuclear truck.',
     'LoadBrief:LatinUnion': 'Cheap, fast and hard to pin down. Firebrands burn garrisons out, light trucks race in to explode, and Terrorists wait where nobody looks.',
     'STT:LatinUnion': 'Latin Union: Firebrand, Desolator, Terrorist, light demolition truck.',
+    'Name:DEST': 'Heavy Destroyer', 'Name:CARRIER': 'Aircraft Carrier', 'Name:LCRF': 'Amphibious Transport',
     # de len chuoi tieng Trung va dong nhac do cua bo INI nen; Ares lay tep so lon hon
     'TXT_RELEASE_NOTE': 'RA2 YR Mod - test build',
     'TXT_QUICKSAVE': 'Quick Save', 'TXT_QUICKSAVE_DESC': 'Save the current single player mission.', 'TXT_QUICKSAVE_SUFFIX': '[Quick Save]', 'MSG:NotAvailableInMultiplayer': 'Quick save is not available in multiplayer.',

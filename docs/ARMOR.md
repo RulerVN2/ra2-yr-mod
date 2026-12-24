@@ -144,7 +144,7 @@ MO có hơn 20 lớp giáp nhà, nhưng với vũ khí thường chúng cho kế
 
 - **Bom hạt nhân** lan tới rìa vẫn còn 20% (cũ 2%), tâm nổ 600 (cũ 1000). **Lightning Storm** lan 2,6 ô, đánh được bê tông 25% (cũ 2%). **Psychic Dominator** lan 9 ô.
 - **Iron Curtain** 600 khung hình (cũ 750), hồi 6,5 phút (cũ 5). **Force Shield** 450 (cũ 500), mất điện 450 (cũ 1000), hồi 6 phút.
-- **Hải quân:** Destroyer 90 mỗi 75 khung hình, tàu ngầm bắn 2 ngư lôi 55 mỗi 100 khung hình, Aegis 42 (cũ 100). Tàu vận tải 300 → 900 máu.
+- **Hải quân:** Destroyer 2 phát 48 mỗi 80 khung hình (bản 132, xem `ALLIED_NAVY.md`), tàu ngầm bắn 2 ngư lôi 55 mỗi 100 khung hình, Aegis 42 (cũ 100). Tàu vận tải 300 → 900 máu.
 - **Tên lửa tầm xa:** V3 250 (cũ 200) và 120% lên thép, tên lửa tàu ngầm Boomer 300 (cũ 200), Dreadnought tinh nhuệ 400 (cũ 600).
 - **Tự hồi máu** như MO: MCV, Abrams, Battle Fortress, Groza, Krechet, tàu lớn, mọi máy bay.
 - **Cán:** PeaceTrooper không bị cán, Desolator bị cán khi chưa triển khai. Apocalypse, Robot Tank, Magnetron, Mastermind và tàu vận tải không bị Battle Fortress cán.

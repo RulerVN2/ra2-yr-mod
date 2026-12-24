@@ -6,6 +6,7 @@
 - **America**: nhanh, chính xác, không quân, laser.
 - **European Coalition**: phòng thủ, công nghệ chrono, hỗ trợ.
 - **Pacific Coalition** (Nhật Bản, Hàn Quốc và Đông Nam Á; không gồm Việt Nam, Trung Quốc): công nghệ cao, pháo binh, hải quân, tên lửa, vũ khí Cryo (đóng băng, làm chậm).
+- Hải quân dùng chung: Heavy Destroyer, Aircraft Carrier, Amphibious Transport dựng lại ở bản 132 (`ALLIED_NAVY.md`).
 - Quân riêng: America có Bulldog, Bradley và Aegis AI Tank (cấp 4); European Coalition có Lancer và Halberd (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Fubuki, Arashi, Battle Fortress và Hwarang Grenadier (`PACIFIC.md`).
 
 ## Xô Viết

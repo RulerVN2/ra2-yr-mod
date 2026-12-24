@@ -1,0 +1,33 @@
+# Hải quân Đồng Minh (bản 132)
+
+Cả ba phe Đồng Minh dùng chung. Ý tưởng và ba bức tranh là của tác giả mod (gói chỉ có INI và cameo tạm, không có model); model dựng lại theo tranh bằng `tools/make_allied_navy.py`, cameo cắt từ tranh (`tools/cameo_src/khutruc.jpg`, `sanbay.jpg`, `dobo.jpg`).
+
+| | Gói gốc | Bản trong mod | Mốc Mental Omega |
+|---|---|---|---|
+| **Heavy Destroyer** (`DEST`) | 70 x2 / 55 | 1150$, 680 máu, pháo 48 x2 / 80, tầm 8 | Horizon: 1200$, 600 máu, 90 / 75, tầm 8 |
+| **Aircraft Carrier** (`CARRIER`) | 4 Hornet, CIWS | 2200$, 1150 máu, 4 Hornet, CIWS 38 x2 / 50, tầm 6 | Enterprise: 2500$, 1000 máu, 4 Hornet |
+| **Amphibious Transport** (`LCRF`) | tên lửa mạnh | 950$, 900 máu, 14 chỗ, súng 15 x2 / 36, tên lửa phòng không 24 x2 / 60 | Voyager: 1000$, 1000 máu, 12 chỗ, 30 x2 / 80 |
+
+## Vì sao khác gói gốc
+- Gói ghi locomotor `{4A582746...}` cho tàu: đó là kiểu bay của máy bay. Đã giữ cách chạy của tàu.
+- Mỗi đơn vị chỉ có hai ô vũ khí. Khu trục cần ô thứ hai để thả Osprey, nên súng CIWS trên khu trục chỉ là hình; tàu sân bay mới có CIWS bắn thật.
+- Pháo khu trục hạ về sức bắn cỡ MO (1,2 sát thương mỗi khung hình).
+
+## Kỹ thuật
+- **Tháp pháo và sàn trống cùng lúc:** chú thích gốc của Westwood nói không dùng chung `Turret=yes` với `NoSpawnAlt=yes`. Có Ares thì được, vì Ares giữ model `...WO` riêng. Đã thử trong game.
+- **Tàu sân bay tự vệ:** `GuardRange=6`. CIWS tự bắn máy bay vào gần, Hornet không tự bay đi đánh mục tiêu xa. MO tắt hẳn việc tự bắn vì tàu của họ không có súng.
+- CIWS chặn tên lửa đạn đạo thường (Apache, F-22, Aegis AI Tank...) khi không bận bắn máy bay. Tên lửa V3 và Dreadnought bị game coi là máy bay, chuyện đó là của Aegis Cruiser.
+- Osprey (`ALASW`) và Hornet (`ALHRN`) bay ra cùng kiểu với chiếc đậu trên sàn.
+
+## Đo trong game thật (Wine, bản đồ nước)
+| Tình huống | Kết quả |
+|---|---|
+| Khu trục và tàu ngầm, 1 đấu 1, cách 4 ô | tàu ngầm thắng sau 44 giây (dùng số gốc 600 máu: 37 giây) |
+| Osprey diệt tàu ngầm không bắn trả | 66 đến 71 giây |
+| Khu trục và 2 Rhino trên bờ, cách 4 ô | thua sau 16 giây |
+| Tàu sân bay bị 2 lính bay đánh | hạ cả hai sau 7 và 14 giây (không có `GuardRange`: không hạ được ai) |
+| Tàu sân bay (chủ động đánh) và Dreadnought | Dreadnought chìm sau 58 giây |
+| Tàu sân bay bị 2 Apache đánh | chìm sau 33 giây; cần Aegis Cruiser đi kèm |
+| Tàu đổ bộ bị 2 lính bay đánh | hạ cả hai sau 14 và 27 giây |
+
+Khu trục nên săn tàu ngầm từ xa: Osprey không giới hạn tầm, ngư lôi chỉ tới 7,5 ô. Mental Omega cũng để tàu ngầm nhỉnh hơn khi áp sát.

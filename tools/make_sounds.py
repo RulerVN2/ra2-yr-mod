@@ -147,6 +147,11 @@ def mg3(k):                                                              # 7,62 
 def krechetgun(k):                                                       # phao 152 mm dat tren ba chan: no day va dai nhat phe Soviet, chan de thep rung theo
     return add((weigh(k, cannon(k, 1.4, 1.2, 3.0), .6, .95, size=1.45, room=.26, drive=1.8), 0, 1), (metal(k, (176, 312, 540, 905), .11, .5), .30, .15))
 def krechetmsl(k): return weigh(k, add((rocket(k, .95, 1750, 1., 1.3), 0, 1), (rocket(k, .8, 2150, .85, .6), .07, .5)), .36, .62, (0, .07))            # hai qua roi ong lech nhau mot nhip
+def navalgun(k):                                                       # phao doi tren tau: hai phat lech nhau mot nhip, day hon Bulldog, vang xa tren mat nuoc
+    return add((weigh(k, cannon(k, 1.15, 1.0, 2.7), .5, .8, size=1.2, room=.28, drive=1.7), 0, 1), (weigh(k, cannon(k, 1.1, .9, 2.5), .45, .7, size=1.15, room=.26, drive=1.6), .07, .7))
+def ciws(k):                                                           # sung phong khong tren tau san bay: loat rat day, nghe thanh mot tieng ro
+    h = [i * .0165 * k.j(1, .05) for i in range(20)]; return weigh(k, add(*[(shot(k, 440, .42, .11, 2.6, .1), q, 1 - .015 * i) for i, q in enumerate(h)], (tone(.42, 1100, 1500, .12, .25), 0, .05), (metal(k, (1700, 2900), .012), .36, .05)), .3, .42, h)
+def transgun(k): return weigh(k, add((shot(k, 390, .4, .18, 2.7, .14), 0, 1), (shot(k, 410, .4, .18, 2.7, .14), .27 / 1, .92)), .3, .42, (0, .27))      # phao nho tren tau do bo: hai phat ro
 def apgun(k): return weigh(k, shot(k, 400, .36, .2, 2.6, .14), .34, .36)
 def aagun(k):                                                           # bon nong lien thanh, mot tieng moi loat
     h = [i * k.j(.052, .04) for i in range(4)]
@@ -555,6 +560,9 @@ SOUNDS = {
     'USAegisMissileAttack':(aegismsl, 'uaima', 3, 58, 4, 7),
     'PAHwarangAttack':     (hwarang,  'pagra', 4, 64, 4, 7),
     'PAHwarangHit':        (hwaranghit,'pagrh', 4, 62, 5, 6),
+    'ALNavalGunAttack':    (navalgun, 'alnva', 3, 82, 4, 9, 'Range=14'),
+    'ALCiwsAttack':        (ciws,     'alcia', 3, 56, 4, 6),
+    'ALTransGunAttack':    (transgun, 'altra', 3, 52, 4, 6),
     'USRobotLaserAttack':  (lrobot,   'urbla', 3, 68, 4, 5),
     'USPeaceAttack':       (shotgun,  'uptra', 4, 84, 4, 8),
     'USRaptorAttack':      (raptor,   'uf2ma', 3, 66, 4, 8),
