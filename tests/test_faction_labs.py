@@ -41,14 +41,14 @@ class Labs(unittest.TestCase):
     def test_support_power_slots_left_free(self):
         """chieu ho tro cua ba nha se thiet ke sau: SuperWeapon va SuperWeapon2 con trong, nang cap an nam o SuperWeapons cua Ares"""
         for k in NHA: self.assertIn(R[k].get('SuperWeapon', 'none'), ('none',), k); self.assertNotIn('SuperWeapon2', R[k])
-        for k in ('LTNapalmUpgradeSW', 'EBNuclearUpgradeSW', 'EBLiqAuraSW'):
+        for k in ('LTNapalmUpgradeSW', 'EBNuclearUpgradeSW'):
             s = R[k]; self.assertEqual((s['SW.AutoFire'], s['SW.ShowCameo'], s['SW.AlwaysGranted'], s['IsPowered']), ('yes', 'no', 'no', 'no')); self.assertIn(k, R['SuperWeaponTypes'].values()); self.assertIn(k, L(R['LTNAPS']['SuperWeapons']) + L(R['EBNCNV']['SuperWeapons']))
 
     def test_upgrades_change_only_what_they_promise(self):
-        for sw, P in (('LTNapalmUpgradeSW', (('LTCLB', 'LTCLBN'), ('SVBRAND', 'SVBRANDN'))), ('EBNuclearUpgradeSW', (('SVBMB', 'SVBMBN'),))):
+        for sw, P in (('LTNapalmUpgradeSW', (('LTCLB', 'LTCLBN'), ('SVBRAND', 'SVBRANDN'))), ('EBNuclearUpgradeSW', (('SVBMB', 'SVBMBN'), ('SVLIQ', 'SVLIQN')))):
             for i, (a, b) in enumerate(P):
                 s = R[sw]; self.assertEqual((s[f'Convert{i}.From'], s[f'Convert{i}.To'], s[f'Convert{i}.AffectedHouses']), (a, b, 'owner')); x, y = R[a], R[b]
-                doi = {k for k in {*x, *y} if x.get(k) != y.get(k)}; ok = {'UIName', 'Name', 'Image', 'Prerequisite', 'TechLevel', 'GroupAs', 'Ammo', 'Primary', 'ElitePrimary', 'OccupyWeapon', 'EliteOccupyWeapon', 'ImmuneToRadiation'}; self.assertLessEqual(doi, ok, b); self.assertEqual((y['TechLevel'], y['GroupAs']), ('-1', a))
+                doi = {k for k in {*x, *y} if x.get(k) != y.get(k)}; ok = {'UIName', 'Name', 'Image', 'Prerequisite', 'TechLevel', 'GroupAs', 'Ammo', 'Primary', 'ElitePrimary', 'OccupyWeapon', 'EliteOccupyWeapon', 'ImmuneToRadiation', 'AttachEffect.AttachTypes'}; self.assertLessEqual(doi, ok, b); self.assertEqual((y['TechLevel'], y['GroupAs']), ('-1', a))
                 self.assertTrue(any(b in R[q].values() for q in ('InfantryTypes', 'VehicleTypes')))
         self.assertIn('SVBRANDN', L(R['LTMST']['Passengers.Allowed']))
 
@@ -69,11 +69,12 @@ class Labs(unittest.TestCase):
         self.assertEqual(R['SVBMBN']['ImmuneToRadiation'], 'yes')
 
     def test_liquidator_aura(self):
-        """moi nhip dau dan tu tim Liquidator cua minh; chi hai doi phuong; hinh ve sat dat, khong trum len nguoi"""
-        s, w, h = R['EBLiqAuraSW'], R['EBLiqAuraTick'], R['EBLiqAuraWH']; self.assertEqual((s['Detonate.Weapon'], s['Detonate.AtFirer'], w['Warhead']), ('EBLiqAuraTick', 'yes', 'EBLiqAuraWH'))
-        P = 'DetonateOnAllMapObjects'; self.assertEqual([h[k] for k in (P, P + '.AffectTargets', P + '.AffectHouses', P + '.AffectTypes', 'AffectsAllies')], ['yes', 'infantry', 'owner', 'SVLIQ', 'no'])
-        t = float(s['RechargeTime']) * 900; dps = float(w['Damage']) * damage_factor(R, 'EBLiqAuraWH', 'none') * 15 / t; self.assertTrue(4 < dps < 12, dps); self.assertLessEqual(float(h['CellSpread']), 2); self.assertEqual(damage_factor(R, 'EBLiqAuraWH', 'aircraft'), 0)
-        a = A['EBLQA']; self.assertEqual((a['Layer'], a['Flat']), ('ground', 'yes')); q = shp(F('ebloc', 'eblqa.shp'))[:24]; self.assertLess((q > 0).mean((1, 2)).max(), .12, 'thua va mong')
+        """nhu Eradicator cua Mental Omega (hoat anh gan tren nguoi, 10 sat thuong moi khung hinh hoat anh, Rate 300, 2,7 o, .75 o ria): chi hai doi phuong, vong rong giua khong che nguoi"""
+        self.assertEqual(R['SVLIQN']['AttachEffect.AttachTypes'], 'EBLiqAuraAE'); self.assertNotIn('AttachEffect.AttachTypes', R['SVLIQ']); e, h, a = R['EBLiqAuraAE'], R['EBLiqAuraWH'], A['EBLQA']; self.assertIn('EBLiqAuraAE', R['AttachEffectTypes'].values())
+        self.assertEqual((e['Duration'], e['Cumulative'], e['Animation']), ('-1', 'no', 'EBLQA')); self.assertEqual((a['Warhead'], a['LoopCount'], a['Damage'], a['Rate'], a['Damage.DealtByInvoker']), ('EBLiqAuraWH', '-1', '10', '300', 'yes'))
+        self.assertEqual((h['AffectsAllies'], h['CellSpread'], h['PercentAtMax'], h['Radiation']), ('no', '2.7', '.75', 'yes')); d = lambda g: float(a['Damage']) * damage_factor(R, 'EBLiqAuraWH', g) * float(a['Rate']) / 60
+        self.assertAlmostEqual(d('none'), 25); self.assertAlmostEqual(d('heavy'), 10); self.assertEqual((d('aircraft'), d('wood'), d('concrete')), (0, 0, 0))
+        q = shp(F('ebloc', 'eblqa.shp')); self.assertEqual(len(q), int(a['LoopEnd'])); H, W = q.shape[1:]; self.assertLess((q > 0).mean((1, 2)).max(), .1, 'vong thua'); self.assertFalse((q[:, H // 2 - 24:H // 2, W // 2 - 6:W // 2 + 6] > 0).any(), 'cho dung cua linh de trong')
 
     def test_art(self):
         for k, (h, ten, pre, d, f, n) in NHA.items():

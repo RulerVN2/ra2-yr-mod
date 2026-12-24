@@ -433,8 +433,21 @@ Mental Omega để tham chiếu: ba nhà nghiên cứu Xô Viết đều 5000$, 
 
 ### Nuclear Converter
 - Bombardier thành `SVBMBN`: sát thương mỗi phát giữ nguyên, vùng nổ 0,8 → 1,2 ô, để lại một ô nhiễm xạ mức 30 (tinh nhuệ 40), vụ nổ nấm nhỏ `EBNBX` bằng nửa cỡ của Svarog. Miễn nhiễm phóng xạ để không tự hại mình.
-- Liquidator tỏa phóng xạ: mỗi 45 khung hình, 20 sát thương lên địch trong 2 ô, giảm dần ra rìa, không đụng quân mình và máy bay. Mất Converter thì ngừng.
-- Cách làm: chiêu ẩn `EBLiqAuraSW` nổ một đầu đạn `DetonateOnAllMapObjects` của Phobos tại mọi Liquidator của mình. Hình `EBLQA` là vòng mỏng và vài hạt sáng sát đất, vẽ dưới lớp đơn vị nên không trùm lên người.
+- Liquidator thành `SVLIQN`: có vòng phóng xạ quanh người, làm như Eradicator của Mental Omega (từ bản 114).
+
+| Vòng phóng xạ | Liquidator (có Converter) | Eradicator của Mental Omega |
+|---|---|---|
+| Cách làm | hoạt ảnh `EBLQA` gắn lên người bằng AttachEffect của Phobos, tự gây sát thương | hoạt ảnh gắn lên người bằng AttachEffect của Ares, tự gây sát thương |
+| Có từ khi nào | sau Nuclear Converter | có sẵn |
+| Nhịp | 10 sát thương mỗi khung hình hoạt ảnh (3 khung hình game) | như trái |
+| Bán kính, ở rìa | 2,7 ô, còn 75% | như trái |
+| Mỗi giây ở tâm: lính không giáp, xe giáp nặng | 25, 10 | 25, 10 |
+| Công trình, máy bay | không ảnh hưởng | không ảnh hưởng |
+| Ai bị | chỉ địch | chỉ địch |
+
+- Bản 113 dùng nhịp 3 giây một lần, yếu hơn khoảng bốn lần và không bám theo người; đã bỏ.
+- Hình: vòng tia ngắn bắn tỏa ra, giữa rỗng, theo dáng chuyển động của MO; nét vẽ riêng, dẹt theo mặt đất, màu xanh phóng xạ của mod. Chỗ người lính đứng để trống nên không bị che.
+- Mất Converter thì Liquidator đã nâng cấp vẫn giữ vòng, giống các nâng cấp khác.
 
 ### Hình
 | | Kích thước (px) | Màu phe | Tham chiếu Mental Omega |
