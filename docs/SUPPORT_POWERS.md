@@ -1,4 +1,4 @@
-# Chiêu hỗ trợ: ba phe Xô Viết và Pacific Coalition
+# Chiêu hỗ trợ: ba phe Xô Viết, Pacific Coalition và Bomber Run của America
 
 Cách xếp theo Mental Omega: nhà đầu trận có một chiêu nhẹ, nhà nghiên cứu giữ các chiêu chính, gần như chiêu nào cũng tốn tiền. Thời gian hồi tính bằng phút; 1 giây = 15 khung hình.
 
@@ -56,12 +56,22 @@ Cách xếp theo Mental Omega: nhà đầu trận có một chiêu nhẹ, nhà n
 |---|---|---|---|
 | Air Force Command | Recon Drone (`PAReconSW`): drone Kagami không vũ khí, sống 45 giây | miễn phí, 4 | Scout Raven miễn phí, 4 |
 | Missile Command | Cryo Strike (`PACryoStrikeSW`): lính và xe nhẹ trong 2 ô đứng yên 12 giây | 800$, 4 | Cryoshot 800$, 4, 15 giây |
-| Missile Command, có Battle Lab | Cryo Storm (`PACryoStormSW`): mọi quân mặt đất trong 2,5 ô, thêm giáp -15% | 1000$, 5 | Cryospear 1000$, 5, 18 giây |
+| Missile Command, có Cryo Nexus Spire | Cryo Storm (`PACryoStormSW`): mọi quân mặt đất trong 2,5 ô, thêm giáp -15% | 1000$, 5 | Cryospear 1000$, 5, 18 giây |
 | Missile Command | Rocket Rain (`PARocketRainSW`): khoảng 14 rocket, mỗi quả 100 sát thương, vùng 3 ô | 1200$, 7 | Rad Attack 1200$, 7 |
-| Missile Command, có Battle Lab | Cryo Shells (`PACryoShellsSW`): Arashi bắn thêm hơi lạnh | tự động | không có |
+| Cryo Nexus Spire | Cryo Shells (`PACryoShellsSW`): Arashi bắn thêm hơi lạnh, hơi lạnh của Fubuki lan 1,25 ô | tự động | không có |
 
 - Quân bị đóng băng **vẫn bắn được**, chỉ không đi được. Hại cả quân mình. Không ảnh hưởng công trình và máy bay.
 - Vòng tròn trên mặt đất hiện trước khi tên lửa chạm đất, để đối phương kịp tránh.
 - **Cách làm:** `EMPulse` để tên lửa phóng thấy được ở nhà (`EMPulse.PulseBall`); chỗ trúng là chuỗi hoạt ảnh `SW.Animation`, vụ nổ do hoạt ảnh kích vũ khí (`Weapon=` của Phobos). Phobos lấy `Damage` **của hoạt ảnh** làm sát thương, không lấy của vũ khí.
 - Mảng băng và vòng ngắm dùng `Layer=surface`. Với `Layer=ground`, băng vẽ đè lên xe đứng phía sau (thấy trong game thật).
-- **Cryo Shells** đổi `PAZEP` thành `PAZEPC` bằng `Convert0`: cùng chỉ số, thêm làm chậm 30%.
+- **Cryo Shells** đổi `PAZEP` thành `PAZEPC` (cùng chỉ số, thêm làm chậm 30%) và `PAFBK` thành `PAFBKC` (cùng sát thương, tầm thêm 0,5 ô, hơi lạnh lan 1,25 ô) bằng `Convert0`, `Convert1`. Từ bản 130 nằm ở Cryo Nexus Spire thay vì Battle Lab.
+
+## America: Bomber Run (bản 130)
+| Công trình | Chiêu | Giá, hồi | Mental Omega |
+|---|---|---|---|
+| Air Force Command HQ, có Battle Lab | Bomber Run (`USBomberRunSW`): một B-52 thả 12 bom thành vệt dài khoảng 9 ô | 1200$, 7,5 | Black Widow 1200$, 7,5, một máy bay |
+
+- Mẫu B-52, tranh và ý tưởng từ gói của tác giả mod; voxel tạc lại (`tools/make_b52.py`), sải cánh 118, dài 116 (B-52 của MO 140 x 119).
+- Gói gốc miễn phí, hồi 4 phút, 6 quả 190 nổ lan 2,2 ô vào một chỗ. Bản này tốn tiền và rải bom dọc đường bay: mỗi quả 125, nổ lan 1,8 ô. Thử trong game: lính trong vệt bom chết; xe ngay giữa vệt chết (Rhino nguyên máu đứng đúng tâm cũng chết); xe lệch 2 ô còn sống. Công trình và tháp phòng thủ nhận 30 đến 70%.
+- Máy bay 900 máu, đối phương bắn rơi được trước khi thả hết bom. Bom hại cả quân mình.
+- `Strafing=yes` với `Strafing.Shots=12`: mỗi quả rơi thẳng dưới đường bay. `Range=9` để vệt bom chia đều hai bên điểm chọn.

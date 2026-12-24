@@ -1,4 +1,4 @@
-// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|airbase|ural|warlab|napalm|heart|converter|flak|sentry|flametower|patriot|missile>
+// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|airbase|ural|warlab|napalm|heart|converter|flak|sentry|flametower|patriot|missile|nexus>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const K=[212,213,240,241,242,243,244,245,246,250,251,252,253,254,255]                                        // nhu tren, cho cac nha dung sovkit.js
 const SCENES={
@@ -8,6 +8,7 @@ const SCENES={
  chrono:{name:'ggcwsp',loop:24,W:268,T:284,CY:45,top:112,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-52,21,12,10],[-24,7,10,9],[-2,55,12,9],[36,37,12,8],[-26,-39,8,10],[62,1,8,9]],own:'eucwsp'},      // 3x3 o, phan chuyen dong dung bang mau rieng
  shield:{name:'ggshld',loop:24,W:268,T:270,CY:45,top:80,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-52,24,12,10],[-24,42,10,8],[8,56,13,9],[34,34,11,8],[-6,-44,9,11],[52,12,10,8]],own:'eushld'},      // 3x3 o
  missile:{name:'ggmisc',loop:24,W:240,T:236,CX:15,CY:37.5,top:80,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-42,-2,11,10],[-18,18,10,9],[8,40,11,8],[34,20,11,8],[-6,-30,9,10],[56,30,8,7]]},      // 3x2 o
+ nexus:{name:'ggcrnx',dich:.92,ice:true,loop:24,W:268,T:310,CY:45,top:122,ss:4,ao:.05,glow:G.concat([228,229,230,231,232,233]),burn:[[-46,30,12,10],[36,34,12,9],[0,-4,10,11],[-22,-16,9,10],[58,6,9,8],[4,56,11,8]]},      // 3x3 o
  purifier:{name:'ggpurf',loop:24,W:300,T:290,CX:15,CY:52.5,top:90,ss:4,ao:.05,glow:G.concat([98,99,228,229]),bib:true,burn:[[-22,6,12,10],[-46,46,12,9],[-8,30,10,9],[18,40,11,8],[-14,-58,8,10],[22,4,9,8]],own:'gapurf'},      // 4x3 o, hang o ngoai cung la nen xe chay (bib)
  sovlab:{name:'ngslab',loop:16,W:268,T:270,CY:45,top:130,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-46,30,13,11],[30,40,12,10],[-4,2,10,12],[-20,-46,9,11],[58,10,10,9],[2,66,12,8]]},      // 3x3 o
  commissariat:{name:'ngscom',loop:16,W:240,T:250,CX:15,CY:37.5,top:118,ss:4,ao:.05,warm:true,glow:[240,241,242,243,244,245,246],burn:[[-40,-4,11,10],[-8,14,10,9],[26,26,10,8],[-2,-34,9,11],[52,34,9,7]]},      // 3x2 o

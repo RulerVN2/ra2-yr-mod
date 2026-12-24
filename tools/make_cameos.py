@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 from make_hero_cameo import G as FONT, blur, noise, voxels
 
 S = 8; W, H = 60 * S, 48 * S; yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); T1, T2, T3 = 'assets/usa_t1/', 'assets/usa_t2/', 'assets/usa_t3/'
-G = dict(FONT, H='1001,1001,1111,1001,1001', Z='1111,0001,0110,1000,1111', W='10001,10001,10101,10101,01010'); V3 = lambda *a: np.array(a, np.float32)
+G = dict(FONT, X='10001,01010,00100,01010,10001', H='1001,1001,1111,1001,1001', Z='1111,0001,0110,1000,1111', W='10001,10001,10101,10101,01010'); V3 = lambda *a: np.array(a, np.float32)
 soft = lambda m, r: np.array(Image.fromarray((np.clip(m, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(r)), np.float32) / 255
 mix = lambda a, c, m: a * (1 - m[..., None]) + V3(*c) * m[..., None]
 
@@ -412,6 +412,7 @@ def b_lab(ten, k, x=0, y=-1, w=60, glow=(110, 70, 60), sang=1.):
         im = sprite(pal, ten, True, k, team=RED); im = Image.fromarray((np.array(im, np.float32) * (sang, sang, sang, 1)).clip(0, 255).astype(np.uint8)); return house(pal, None, tundra(), w, x, y, glow, im=im)
     return b_nha
 def b_missile(pal): return house(pal, 'assets/pacific/ggmisc.shp', allied(15, 24, 'co'), 58, 1, 0, (60, 130, 200))
+def b_nexus(pal): return house(pal, 'assets/pacific/ggcrnx.shp', allied(17, 26, 'co'), 50, 5, 0, (40, 150, 230), k=4)
 def b_flak(pal):
     from vanilla_grade import load
     from make_orbital_cameos import sprite
@@ -466,6 +467,7 @@ UNITS = {
     'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
     'colibri': ('COLIBRI', 'assets/latin/', 'ltclb', u_colibri), 'strazh': ('STRAZH', 'assets/ebloc/', 'ebstr', u_strazh),
     'ural': ('URAL CENTER', 'assets/soviet/', 'svura', b_lab('assets/soviet/ngural.shp', 1, 7, 0, 46, sang=.92), False), 'warlab': ('WAR LAB', 'assets/latin/', 'ltwla', b_lab('assets/latin/nglwar.shp', 2, 6, 0, 46, glow=(140, 84, 40)), False), 'napalm': ('NAPALM STORE', 'assets/latin/', 'ltnas', b_lab('assets/latin/ngnaps.shp', 2, 7, 0, 46, glow=(150, 84, 36)), False),
+    'nexus': ('CRYO NEXUS', 'assets/pacific/', 'pacry', b_nexus, False),
     'missile': ('MISSILE CMD', 'assets/pacific/', 'pamis', b_missile, False),
     'heart': ('NUKE HEART', 'assets/ebloc/', 'ebnhe', b_lab('assets/ebloc/ngnhrt.shp', 2, 4, 0, 52, glow=(70, 120, 40)), False), 'converter': ('CONVERTER', 'assets/ebloc/', 'ebnco', b_lab('assets/ebloc/ngncnv.shp', 2, 9, 0, 42, glow=(70, 120, 40)), False),
     'airbase': ('AIRBASE', 'assets/soviet/', 'svabs', b_airbase, False), 'sapsan': ('SAPSAN', 'assets/soviet/', 'svsps', u_sapsan),
@@ -496,7 +498,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'missile', 'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'nexus', 'missile', 'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None

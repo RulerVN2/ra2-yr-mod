@@ -35,6 +35,7 @@ CANH = {
     'rewind':     ('REWIND',      'allied/eucrw', (80, 150, 240),  .20, .90, 1.10, .5, None),               # Backwarp
     'shield':     ('FORCE SHIELD', 'allied/eufsh'),              # Force Shield
     'scan':       ('ORBITAL SCAN', 'usa_t2/ussc', (140, 164, 226), .20, .90, 1.05, .4, None),               # Satellite Scan
+    'bomber':     ('BOMBER RUN',  'usa_t3/usbrn'),               # Black Widow, B-52
     'mark':       ('TARGET MARK', 'usa_t2/usmk',  (120, 190, 160), .12, .85, 1.12, .2, None),               # Target Painter
 }
 VIEN = {'reinforce': ((150, 208, 255), 1.35), 'enchant': ((236, 255, 130), .55)}      # quang sang quanh xe: mau, do manh; can mat na <canh>_m.png
@@ -52,6 +53,7 @@ def keo_vet(a, seed=3):
 TRANH = {
     'elitetrain': (24, 34, 432, .70, .74), 'eftrain': (10, 52, 330, .80, 1.25), 'resistance': (52, 30, 384, .70, .88), 'airborne': (62, 8, 400, .92, 1.0), 'ambush': (44, 36, 392, .62, 1.12),
     'flame': (36, 33, 436, .84, 1.08), 'minibots': (28, 16, 436, .80, 1.15), 'smoke': (10, 22, 470, .86, 1.10), 'wall': (40, 6, 400, .72, 1.05), 'overdrive': (16, 20, 450, .74, 1.0), 'shield': (38, 34, 404, .62, .95),
+    'bomber': (46, 27, 366, .78, 1.12),
 }
 def tranh(n):
     x, y, w, ga, bao = TRANH[n]; im = Image.open(os.path.join(ROOT, 'tools', 'cameo_src', 'chieu', n + '.jpg')).convert('RGB'); k = im.width / 480; a = np.pad(np.asarray(im), ((0, 200), (0, 0), (0, 0)), mode='edge'); b = [int(v * k) for v in (x, y, x + w, y + w * .8)]
