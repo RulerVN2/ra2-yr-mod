@@ -121,7 +121,21 @@ Một bản đồ 15 ô đất tách nhau, mỗi ô hai phe đấu tự động 
 
 Phần còn lại là trận chưa phân thắng bại khi hết giờ. Khi giá giảm thì phe đó được thêm xe cho đủ tiền.
 
-Trận chỉ có lính, 1500$ mỗi bên, hai lượt: 25 Conscript của Russia thắng cả 10 trận. Conscript 60$ / 125 máu và GI 120$ / 135 máu đều đúng số của Mental Omega; trong bài đo GI không hạ súng, nên Đồng Minh thiệt hơn khi người chơi.
+Trận chỉ có lính, 1500$ mỗi bên, hai lượt: 25 Conscript của Russia thắng cả 10 trận. Conscript 60$ / 125 máu và GI 120$ / 135 máu đều đúng số của Mental Omega; trong bài đo này GI không hạ súng.
+
+### Đo lại với GI và Guardian GI hạ súng
+Kết quả Đồng Minh gặp Xô Viết, ghi thắng - thua, mỗi ô 6 trận. "Số của MO" là cùng bản đồ thử nhưng đè giá trị máu, tốc độ, sát thương và bảng giáp tương ứng của Mental Omega lên quân của mod.
+
+| Đội hình | America | European Coalition | Pacific Coalition |
+|---|---|---|---|
+| Chỉ lính, GI lao lên | 3 - 3 | 2 - 4 | 0 - 6 |
+| Chỉ lính, GI hạ súng | 3 - 3 (Ranger không hạ súng được) | 4 - 2 | 0 - 6 (chỉ có Guardian GI) |
+| Xe kèm GI hạ súng | 0 - 6 | 0 - 6 | 0 - 6 |
+| Xe, GI và Guardian GI hạ súng | 0 - 6 (Ranger, Tank Hunter) | 0 - 6 | 0 - 6 |
+| Như trên, America mượn GI và Guardian GI | 0 - 6 | đội hình khác | đội hình khác |
+| Như trên, số của MO | 3 - 3 | 0 - 6 | 0 - 6 |
+
+Hạ súng giúp GI khi lính đấu lính nhưng không đổi kết quả trận có xe. Số của MO cũng thua ở kiểu đo lao thẳng này, nên **không dùng riêng bài đo này để tăng sức cho European và Pacific**; chỉ America kém hơn mốc MO.
 
 Giới hạn: đội hình tự chọn, quân lao thẳng vào nhau, không điều khiển tay; chưa tính máy bay, hải quân, tướng, chiêu và phòng thủ. Tăng máu hoặc giảm giá thêm cho Fubuki, Battle Fortress, Tachira, Arashi, Mirage, SREF, Aegis AI, và bỏ nổ lan của Flak Trooper, đã thử nhưng không đổi kết quả nên không giữ.
 
