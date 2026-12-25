@@ -148,6 +148,18 @@ Conscript 80$ là lựa chọn của chủ mod, đắt hơn Mental Omega (60$). 
 | Chỉ xe (3 trận) | 3-0 (+34%) → 3-0 (+63%) | 3-0 → 3-0 | 2-1 → 2-1 |
 | Giữa và cuối trận (9 trận) | 3-6 → 3-6 | 0-4-5 → 0-1-8 | 0-9 → 0-9 |
 
+### Bản 154: Ranger và Tank Hunter hạ súng
+America gặp Xô Viết, lính hạ súng từ đầu trận và giữ chỗ, xe vẫn lao lên. Số trong ngoặc là chênh lệch trung bình.
+
+| Loại trận | Bản 153 | Bản 154 |
+|---|---|---|
+| Chỉ Ranger (6 trận) | 4-2 (+36%) | 6-0 (+80%) |
+| Xe, Ranger, Tank Hunter (6 trận) | 1-5 (-30%) | 6-0 (+48%) |
+| Cuối trận (3 trận) | 0-3 (-68%) | 0-3 (-59%) |
+
+- Lợi thế đến từ chỗ lính giữ vị trí và bắn trước, không phải từ sát thương: bản thử mạnh hơn (Ranger 25, Tank Hunter nhịp 38 và tầm 7,5) cũng chỉ 5-1.
+- America đang hơn mốc Mental Omega (3-3) ở kiểu trận phòng thủ này. Trả nhịp bắn Bulldog về 54 chỉ giảm từ +48% xuống +39%. Mốc MO đo với Conscript 60$, mod đang 80$.
+
 Giới hạn: đội hình tự chọn, quân lao thẳng vào nhau, không điều khiển tay; chưa tính máy bay, hải quân, tướng, chiêu và phòng thủ. Tăng máu hoặc giảm giá thêm cho Fubuki, Battle Fortress, Tachira, Arashi, Mirage, SREF, Aegis AI, và bỏ nổ lan của Flak Trooper, đã thử nhưng không đổi kết quả nên không giữ.
 
 Bẫy của bài thử:

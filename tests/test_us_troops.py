@@ -4,7 +4,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.
 import numpy as np
 import vanilla_grade as G
 from veterancy_table import load
-A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); F = {u: G.load(os.path.join(ROOT, 'assets', 'usa_t1', u + '.shp')) for u in ('usrngr', 'usthnt', 'usmtr')}; N = dict(usrngr=354, usthnt=354, usmtr=514)
+A = load(os.path.join(ROOT, 'mod', 'artmod.ini')); F = {u: G.load(os.path.join(ROOT, 'assets', 'usa_t1', u + '.shp')) for u in ('usrngr', 'usthnt', 'usmtr')}; N = dict(usrngr=522, usthnt=522, usmtr=514); J = dict(usrngr=176, usthnt=176, usmtr=256)
 body = lambda f: (f > 0) & (f != 12); team = lambda f: (f >= 16) & (f < 32)
 
 
@@ -13,7 +13,7 @@ class Troops(unittest.TestCase):
         for u, f in F.items():
             self.assertEqual(len(f), N[u]); h = N[u] // 2; self.assertTrue(all(x.any() for x in f[:8]))
             for i, x in enumerate(f[:h]): self.assertFalse(x[0].any() or x[-1].any() or x[:, 0].any() or x[:, -1].any(), (u, i, 'cham mep o'))
-            self.assertFalse((f[h - 1] == 12).any(), 'khung nhay du khong co bong')
+            self.assertFalse((f[J[u]] == 12).any(), 'khung nhay du khong co bong')
 
     def test_height_and_team_colour(self):
         for u, (lo, hi) in dict(usrngr=(26, 32), usthnt=(28, 34), usmtr=(22, 30)).items():

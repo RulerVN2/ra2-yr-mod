@@ -4,6 +4,7 @@ Ranger       mu ran ri gac kinh tren tran, de lo mat, dai deo va tui dan, giay d
 Tank Hunter  mu xam co vach mau phe doc giua, kinh bao ho, khan co, giap vai mau phe, ong phong mieng bat giac vong vang, kinh ngam, dan du phong sau lung
 Mortarman    mu sat M1, ao vai ran xan tay, tui da, coi thep sam
 Cach to (hoc tu do sprite cua Mental Omega): moi diem anh lay MOT vat lieu chinh thay vi tron deu, hai manh chong nhau co vien toi, vai co nep, mau phe chi o mang nho nhung co bong ro.
+Ha sung (ban 154): Ranger quy trong vong bao cat, Tank Hunter sau vong tam chan thep gap; 84 khung noi sau khung nhay du, xem UST1Seq trong artmod.ini.
 Chay: python3 tools/make_us_troops.py <palette.json> <thu_muc_ra> [draft] [usrngr|usthnt|usmtr ...]
 """
 import sys
@@ -156,6 +157,39 @@ def render_fig(f, d, gy, fade=0):
     if fade: out[M.B4[np.mgrid[:64, :64][0] % 4, np.mgrid[:64, :64][1] % 4] < fade] = 0
     return out, sh * 0
 
+# ---------- ha sung (Ranger, Tank Hunter): vong che dung yen theo dat, chi linh xoay ----------
+M.MAT.update(sb=(150, 130, 98), sb2=(124, 106, 78), sb3=(136, 122, 86), sbd=(58, 48, 34), pl=(104, 112, 134), pl2=(80, 87, 108), pl3=(140, 148, 170), rim=(58, 62, 76))
+def vong(f, u, d, n=99):
+    """n: so mon da xep xong. Ranger: hai lop 9 bao; Tank Hunter: 8 tam thep nghieng, moi tam co go va chan chong"""
+    B = rz(np.pi / 2 + d * np.pi / 4).T; W = lambda *q: B @ V(*q)
+    if u == 'usrngr':
+        for t in range(min(n, 21)):
+            l, j = divmod(t, 7); a = (j + .5 * l) * 2 * np.pi / 7 + 1.9; R, z, w, h = ((10.4, 1.9, 3.3, 2.1), (9.6, 4.9, 3.0, 1.95), (8.8, 7.6, 2.7, 1.7))[l]; c = V(np.cos(a), np.sin(a), 0); q = V(-np.sin(a), np.cos(a), 0); m = ('sb', 'sb2', 'sb3')[(j * 2 + l) % 3]
+            for e in (1, -1): f.cap(B @ (c * R + V(0, 0, z)), B @ (c * (R - .35) + q * w * e + V(0, 0, z - .2)), h, m, h * .62, raw=True)
+            b = a + np.pi / 7; f.cap(B @ (V(np.cos(b), np.sin(b), 0) * (R - 1.1) + V(0, 0, z - .4)), B @ (V(np.cos(b), np.sin(b), 0) * (R - 1.1) + V(0, 0, z + .4)), 1.5, 'sbd', raw=True)   # khe toi giua hai bao
+    else:
+        for j in range(min(n, 8)):
+            a = (j + .5) * np.pi / 4 + 1.6; Q = B @ rz(a) @ ry(-.22); g = lambda *q: Q @ V(*q) + W(9.3 * np.cos(a), 9.3 * np.sin(a), 0)
+            def bx(q, h, m, rd=.15): f.box(g(*q), h, m, rd, raw=True); f.b[-1] = (*f.b[-1][:2], Q, *f.b[-1][3:])
+            bx((0, 0, 4.2), (.75, 3.75, 4.2), 'pl' if j % 2 else 'pl2', .3); bx((.1, 0, 8.3), (.85, 3.5, .45), 'pl3'); bx((.75, 0, .7), (.4, 3.6, .5), 'rim'); bx((.8, 0, 6.6), (.25, 3.0, .75), 'team' if j % 2 else 'pl3')
+            f.cap(g(0, 3.8, .6), g(0, 3.8, 8.2), .6, 'rim', raw=True)
+    return f
+
+SAU = 84                                                                   # Deploy 12, Deployed 8x1, DeployedFire 8x6, Undeploy 8x2
+def ha_sung(u, j):
+    gun = u == 'usrngr'; rest, aim, rec = (M.AIM, M.AIM, M.RECO) if gun else (M.SHOF, M.SHOF, M.SHOR); low = M.READY if gun else M.SHOU
+    def quy(a, w, **k):                                                    # a: 0 dung, 1 quy han
+        g = lambda x, y: tuple(np.array(x) * (1 - a) + np.array(y) * a); A, B = (M.WIDE if gun else M.STAND), [(3.4, 2.7, 0), (-5.6, -2.1, .4)]
+        return soldier(u, dict(dict(hip=(13.5 if gun else 14.2) * (1 - a) + (6.6 if gun else 7.4) * a, hx=-1.6 * a, feet=[g(A[0], B[0]), g(A[1], B[1])], toe=[(1, .1, 0), (1 - .5 * a, 0, -a)], lean=.12 + (.16 if gun else .06) * a, hands=M.N2, wpn=w), **k))
+    if j < 12:
+        n = 0 if j < 3 else (j - 2) * (3 if gun else 1.15); b = np.sin(np.pi * np.clip((j - 2) / 8, 0, 1)); return vong(quy(min(1, (j + 1) / 3.), low if j < 10 else aim, lean=.12 + .3 * b, nod=.35 * b), u, 3, int(np.ceil(n)) if j < 10 else 99), 3
+    j -= 12
+    if j < 8: return vong(quy(1, rest), u, j), j
+    j -= 8
+    if j < 48: k = j % 6; return vong(quy(1, [aim, aim, aim, rec, aim, rest][k], lean=np.array([.12, .14, .14, .06, .1, .12])[k] + (.16 if gun else .06), flash=k == 2), u, j // 6), j // 6
+    j -= 48; return quy((.75, .3)[j % 2], low), j // 2
+def ve_ha_sung(a): return render_fig(*ha_sung(a[0], a[1]), M.GROUND[a[0]])[0]
+
 goc = M.compose
 def compose(u, i):
     """dong tac an mung (khung 128 den 135): gio sung thap hon ban cu mot chut de dau nong khong bi cat o mep tren"""
@@ -176,4 +210,8 @@ if __name__ == '__main__':
         n = M.COUNT[u]; I = [i for i in DRAFT if i < n] if nhap else range(n)
         with Pool() as p: r = dict(zip(I, p.map(M.job, [(u, i, M.GROUND[u]) for i in I], 4)))
         a = [r.get(i, r[0])[0] for i in range(n)]; j = a[0].copy(); j[j == 12] = 0; a.append(j)                 # khung cuoi: dang nhay du, khong bong duoi chan
+        if u != 'usmtr':
+            J = [0, 3, 5, 7, 9, 11, *range(12, 20), 22, 34, 46, 58, 70, 71] if nhap else range(SAU)
+            with Pool() as p: r = dict(zip(J, p.map(ve_ha_sung, [(u, j) for j in J], 4)))
+            a += [r.get(j, r[12]) for j in range(SAU)]
         M.write_shp(f'{sys.argv[2]}/{u}.shp', a + [b * 0 for b in a]); print(u, 2 * len(a), 'khung')

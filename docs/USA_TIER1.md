@@ -15,7 +15,7 @@ Thay 4 lựa chọn cũ của nước **Americans** bằng 4 đơn vị mới. C
 ## Điểm đặc biệt
 - **Bulldog**: pháo chính 105 mm (67 sát thương) đánh xe và công trình. Đạn phụ 34 sát thương chỉ đánh bộ binh địch và gây hiệu ứng **choáng** 24 khung (đứng yên, khóa vũ khí; không cộng dồn, có thể làm mới).
 - **Bradley**: dùng đúng hệ IFV gốc, xem mục "Bradley theo hệ IFV" ở cuối.
-- **Ranger**: M4 tầm 4,5, không triển khai. Dùng làm lính thả dù của Mỹ.
+- **Ranger**: M4 tầm 5,5; từ bản 154 hạ súng được (phím D). Dùng làm lính thả dù của Mỹ.
 - **Tank Hunter**: rocket 54 sát thương, tầm 7, đánh được cả máy bay; đầu đạn mạnh với xe, yếu với bộ binh.
 
 ## Dùng key của Ares và Phobos
@@ -138,3 +138,15 @@ Ranger, Tank Hunter, Mortarman dựng bằng `tools/make_us_troops.py`; dáng đ
 - **Mortarman:** mũ sắt M1 thay mũ tai bèo, áo vải xắn tay, hai túi da, cối thép sẫm có vệt sáng và thanh giằng.
 - **Cách tô:** mỗi điểm ảnh lấy một vật liệu chính thay vì trộn đều, mảnh bị che có viền tối, vải có nếp. Đo trên bảy hướng đứng so với G.I., Guardian GI, SEAL và Sniper của Mental Omega: màu phe 14 đến 19% (MO 12 đến 21%), sáng trung bình 56 đến 68 (MO 63 đến 83).
 - Dựng lại: `python3 tools/make_us_troops.py <palette.json> assets/usa_t1`, thêm `draft` để dựng nhanh vài khung. Kiểm tra: `tests/test_us_troops.py`. Chưa thử trong game.
+
+## Ranger và Tank Hunter hạ súng (bản 154)
+Bấm D để hạ súng, bấm D lần nữa hoặc ra lệnh đi thì đứng dậy, như GI và Guardian GI. Khi hạ súng lính đứng yên.
+
+| | Đứng | Hạ súng | Mental Omega đối chiếu |
+|---|---|---|---|
+| Ranger | 20 mỗi 18 khung hình, tầm 5,5 | 23 mỗi 18, tầm 6 | GI 15 mỗi 20 tầm 5, hạ súng 25 mỗi 20 tầm 5,5 |
+| Tank Hunter | 54 mỗi 46, tầm 7 | 54 mỗi 42, tầm 7; xe không cán được | Guardian GI 40 mỗi 50 tầm 5, hạ súng 40 mỗi 35 tầm 6; xe không cán được |
+
+- Mức tăng thấp hơn MO vì hai lính này lúc đứng đã mạnh hơn GI và Guardian GI. Bản thử đầu (25 mỗi 18; 54 mỗi 38 tầm 7,5) cho America thắng 5 trên 6 trận xe và lính, quá mốc MO (3 trên 6) nên đã bớt.
+- **Hình:** nối thêm 84 khung sau khung nhảy dù (`Deploy` 12, `Deployed` 8, `DeployedFire` 48, `Undeploy` 16). Ranger quỳ trong ba lớp bao cát, Tank Hunter sau tám tấm chắn thép gập. Vòng che đứng yên, chỉ lính xoay. Bề rộng 24 đến 27 px (GI của MO 25 đến 29). Khung cũ giữ nguyên từng điểm ảnh.
+- Số đo trận: `AUTO_TEST.md`. Kiểm tra: `tests/test_ban154.py`.
