@@ -1,6 +1,6 @@
 # Hải quân Liên Xô (bản 135, Dreadnought làm lại ở bản 136)
 
-Cả ba phe Liên Xô dùng chung. Đổi hình và cameo, **giữ nguyên giá, máu tàu và sát thương**. Model tự dựng bằng `tools/make_soviet_navy.py`, dáng theo tàu cùng loại của game gốc, chi tiết theo tàu Nga ngoài đời; cameo do `tools/make_cameos.py` kết từ chính model.
+Cả ba phe Liên Xô dùng chung, trừ Typhoon: từ bản 138 Latin Union dùng Piranha. Đổi hình và cameo, **giữ nguyên giá, máu tàu và sát thương**. Model tự dựng bằng `tools/make_soviet_navy.py`, dáng theo tàu cùng loại của game gốc, chi tiết theo tàu Nga ngoài đời; cameo do `tools/make_cameos.py` kết từ chính model.
 
 | Đơn vị | Model | Điểm chính | Mốc Mental Omega (dài x rộng x cao) | Của mod |
 |---|---|---|---|---|
@@ -21,6 +21,20 @@ Cả ba phe Liên Xô dùng chung. Đổi hình và cameo, **giữ nguyên giá,
 - Khói phóng và vệt khói dùng chung với V3 (`SVV3TO`, `SVV3TR`).
 - `Conventional=no` trên đầu đạn mới có vụ nổ khi trúng tàu; `Conventional.IgnoreUnits` của Phobos không có tác dụng với loại tên lửa này (đã thử trong game).
 - Thượng tầng lùi về sau `DOI = -8` đơn vị; đổi số đó thì phải đổi `PrimaryFireFLH`.
+
+## Piranha (ID `LTPRN`, bản 138, riêng của Latin Union, thay Typhoon)
+Ý tưởng, tranh và gói mẫu là của tác giả mod. Model dựng lại theo tranh bằng `piranha()` trong `tools/make_soviet_navy.py`; cameo cắt từ tranh (`tools/cameo_src/piranha.jpg`).
+
+| | Gói gốc | Bản trong mod | Mốc Mental Omega (Piranha Minisub) |
+|---|---|---|---|
+| Giá, máu, tốc độ | 500$, 270, 9 | 650$, 260, 9 | 800$, 255, 9 |
+| Ngư lôi | 48 x2 / 68, tầm 6 | 40 x2 / 80, tầm 6 | 70 / 75, tầm 6,5 |
+| Kích thước | 67 x 24 x 20 | 75 x 31 x 30 | 78 x 34 x 25 |
+
+- `[SUB] ForbiddenHouses=Confederation`: Russia và Eastern Bastion vẫn có Typhoon. Đội tàu của máy đổi 3 tàu ngầm thành 5 Piranha.
+- Không lặn được, vỏ mỏng, không bắn lên bờ. Bù lại rẻ, nhanh, đi thành bầy và nhìn thấy tàu ngầm trong 7 ô.
+- Đầu đạn dùng `APSplash` của ngư lôi gốc: mạnh với tàu lớn, còn 65% với tàu nhẹ.
+- Đo trong game: 2 Piranha (1300$) và Typhoon (1000$), cách 4 ô: mất một xuồng ở giây 26, tàu ngầm chìm ở giây 28. Với khu trục (1150$) kết quả cũng vậy: mất một xuồng ở giây 26, khu trục chìm ở giây 28.
 
 ## Cần biết khi sửa
 - **Tên lửa Dreadnought:** khối trên giá (`svdrd`) và quả bay đi (`svdms`) vẽ bằng cùng một hàm. Đuôi quả tên lửa trên giá phải trùng `PrimaryFireFLH`, góc nghiêng của giá phải trùng `[General] DMislPitchInitial`. Lệch một trong hai thì quả tên lửa nhảy chỗ lúc phóng.

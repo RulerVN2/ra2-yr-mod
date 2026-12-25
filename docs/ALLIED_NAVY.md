@@ -31,6 +31,20 @@ Cả ba phe Đồng Minh dùng chung. Ý tưởng và ba bức tranh là của t
 - Tên lửa bắn luân phiên từ cả bốn hộp (`Burst=4`, `Burst.Delays=15`, mỗi hộp một điểm phóng). Vẫn 15 khung một quả, 42 sát thương nên hỏa lực như cũ; cấp tinh nhuệ hai bên cùng bắn. Giá, máu giữ nguyên.
 - Chiếc Osprey đậu trên sàn khu trục giữ cỡ nhỏ cho vừa bãi đáp.
 
+## Laser Cruiser (ID `USLCR`, bản 138, riêng của America)
+Ý tưởng, tranh và gói mẫu là của tác giả mod. Model dựng lại theo tranh bằng `laser_cruiser()` và `thap_laser()` trong `tools/make_allied_navy.py`; cameo cắt từ tranh (`tools/cameo_src/lasercruiser.jpg`).
+
+| | Gói gốc | Bản trong mod | Mốc Mental Omega (Siren Frigate) |
+|---|---|---|---|
+| Giá, máu, tốc độ | 1000$, 420, 8 | 1000$, 420, 8 | 1500$, 360, 8 |
+| Giáp | light | frigate | s_siren |
+| Vũ khí | laser 24 / 14, tầm 7 | giữ nguyên, sát thương vào giáp nặng 70% | tia làm chậm, tầm 9 |
+| Kích thước | 98 x 21 x 38 | 100 x 27 x 47 | 96 x 28 x 28 |
+| Cần có | Orbital Uplink | Orbital Uplink | Tech Center phe |
+
+- Vai trò: tàu nhanh, bắn liên tục vào tàu nhẹ, xe và lính gần bờ. Không chạm được tàu ngầm và máy bay, vỏ mỏng hơn khu trục.
+- Vòng làm mát màu xanh ngọc như trong tranh; thấu kính ở miệng nòng màu đỏ cho khớp màu tia.
+
 ## Đo trong game thật (Wine, bản đồ nước)
 | Tình huống | Kết quả |
 |---|---|
@@ -40,6 +54,8 @@ Cả ba phe Đồng Minh dùng chung. Ý tưởng và ba bức tranh là của t
 | Tàu sân bay bị 2 lính bay đánh | hạ cả hai sau 7 và 14 giây (không có `GuardRange`: không hạ được ai) |
 | Tàu sân bay (chủ động đánh) và Dreadnought | Dreadnought chìm sau 58 giây |
 | Tàu sân bay bị 2 Apache đánh | chìm sau 33 giây; cần Aegis Cruiser đi kèm |
+| 2 Laser Cruiser (2000$) và Sea Scorpion, Piranha, khu trục (2350$) | hạ Piranha sau 13 giây, Sea Scorpion sau 26 giây; mất hai tàu ở giây 21 và 43 |
+| 2 Laser Cruiser sát bờ và 2 Rhino, 3 Conscript | hạ lính sau 8 đến 11 giây, hai Rhino sau 33 giây, cả hai tàu còn sống nhưng cháy khói |
 | Tàu đổ bộ bị 2 lính bay đánh | hạ cả hai sau 14 và 27 giây |
 
 Khu trục nên săn tàu ngầm từ xa: Osprey không giới hạn tầm, ngư lôi chỉ tới 7,5 ô. Mental Omega cũng để tàu ngầm nhỉnh hơn khi áp sát.

@@ -3,6 +3,7 @@ aldes  Heavy Destroyer: thap phao doi vat mat, o phong thang dung, thap chi huy 
 alcvn  Aircraft Carrier: san bay cheo, hai duong phong mui, dai chi huy hai tang kinh lech phai, bon be sung phong khong, bon Hornet; ban wo la san trong.
 allct  Amphibious Transport: dem khi, khoang giua nhieu mat vat, hai khoi ben, cua do bo dung cheo, buong lai lech phai, ba thap phao co dinh, cum ten lua quay, hai quat trong vong.
 alags  Aegis Cruiser (ban 137): than dai mui co vom ra-da, bon hop ten lua giua tau, thap chop tam canh, chao ra-da.
+uslcr  Laser Cruiser (ban 138, chi cua My): tau tang hinh nhe theo mau cua chu mod, man phang do vao trong, thap chop tam canh, bon o phong, san dap; uslcrtur thap laser vong lam mat.
 alasw, alhrn  Osprey va Hornet dung kieu voi chiec dau tren san.
 Kich thuoc theo tau cung loai cua Mental Omega (docs/ALLIED_NAVY.md); khong dung khoi cua game goc hay cua mod nao.
 Don vi do la don vi game, f huong ra truoc, y duong la ben trai. In ra FLH.
@@ -228,12 +229,59 @@ def aegis():
     ciws(put, p, -52, 0, 12, -1); put(san & (f < -49) & (abs(a - 6.4) < .5), SANG)
     return C, (f, y), 0.
 
+# ---------------------------------------------------------------- Laser Cruiser cua My
+TC, ZC = 27., 13.6                                                                                # tam va san thap laser
+LAM = 2                                                                                  # chat lam mat: xanh ngoc
+def tam_canh(f, a, x0, x1, hw, vat):
+    """khoang cach toi mep khoi hinh hop vat bon goc: am la o trong"""
+    return np.maximum(np.maximum(x0 - f, f - x1), np.maximum(a - hw, (np.maximum(x0 - f, f - x1) + a - hw + vat) * .7071))
+def laser_cruiser():
+    f, y, z = p = grid(51, 51, 15, 0, 48); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
+    # than: man duoi loe ra toi go nuoc, man tren do vao trong (tang hinh), mui dai nhon
+    hb = I(f, [-50, -47, -28, 6, 22, 36, 45, 50.4], [11.2, 12.6, 13.8, 14, 12, 7.4, 3, .3]); dk = I(f, [-50, -28.4, -26, 14, 28, 50], [10.4, 10.4, 12.4, 12.4, 13.2, 16.6]); w = hb * I(z, [0, 6.6, 17], [.62, 1, .84]) - np.maximum(f - 32, 0) * np.clip(9 - z, 0, 9) * .036
+    q = (a < w) & (z < dk) & (f > -50 + np.clip(z - 6.6, 0, 9) * .16) & (f < 42 + z * .54); put(q, 91); h = q & (a > w - 1.3 - np.clip(f - 14, 0, 14) * .16); put(q & (z < 6.6), 94); put(q & (z < 2.6), DEN); put(q & (z > 2.6) & (z < 4.2), 19)
+    san = q & (z > dk - .9) & (a < w - .9); put(san, 56); put(q & (f < -49), 92)
+    for k in (-38, -20, -2, 16): put(h & (abs(f - k) < .3) & (z > 6.8), 92)
+    for x, r in ((30.4, 2.3), (36, 1.3)): put(h & (z > 5) & (abs(f - x - (z - 9) * .75) < r), 19)    # hai vach cheo mau phe o mui
+    put(h & (abs(f - 43.4) < 1.2) & (abs(z - 11.6) < 1), TOI); put((a < w) & (a > w - 1) & (f > 38) & (f < 48.6) & (z > dk - .2) & (z < dk + 1.1), 91)
+    # san dap duoi lai: vong tron, chu H, lan can thap
+    m = san & (f < -28.6); put(m, 58); d = np.hypot(f + 39, y); put(m & (abs(d - 7) < .85), SANG); put(m & (abs(a - 2.4) < .8) & (abs(f + 39) < 3.2), SANG); put(m & (abs(f + 39) < .8) & (a < 2.6), SANG); put((a < w) & (a > w - 1) & (f < -29) & (f > -49) & (z > dk - .2) & (z < dk + 1.5), 92)
+    # thuong tang lien man, vat bon goc, do vao trong
+    e = np.clip(z - 11, 0, None); D = tam_canh(f, a, -27.4 + e * .36, 13.6 - e * .3, 11.6 - e * .3, 5); q = (D < 0) & (z > 11) & (z < 23.4); put(q, 91); put(q & (z > 22.5), 89); s = q & (D > -1.1); put(s & (f > 5), 90); put(s & (z < 13), 92); put(s & (abs(z - 17.6) < .35) & (f < 2), 93)
+    m = s & (z > 18.4) & (z < 21) & (f > 2.4); put(m, KINH); put(m & (np.mod(f * .7 + y * .8 + 60, 3) < .8), TOI); put(s & (z > 21) & (z < 21.9) & (f > 2.4), 19)                       # dai kinh buong lai
+    for x in (-19.6, -13.8): m = s & (abs(f - x) < 2.5) & (z > 14) & (z < 19.6) & (a > 6); put(m, TOI); put(m & (abs(f - x) < 1.8) & (z > 14.7) & (z < 19) & (np.mod(z - 14.7, 2.2) < 1.35), LAM)          # khe tan nhiet
+    for x in (-24.4, -6.6): put(s & (abs(f - x) < 1.3) & (z > 13.6) & (z < 17) & (a > 6), 94)
+    put(s & (f < -20) & (a < 4.6) & (z > 11.4) & (z < 18.4), 94); put(s & (f < -20) & (a < .4) & (z < 18.4), TOI)                         # cua nha chua truc thang
+    # thap ra-da hinh chop, tam ra-da phang bon goc
+    X0 = -2.6; g = f - X0; r8 = lambda k: np.maximum(np.maximum(abs(g) * k, a), (abs(g) * k + a) * .7071); r = r8(.86); r = np.maximum(np.maximum(abs(g) * .84, a), (abs(g) * .84 + a) * .64); R = I(z, [23, 36], [9.4, 4.4]); q = (r < R) & (z > 23) & (z < 36); put(q, 91); put(q & (z > 35.1), 89); s = q & (r > R - 1.1); go = (abs(g) * .84 + a) * .64 > r - .4
+    m = s & (z > 25.6) & (z < 33.6); e = np.where(abs(g) * .84 > a, a, abs(g) * .84) / R; put(m & go, 92); put(m & ~go & (e < .5), 94); put(m & ~go & (e < .36) & (z > 26.8) & (z < 32.4), 56); put(m & (abs(z - 29.6) < .35) & ~go, 92); put(s & (abs(z - 24.2) < .7), 19)
+    put(seg(p, None, (X0, 0, 34), (X0, 0, 40), 1.7, 1), 91); put((abs(z - 38.4) < .7) & (abs(g) < .9) & (a < 6), 92); put((abs(z - 41.4) < .55) & (abs(g) < .8) & (a < 3.4), 92); put(seg(p, None, (X0, 0, 39), (X0, 0, 46.6), .55), 94)
+    cau(put, p, 7.2, 0, 24.2, 2)
+    # o phong thang dung: cum sau thap va cum truoc dai chi huy
+    q = hop(put, p, -21.4, -11.4, -5.4, 5.4, 22.6, 26.4, .16); r = q & (z > 25.6); put(r, TOI); put(r & (abs(abs(f + 16.4) - 2.1) < 1.6) & (abs(a - 2.2) < 1.7), 90); put(q & ~r & (a > 4) & (abs(z - 24.2) < .8) & (abs(f + 16.4) < 3.2), LAM)
+    q = hop(put, p, 14.4, 21, -4.4, 4.4, 11, 14.2, .1); r = q & (z > 13.4); put(r, TOI); put(r & (abs(abs(f - 17.7) - 1.55) < 1.15) & (abs(a - 1.9) < 1.5), 90)
+    ciws(put, p, -23.6, 0, 22.4, -1)
+    for t in (-1, 1): put(seg(p, None, (-21, t * 6, 22.6), (-22.6, t * 6.6, 32.4), .55), 95)
+    put((np.hypot(f - TC, y) < 6) & (z > 12) & (z < ZC + .5), 93)
+    return C, (f, y), 0.
+
+def thap_laser():
+    """thap laser: vo vat canh thap, loi nong toi quan ba vong lam mat, khoi dau vat canh, thau kinh do cung mau tia"""
+    f, y, z = p = grid(8, 21, 6.4, ZC, ZC + 9); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C); k = z - ZC; ZN = ZC + 4.2
+    put((np.hypot(f, y) < 5) & (k < 1.4), 94); e = np.clip(k - 1, 0, None); D = tam_canh(f, a, -7.4 + e * .3, 6.6 - e * .7, 5.4 - e * .36, 3.4); q = (D < 0) & (k > 1) & (k < 7.4); put(q, 91); put(q & (k > 6.5), 89); s = q & (D > -1.1); put(s & (k < 2), 93)
+    put(s & (a > 2) & (abs(f + 1.6) < 2.6) & (k > 2.4) & (k < 5.2), 19); put(s & (f < -4) & (a < 2) & (k > 2.4) & (k < 5), TOI); put(q & (k > 6.5) & (abs(f + 2.4) < 1.6) & (a < 1.6), 94)
+    r = np.hypot(y, z - ZN); put((r < 1.25) & (f > 3) & (f < 19), TOI)
+    for x in (6.4, 8.9, 11.4): put((r < 2) & (abs(f - x) < .72), LAM)
+    m = np.maximum(np.maximum(a, abs(z - ZN)), (a + abs(z - ZN)) * .78); q = (m < 1.75) & (f > 12.8) & (f < 19); put(q, 91); put(q & (z > ZN + .9), 89); put(q & (abs(f - 15.4) < 1.8) & (a > 1) & (abs(z - ZN) < .6), 94); put((r < 1.2) & (f > 18.4) & (f < 19.6), 201)
+    return C, (f, y), ZC
+
 if __name__ == '__main__':
-    nn = np.array(json.load(open(sys.argv[1]))['nn']); o = sys.argv[2]; X = sys.argv[3:] or ['aldes', 'alcvn', 'allct', 'alasw', 'alhrn', 'alags']
+    nn = np.array(json.load(open(sys.argv[1]))['nn']); o = sys.argv[2]; X = sys.argv[3:] or ['aldes', 'alcvn', 'allct', 'alasw', 'alhrn', 'alags', 'uslcr']
     if 'aldes' in X: emit(o, nn, 'aldes', *destroyer()); emit(o, nn, 'aldeswo', *destroyer(0)); emit(o, nn, 'aldestur', *thap_doi())
     if 'allct' in X: emit(o, nn, 'allct', *transport()); emit(o, nn, 'allcttur', *thap_nho())
     if 'alags' in X:
         emit(o, nn, 'alags', *aegis()); m = (AF[0] + 5.4 * np.cos(AT), AY, AZ + 5.4 * np.sin(AT)); print('  FLH alags', ','.join(str(round(6.034 * v)) for v in m))
+    if 'uslcr' in X: emit(o, nn, 'uslcr', *laser_cruiser()); emit(o, nn, 'uslcrtur', *thap_laser()); print('  FLH uslcr', ','.join(str(round(6.034 * v)) for v in (19.6, 0, ZC + 4.2)), 'TurretOffset', round(6.034 * TC))
     if 'alasw' in X: emit(o, nn, 'alasw', *osprey_bay())
     if 'alhrn' in X: emit(o, nn, 'alhrn', *hornet())
     if 'alcvn' in X: LB.VOX = BR.VOX = 1.6; emit(o, nn, 'alcvn', *carrier()); emit(o, nn, 'alcvnwo', *carrier(0))        # tau dai 150 don vi: o khoi to hon de khong qua 255

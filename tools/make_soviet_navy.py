@@ -4,6 +4,7 @@ svhyd  Sea Scorpion: xuong cao toc ba than, hai phao ben dang rong bang tay do (
 svdrd  Dreadnought (lam lai ban 136): than rong co dai giap, hai ten lua co lon tren gia nghieng, thap chi huy nhu phao dai, ong ten lua du tru doc hai man, ong khoi lon, ra-da dia; ban wo la khi ten lua da phong.
 svdms  ten lua cua Dreadnought, cung khoi voi qua nam tren gia.
 svtrs  Armored Transport: tau dem khi, khoang hang dai, sau quat nang hai ben, cua do bo, ba quat day.
+ltprn  Piranha (ban 138, chi cua Latin): xuong phong loi theo mau cua chu mod, hai ong phong loi lo thien, buong lai ho co khung ong, mieng ca rang trang mau phe o mui.
 Kich thuoc theo tau cung loai cua Mental Omega (docs/SOVIET_NAVY.md); khong dung khoi cua game goc hay cua mod nao.
 Don vi do la don vi game, f huong ra truoc, y duong la ben trai. In ra FLH.
 Chay: python3 tools/make_soviet_navy.py <normals.json> <thu_muc_ra> [ten...]
@@ -176,10 +177,48 @@ def dem_khi():
     q = hop(put, p, -48, -34, -27, 27, 13, 17, .1, (K3, K2, K4)); put(q & (f < -46.6) & (np.mod(y + 40, 5) < 2.4) & (z > 14), DEN)
     return C, (f, y), 0.
 
+# ---------------------------------------------------------------- Piranha cua Latin
+PY, PZ, PF = 12.6, 8.6, 13.                                                                       # truc va mieng ong phong loi
+def piranha():
+    f, y, z = p = grid(39, 38, 17, 0, 32); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
+    # than day chu V, mui dai vuot cao
+    hb = I(f, [-34, -32, -8, 8, 22, 31, 37], [9.4, 10, 10.6, 10.2, 7.2, 3.4, .3]); dk = I(f, [-34, -4, 12, 37], [9.4, 10, 11, 14.6]); w = hb * I(z, [0, 4, 8, 15], [.4, .8, 1, 1.05]) - np.maximum(f - 18, 0) * np.clip(9 - z, 0, 9) * .034
+    q = (a < w) & (z < dk) & (f > -34) & (f < 28 + z * .66) & (z > np.clip(f - 14, 0, 30) * .12); put(q, K3); put(q & (z < 5.4), 55); put(q & (z < 2.4), DEN); h = q & (a > w - 1.2); s = q & (z > dk - .9) & (a < w - .9); put(s, K4)
+    for x in (-24, -11, 3): put(h & (abs(f - x) < .3) & (z > 2.6), K5)
+    # mieng ca: moi mau phe, rang trang, mat
+    h = q & (a > w - 1.2 - np.clip(f - 14, 0, 14) * .16); u = f - 11 - (z - 7) * .4; v = z - 7.6 - u * .1; R = np.clip(.7 + u * .26, 0, 3.2); m = h & (u > 0) & (f < 34) & (abs(v) < R); put(m, 19); t = 1 - abs(np.mod(u, 4.6) - 2.3) / 2.3; put(m & (u > 2.4) & (f < 33) & (t > .22) & (abs(v) > R - t * 2.2), 39)
+    put(h & (np.hypot(f - 21, z - 11.8) < 1.5) & ~m, 37); put(h & (np.hypot(f - 21.4, z - 11.8) < .8) & ~m, 60)
+    # boong mui: hai vach chu V mau phe, nap ham
+    for x in (17.4, 23.4): put(s & (abs(f - x + a * .8) < 1.35) & (a > .4), 19)
+    q = (abs(f - 13) < 2.6) & (a < 2.8) & (z > 10) & (z < 12.2); put(q, X3); put(q & (z > 11.5) & (abs(f - 13) < 1.8) & (a < 2), K4)
+    for t in (-1, 1): put(seg(p, None, (20, t * 6.2, 13.2), (30, t * 2.6, 14.8), .7), X1)
+    # buong lai ho: thanh ben vat, bang lai, hai ghe, kinh chan gio nghieng
+    e = np.clip(z - 9.5, 0, None); q = (f > -9.6 + e * .3) & (f < 11 - e * 1.1) & (a < 7.6 - e * .24) & (z > 9) & (z < 14.6); put(q, K3); put(q & (z > 13.8), K2); put(q & (a > 6.6 - e * .24) & (abs(f - 1) < 2.4) & (z > 10.6) & (z < 13), K4)
+    q = (f > -8) & (f < 4) & (a < 5) & (z > 10.4); C[q & (z < 14.7)] = 0; put(q & (z < 11.2), DEN)
+    for t in (-1, 1): put((abs(f + 3.4) < 1.7) & (abs(y - t * 2.4) < 1.6) & (z > 11) & (z < 13), 58); put((abs(f + 5.2) < .8) & (abs(y - t * 2.4) < 1.6) & (z > 11) & (z < 15.4), 55)
+    q = (abs(f - 6 + (z - 14) * .8) < .95) & (a < 6.2 - (z - 14) * .2) & (z > 13) & (z < 18.4); put(q, X1); put(q & (z > 14.8) & (z < 17.2) & (a < 4.8) & (a > .8), KINH)
+    # khung ong: hai vong ngang noi hai thanh doc
+    for t in (-1, 1):
+        for A, B in (((-8.6, 5.6, 14), (-6.4, 4.8, 20)), ((3.4, 5.2, 18), (1.8, 4.8, 20)), ((-6.4, 4.8, 20), (1.8, 4.8, 20))): put(seg(p, None, (A[0], t * A[1], A[2]), (B[0], t * B[1], B[2]), .85), X1)
+    for x in (-6.4, 1.8): put(seg(p, None, (x, -4.8, 20), (x, 4.8, 20), .85), X1)
+    put(seg(p, None, (-6.4, 2.6, 20), (-6.4, 2.6, 22), .7), X3); q = seg(p, None, (-7.2, 2.6, 23), (-4.8, 2.6, 23), 1.5); put(q, X3); put(q & (f > -4.4), 38); put(seg(p, None, (-9, -5, 14), (-10.2, -5, 30), .55), DEN)
+    # hai ong phong loi treo ngoai man: than thep, ba dai kep, nap duoi, mui qua loi do
+    for t in (-1, 1):
+        k = np.hypot(y - t * PY, z - PZ); q = (k < 2.7) & (f > -22) & (f < 9.6); put(q, X1); put(q & (z > PZ + 1.4), 49); put(q & (z < PZ - 1.2), X3); put(q & (f < -20.6), 58)
+        for x in (-16.4, -4.8, 6.8): put((k < 3.2) & (abs(f - x) < 1), 58); put((abs(f - x) < 1) & (abs(y - t * 10.4) < 1.8) & (abs(z - PZ + .6) < 1.6), X3)
+        put((k < 1.95 * np.sqrt(np.clip(1 - ((f - 9.6) / 4)**2, 0, 1))) & (f > 9.4) & (f < PF + .6), 47); put((k < 1.6) & (f > 12) & (f < PF + .6) & (k < 1.95 * np.sqrt(np.clip(1 - ((f - 9.6) / 4)**2, 0, 1))), DO); put(q & (abs(f - 1) < 1.5), 19)
+    # san sau: hai phi xang, cuon bat, can dau; hai phut day nuoc
+    for t in (-1, 1):
+        k = np.hypot(y - t * 5.4, z - 12.4); q = (k < 2.9) & (f > -30) & (f < -21.4); put(q, 122); put(q & ((f < -29.2) | (f > -22.2)), 125); put(q & (abs(f + 25.7) < .6), 58); put((abs(y - t * 5.4) < 3) & (abs(f + 25.7) < 4) & (z > 9) & (z < 10.6), TOI)
+        put((abs(f + 12) < 1.4) & (abs(y - t * 6.4) < 1.7) & (z > 9) & (z < 12.8), K5); k = np.hypot(y - t * 4.8, z - 4.6); q = (k < 2.9) & (f > -37.6) & (f < -33); put(q, X3); put(q & (f > -36), X1); put((k < 1.9) & (f < -36.4) & (f > -38), DEN)
+    k = np.hypot(f + 17.2, z - 11.6); q = (k < 2.1) & (a < 6.4); put(q, 120); put(q & (np.sin(y * 1.7 + z * 1.3) > .45), 123); put(q & (abs(a - 3.4) < .6), 58)
+    return C, (f, y), 0.
+
 if __name__ == '__main__':
-    nn = np.array(json.load(open(sys.argv[1]))['nn']); o = sys.argv[2]; X = sys.argv[3:] or ['svsub', 'svhyd', 'svtrs', 'svdrd']
+    nn = np.array(json.load(open(sys.argv[1]))['nn']); o = sys.argv[2]; X = sys.argv[3:] or ['svsub', 'svhyd', 'svtrs', 'svdrd', 'ltprn']
     if 'svsub' in X: emit(o, nn, 'svsub', *tau_ngam())
     if 'svhyd' in X: emit(o, nn, 'svhyd', *bo_cap()); emit(o, nn, 'svhydtur', *thap_flak())
     if 'svtrs' in X: emit(o, nn, 'svtrs', *dem_khi())
+    if 'ltprn' in X: emit(o, nn, 'ltprn', *piranha()); print('  FLH ltprn', *(','.join(str(round(6.034 * v)) for v in (PF, t * PY, PZ)) for t in (1, -1)))
     if 'svdrd' in X: LB.VOX = BR.VOX = 1.48; emit(o, nn, 'svdrd', *chien_ham()); emit(o, nn, 'svdrdwo', *chien_ham(0)); emit(o, nn, 'svdms', *qua())      # dai 168 don vi: o khoi to hon de khong qua 255
     F = lambda *v: ','.join(str(round(6.034 * x)) for x in v); print('  FLH svhyd', F(19.5, 3, ZF + 19.8), 'TurretOffset', F(TF), 'svdrd', F(MF + DOI, MY, MZ), 'svsub', F(46, 0, 9))
