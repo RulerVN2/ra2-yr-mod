@@ -12,12 +12,12 @@ V = lambda w: [int(x.rstrip('%')) for x in R[w]['Verses'].split(',')]
 class TeslaCannon(unittest.TestCase):
     def test_moc(self):
         r = R['NATCAN']; w = R[r['Primary']]; self.assertIn('NATCAN', R['BuildingTypes'].values()); self.assertEqual(set(r['RequiredHouses'].split(',')), {'Russians', 'Confederation', 'Africans', 'Arabs'}); self.assertEqual(r['Owner'], r['RequiredHouses'])
-        self.assertEqual((r['Prerequisite'], r['TechLevel'], r['BuildLimit'], r['Powered'], r['Power']), ('SVLAB,NACNST', '9', R['GTGCAN']['BuildLimit'], 'yes', '-150')); self.assertEqual((r['Strength'], r['Armor']), (R['GTGCAN']['Strength'], R['GTGCAN']['Armor']))
-        self.assertEqual((w['Range'], w['MinimumRange']), ('14', '3')); self.assertLessEqual(float(w['Damage']) / float(w['ROF']), 150 / 120 * 1.02, 'khong manh hon Grand Cannon'); self.assertIn('NATCAN', R['AI']['SovietBaseDefenses'].split(','))
+        self.assertEqual((r['Prerequisite'], r['TechLevel'], r['BuildLimit'], r['Powered'], r['Power']), ('SVLAB,NACNST', '9', '3', 'yes', '-150')); self.assertEqual((r['Strength'], r['Armor']), ('1700', 'defense'))
+        self.assertEqual((w['Range'], w['MinimumRange']), ('14', '3')); self.assertLessEqual(float(w['Damage']) / float(w['ROF']), 1.2 * 1.001); self.assertIn('NATCAN', R['AI']['SovietBaseDefenses'].split(','))
 
     def test_vai_tro(self):
-        """manh voi linh hon Grand Cannon, kem hon mot chut voi xe, yeu voi cong trinh; khong ban may bay"""
-        a, b = V('SVTeslaCannonWH'), V('GrandCannonWH'); self.assertTrue(all(x > y for x, y in zip(a[:3], b[:3]))); self.assertTrue(all(x <= y for x, y in zip(a[3:6], b[3:6]))); self.assertLessEqual(max(a[6:9]), 20)
+        """manh voi linh hon Grand Cannon, khong hon ve xe nhe va vua, yeu voi cong trinh; khong ban may bay"""
+        a, b = V('SVTeslaCannonWH'), V('GrandCannonWH'); self.assertTrue(all(x > y for x, y in zip(a[:3], b[:3]))); self.assertTrue(all(x <= y for x, y in zip(a[3:5], b[3:5]))); self.assertLessEqual(max(a[6:9]), 20)
         self.assertEqual(R['SVTeslaCannonP']['AA'], 'no'); self.assertEqual(R['SVTeslaCannonWH']['Versus.aircraft'], '0%')
 
     def test_khong_emp(self):

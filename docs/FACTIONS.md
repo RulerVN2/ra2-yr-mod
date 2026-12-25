@@ -27,7 +27,7 @@
 - **Bỏ Spy Satellite** ở mọi phe. Muốn nhìn xa: Orbital Scan (America), Radar Truck (European Coalition), Recon Drone (Pacific Coalition).
 - **Bỏ Service Depot** của Đồng Minh và Xô Viết. Mental Omega cũng bỏ (`NADPT`, "Old Service Depot", `TechLevel=-1`).
 - **MCV** trước cần Service Depot, giờ cần xưởng xe + radar như Mental Omega.
-- **Grand Cannon** cho cả ba phe Đồng Minh, mỗi người chơi tối đa 3 khẩu, cần Air Force Command.
+- **Grand Cannon** cho cả ba phe Đồng Minh, cần Battle Lab, không giới hạn số khẩu. Bản 150 hạ theo Mental Omega: 1800$ (cũ 2000), 1650 máu (1700), điện -150 (-100), 145 sát thương mỗi 140 khung (150 / 120), tầm 4 đến 14 (3 đến 15), với công trình 15% (20), xe hạng nặng 60% (75), lính 35, 35, 30% (40, 40, 35). MO còn văng thêm một mảnh đạn 70 sát thương; mod không có.
 - Sửa xe khi không còn Service Depot: Đồng Minh cho Engineer vào IFV (Bradley, Halberd, Tengu); European Coalition thêm Bulwark, Overdrive. Xô Viết không có cách sửa xe riêng, trừ xe tinh nhuệ tự hồi máu và nhà Machine Shop.
 - Nhà có sẵn trên bản đồ vẫn chạy bình thường.
 - **Tesla Cannon** (bản 148): pháo phòng thủ cấp 3 của cả ba phe Xô Viết, đối trọng Grand Cannon (`SOVIET.md`).

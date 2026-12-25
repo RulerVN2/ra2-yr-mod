@@ -18,14 +18,14 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | 1 | Radar Truck (ID `EURDT`) | War Factory |
 | 2 | Sniper (ID `SNIPE`), Estoc (thay Arbalest, ID `TNKD`) | Air Force Command |
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
-| 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu; từ bản 147 cả ba phe Đồng Minh đều xây được | Air Force Command |
+| 3 | Grand Cannon (ID `GTGCAN`), cả ba phe Đồng Minh đều xây được, không giới hạn số khẩu (bản 150) | Battle Lab |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`), Chrono Tank (ID `EUCHT`) | Battle Lab |
 | 1 | Công trình Shield Command (ID `GASHLD`), tối đa 1 | Allied Construction Yard + Power Plant + Ore Refinery |
 | 3 | Công trình Chrono Warshop (ID `GACWSP`), tối đa 1 | Battle Lab |
 | 4 | Prism Gunship (ID `EUPGS`) | War Factory + Battle Lab + Chrono Warshop |
 
 - Máy bay vẫn là Harrier. Quân riêng của Pacific xem `PACIFIC.md`.
-- Chỉ số chưa đổi, trừ giới hạn số Grand Cannon.
+- Grand Cannon từ bản 150 theo số của Mental Omega, xem `FACTIONS.md`.
 
 ## Lancer và Halberd (bản 126)
 Thay Grizzly và IFV. Ý tưởng, tên và tranh từ gói của tác giả mod; voxel tạc lại theo tranh.
@@ -159,7 +159,7 @@ Xe dò thám Tier 1, đối xứng với Humvee của America: Humvee chở đư
 | Chở lính | 1 | không | |
 
 - Mental Omega không có xe nào chuyên dò; xe thường của họ nhìn 6 ô, xa nhất trong số xe chế tạo được là 10. Vì vậy vai trò lấy theo Sensor Tower, nhưng chạy được nên nhìn và dò kém hơn một chút.
-- Tầm nhìn 14 hợp với Grand Cannon (tầm 15) và Prism Tank: xe đứng gần tiền tuyến soi, pháo bắn từ xa.
+- Tầm nhìn 14 hợp với Grand Cannon (tầm 14) và Prism Tank: xe đứng gần tiền tuyến soi, pháo bắn từ xa.
 - **Tầm nhìn quá 10 ô làm sập game gốc.** Ares thay toàn bộ phần mở bản đồ (`Hooks.Sight.cpp`) nên dùng được. Không cho `SIGHT` khi lên cấp để con số không đổi.
 - **Bóc ngụy trang:** `DetectDisguiseRange` chỉ chạy cho công trình (đọc từ mã game), với xe thì `DetectDisguise=yes` chỉ giúp chính nó tự bắn Spy. Muốn cả phe thấy thì `EURDSweepAE` mang một hoạt ảnh trong suốt đếm nhịp, mỗi 60 khung hình phát `EURDScan` (`RemoveDisguise`). Không vòng sáng, không tiếng.
 - **Radar quay thật:** thân xe có hai phần (`body`, `radar`), 24 khung quay trong `eurdt.hva`; `IdleRate=3` cho quay cả lúc đứng yên, một vòng 72 khung hình. Game chỉ nhớ tối đa 32 khung. Bóng của radar vẽ bằng `ShadowIndices=0,1` của Phobos.

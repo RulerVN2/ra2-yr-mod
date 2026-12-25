@@ -47,7 +47,7 @@ Công thức của game không đổi và giống Mental Omega: sát thương v�
 | Pháo Abrams | 0 | 75 / 95 / 100 | 85 / 75 / 65 |
 | Mirage | 40 / 35 / 30 (cũ 100) | 100 / 100 / 100 | 20 / 15 / 12 |
 | Prism Tank | 100 / 95 / 90 | 40 / 30 / 25 (cũ 75 / 50 / 50) | 200 / 200 / 190 |
-| Grand Cannon | 40 / 40 / 35 (cũ 100) | 110 / 105 / 75 | 20 / 20 / 20 |
+| Grand Cannon (bản 150) | 35 / 35 / 30 (cũ 40 / 40 / 35) | 110 / 105 / 60 (cũ 75) | 15 / 15 / 15 (cũ 20) |
 
 Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lính; Estoc chỉ săn xe; Krechet bắn được cả xe lẫn nhà.
 
@@ -122,7 +122,7 @@ Lên xe tăng thì các súng này gần như không đổi. Giữ nguyên giá:
 | Tesla Trooper / Brute / Desolator | 130 / 200 / 150 → 250 / 290 / 190 | như cũ |
 | Pillbox, Sentry Gun | 400 → 550 | như cũ |
 | Tesla Coil, Prism Tower | 600 → 900 | như cũ |
-| Grand Cannon | 900 → 1700 | như cũ |
+| Grand Cannon | 900 → 1700 → 1650 (bản 150) | như cũ |
 
 Abrams giảm máu vì trước đây vừa trâu nhất vừa xa nhất; nay tầm 7,5, mỗi phát vẫn đau nhất bậc.
 

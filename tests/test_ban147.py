@@ -16,7 +16,10 @@ class Ban147(unittest.TestCase):
             for k in ('Prerequisite', 'PrerequisiteOverride', 'SW.AuxBuildings'): self.assertFalse(set(r.get(k, '').split(',')) & set(BO), (u, k))
 
     def test_grand_cannon(self):
-        r = R['GTGCAN']; self.assertEqual(set(r['RequiredHouses'].split(',')), {'Americans', 'Alliance', 'Germans', 'French', 'British'}); self.assertNotIn('ForbiddenHouses', r); self.assertEqual(r['BuildLimit'], '3')
+        r = R['GTGCAN']; self.assertEqual(set(r['RequiredHouses'].split(',')), {'Americans', 'Alliance', 'Germans', 'French', 'British'}); self.assertNotIn('ForbiddenHouses', r); self.assertNotIn('BuildLimit', r)
+
+        self.assertEqual((r['Prerequisite'], r['TechLevel'], r['Cost'], r['Power'], r['Strength']), ('GACNST,GATECH', '9', '1800', '-150', '1650'))                 # ban 150: moc Mental Omega
+        w = R['GrandCannonWeapon']; self.assertEqual((w['Damage'], w['ROF'], w['Range'], w['MinimumRange']), ('145', '140', '14', '4')); self.assertEqual(R['GrandCannonWH']['Verses'], '35%,35%,30%,110%,105%,60%,15%,15%,15%,60%,100%')
 
 
 if __name__ == '__main__': unittest.main()
