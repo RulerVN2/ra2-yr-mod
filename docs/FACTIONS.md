@@ -11,7 +11,7 @@
 - Tàu riêng (bản 140): Eastern Bastion có Voevoda; mọi phe Liên Xô có Tuman phóng khói, thả thuỷ lôi, chở lính (`FACTION_NAVY.md`).
 - Hải quân dùng chung: Heavy Destroyer, Aircraft Carrier, Amphibious Transport dựng lại ở bản 132 (`ALLIED_NAVY.md`).
 - Quân riêng: America có Bulldog, Bradley và Aegis AI Tank (cấp 4); European Coalition có Lancer và Halberd (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Fubuki, Arashi, Battle Fortress, Hwarang Grenadier và Tachira Fortress (cấp 4, `PACIFIC.md`); Robot Control Center và Robot Tank gốc chỉ của Pacific từ bản 143.
-- Quân mới (bản 144): European Coalition có SAS và Bulwark (cấp 4, `EUROPE.md`), Pacific Coalition có Samurai (`PACIFIC.md`).
+- Quân mới (bản 144): European Coalition có SAS và Bulwark (cấp 4, `EUROPE.md`), Pacific Coalition có Samurai (`PACIFIC.md`). Từ bản 145 Pacific có thêm Frost Ashigaru (bộ binh cấp 3 bắn tia băng).
 
 ## Xô Viết
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.

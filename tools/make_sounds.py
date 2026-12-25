@@ -503,8 +503,12 @@ def caldera(k):                                                        # Caldera
 def calderahit(k):                                                     # bon napalm lon: bup tram, gio lua hut len, lach tach chay lau
     z = k.sweep(1.9, lambda t, f: min(1, t / .07) * np.exp(-max(0, t - .12) / .55) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (210 + 800 * np.exp(-t / .2))) / 1.25)**2)); c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .5 + .08 * i + k.r.uniform(0, .05), k.r.uniform(.04, .14)) for i in range(15)])
     return weigh(k, add((cannon(k, 1.45, 1.2, 2.7), 0, .9), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .58, 1.5, size=1.6, room=.28, drive=1.7)
+def frost(k):                                                          # sung Cryo cam tay: mot nhip nen khi bat ra, hoi lanh rit ngan, vun bang lach cach; ngan va gon hon tia cua Fubuki
+    z = k.sweep(.34, lambda t, f: min(1, t / .006) * np.exp(-t / .09) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1500 + 3200 * np.exp(-t / .05))) / .8)**2)); c = add(*[(metal(k, (k.r.uniform(2300, 3600), k.r.uniform(4000, 6200)), .02, .1), .05 + .16 * k.r.random(), k.r.uniform(.05, .14)) for _ in range(6)])
+    return add((shot(k, 420, .40, .14, 2.0, .12), 0, .75), (z / np.abs(z).max(), .002, .62), (tone(.2, 980, 420, .05, .07), 0, .16), (tone(.2, 165, 74, .045, .06), 0, .85), (c, 0, 1))
 
 SOUNDS = {
+    'PAFrostAttack':       (frost,     'pafga', 4, 58, 4, 6),
     'SVSpetsAttack':       (spetsrifle, 'svspf', 4, 60, 4, 6),
     'SVSpetsThrow':        (spetsthrow, 'svspt', 2, 50, 3, 6),
     'SVSpetsBlast':        (spetsblast, 'svspb', 3, 74, 4, 8, 'Range=14'),

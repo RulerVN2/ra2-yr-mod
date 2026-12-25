@@ -109,6 +109,22 @@ Lính đặc nhiệm lướt trên mặt nước, cần Barracks và Air Force C
 - Súng 0% với nhà và tàu nên game tự rút kiếm. Kiếm chém nhanh nhưng tổng sức phá chậm hơn C4 của SAS một chút.
 - Lệnh "săn địch" không tự tìm nhà để chém; phải chỉ tay. AI: đội "Pacific Samurai Squad".
 
+## Frost Ashigaru (ID `PAFAG`, bản 145)
+Bộ binh cấp 3, cần Barracks và Battle Lab. Hình `tools/make_ashigaru.py`, vệt băng `tools/make_ashigaru_fx.py`. Mental Omega không có lính băng, nên mốc là tia của Blizzard Tank đặt lên thân của ba lính cấp cao.
+
+| | Frost Ashigaru | Shock Trooper (MO) | Riot Trooper (MO) | Tia Blizzard (MO) |
+|---|---|---|---|---|
+| Giá / máu / tốc độ | 550 / 200 / 5 | 500 / 320 | 950 / 265 / 6 | |
+| Vũ khí | 55, nhịp 40, tầm 5,75 | 80, nhịp 90, tầm 5,5 | 60, nhịp 30, tầm 8,5 | 16, nhịp 10, tầm 9 |
+
+- Tia băng làm chậm 30% và giảm giáp 15% trong 3 giây (cùng hiệu ứng với Fubuki, không cộng dồn). Mạnh với lính, vừa với xe, gần như vô dụng với nhà.
+- **Vệt băng:** tia trúng thì mặt đất phía sau mục tiêu đóng băng dài 2,5 ô trong khoảng 3 giây. Địch đứng trên đó mất máu dần và bị làm chậm; quân mình đi qua không sao.
+- Cách làm: đạn của tia có `ReturnWeapon=PAFrostStreak`. Đạn này bay thẳng với `Trajectory.Speed` âm nên đi ra xa người bắn. `Trailer=` nằm ở mục art `[PAFRB]` (game không đọc nó trong rules), thả các mảng `[PAFRT]`; mỗi mảng tự bắn `PAFrostStreakTick`.
+- Cryo Nexus đổi sang `PAFAGC`: làm chậm cả vùng, tầm +0,5.
+- Lên IFV hoặc Tengu: bắn đúng tia băng (`IFVMode=19`, `Weapon20`). SAS và Samurai trước đây lên IFV lại bắn tia lăng kính; đã sửa sang tiểu liên.
+- Trận thử cùng tiền (3300$): 6 Ashigaru và 3 Rhino + 10 Conscript gần như hòa. 4 Ashigaru thắng 4 Volt Trooper, thua sát nút 2 Rhino.
+- AI: đội "Pacific Ashigaru Squad".
+
 ## Black Eagle (ID `BEAG`, bản 137)
 Tiêm kích hai động cơ sơn đen, hai vạch băng trên lưng, hai tên lửa Cryo to dưới cánh. Hình tự dựng: `tools/make_allied_jets.py`, `to_khoi.py` hệ số .6.
 

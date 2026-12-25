@@ -18,7 +18,7 @@ LAY = [('ready', 8), ('walk', 48), ('fire', 48), ('idle1', 14), ('idle2', 14), (
 def seq(u):
     o, n = {}, 0
     for k, c in LAY:
-        if k == 'second' and u == 'ebrsg': break
+        if k == 'second' and u in ('ebrsg', 'pafag'): break
         if k == 'tread' and u != 'eusas': break
         o[k] = (n, c); n += c
     return o, n

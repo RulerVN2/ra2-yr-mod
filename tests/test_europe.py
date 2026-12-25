@@ -43,7 +43,7 @@ class Europe(unittest.TestCase):
         for w in P + [R['EUPrismShard'], R['EUPrismCar']]: self.assertEqual((w['Bright'], w['IsLaser'], w['Warhead']), ('no', 'yes', 'EUPrismWH')); self.assertNotIn('LaserThickness', w); self.assertLessEqual(int(w['LaserDuration']), 15)      # tia gon, khong choi
         v = [int(x.rstrip('%')) for x in R['EUPrismWH']['Verses'].split(',')]; self.assertGreater(min(v[6:9]), max(v[0:6]))                                  # manh nhat voi cong trinh
         k = int(t['IFVMode']) + 1
-        for u in ('FV', 'USBRD'): self.assertEqual((R[u]['WeaponCount'], R[u][f'Weapon{k}'], R[u][f'WeaponTurretIndex{k}']), ('19', 'EUPrismCar', '3')); self.assertIn(f'Weapon{k}FLH', A[u])
+        for u in ('FV', 'USBRD'): self.assertEqual((R[u]['WeaponCount'], R[u][f'Weapon{k}'], R[u][f'WeaponTurretIndex{k}']), ('20', 'EUPrismCar', '3')); self.assertIn(f'Weapon{k}FLH', A[u])
         for n, k in (('euprmz', 'EUPRMZ'), ('euprht', 'EUPRHT')):
             b = open(os.path.join(ROOT, 'assets', 'allied', n + '.shp'), 'rb').read(); c = struct.unpack_from('<4H', b)[3]; self.assertEqual(int(A[k]['End']), c - 1); self.assertTrue(all(0 < struct.unpack_from('<4H', b, 8 + 24 * i)[2] <= 32 for i in range(c)), n)
 
