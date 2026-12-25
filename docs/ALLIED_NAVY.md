@@ -32,7 +32,7 @@ Cả ba phe Đồng Minh dùng chung. Ý tưởng và ba bức tranh là của t
 - Chiếc Osprey đậu trên sàn khu trục giữ cỡ nhỏ cho vừa bãi đáp.
 
 ## Laser Cruiser (ID `USLCR`, bản 138, riêng của America)
-Ý tưởng, tranh và gói mẫu là của tác giả mod. Model dựng lại theo tranh bằng `laser_cruiser()` và `thap_laser()` trong `tools/make_allied_navy.py`; cameo cắt từ tranh (`tools/cameo_src/lasercruiser.jpg`).
+Ý tưởng, tranh và gói mẫu là của tác giả mod. Model dựng lại theo tranh bằng `laser_cruiser()` và `thap_laser()` trong `tools/make_allied_navy.py`; cameo do tác giả mod vẽ (bản 139).
 
 | | Gói gốc | Bản trong mod | Mốc Mental Omega (Siren Frigate) |
 |---|---|---|---|

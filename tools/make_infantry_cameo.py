@@ -14,7 +14,6 @@ UNITS = {'ranger': ('RANGER', 'usrng', .84, 1.10, .40), 'hunter': ('TANK HUNTER'
          'svarog': ('SVAROG', 'ebsvg', .66, 1.22, .0), 'apoc': ('APOCALYPSE', 'svapx', .66, 1.20, .0), 'irongarra': ('IRON GARRA', 'ltmst', .68, 1.14, .0),
          'jaguar': ('JAGUAR', 'ltjag', .74, 1.18, .0), 'bogatyr': ('BOGATYR', 'ebbgt', .92, 1.30, .0),
          'khutruc': ('DESTROYER', 'aldes', .74, 1.2, .0), 'sanbay': ('CARRIER', 'alcvn', .72, 1.2, .0), 'dobo': ('TRANSPORT', 'allct', .76, 1.16, .0),
-         'lasercruiser': ('LASER CRUISER', 'uslcr', 1.0, 1.2, .0), 'piranha': ('PIRANHA', 'ltprn', .70, 1.2, .0),
          'lancer': ('LANCER', 'eulnc', .72, 1.16, .0), 'halberd': ('HALBERD', 'eubst', .74, 1.16, .0), 'mizuchi': ('MIZUCHI', 'pamiz', .74, 1.14, .0), 'tengu': ('TENGU', 'patng', .74, 1.16, .0), 'arashi': ('ARASHI', 'pazep', .72, 1.16, .0), 'fortress': ('FORTRESS', 'pabfr', .72, 1.18, .0), 'estoc': ('ESTOC', 'euest', .66, 1.18, .0), 'aegis': ('AEGIS AI', 'usait', .70, 1.16, .0), 'fubuki': ('FUBUKI', 'pafbk', .78, 1.12, .0)}                    # xe, cung lam tu tranh cua chu mod; tranh Apocalypse lat ngang cho xe quay phai
 SNOW = {'volt': 61, 'flame': 62, 'firebrand': 63, 'irongarra': 64, 'jaguar': 65, 'bogatyr': 66}                    # tranh nen toi: tach nguoi bang <ten>_mask.png roi dat len nen chung cua phe Xo Viet (make_cameos.tundra)
 GREY = dict(band=(74, 76, 82), dark=.66)                              # dai ten xam chung cua moi cameo (ban 89)

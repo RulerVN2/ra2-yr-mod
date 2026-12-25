@@ -23,7 +23,7 @@ Cả ba phe Liên Xô dùng chung, trừ Typhoon: từ bản 138 Latin Union dù
 - Thượng tầng lùi về sau `DOI = -8` đơn vị; đổi số đó thì phải đổi `PrimaryFireFLH`.
 
 ## Piranha (ID `LTPRN`, bản 138, riêng của Latin Union, thay Typhoon)
-Ý tưởng, tranh và gói mẫu là của tác giả mod. Model dựng lại theo tranh bằng `piranha()` trong `tools/make_soviet_navy.py`; cameo cắt từ tranh (`tools/cameo_src/piranha.jpg`).
+Ý tưởng, tranh và gói mẫu là của tác giả mod. Model dựng lại theo tranh bằng `piranha()` trong `tools/make_soviet_navy.py`; cameo do tác giả mod vẽ (bản 139).
 
 | | Gói gốc | Bản trong mod | Mốc Mental Omega (Piranha Minisub) |
 |---|---|---|---|

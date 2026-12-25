@@ -23,6 +23,8 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         ('America Apaches', NHOM['US'], 'USORBT', 6, [(2, 'USAPCH')], '09B4F12C-G', 60),
         ('America Thunderbirds', NHOM['US'], 'GATECH', 9, [(2, 'USTHBD')], '0CAC9EFC-G', 50),
         ('America Laser Cruisers', NHOM['US'], 'GAYARD', 7, [(2, 'USLCR'), (1, 'DEST')], '0CA1E67C-G', 40),
+        ('Russia Molniya Group', NHOM['RU'], 'NATECH', 7, [(2, 'SVMLN'), (2, 'HYD')], '0CA18BAC-G', 50), ('Russia Akula Bombard', NHOM['RU'], 'SVURAL', 9, [(2, 'SVAKL')], '0EC2038C-G', 50),
+        ('Europe Prism Vessels', EU, 'GAYARD', 6, [(3, 'EUPRV'), (1, 'DEST')], '0CA1E67C-G', 45), ('Pacific Cryo Sharks', NHOM['PA'], 'GAYARD', 6, [(3, 'PACSH'), (1, 'DEST')], '0CA1E67C-G', 45),
         ('America Aegis Column', NHOM['US'], 'USLRLAB', 9, [(1, 'USAIT'), (3, 'USBDG'), (1, 'USLBK')], '0CABE7DC-G', 60),
         ('Europe Prism Troopers', EU, 'USARMY', 4, [(3, 'EUPRT'), (3, 'GGI')], '0617FC8C-G', 50),
         ('Europe Lancer Column', EU, 'GAAIRC', 5, [(4, 'EULNC'), (2, 'EUBST')], '0CABE7DC-G', 60),
@@ -97,7 +99,7 @@ def generate(ai, D):
                 kb.append(f"{k if not i else ma()}={','.join(x)}")
     for ten, houses, nha, cap, ds, goc, w in THEM:
         doi[ten] = (ma(), goc, quan.setdefault(tuple(ds), ma()), ten)
-        kb += [f"{ma()}={ten} {h},{doi[ten][0]},{h},{cap},1,{nha},01000000030{'0' * 53},{w}.000000,10.000000,70.000000,1,0,1,0,<none>,0,1,1" for h in houses]
+        kb += [f"{ma()}={ten} {h},{doi[ten][0]},{h},{cap},1,{nha},01000000030{'0' * 53},{w}.000000,10.000000,70.000000,1,0,{2 if houses[0] in SOV else 1},0,<none>,0,1,1" for h in houses]
     o = [MO, '[AITriggerTypes]'] + kb + ['', '[TaskForces]'] + [f'+={i}' for i in quan.values()] + ['', '[TeamTypes]'] + [f'+={d[0]}' for d in doi.values()] + ['']
     for ds, i in quan.items(): o += [f'[{i}]', 'Name=' + ', '.join(f'{x} {u}' for x, u in ds)] + [f'{j}={x},{u}' for j, (x, u) in enumerate(ds)] + ['Group=-1', '']
     for i, goc, tf, ten in doi.values(): o += [f'[{i}]'] + [f'{a}=' + {'Name': ten, 'TaskForce': tf}.get(a, b) for a, b in ai[goc].items()] + ['']
