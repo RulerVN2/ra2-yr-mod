@@ -10,7 +10,7 @@
 - Tàu riêng (bản 139): Russia có Molniya và Akula, European Coalition có Prism Vessel, Pacific Coalition có Cryo Shark (`FACTION_NAVY.md`).
 - Tàu riêng (bản 140): Eastern Bastion có Voevoda; mọi phe Liên Xô có Tuman phóng khói, thả thuỷ lôi, chở lính (`FACTION_NAVY.md`).
 - Hải quân dùng chung: Heavy Destroyer, Aircraft Carrier, Amphibious Transport dựng lại ở bản 132 (`ALLIED_NAVY.md`).
-- Quân riêng: America có Bulldog, Bradley và Aegis AI Tank (cấp 4); European Coalition có Lancer và Halberd (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Fubuki, Arashi, Battle Fortress và Hwarang Grenadier (`PACIFIC.md`).
+- Quân riêng: America có Bulldog, Bradley và Aegis AI Tank (cấp 4); European Coalition có Lancer và Halberd (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Fubuki, Arashi, Battle Fortress, Hwarang Grenadier và Tachira Fortress (cấp 4, `PACIFIC.md`).
 
 ## Xô Viết
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.

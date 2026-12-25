@@ -56,7 +56,7 @@ THEP, REU, XAM = np.arange(80, 96), np.arange(64, 80), np.arange(48, 64)        
 
 TRAN = ((8, 8, 5), (10, 9, 6), (11, 10, 6))                                                 # hong khong dung o sang hon muc nay (MO: thep tu 89, reu tu 72), khong thi den chieu vao la trang bech, mat mau phe
 
-MIN = re.compile('usm1|eurdt')                                                         # model net cao co nhieu mat vat: lam muot phap tuyen, hong dung tran tram hon
+MIN = re.compile('usm1|eurdt|patcf')                                                         # model net cao co nhieu mat vat: lam muot phap tuyen, hong dung tran tram hon
 
 BAY = re.compile('ltclb|usapch|svsps|usf22|usthbd|usskyd|eupgs|svkr|usrob')                 # khong co banh xich
 

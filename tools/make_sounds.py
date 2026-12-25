@@ -240,6 +240,11 @@ def tengugun(k):                                                         # tay p
     h = [i * k.j(.05, .03) for i in range(6)]; return weigh(k, add(*[(shot(k, 420, .45, .15, 2.7, .12), q, 1 - .04 * i) for i, q in enumerate(h)], (tone(.4, 900, 1400, .1, .2), 0, .05)), .32, .46, h)
 def fortress(k):                                                         # Pacific Battle Fortress: nong ngan o mui: no cut, day, vo thep lon vang theo
     return add((weigh(k, cannon(k, 1.2, .72, 3.1), .55, .72, size=1.3, room=.22, drive=1.85), 0, 1), (metal(k, (150, 262, 440, 700), .1, .5), .05, .16))
+def tachira(k):                                                          # Tachira: phao gia toc nong dai, sau phat lien nhau: cu day dien tu sac o dau, than tram that ngan de tung phat van tach ro
+    t = t_(.2); ray = np.sin(2 * np.pi * (1050 * t - 1500 * t**2)) * np.exp(-t / .055)
+    return add((weigh(k, add((cannon(k, 1.08, .62, 3.0), 0, 1), (crack(.0010), 0, .9), (tone(.2, 210, 62, .035, .07), 0, .6)), .36, .5, size=1.2, room=.18, drive=1.8), 0, 1), (ray, .004, .16))
+def tachiralock(k):                                                      # khoa muc tieu: ba tieng nac nhanh dan, tieng cuoi cao va ngan; em, khong rit
+    beep = lambda f, T: tone(T, f, f, .1, T * .6, np.sin, .002) * np.minimum(1, (T - t_(T)) / .008); return k.reverb(add((beep(980, .06), 0, .5), (beep(980, .06), .34, .5), (beep(980, .06), .62, .5), (beep(1310, .05), .84, .55), (beep(1310, .05), 1.0, .55), (beep(1960, .16), 1.16, .6)), .3, .1, 3600)
 def vulcan(k):                                                           # Vulcan: rocket to roi hop thep, tieng phut khan va dai hon Apocalypse; tam qua noi nhau thanh mot loat gam
     return weigh(k, add((rocket(k, 1.0, 1350, 1.25, 1.1), 0, 1), (tone(.3, 190, 64, .04, .1), 0, .6), (metal(k, (240, 410, 690), .05, .3), .0, .2)), .42, .62)
 def sapsan(k):                                                           # Sapsan: rocket phut khoi ong phong khi may bay lao nhanh, gon va sac hon Vulcan; bon tieng noi nhau thanh mot loat
@@ -558,6 +563,8 @@ SOUNDS = {
     'USAbramsLaserAttack': (lheavy,   'um1la', 3, 68, 4, 5),
     'USAegisLaserAttack':  (laegis,   'uaila', 3, 70, 4, 6),
     'USAegisMissileAttack':(aegismsl, 'uaima', 3, 58, 4, 7),
+    'PATachiraAttack':     (tachira,  'patcf', 4, 74, 6, 7, 'Range=13'),
+    'PATachiraLock':       (tachiralock, 'patcl', 1, 60, 2, 2),
     'PAHwarangAttack':     (hwarang,  'pagra', 4, 64, 4, 7),
     'PAHwarangHit':        (hwaranghit,'pagrh', 4, 62, 5, 6),
     'ALNavalGunAttack':    (navalgun, 'alnva', 3, 82, 4, 9, 'Range=14'),

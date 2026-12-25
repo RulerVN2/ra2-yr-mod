@@ -64,6 +64,24 @@ ID `PACRYO`, công trình cấp 4, đối xứng với Laser Tech Center (Americ
 - Tự nâng cấp Arashi (đạn làm chậm), Fubuki (hơi lạnh lan ra quân đứng cạnh, tầm thêm 0,5 ô) và Hwarang (lựu đạn làm chậm).
 - Gói đặt Cryo Storm ngay tại nhà này, hồi 5 phút, 120 sát thương. Bản này giữ chiêu đã có, không sát thương, như Cryospear của MO.
 
+## Tachira Fortress (bản 141)
+ID `PATCF`, xe cấp 4, cần War Factory, Battle Lab và Cryo Nexus Spire. Model, tranh cameo và ý tưởng của tác giả mod; đối xứng với Aegis AI Tank của America.
+
+| | Gói gốc | Tachira Fortress | Centurion Siege Crawler (Mental Omega) | Battle Fortress |
+|---|---|---|---|---|
+| Giá / máu / tốc độ | 3000 / 1650 / 4 | 3000 / 1500 / 4 | 3000 / 2250 / 3 | 2100 / 1120 / 4 |
+| Pháo chính | 6 x 115, nhịp 135, tầm 9,5 | 6 x 80, nhịp 110, tầm 8,5 | 135, nhịp 180, tầm 18 | 70, nhịp 60, tầm 6 |
+| Dài (đơn vị voxel) | 150 | 118 | 107 | 86 |
+| Lính trong xe | 4 | 4 | 3 | 4 |
+
+- **Khoá rồi mới bắn**: súng dò tầm ở hộp kính ngắm cạnh tháp bắn một phát, khung đỏ chụm lại quanh mục tiêu 2,3 giây, sau đó pháo dập 6 viên. Đủ hạ một Rhino còn nguyên máu. Nhiều Tachira đứng gần dùng chung một khung khoá.
+- Gói gốc dùng `DelayedFire`, Phobos 0.4.0.2 chưa có. Thay bằng hiệu ứng gắn trên mục tiêu: `PATachiraRange` gắn `PATachiraLockAE`, `PATachiraCannon` chỉ bắn khi có nó.
+- **Không khoá được lính**: gặp lính chỉ dùng súng dò tầm, nên cần chở lính hoặc có xe hộ tống. Không bắn được máy bay.
+- **Lưỡng cư** như Archelon và Gharial của Mental Omega: bánh xích với `SpeedType=Hover`. Pháo chỉ còn 50% sát thương lên tàu, để nó đổ bộ chứ không thay hạm đội.
+- Hình: thu còn 79%, tô lại khối bằng `to_khoi.py` hệ số .8; mép dưới thêm bánh tì và mắt xích, tấm giáp hông gọn lại, ba đèn ngắn thay dải đèn dài (`tools/fit_tachira.py`). Xác xe `patcfdie`, `patcfdi2`; khung khoá `tools/make_tachira_fx.py`.
+- AI: đội "Pacific Tachira Assault" (1 Tachira, 2 Mizuchi, 2 Tengu), cần có Cryo Nexus Spire.
+- Thử trong game thật (Wine), xe rỗng, không có lính bên trong: thắng 3 Rhino (2700$) còn dưới nửa máu; hạ được Apocalypse rồi thua chiếc Rhino đi kèm (2900$); bơi từ biển lên bờ rồi bắn tiếp; 4 Conscript lên xe và xuống bằng Deploy. Chưa quay được cảnh lính bắn từ trong xe (cách làm giống Battle Fortress), chưa thử cấp tinh nhuệ, chưa thấy AI mua.
+
 ## Black Eagle (ID `BEAG`, bản 137)
 Tiêm kích hai động cơ sơn đen, hai vạch băng trên lưng, hai tên lửa Cryo to dưới cánh. Hình tự dựng: `tools/make_allied_jets.py`, `to_khoi.py` hệ số .6.
 
