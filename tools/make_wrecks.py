@@ -44,6 +44,9 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'patng':  dict(out='patngdie', W=190, H=200, kind='pop', up=3.4, to=(20, 24), spin=(2.2, 1.0), a=.62, fire=.95, rockets=4),   # than tren do nhao khoi doi chan
     'svhrv':  dict(out='svhrvdie', W=214, H=200, kind='pop', up=5.4, to=(18, 28), spin=(5.6, 1.2), a=.62, fire=1.3, boom=18),   # thap sung bat ra, thung quang no theo; tach san bang make_miners.py ... xac
     'alcmn':  dict(out='alcmndie', W=214, H=200, kind='pop', up=4.2, to=(-20, 28), spin=(2.8, .8), a=.62, fire=1.15, boom=14),   # thung hang bat tung khoi lung xe
+    'ebatg':  dict(out='ebatgdie', W=236, H=236, kind='pop', up=3.4, to=(-20, 30), spin=(2.4, .6), a=.62, fire=1.6, boom=22),   # ban 144, tach san bang make_wreck_parts.py: gian ten lua bat khoi mam, thung dong vi no theo
+    'ltcld':  dict(out='ltclddie', W=240, H=216, kind='pop', up=4.2, to=(20, 28), spin=(3.0, .9), a=.62, fire=1.5, boom=15),   # phao va khien bat ra, hai thung napalm no theo
+    'eublw':  dict(out='eublwdie', W=212, H=212, kind='pop', up=6.0, to=(18, 26), spin=(6.2, 1.4), a=.62, fire=1.15, boom=16),   # u laser bat ra, loi truong no theo
     'ltnk':   dict(out='ltnkdie', W=150, H=150, kind='pop', up=4.4, to=(8, -26), spin=(4.4, -1.2), a=.62, fire=.8, yuri=True),
 }
 CH = .866

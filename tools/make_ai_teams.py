@@ -32,6 +32,11 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         ('Europe Lancer Column', EU, 'GAAIRC', 5, [(4, 'EULNC'), (2, 'EUBST')], '0CABE7DC-G', 60),
         ('Pacific Tachira Assault', NHOM['PA'], 'PACRYO', 9, [(1, 'PATCF'), (2, 'PAMIZ'), (2, 'PATNG')], '0CABE7DC-G', 60),
         ('Pacific Siege Column', NHOM['PA'], 'GAROBO', 5, [(2, 'PAZEP'), (3, 'PAMIZ'), (2, 'PAFBK')], '0A6E210C-G', 60), ('Pacific Hwarang Squad', NHOM['PA'], 'GAAIRC', 4, [(4, 'PAGRN'), (3, 'E1')], '0617FC8C-G', 60), ('Pacific Frost Column', NHOM['PA'], 'GAAIRC', 5, [(3, 'PAFBK'), (4, 'PAMIZ')], '0A6E210C-G', 60),
+        # Ban 144: bay don vi moi. Hai xe cap 4 di kem xe tang giu cho, vi chung khong ban duoc ke dich ap sat.
+        ('Russia Spetsnaz Squad', NHOM['RU'], 'NATECH', 7, [(3, 'SVSPZ'), (4, 'E2')], '0617FC8C-G', 50), ('Eastern Rad Breachers', DA, 'EBNHRT', 7, [(3, 'EBRSG'), (1, 'SVLIQ')], '0617FC8C-G', 50),
+        ('Europe SAS Squad', EU, 'GAAIRC', 6, [(3, 'EUSAS'), (2, 'ADOG')], '0617FC8C-G', 45), ('Pacific Samurai Squad', NHOM['PA'], 'GAAIRC', 6, [(3, 'PASAM'), (2, 'E1')], '0617FC8C-G', 45),
+        ('Eastern Atomgrad Column', DA, 'EBNCNV', 9, [(2, 'EBATG'), (3, 'EBBGT')], '0CABE7DC-G', 60), ('Latin Caldera Column', NHOM['LA'], 'LTNAPS', 9, [(2, 'LTCLD'), (4, 'LTJAG')], '0CABE7DC-G', 60),
+        ('Europe Bulwark Column', EU, 'GACWSP', 9, [(1, 'EUBLW'), (3, 'EULNC'), (1, 'EUBST')], '0CABE7DC-G', 60),
         # Ban 143: day AI dung moi don vi con bo quen. Doi hinh, dieu kien va muc uu tien theo doi tuong duong cua Mental Omega.
         # Doi tau lay xuong dong tau lam dieu kien: ban do khong co bien thi khong bao gio goi, khoi chiem cho cua doi khac.
         ('America SEAL Squad', NHOM['US'], 'AMRADR', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30), ('Allied SEAL Squad', NHOM['PA'] + EU, 'GAAIRC', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30),

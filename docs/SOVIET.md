@@ -425,6 +425,45 @@ Hai chế độ tách hẳn nhau: đang bay chỉ bắn máy bay, hạ xuống c
 - Giọng nói vẫn là của Siege Chopper. Máy tính dùng kịch bản gốc: bay tới gần công trình, hạ xuống rồi bắn. Kịch bản đó chưa thử với Krechet.
 - Kiểm tra: `tests/test_krechet.py`. Chưa thử trong game.
 
+## Quân mới bản 144
+Mẫu, tranh và ý tưởng của tác giả mod; hình dựng lại bằng `tools/make_commandos.py` (lính), `tools/make_tier4.py` (xe), `tools/make_ban144_fx.py` (nổ, đạn). Luật ở cuối `rulesmod.ini`, kiểm tra bằng `tests/test_ban144.py`.
+
+### Spetsnaz (ID `SVSPZ`; chỉ Russia) và Rad Breacher (ID `EBRSG`; chỉ Eastern Bastion)
+| | Spetsnaz | Rad Breacher | Riot Trooper (Mental Omega) |
+|---|---|---|---|
+| Giá / máu / giáp / tốc độ | 550 / 220 / plate / 5 | 550 / 185 / flak / 5 | 950 / 265 / plate / 6 |
+| Súng | súng trường 36, nhịp 14, tầm 6,2 | shotgun 62, nhịp 36, tầm 4,8 | shotgun 60, nhịp 30, tầm 8,5 |
+| Vũ khí hai | lựu đạn 95, tầm 6,2, 120 khung hình (8 giây) một quả | mỗi phát để lại phóng xạ mức 30 | lựu đạn 500, nhịp 105, tầm 8,5 |
+| Cần | Barracks, Red Star Citadel | Barracks, Nuclear Heart | |
+
+- Spetsnaz đổi vũ khí như Abrams: ném xong thì `FeedbackWeapon` gắn `SVSpetsNadeAE` 120 khung hình lên chính nó, lựu đạn bị khoá và game dùng súng.
+- Rad Breacher miễn nhiễm phóng xạ, không vào nhà dân được. Gói gốc để phóng xạ mức 120, mạnh hơn cả Desolator, nên hạ còn 30.
+
+### Atomgrad (ID `EBATG`, chế độ phòng không `EBATGA`; chỉ Eastern Bastion) và Caldera (ID `LTCLD`; chỉ Latin Union)
+Hai xe cấp 4, đối trọng của Apocalypse bên Russia. Mental Omega cũng không cho ba phe Xô Viết ba chiếc Apocalypse giống nhau: đối trọng là pháo và tên lửa tầm xa, mỏng hơn.
+
+| | Atomgrad | Caldera | Apocalypse | Scud Launcher / Sentinel / Iron Dragon (MO) |
+|---|---|---|---|---|
+| Giá / máu / giáp / tốc độ | 2100 / 800 / heavy / 4 | 2000 / 740 / medium / 4 | 2000 / 1000 / heavy / 4 | 1600 / 360 / 4; 1500 / 540 / 5; 2000 / 640 / 4 |
+| Đánh đất | 2 x 115, nhịp 125, tầm 3 đến 10, phóng xạ 60 | 180, nhịp 105, tầm 4 đến 13, lửa cháy | 2 x 110, nhịp 80, tầm 7,5 | Scud tầm 7 đến 20; Iron Dragon 80, nhịp 160, tầm 7 đến 14 |
+| Đánh trời | phím D: 2 x 70, nhịp 95, tầm 12 | không | có tên lửa | Sentinel 6 x 70, nhịp 121, tầm 10,5 |
+| Cần | War Factory, Nuclear Converter | War Factory, Napalm Storage | War Factory, Ural Secret Center | |
+
+- Atomgrad hạ giàn bắn đất, dựng giàn bắn máy bay, đổi bằng `Convert.Deploy` như Vulcan (cách của Colossus trong Mental Omega). Mỗi lúc chỉ làm được một việc. Tên lửa bị vũ khí đánh chặn bắn rơi được.
+- Caldera ăn Latin Surge như Vulcan (`Crit.*` trong `LTCalderaWH`).
+- Cả hai có tầm tối thiểu: bị áp sát là không bắn được.
+- AI: "Russia Spetsnaz Squad", "Eastern Rad Breachers", "Eastern Atomgrad Column" (2 Atomgrad, 3 Bogatyr), "Latin Caldera Column" (2 Caldera, 4 Jaguar).
+
+Đo trong game thật (Wine):
+
+| Trận | Kết quả |
+|---|---|
+| Atomgrad hoặc Caldera một mình với Apocalypse | thua, ở cả tầm xa lẫn tầm gần |
+| một mình với 3 Rhino (2700$) | Atomgrad hạ hai rồi chết; Caldera hạ một rồi chết |
+| 2 Apocalypse, 2 Rhino lao vào 2 Apocalypse, 2 Rhino đứng chờ (đối chứng) | bên đứng chờ thua, hạ được 2 Rhino |
+| cùng nhóm đó lao vào 2 Atomgrad, 2 Bogatyr | y như đối chứng: thua, hạ 2 Rhino |
+| cùng nhóm đó lao vào 2 Caldera, 3 Jaguar | thua, hạ 2 Rhino và 1 Apocalypse |
+
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
 - Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Từ bản 113 chỉ Russia xây; hai phe kia có nhà nghiên cứu riêng, xem mục dưới.
 - Giữ dáng quen thuộc: thân gạch chia tầng, vòm củ hành nan vàng, ngôi sao đỏ trên đỉnh, hai cuộn Tesla ở hai góc.

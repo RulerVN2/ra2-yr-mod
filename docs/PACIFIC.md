@@ -96,6 +96,19 @@ ID `PATCF`, xe cấp 4, cần War Factory, Battle Lab và Cryo Nexus Spire. Mode
 - AI: đội "Pacific Tachira Assault" (1 Tachira, 2 Mizuchi, 2 Tengu) và "Pacific Loaded Tachira" (chở sẵn 2 Guardian G.I., 2 SEAL, như Battle Tortoise của MO; bản 143), cần có Cryo Nexus Spire.
 - Thử trong game thật (Wine), xe rỗng, không có lính bên trong: thắng 3 Rhino (2700$) còn dưới nửa máu; hạ được Apocalypse rồi thua chiếc Rhino đi kèm (2900$); một mình đánh chìm hai Heavy Destroyer (2300$), còn trên nửa máu, dù pháo đã giảm một nửa lên tàu; bơi từ biển lên bờ rồi bắn tiếp; 4 Conscript lên xe và xuống bằng Deploy. Bản 143: hai G.I., một Conscript và một Guardian G.I. ngồi trong xe đều bắn được, tên lửa và lửa nòng xuất phát từ hông xe. Cấp tinh nhuệ xem `VETERANCY.md`.
 
+## Samurai (ID `PASAM`, bản 144)
+Lính đặc nhiệm lướt trên mặt nước, cần Barracks và Air Force Command. Hình `tools/make_commandos.py`.
+
+| | Samurai | Dunerider (Mental Omega) | Navy SEAL (Mental Omega) |
+|---|---|---|---|
+| Giá / máu / tốc độ | 700 / 165 / 7 | 600 / 150 / 9 | 600 / 170 / 7 |
+| Súng | 38, nhịp 12, tầm 6, lính và xe | | 50, nhịp 12, tầm 6,5 |
+| Kiếm năng lượng | 95, nhịp 16, tầm 1,8, nhà và tàu | | C4 1000, nhịp 100 |
+
+- Lướt nước theo cách của Dunerider: bộ di chuyển đi bộ, `SpeedType=Hover`. `OnlyUseLandSequences=yes` để đứng và chém trên nước thay vì bơi.
+- Súng 0% với nhà và tàu nên game tự rút kiếm. Kiếm chém nhanh nhưng tổng sức phá chậm hơn C4 của SAS một chút.
+- Lệnh "săn địch" không tự tìm nhà để chém; phải chỉ tay. AI: đội "Pacific Samurai Squad".
+
 ## Black Eagle (ID `BEAG`, bản 137)
 Tiêm kích hai động cơ sơn đen, hai vạch băng trên lưng, hai tên lửa Cryo to dưới cánh. Hình tự dựng: `tools/make_allied_jets.py`, `to_khoi.py` hệ số .6.
 

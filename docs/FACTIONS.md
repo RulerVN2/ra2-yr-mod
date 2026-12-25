@@ -11,6 +11,7 @@
 - Tàu riêng (bản 140): Eastern Bastion có Voevoda; mọi phe Liên Xô có Tuman phóng khói, thả thuỷ lôi, chở lính (`FACTION_NAVY.md`).
 - Hải quân dùng chung: Heavy Destroyer, Aircraft Carrier, Amphibious Transport dựng lại ở bản 132 (`ALLIED_NAVY.md`).
 - Quân riêng: America có Bulldog, Bradley và Aegis AI Tank (cấp 4); European Coalition có Lancer và Halberd (`EUROPE.md`); Pacific Coalition có Mizuchi, Tengu, Fubuki, Arashi, Battle Fortress, Hwarang Grenadier và Tachira Fortress (cấp 4, `PACIFIC.md`); Robot Control Center và Robot Tank gốc chỉ của Pacific từ bản 143.
+- Quân mới (bản 144): European Coalition có SAS và Bulwark (cấp 4, `EUROPE.md`), Pacific Coalition có Samurai (`PACIFIC.md`).
 
 ## Xô Viết
 - **Russia**: vũ khí Tesla, triển khai nhanh, thiết giáp đa dạng.
@@ -18,6 +19,7 @@
 - **Latin Union** (Mỹ Latinh): phục kích, tốc độ, khói và napalm, rẻ.
 - Nhà nghiên cứu (bản 113): Russia có Red Star Citadel rồi Ural Secret Center; Latin Union có Latin War Lab rồi Napalm Storage; Eastern Bastion có Nuclear Heart rồi Nuclear Converter. Chi tiết ở `SOVIET.md`.
 - Xe tăng chủ lực (bản 122): Russia có Rhino, Latin Union có Jaguar, Eastern Bastion có Bogatyr.
+- Quân mới (bản 144): Russia có Spetsnaz; Eastern Bastion có Rad Breacher và Atomgrad (cấp 4); Latin Union có Caldera (cấp 4). Xem `SOVIET.md`.
 - Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
 - Hải quân Liên Xô dùng chung: Typhoon Attack Sub, Sea Scorpion, Dreadnought, Armored Transport dựng lại ở bản 135 (`SOVIET_NAVY.md`).
 

@@ -471,7 +471,54 @@ def hurtsv(k):                                                                  
 LOOP = 'Control=loop\nPriority=low'
 MOVE = 'Control=random predelay\nDelay=0 400\nPriority=low'
 #        ten trong INI           ham       file   so bien the, am luong INI, so tieng cung luc, lech cao do %, dong INI them
+def spetsrifle(k):                                                     # Spetsnaz: sung truong tran giam nay nong, khuc va day, khoa nong thep gat theo sau
+    return add((shot(k, 390, .42, .2, 2.4, .16), 0, 1), (metal(k, (740, 1310, 2150), .016, .07), .035, .14))
+def spetsthrow(k):                                                     # rut chot (keng nho) roi vung tay: vai sot, gio luot
+    w = k.sweep(.34, lambda t, f: np.sin(np.pi * min(1, t / .3))**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (700 + 1500 * t)) / .8)**2)); return add((metal(k, (2300, 3650, 5200), .02, .12), 0, .55), (w / np.abs(w).max(), .1, .8), (metal(k, (1500, 2600), .015, .08), .06, .25))
+def spetsblast(k):                                                     # luu dan manh: no danh, ngan, manh thep rao rao
+    c = add(*[(k.burst(.03, 1800, 8000, lambda f: 1, lambda f: .004), .08 + .045 * i + k.r.uniform(0, .03), k.r.uniform(.04, .12)) for i in range(8)]); return add((weigh(k, add((cannon(k, .85, .6, 2.8), 0, 1), (crack(.0013), 0, .8)), .44, .55, size=1., room=.18), 0, 1), (c, 0, 1))
+def breacher(k):                                                       # Rad Breacher: tieng shotgun mang them luong phong xa rit xuong, do phong xa lach tach roi len dan
+    g = k.sweep(.4, lambda t, f: min(1, t / .008) * np.exp(-t / .1) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (500 + 1700 * np.exp(-t / .07))) / .8)**2)); return add((shotgun(k), 0, 1), (g / np.abs(g).max(), .004, .34), (tone(.3, 520, 150, .06, .09, saw, .004), 0, .12), (geiger(k, .4, lambda q: 70 * np.exp(-q / .16) + 5), .06, .22))
+def sasmp5(k):                                                         # MP5 giam thanh: hoi phut am, khoa nong lach cach ro hon tieng no
+    p = k.burst(.13, 240, 5200, lambda f: (700 / f)**.45, lambda f: .016 * (600 / f)**.4 + .004); return add((np.tanh(1.3 * add((p, 0, 1), (tone(.1, 250, 120, .012, .02), 0, .5), (tone(.16, 150, 84, .03, .05), 0, 1.15))), 0, 1), (metal(k, (1150, 1980, 3240), .010, .06), .012, .30), (metal(k, (890, 1620), .010, .05), .042, .2))
+def sasplant(k):                                                       # C4: hai tieng bip ngan roi khoi no dam, thep va be tong vo
+    b = tone(.05, 1960, 1960, .1, .06, att=.002); c = add(*[(k.burst(.05, 400, 3600, lambda f: 1, lambda f: .008), .3 + .06 * i + k.r.uniform(0, .04), k.r.uniform(.04, .11)) for i in range(9)])
+    return add((b, 0, .22), (b, .09, .22), (weigh(k, add((cannon(k, 1.35, 1.1, 3.1), 0, 1), (crack(.002), 0, .7)), .56, .95, (.0,), size=1.4, room=.28, drive=1.8), .19, 1), (c, 0, 1))
+def samurai(k):                                                        # sung truong dien tu Nhat: khuc danh, cao hon cua Spetsnaz, duoi rung nhe
+    return add((shot(k, 520, .46, .17, 2.2, .13), 0, 1), (tone(.12, 1500, 620, .018, .03, saw), .001, .16), (tone(.2, 170, 78, .04, .06), 0, .8))
+def katana(k):                                                         # kiem nang luong: vut gio, ngot u dien, roi thep cat thep
+    w = k.sweep(.3, lambda t, f: np.sin(np.pi * min(1, t / .26))**1.5 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (900 + 4200 * t)) / .6)**2)); h = tone(.34, 210, 330, .1, .14, saw, .02)
+    return add((w / np.abs(w).max(), 0, .8), (h, .01, .22), (metal(k, (2750, 4120, 5980, 7300), .07, .3), .13, .5), (k.burst(.08, 1800, 9000, lambda f: 1, lambda f: .012), .13, .3))
+def atomlaunch(k):                                                     # Atomgrad: ong nang bat lua, tram va dai hon V3, thep gian rung
+    return weigh(k, add((rocket(k, 1.5, 620, 1.7, 1.2), 0, 1), (tone(.7, 120, 52, .08, .2), 0, .5), (metal(k, (165, 280, 455), .10, .6), .01, .14)), .6, 1.2, size=1.4, room=.24, drive=1.6)
+def atomhit(k):                                                        # dau dan hat nhan: dam tram roi gio cuon, giua Svarog va Warhead Carrier; do phong xa lach tach ve cuoi
+    z = k.sweep(1.9, lambda t, f: min(1, t / .3) * np.exp(-max(0, t - .3) / .55) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (130 + 190 * np.exp(-t / .45))) / 1.2)**2)); return add((weigh(k, add((cannon(k, 1.65, 1.7, 3.1), 0, 1), (z / np.abs(z).max(), .06, .62)), .66, 1.8, size=1.85, room=.36, drive=1.8), 0, 1), (geiger(k, .9, lambda q: 40 * np.exp(-q / .4) + 4), .5, .07))
+def atomair(k):                                                        # no tren cao: nut danh, vong ra xa, khong co cu dam mat dat
+    z = k.sweep(1., lambda t, f: min(1, t / .03) * np.exp(-t / .3) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 600 * np.exp(-t / .12))) / 1.1)**2)); return weigh(k, add((crack(.0018), 0, .9), (cannon(k, 1.05, .8, 2.6), 0, .75), (z / np.abs(z).max(), .01, .7)), .42, 1., size=1.1, room=.42, drive=1.6)
+def atommode(k):                                                       # gian ten lua dung len / ha xuong: bon kich thuy luc re, bao tin hieu, chot thep dong
+    n = t_(.8); p = 2 * np.pi * np.cumsum(95 + 95 * n / .8) / SR; h = saw(p, 9) * np.clip(n / .06, 0, 1) * np.clip((.8 - n) / .08, 0, 1); return weigh(k, add((h, 0, .4), (k.burst(.8, 350, 3800, lambda f: (700 / f)**.5, lambda f: .4), 0, .2), (metal(k, (230, 390, 640, 1050), .09, .4), .79, 1), (metal(k, (180, 330), .07, .3), .9, .55)), .3, .7, (.79,), size=1.2)
+def caldera(k):                                                        # Caldera: luu phao nong dai, hoi napalm phut theo, nong giat lui roi truot ve
+    r = k.sweep(.5, lambda t, f: np.sin(np.pi * min(1, t / .5)) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 460 * t)) / .8)**2)); z = k.sweep(.8, lambda t, f: min(1, t / .02) * np.exp(-t / .2) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (420 + 900 * np.exp(-t / .12))) / 1.1)**2))
+    return add((weigh(k, add((cannon(k, 1.55, 1.4, 3.), 0, 1), (z / np.abs(z).max(), .02, .4)), .62, 1.2, size=1.6, room=.3, drive=1.8), 0, 1), (r / np.abs(r).max(), .4, .06), (metal(k, (185, 315, 540, 860), .09, .45), .88, .15))
+def calderahit(k):                                                     # bon napalm lon: bup tram, gio lua hut len, lach tach chay lau
+    z = k.sweep(1.9, lambda t, f: min(1, t / .07) * np.exp(-max(0, t - .12) / .55) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (210 + 800 * np.exp(-t / .2))) / 1.25)**2)); c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .5 + .08 * i + k.r.uniform(0, .05), k.r.uniform(.04, .14)) for i in range(15)])
+    return weigh(k, add((cannon(k, 1.45, 1.2, 2.7), 0, .9), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .58, 1.5, size=1.6, room=.28, drive=1.7)
+
 SOUNDS = {
+    'SVSpetsAttack':       (spetsrifle, 'svspf', 4, 60, 4, 6),
+    'SVSpetsThrow':        (spetsthrow, 'svspt', 2, 50, 3, 6),
+    'SVSpetsBlast':        (spetsblast, 'svspb', 3, 74, 4, 8, 'Range=14'),
+    'EBBreacherAttack':    (breacher,  'ebrsa', 4, 78, 4, 7),
+    'EUSasAttack':         (sasmp5,    'eusaa', 4, 46, 4, 6),
+    'EUSasPlant':          (sasplant,  'eusac', 2, 84, 3, 6, 'Range=16'),
+    'PASamuraiAttack':     (samurai,   'pasaa', 4, 58, 4, 6),
+    'PASamuraiSlash':      (katana,    'pasak', 4, 66, 4, 7),
+    'EBAtomLaunch':        (atomlaunch, 'ebatl', 3, 80, 4, 7, 'Range=16'),
+    'EBAtomHit':           (atomhit,   'ebath', 3, 88, 3, 6, 'Range=20'),
+    'EBAtomAirHit':        (atomair,   'ebata', 3, 74, 3, 7, 'Range=18'),
+    'EBAtomMode':          (atommode,  'ebatd', 1, 72, 2, 4),
+    'LTCalderaAttack':     (caldera,   'ltcda', 3, 86, 3, 7, 'Range=16'),
+    'LTCalderaHit':        (calderahit, 'ltcdh', 3, 84, 3, 7, 'Range=18'),
     # am luong chia bac theo suc manh: sung ca nhan < rocket < phao < phao lon
     'USBulldogAttack':     (bulldog,  'ubdga', 3, 78, 4, 10),
     'USShockAttack':       (shock,    'ushka', 3, 70, 3, 8),

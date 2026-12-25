@@ -215,6 +215,35 @@ Bộ binh công thành tầm xa, vai trò như Siege Cadre của Mental Omega: �
 - Dựng lại: `python3 tools/make_prism_trooper.py <palette.json> assets/allied`, thêm `draft` để chỉ dựng các khung chính; cameo: `python3 tools/make_infantry_cameo.py assets/allied prism`.
 - Chưa thử trong game.
 
+## SAS (ID `EUSAS`, bản 144)
+Lính đặc nhiệm bơi được, cần Barracks và Air Force Command. Hình `tools/make_commandos.py`.
+
+| | SAS | Navy SEAL (Mental Omega) |
+|---|---|---|
+| Giá / máu / giáp / tốc độ | 650 / 145 / flak / 7 | 600 / 170 / flak / 7 |
+| MP5 giảm thanh | 48, nhịp 11, tầm 6 | 50, nhịp 12, tầm 6,5 |
+| C4 | 450, nhịp 75, tầm 1,8, nhà và tàu | 1000, nhịp 100, tầm 1,83, xe, nhà và tàu |
+
+- MP5 để 0% với nhà và tàu nên game tự chuyển sang C4. C4 nhỏ hơn SEAL và không ăn xe trên bộ: hai quả mới hạ một Power Plant.
+- Không có lửa đầu nòng vì súng giảm thanh. Giọng mượn của Navy SEAL.
+- Lệnh "săn địch" không tự tìm nhà để đặt C4; phải chỉ tay. AI: đội "Europe SAS Squad".
+
+## Bulwark (ID `EUBLW`, bản 144)
+Xe che chắn cấp 4, cần War Factory và Chrono Warshop. Hình `tools/make_bulwark.py`.
+
+| | Gói gốc | Bulwark | Mental Omega |
+|---|---|---|---|
+| Giá / máu / tốc độ | 2000 / 780 heavy / 6 | 2000 / 720 medium / 6 | Armadillo 1200 / 790 heavy / 5 |
+| Giáp cho quân quanh xe | x1,35 trong 4,5 ô | x1,3 trong 4,5 ô | Spinblade x1,3 trong 4,5 ô |
+| Hồi máu | 12 mỗi giây | xe 8, lính 3 mỗi giây | Armadillo 50 mỗi 75 khung hình, một mục tiêu |
+| Laser | 22, nhịp 42, tầm 6 | 26, nhịp 40, tầm 6 | |
+
+- Không cộng dồn: đứng giữa hai Bulwark vẫn một lần giáp, một nhịp hồi, một biểu tượng khiên nhỏ góc trên trái. Công trình và máy bay không được che.
+- Laser bắn rơi tên lửa đánh chặn được trong 5,5 ô (tinh nhuệ 6,5) như Estoc.
+- Chuỗi hiệu ứng ba bước chép cách của Combat Medic, giải thích ngay trong `rulesmod.ini`. Lưu ý khi sửa: `Weapon=` trong hoạt ảnh luôn nổ với số `Damage` của hoạt ảnh, không phải của vũ khí, nên không hồi máu thẳng được.
+- Thử trong game thật (Wine): Lancer được che sống lâu gấp đôi khi bị 3 Rhino bắn (18 và 40 giây so với 9 và 14); Apocalypse và lính cạnh xe hồi máu; Grizzly đứng sau Bulwark sống khi V3 bắn suốt trận, chiếc không có Bulwark bị hạ.
+- AI: đội "Europe Bulwark Column" (1 Bulwark, 3 Lancer, 1 Halberd).
+
 ## Cách làm
 - `ListIndex` của Ares: nhỏ đứng trước, mặc định 100, âm là ẩn. `RandomSelectionWeight=0` để lượt ngẫu nhiên trong menu không ra hai nước ẩn.
 - Mọi luật khóa phe phải ghi đủ `Germans,French,British` (`tests/test_europe.py` kiểm tra).

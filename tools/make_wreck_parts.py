@@ -23,5 +23,5 @@ def emit(out, name, parts, nn):
 
 if __name__ == '__main__':
     nn = np.array(json.load(open(sys.argv[1]))['nn']); o = sys.argv[2]; os.makedirs(o, exist_ok=True)
-    for f, n, dx in (('allied', 'eubst', -7.4), ('pacific', 'pazep', -6), ('allied', 'eulnc', 0), ('pacific', 'pamiz', 0), ('pacific', 'patng', 0)): emit(o, n, cloud(f'{A}/{f}/{n}.vxl'), nn); emit(o, n + 'tur', cloud(f'{A}/{f}/{n}tur.vxl', (dx, 0, 0)), nn)
+    for f, n, dx in (('allied', 'eubst', -7.4), ('pacific', 'pazep', -6), ('allied', 'eulnc', 0), ('pacific', 'pamiz', 0), ('pacific', 'patng', 0), ('ebloc', 'ebatg', 0), ('latin', 'ltcld', 0), ('allied', 'eublw', 10.4)): emit(o, n, cloud(f'{A}/{f}/{n}.vxl'), nn); emit(o, n + 'tur', cloud(f'{A}/{f}/{n}tur.vxl', (dx, 0, 0)), nn)
     (p, c, n, R), = cloud(f'{A}/pacific/pabfr.vxl'); q = (p[:, 2] > 30.5) & (abs(p[:, 1]) < 10) & (p[:, 0] > -24) & (p[:, 0] < 0); emit(o, 'pabfr', [(p[~q], c[~q], n[~q], R)], nn); emit(o, 'pabfrtur', [(p[q], c[q], n[q], R)], nn); print(q.sum(), 'voxel be ten lua')
