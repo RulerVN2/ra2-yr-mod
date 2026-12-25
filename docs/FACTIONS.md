@@ -30,6 +30,7 @@
 - **Grand Cannon** cho cả ba phe Đồng Minh, mỗi người chơi tối đa 3 khẩu, cần Air Force Command.
 - Sửa xe khi không còn Service Depot: Đồng Minh cho Engineer vào IFV (Bradley, Halberd, Tengu); European Coalition thêm Bulwark, Overdrive. Xô Viết không có cách sửa xe riêng, trừ xe tinh nhuệ tự hồi máu và nhà Machine Shop.
 - Nhà có sẵn trên bản đồ vẫn chạy bình thường.
+- **Tesla Cannon** (bản 148): pháo phòng thủ cấp 3 của cả ba phe Xô Viết, đối trọng Grand Cannon (`SOVIET.md`).
 
 ## Khối xã hội chủ nghĩa Châu Á (dự kiến)
 - **Trung Quốc**: đông, xe chậm nhưng rất trâu, EMP. **EMP chỉ dành cho Trung Quốc**, không phe nào khác được dùng làm bản sắc.

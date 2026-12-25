@@ -531,6 +531,25 @@ Mental Omega để tham chiếu: ba nhà nghiên cứu Xô Viết đều 5000$, 
 - Hiệu ứng: `python3 tools/make_nuclear_fx.py assets/ebloc`. Cameo: `python3 tools/make_cameos.py <data.json> - ural,warlab,napalm,heart,converter`.
 - Kiểm tra: `tests/test_faction_labs.py`. Chưa thử trong game.
 
+## Tesla Cannon (ID `NATCAN`, hình `NASTCN`, tháp `NASTCT`, bản 148)
+Pháo phòng thủ cấp 3, dùng chung cho cả ba phe Xô Viết. Ý tưởng, tên và tranh của tác giả mod; hình dựng lại theo tranh.
+
+| | Tesla Cannon | Grand Cannon (mod) | Hammer Defense (Mental Omega) |
+|---|---|---|---|
+| Giá, máu, điện | 2200 / 1700 / -150 | 2000 / 1700 / -100 | 1800 / 1650 / -150 |
+| Sát thương, nhịp | 150 / 125 | 150 / 120 | 140 / 140 |
+| Tầm | 3 đến 14 | 3 đến 15 | 4 đến 14 |
+| Lính / xe / công trình | 75, 70, 65 / 95, 90, 70 / 20% | 40, 40, 35 / 110, 105, 75 / 20% | 35, 35, 30 / 110, 105, 60 / 15% |
+| Cần | một trong ba nhà nghiên cứu | Air Force Command | nhà nghiên cứu |
+
+- Tối đa 3 khẩu, như Grand Cannon. Không bắn máy bay.
+- Trúng đạn thì lính và xe địch trong 1,5 ô choáng nửa giây, cùng hiệu ứng với Rhino (`SVRhinoStunAE`). Gói gốc dùng EMP; bỏ vì EMP chỉ dành cho Trung Quốc.
+- Đã đo trong game trên cùng bia: diệt lính nhanh hơn Grand Cannon, diệt xe chậm hơn, phá công trình ngang nhau.
+- Hình: 110 x 120 px (Hammer Defense 126 x 111), nền 2x2. Dựng: `node tools/orbital_uplink/build.js <tạm> teslacannon`, `dump.js`, `tools/blender/nha.py`, `tools/blender/ghep.py`. `SC.scale` phóng cả cảnh.
+- Hiệu ứng `tools/make_tesla_fx.py` (`svtco` quả cầu, `svtcm` đầu nòng, `svtch` chỗ trúng); tiếng `SVTeslaCannonAttack`, `SVTeslaCannonImpact`. Cameo: tranh gốc, `tools/make_infantry_cameo.py teslacannon`.
+- `PrimaryFireFLH=408,0,160` chỉnh theo ảnh chụp trong game: độ cao tính từ hình học (379) làm chớp lửa nằm trên đầu nòng 34 px.
+- Máy tự xây (`[AI] SovietBaseDefenses`). Kiểm tra: `tests/test_ban148.py`.
+
 ## Flak Cannon (ID `NAFLAK`, hình `NASFLK`, tháp `NASFLT`)
 - Bệ gạch thép bốn chân hình chữ thập trong 1 ô, tháp pháo hai khẩu nòng kép và kính ngắm tròn.
 - Tháp pháo là ảnh vẽ sẵn 32 hướng (`TurretAnimIsVoxel=no`), không còn là voxel, nên nét và sáng đồng bộ với bệ. Khung 0 nòng chỉ lên trên màn hình, quay ngược chiều kim; bệ và tháp vẽ chung khung nên `TurretAnimX/Y=0`.

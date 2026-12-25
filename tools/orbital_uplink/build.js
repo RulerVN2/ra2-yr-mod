@@ -1,4 +1,4 @@
-// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|airbase|ural|warlab|napalm|heart|converter|flak|sentry|flametower|patriot|missile|nexus>
+// node build.js <thu_muc_ra> <shield|purifier|orbital|armory|laser|chrono|sovlab|commissariat|airbase|ural|warlab|napalm|heart|converter|flak|sentry|flametower|patriot|missile|nexus|teslacannon>
 const G=[169,170,201,202,203,205,206,207,209,210]                                                       // mau tu phat sang, xem mat.js
 const K=[212,213,240,241,242,243,244,245,246,250,251,252,253,254,255]                                        // nhu tren, cho cac nha dung sovkit.js
 const SCENES={
@@ -18,6 +18,7 @@ const SCENES={
  napalm:{name:'ngnaps',dich:.78,loop:16,W:200,T:210,CY:30,top:64,ss:4,ao:.05,warm:true,glow:K,burn:[[-26,8,10,9],[24,6,10,9],[2,38,10,7],[34,28,8,7],[-6,-12,9,9]]},      // 2x2 o
  heart:{name:'ngnhrt',dich:.82,loop:24,W:268,T:270,CY:45,top:92,ss:4,ao:.05,warm:true,green:true,glow:K,burn:[[-46,30,13,11],[36,38,12,10],[-26,-14,10,11],[56,8,10,9],[2,66,12,8]]},      // 3x3 o
  converter:{name:'ngncnv',dich:.85,loop:16,W:200,T:220,CY:30,top:80,ss:4,ao:.05,warm:true,green:true,glow:K,burn:[[-28,12,10,9],[24,10,10,9],[2,38,10,7],[34,28,8,7],[-4,-22,9,10]]},      // 2x2 o
+ teslacannon:{name:'ngstcn',dich:.9,ice:true,scale:1.12,W:260,T:230,CY:30,top:80,ss:4,ao:.05,warm:true,turret:'ngstct',glow:K.concat([100,101]),burn:[[-34,44,13,10],[25,54,13,9],[-7,68,12,8],[46,38,9,9],[4,34,13,9]]},      // 2x2 o, thap phao xoay la file rieng
  flak:{name:'ngsflk',W:130,T:130,CY:15,top:17,ss:5,ao:.05,warm:true,grow:.5,turret:'ngsflt',burn:[[-14,18,9,7],[12,10,8,7],[2,30,8,6]]},      // 1x1 o, thap phao xoay la file rieng
  sentry:{name:'ngssnt',W:130,T:130,CY:15,top:15,ss:5,ao:.05,warm:true,grow:.5,turret:'ngssnl',burn:[[-14,16,9,7],[12,10,8,7],[2,28,8,6]]},      // 1x1 o, thap sung xoay la file rieng
  flametower:{name:'nglftw',dich:.8,W:130,T:150,CY:15,top:28,ss:5,ao:.05,warm:true,grow:.5,glow:K,turret:'nglftt',burn:[[-14,14,9,7],[12,10,8,7],[2,26,8,6]]},      // 1x1 o, thap phun lua xoay la file rieng

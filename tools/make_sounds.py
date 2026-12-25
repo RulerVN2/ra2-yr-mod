@@ -197,6 +197,13 @@ def bombard(k):                                                          # Bomba
 def nukeblast(k):                                                        # Warhead Carrier: hut hoi mot nhip, dam tram nhat trong ba xe, roi gio gam cuon len theo cot nam
     z = k.sweep(2.6, lambda t, f: min(1, t / .5) * np.exp(-max(0, t - .5) / .8) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (120 + 160 * np.exp(-t / .6))) / 1.2)**2)); s = k.sweep(.12, lambda t, f: (t / .12)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 900) / 1.2)**2))
     return weigh(k, add((s / np.abs(s).max(), 0, .22), (cannon(k, 2.2, 2.2, 3.2), .11, 1), (z / np.abs(z).max(), .16, .7)), .72, 2.5, (.11,), size=2.2, room=.42, drive=1.9)
+def teslacannon(k):                                                       # Tesla Cannon: tu nap rit len ngan, cu dam cua phao lon, set xe toac keo dai, bien ap u tram tat dan
+    T = .9; t = t_(T); gate = np.repeat(k.r.random(int(T * 150) + 2) > .4, SR // 150)[:len(t)]; z = k.sweep(T, lambda q, f: min(1, q / .003) * np.exp(-q / .2) * (np.exp(-.5 * (np.log2(np.maximum(f, 20) / (700 + 3000 * np.exp(-q / .1))) / .8)**2) + .3 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / 4600) / .6)**2))); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.3 + .7 * gate[:n])
+    u = t_(.11); up = np.sin(2 * np.pi * (240 * u + 7000 * u**2)) * (u / .11)**1.6; hum = tone(T, 150, 74, .16, .3, saw) * (1 + .6 * np.sin(2 * np.pi * 50 * t))
+    return add((up, 0, .13), (weigh(k, add((cannon(k, 1.45, 1.3, 3.0), 0, 1), (z, .001, .72), (hum, .004, .34), (crack(.0016), 0, .8)), .6, 1.1, size=1.6, room=.27, drive=1.9), .1, 1))
+def teslacannonhit(k):                                                   # qua cau dien vo: dam gon, chum tia lach tach bo ra dat roi tat
+    T = .8; t = t_(T); gate = np.repeat(k.r.random(int(T * 120) + 2) > .5, SR // 120)[:len(t)]; z = k.sweep(T, lambda q, f: np.exp(-q / .24) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1100 + 2600 * np.exp(-q / .12))) / .9)**2)); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.25 + .75 * gate[:n])
+    return weigh(k, add((cannon(k, 1.3, 1.2, 3.0), 0, 1), (z, .004, .62), (crack(.001), 0, .5)), .58, 1.0, size=1.5, room=.3, drive=1.8)
 def svarog(k):                                                           # Svarog Cannon: phao lon do nong: cu dam tram, thep nong dai rung lau, hoi phut qua khe loa giam giat
     return weigh(k, add((cannon(k, 1.5, 1.6, 3.0), 0, 1), (metal(k, (175, 290, 470, 760), .09, .8), .01, .16), (k.burst(.8, 240, 4200, lambda f: (500 / f)**.5, lambda f: .2 * (400 / f)**.4), .05, .3)), .62, 1.25, size=1.6, room=.26, drive=1.8)
 def svaroghit(k):                                                        # dau dan hat nhan nho: dam gon roi gio gam cuon len, bang mot nua Warhead Carrier
@@ -665,6 +672,8 @@ SOUNDS = {
     'USAegisMove':         (m_aegis,     'uaimm', 2, 48, 2, 8, MOVE),
     'USAbramsMove':        (m_abrams,    'um1am', 2, 48, 2, 8, MOVE),
     'SVGrozaAttack':       (groza,       'sgrza', 4, 82, 4, 6),
+    'SVTeslaCannonAttack': (teslacannon, 'stcna', 3, 88, 3, 7, 'Range=18'),
+    'SVTeslaCannonImpact': (teslacannonhit, 'stcnh', 3, 82, 3, 8, 'Range=16'),
     'SVGrozaMove':         (m_groza,     'sgrzm', 2, 44, 2, 8, MOVE),
     'SVApocalypseMove':    (m_apoc,      'sapcm', 2, 48, 2, 7, MOVE),
     'SVRhinoMove':         (m_rhino,     'srhnm', 2, 46, 2, 8, MOVE),

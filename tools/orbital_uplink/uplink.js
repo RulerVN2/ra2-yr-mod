@@ -56,9 +56,10 @@ function concrete(pts,z,cracks){
 }
 const LIVE=5                                         // nhom tu day tro len la phan chuyen dong
 let build=()=>{throw Error('chua chon canh, xem build.js')}
+const phong=()=>{let k=SC.scale;if(k)faces.forEach(f=>f[2]=f[2].map(p=>p.map(v=>v*k)))}                                  // phong to ca canh
 const B=Buffer.alloc,GLOW=new Set([98,99,100,101,102,200,6,9,193,194,195].concat(SC.glow||[]))
 function render(stage=1,broken=false,k=0,part='all'){
- faces=[];df=broken;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/(SC.grow||.76)):1e9;build(stage)
+ faces=[];df=broken;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/(SC.grow||.76)):1e9;build(stage);phong()
  let color=new Uint8Array(nn),grp=new Uint8Array(nn),bright=new Float32Array(nn),depth=new Float32Array(nn).fill(-1e4),shad=new Float32Array(nn).fill(-1e4)
  const oy=T/2+CY,proj=([x,y,z])=>[(W/2+CX+(x-y)*Q)*ss,(oy+(x+y)*.5*Q-z)*ss,(x+y)*Q+.5*z],sun=([x,y,z])=>[ss*(W/2+CX+(x-y)*Q+z*.59),ss*(oy+(x+y)*Q*.5-z*.165),z]
  let polygons=[]
@@ -137,4 +138,4 @@ function match(r,g,b){
  return lut[key]=i0
 }
 // scene(fn): dang ky canh dung
-module.exports={dump(stage,bad,k){faces=[];df=bad;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/(SC.grow||.76)):1e9;build(stage);return {cutZ,faces:faces.map(([c,,p,g])=>[c,g,p.map(q=>q.map(v=>+v.toFixed(3)))])}},render,W,T,pal,sz,scene(f){build=ph=>f({phase:ph,step,df,cutZ},g=>group=g)},kit:{face,loft,tile,box,bevel,circ,cyl,ring,rod,pipe,fan,slab,concrete,clamp,TAU}}
+module.exports={dump(stage,bad,k){faces=[];df=bad;step=k;cutZ=stage<1?1+(SC.top||94)*clamp((stage-.1)/(SC.grow||.76)):1e9;build(stage);phong();return {cutZ,faces:faces.map(([c,,p,g])=>[c,g,p.map(q=>q.map(v=>+v.toFixed(3)))])}},render,W,T,pal,sz,scene(f){build=ph=>f({phase:ph,step,df,cutZ},g=>group=g)},kit:{face,loft,tile,box,bevel,circ,cyl,ring,rod,pipe,fan,slab,concrete,clamp,TAU}}
