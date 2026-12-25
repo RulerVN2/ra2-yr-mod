@@ -38,7 +38,7 @@ Cựu binh **trâu hơn**, tinh nhuệ mới **mạnh hơn**. Vũ khí tinh nhu�
 | PeaceTrooper (`USPTRO`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x2.11 |
 | US Combat Medic (`USCMED`) | 300 | 2 / 3 | 23 / 45 | x1.40 | x2.02 |
 | US Mortarman (`USMTR`) | 500 | 3 / 5 | 38 / 75 | x1.40 | x1.93 |
-| Bulldog Battle Tank (`USBDG`) | 750 | 4 / 8 | 57 / 113 | x1.40 | x2.40 |
+| Bulldog Battle Tank (`USBDG`) | 700 | 4 / 7 | 53 / 105 | x1.40 | x2.40 |
 | Bradley IFV (`USBRD`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x2.06 |
 | Apache (`USAPCH`) | 1350 | 7 / 14 | 102 / 203 | x1.40 | x2.42 |
 | M1 Abrams (`USM1`) | 1400 | 7 / 14 | 105 / 210 | x1.40 | x1.94 |

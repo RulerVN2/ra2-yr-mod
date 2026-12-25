@@ -21,7 +21,7 @@ class Ladder(unittest.TestCase):
     def test_infantry_prices(self):
         """linh thuong 60 den 150$, linh chong tang 150 den 300$; gia tri khi nghien luon bang nua gia mua, neu khong Grinder se de ra tien"""
         c = lambda u: int(R[u]['Cost'])
-        for u, v in dict(E2=60, E1=120, USRNGR=140, INIT=150, FLAKT=150, GGI=250, USTHNT=300, ENGINEER=300, SENGINEER=300, YENGINEER=300, DOG=100, ADOG=100, YDOG=100, JUMPJET=450, SHK=450).items(): self.assertEqual(c(u), v, u); self.assertEqual(int(R[u]['Soylent']) * 2, v, u)
+        for u, v in dict(E2=80, E1=120, USRNGR=140, INIT=150, FLAKT=150, GGI=250, USTHNT=300, ENGINEER=300, SENGINEER=300, YENGINEER=300, DOG=100, ADOG=100, YDOG=100, JUMPJET=450, SHK=450).items(): self.assertEqual(c(u), v, u); self.assertEqual(int(R[u]['Soylent']) * 2, v, u)
 
     def test_light_vehicles_answer_cheap_men(self):
         """xe sung may va lo cot: ha mot GI trong 3 den 9 giay, nhung van gan nhu vo hai voi xe tang"""

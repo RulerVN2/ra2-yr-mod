@@ -137,6 +137,17 @@ Kết quả Đồng Minh gặp Xô Viết, ghi thắng - thua, mỗi ô 6 trận
 
 Hạ súng giúp GI khi lính đấu lính nhưng không đổi kết quả trận có xe. Số của MO cũng thua ở kiểu đo lao thẳng này, nên **không dùng riêng bài đo này để tăng sức cho European và Pacific**; chỉ America kém hơn mốc MO.
 
+### Bản 153: Conscript 80$, Bulldog 700$ (nhịp 48), Humvee 260 máu
+Conscript 80$ là lựa chọn của chủ mod, đắt hơn Mental Omega (60$). Bulldog của MO 700$, nhịp 45; Humvee của MO 500$, 260 máu. Đội Xô Viết vẫn cùng số tiền nên bớt khoảng một phần tư Conscript. Thắng - thua - chưa xong, kèm chênh lệch trung bình.
+
+| Đồng Minh gặp Xô Viết | America trước → sau | European trước → sau | Pacific trước → sau |
+|---|---|---|---|
+| Chỉ lính, GI hạ súng (6 trận) | 3-3 → 4-2 | 4-2 → 6-0 | 0-6 → 0-6 |
+| Xe và lính chống tăng (6 trận) | 0-6 (-63%) → 1-5 (-30%) | 0-6 → 0-6 | 0-6 → 0-6 |
+| Như trên, America mượn GI và Guardian GI | 0-6 (-38%) → 6-0 (+37%) | 0-6 → 0-6 | 0-6 → 0-6 |
+| Chỉ xe (3 trận) | 3-0 (+34%) → 3-0 (+63%) | 3-0 → 3-0 | 2-1 → 2-1 |
+| Giữa và cuối trận (9 trận) | 3-6 → 3-6 | 0-4-5 → 0-1-8 | 0-9 → 0-9 |
+
 Giới hạn: đội hình tự chọn, quân lao thẳng vào nhau, không điều khiển tay; chưa tính máy bay, hải quân, tướng, chiêu và phòng thủ. Tăng máu hoặc giảm giá thêm cho Fubuki, Battle Fortress, Tachira, Arashi, Mirage, SREF, Aegis AI, và bỏ nổ lan của Flak Trooper, đã thử nhưng không đổi kết quả nên không giữ.
 
 Bẫy của bài thử:

@@ -8,9 +8,9 @@ Thay 4 lựa chọn cũ của nước **Americans** bằng 4 đơn vị mới. C
 |---|---|---|---|---|---|
 | US Ranger (`USRNGR`) | G.I. (`E1`) | 140 | 145 | 5 | Barracks (`GAPILE`) |
 | Tank Hunter (`USTHNT`) | Guardian GI (`GGI`) | 300 | 165 | 4 | Barracks (`GAPILE`) |
-| Bulldog Battle Tank (`USBDG`) | Grizzly (`MTNK`) | 750 | 350 | 7 | War Factory (`GAWEAP`) |
+| Bulldog Battle Tank (`USBDG`) | Grizzly (`MTNK`) | 700 | 430 | 7 | War Factory (`GAWEAP`) |
 | Bradley IFV (`USBRD`) | IFV (`FV`) | 600 | 200 | 10 | War Factory (`GAWEAP`) |
-| Humvee (`USHMV`) | thêm mới | 400 | 170 | 11 | War Factory (`GAWEAP`) |
+| Humvee (`USHMV`) | thêm mới | 400 | 260 | 11 | War Factory (`GAWEAP`) |
 
 ## Điểm đặc biệt
 - **Bulldog**: pháo chính 105 mm (67 sát thương) đánh xe và công trình. Đạn phụ 34 sát thương chỉ đánh bộ binh địch và gây hiệu ứng **choáng** 24 khung (đứng yên, khóa vũ khí; không cộng dồn, có thể làm mới).

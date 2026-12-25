@@ -65,14 +65,14 @@ Khác MO có chủ ý: Robot Tank vẫn chống xe; Mortarman phá nhà và lín
 |---|---|---|---|
 | Apache, tên lửa | 2 x 70; giáp vừa 36, nhà 27, phòng thủ 30 | 2 x 48; 24, 8, 8 | giỏi cả lính, xe lẫn nhà; Wolfhound của MO đắt hơn mà chỉ 28, 14, 6 |
 | Mirage Tank | 115 mỗi 70: 25 | 115 mỗi 58: 30 | bằng Mirage của MO, cùng giá 1000 |
-| Robot Tank (Laser) | 80: giáp vừa 24 | 72: 22 | xe 600$ vượt quá xa Bulldog 750$ (17); vẫn hơn bản pháo 26% |
+| Robot Tank (Laser) | 80: giáp vừa 24 | 72: 22 | xe 600$ vượt quá xa Bulldog 700$ (19); vẫn hơn bản pháo 26% |
 
 ### Bộ binh và súng chống lính (bản 100)
 Lính rẻ hơn thì đông hơn, nên giá lính, súng máy trên xe và lô cốt được sửa cùng lúc.
 
 | Bộ binh | Giá cũ → mới | Máu cũ → mới | MO |
 |---|---|---|---|
-| Conscript | 100 → 60 | 125 | 60 |
+| Conscript | 100 → 60 → 80 (bản 153, chủ mod chọn đắt hơn MO) | 125 | 60 |
 | GI | 200 → 120 | 125 → 135 | 120 |
 | US Ranger | 225 → 140 | 140 → 145 | không có |
 | Flak Trooper | 300 → 150 | 125 → 145 | 150 |

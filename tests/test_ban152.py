@@ -5,8 +5,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1])); sys.path.insert(0,
 from test_new_allies import R
 
 SO = dict(PAMIZ=(750, 420), PATNG=(650, 290), EULNC=(750, 450), USM1=(1400, 560), EBATG=(2100, 720), EBSVG=(2100, 1120))
-# Jaguar, Bogatyr, Bulldog giu nguyen de con moc so
-GIU = dict(LTJAG=(700, 360), EBBGT=(900, 440), USBDG=(750, 430))
+# Jaguar, Bogatyr giu nguyen de con moc so
+GIU = dict(LTJAG=(700, 360), EBBGT=(900, 440))
 
 
 class Ban152(unittest.TestCase):
