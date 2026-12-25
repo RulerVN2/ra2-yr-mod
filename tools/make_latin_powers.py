@@ -2,6 +2,7 @@
   ltspl  may bay rai khoi: van tai hai dong co canh quat, canh cao, binh khoi duoi canh, cua duoi mo      (voxel, qua tools/blender/to_khoi.py)
   ltwbm  ten lua Wall Destroyer: than ngan map, mui khoan thep, vach cam                                   (voxel, nhu tren)
   ltsmo  dam khoi day phun ra tu mat dat roi tan (bang mau svafx.pal)
+  svsmk  cum khoi nho cua tau Tuman (chep vao assets/soviet)
   ltsmd  mui ten cam nho chi xuong: dich trong khoi gay it sat thuong hon; ltsga  ngon lua nho: Napalm Surge
 Chay: python3 tools/make_latin_powers.py <normals.json> <thu_muc_ra>
 """
@@ -59,8 +60,12 @@ def khoi(N=40, W=150, H=104, seed=41):
         c = 39 + np.clip(lt / T * 19 + 5 * (n - .5) + 2 * (1 - q), 0, 21); out.append(np.where(on & (m > .05), c, 0).astype(np.uint8))
     return out
 
+def khoi_nho(N=24, TL=.46, seed=77):
+    """svsmk  cum khoi nho cua coi khoi tren tau Tuman (assets/soviet): thu nho dam khoi lon, khung hinh thua hon"""
+    L = khoi(N, seed=seed); H, W = L[0].shape; h, w = round(H * TL), round(W * TL); v, u = (np.arange(h) / TL).astype(int), (np.arange(w) / TL).astype(int); return [q[np.ix_(v, u)] for q in L]
+
 LUA = ['....o....', '...oo....', '...oaoo..', '..oabao..', '.ooabbao.', '.oabbbao.', 'oabbcbbao', 'oabcccbao', 'oabcccbao', '.oabcbao.', '..ooooo..']
 
 if __name__ == '__main__':
     nj, o = sys.argv[1:3]; nn = np.array(json.load(open(nj))['nn']); emit(o, nn, 'ltspl', *plane()); emit(o, nn, 'ltwbm', *missile())
-    shp(o + '/ltsmo.shp', khoi()); shp(o + '/ltsmd.shp', [khung(HINH, {'o': 34, 'a': 22, 'b': 14, 'c': 7})]); shp(o + '/ltsga.shp', [khung(LUA, {'o': 34, 'a': 11, 'b': 20, 'c': 28}, -24)])
+    shp(o + '/ltsmo.shp', khoi()); shp(o + '/svsmk.shp', khoi_nho()); shp(o + '/ltsmd.shp', [khung(HINH, {'o': 34, 'a': 22, 'b': 14, 'c': 7})]); shp(o + '/ltsga.shp', [khung(LUA, {'o': 34, 'a': 11, 'b': 20, 'c': 28}, -24)])

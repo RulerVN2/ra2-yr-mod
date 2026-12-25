@@ -1,4 +1,4 @@
-# Tàu riêng của từng phe (bản 139)
+# Tàu riêng của từng phe (bản 139, 140)
 
 Ý tưởng, tranh, gói mẫu và cameo là của tác giả mod. Model dựng lại theo tranh bằng `tools/make_faction_navy.py`, số liệu đối chiếu với tàu cùng loại của Mental Omega (MO) trước khi chỉnh.
 
@@ -35,3 +35,38 @@
 | 2 Akula nhận lệnh bắn 2 nhà điện trên bờ | | cả hai nhà điện sập (28, 32) |
 
 Khi đo còn thấy cụm khói `HTRKPUFF` của bản gốc có tâm xanh lá trên thân tàu, nên `FlakTWH` đổi sang `SMKPUFF`. Chưa đo cấp tinh nhuệ và chưa xem AI tự mua bốn tàu này.
+
+# Tuman và Voevoda (bản 140)
+
+| | Phe | Giá, máu, tốc độ | Vũ khí | Kích thước | Mốc MO |
+|---|---|---|---|---|---|
+| **Tuman** (`SVTMN`) | mọi phe Liên Xô | 900$, 450, 8; chở 5 lính | cối khói tầm 8, không sát thương, giảm 35% hoả lực địch trong 6 giây; thả thuỷ lôi | 95 x 48 x 40 | Seawolf 900$, 450, 7; SmokeCannon giảm 50% trong 2 giây |
+| **Naval Mine** (`SVNMN`) | do Tuman thả | 150$ mỗi quả, 90 máu, tự tan sau 3 phút | nổ 240, lan 2 ô | | Naval Mine 400$, 800 máu, nổ 480, lan 3,5 ô, để lại phóng xạ 400 |
+| **Voevoda** (`EBVVD`) | Eastern Bastion | 1200$, 640, 5 | hai nòng 56 x2 / 84, tầm 2 đến 8,5, để lại phóng xạ 45 | 129 x 34 x 60 | Horizon Destroyer 1200$, 600, 6, 90/75 tầm 8; Reaper Corvette 1300$, 110 x2 / 75, phóng xạ 90 |
+
+Cả hai cần Naval Shipyard và Radar.
+
+## Cách dùng Tuman
+- Tự phóng khói vào tàu, xe và lính địch. Khói **không trừ máu**, không cộng dồn, không ảnh hưởng quân mình; dấu hiệu là một mũi tên cam nhỏ như Smoke Bombs của Latin Union.
+- Thả thuỷ lôi: giữ Ctrl rồi bấm xuống mặt nước. Mỗi quả trừ 150$. Thuỷ lôi tàng hình với địch.
+- Chở lính: tàu lướt được lên bờ như tàu vận tải (MO làm vậy với Zubr, Voyager). Đưa tàu lên bờ, cho lính lên, nhấn Deploy để thả. Trên cạn tàu chạy chậm bằng nửa dưới nước.
+
+## Khác gói gốc
+- Gói gốc thả thuỷ lôi bằng Deploy. Engine bỏ qua `DeployFire` khi `Passengers` lớn hơn 0 (`UnitClass::Mission_Unload`), nên đổi sang Ctrl + bấm.
+- `CreateUnit` là khoá của hiệu ứng trong `artmd.ini`, không phải của đầu đạn: thuỷ lôi sinh ra từ hiệu ứng nước `SVMNDR`.
+- Khói gốc có sát thương; ở đây `Damage=0` và `CreateAnimsOnZeroDamage=yes` để vẫn thấy khói. `Verses` phải trên 2%, từ 1% trở xuống tàu không tự bắn.
+- Cụm khói `SVSMK` bằng nửa đám khói của Smoke Bombs để không che kín con tàu.
+- Ảnh cameo của Tuman, Voevoda và Piranha trong bộ bản 2 bị tráo nhãn. Bản 139 gắn nhầm ảnh Tuman cho Piranha, bản này sửa lại.
+
+## Đo trong game (bản 140)
+
+| Trận | Kết quả |
+|---|---|
+| 2 Voevoda (2400$) gặp 2 Destroyer (2300$) | hạ cả hai ở giây 47, không mất tàu nào; ở mức 53 sát thương thì thua ở giây 49, tức hai bên gần ngang nhau |
+| 2 Voevoda ở bờ gặp 2 Heavy Rhino và 4 Conscript | hạ 4 Conscript (6 đến 16) và 1 Heavy Rhino (40), không mất tàu |
+| Tuman và Destroyer gặp 2 Destroyer | tàu địch dồn vào Tuman mất 61 giây mới hạ được, không có khói là 43 giây |
+| Tuman phóng khói vào Destroyer và Sea Scorpion chỉ còn khoảng 1% máu | sau 100 giây cả hai vẫn sống: khói không trừ máu |
+| Thuỷ lôi cách Destroyer 1,5 ô | nổ ngay; Destroyer còn sống |
+| 5 Conscript lên Tuman trên bờ | tàu lướt lên cạn, cả 5 lính lên tàu; nhấn Deploy thì cả 5 xuống |
+
+Chưa đo cấp tinh nhuệ và chưa xem AI tự mua hai tàu này.

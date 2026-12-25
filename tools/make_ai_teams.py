@@ -24,6 +24,7 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         ('America Thunderbirds', NHOM['US'], 'GATECH', 9, [(2, 'USTHBD')], '0CAC9EFC-G', 50),
         ('America Laser Cruisers', NHOM['US'], 'GAYARD', 7, [(2, 'USLCR'), (1, 'DEST')], '0CA1E67C-G', 40),
         ('Russia Molniya Group', NHOM['RU'], 'NATECH', 7, [(2, 'SVMLN'), (2, 'HYD')], '0CA18BAC-G', 50), ('Russia Akula Bombard', NHOM['RU'], 'SVURAL', 9, [(2, 'SVAKL')], '0EC2038C-G', 50),
+        ('Eastern Voevoda Group', ('Africans', 'Arabs'), 'NAYARD', 6, [(2, 'EBVVD'), (2, 'HYD')], '0CA18BAC-G', 50), ('Soviet Smoke Escort', SOV, 'NAYARD', 6, [(1, 'SVTMN'), (3, 'HYD')], '0CA18BAC-G', 30),
         ('Europe Prism Vessels', EU, 'GAYARD', 6, [(3, 'EUPRV'), (1, 'DEST')], '0CA1E67C-G', 45), ('Pacific Cryo Sharks', NHOM['PA'], 'GAYARD', 6, [(3, 'PACSH'), (1, 'DEST')], '0CA1E67C-G', 45),
         ('America Aegis Column', NHOM['US'], 'USLRLAB', 9, [(1, 'USAIT'), (3, 'USBDG'), (1, 'USLBK')], '0CABE7DC-G', 60),
         ('Europe Prism Troopers', EU, 'USARMY', 4, [(3, 'EUPRT'), (3, 'GGI')], '0617FC8C-G', 50),

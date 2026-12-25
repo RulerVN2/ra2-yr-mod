@@ -3,7 +3,7 @@ import glob, os, unittest
 import numpy as np
 from PIL import Image
 CHIEU = ('svgrd', 'svovd', 'svtdp', 'svtrd', 'svetr')                 # chieu ho tro: moi chieu mot canh rieng, xem test_power_cameos
-TAU = ('svmln', 'svakl')                                                # tau ban 139: tranh bien cua chu mod, nen troi giong thay cho nen tuyet
+TAU = ('svmln', 'svakl', 'svtmn')                                        # tau ban 139, 140: tranh bien cua chu mod, nen troi giong thay cho nen tuyet
 SV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'soviet')
 
 
