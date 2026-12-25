@@ -54,7 +54,7 @@ class PacificPowers(unittest.TestCase):
     def test_cryo_nexus_spire_is_the_twin_of_the_other_tier_four_labs(self):
         b, eu, us = R['PACRYO'], R['GACWSP'], R['USLRLAB']; self.assertIn('PACRYO', R['BuildingTypes'].values()); self.assertEqual((b['Owner'], b['RequiredHouses'], b['Capturable'], b['BuildLimit']), ('Alliance', 'Alliance', 'no', '1'))
         for k in ('Strength', 'Armor', 'Power', 'TechLevel', 'BuildCat'): self.assertEqual(b[k], eu[k], k); self.assertEqual(b[k], us[k], k)
-        self.assertEqual((b['Cost'], b['Prerequisite'], b['AIBuildThis']), (eu['Cost'], eu['Prerequisite'], 'yes')); self.assertTrue(os.path.exists(os.path.join(PA, A['GACRNX']['CameoPCX'])))
+        self.assertEqual((b['Cost'], b['Prerequisite'], b['AIBuildThis']), (eu['Cost'], eu['Prerequisite'] + ',GAROBO', 'yes')); self.assertTrue(os.path.exists(os.path.join(PA, A['GACRNX']['CameoPCX'])))
 
 
 class Fubuki(unittest.TestCase):

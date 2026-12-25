@@ -30,6 +30,23 @@ class AiTeams(unittest.TestCase):
                 for lo in ('SENGINEER', 'IVAN', 'ENGINEER'):
                     if q.get(ds) == 1 and lo in q: self.assertLessEqual(q[lo], cho, i)
 
+    def test_every_new_unit_has_a_team(self):
+        """don vi rieng cua mod (co RequiredHouses) phai co doi AI goi toi o dung phe (ban 143)"""
+        co = {}
+        for k, v in AI['AITriggerTypes'].items():
+            f = v.split(',')
+            for t in (f[1], f[14]): [co.setdefault(u, set()).add(f[2]) for _, u in M.units(AI, t)]
+        for ten in ('GHOST USHMV USPTRO CARRIER AEGIS DLPH SNIPE USCMED EURDT EUCHT PATCF BORIS SVFLMT SVMRZ SVMRZL SVBRN DTRUCK SVWHC SVTMN SVMLN SVAKL EUPRV PACSH USLCR EBVVD').split():
+            r = RUL.get(ten, {}).get('RequiredHouses'); can = set(r.split(',')) if r else set(); self.assertTrue(co.get(ten), ten); self.assertFalse(can - co[ten] - {'Africans'}, (ten, can - co[ten]))
+
+    def test_boats_wait_for_a_shipyard(self):
+        """doi tau chi goi khi da co xuong: ban do khong co bien thi khong chiem cho cua doi khac"""
+        for ten, _, nha, _, ds, _, _ in M.THEM:
+            if any(RUL.get(u, {}).get('Naval') == 'yes' or u in ('DEST', 'HYD', 'CARRIER', 'DLPH') for _, u in ds): self.assertIn(nha, ('GAYARD', 'NAYARD'), ten)
+
+    def test_loaded_tachira_has_room(self):
+        ds = next(x for x in M.THEM if x[0] == 'Pacific Loaded Tachira')[4]; self.assertLessEqual(sum(n for n, u in ds if u != 'PATCF'), int(RUL['PATCF']['Passengers']))
+
     def test_ai_builds_what_the_teams_need(self):
         for b in ('USORBT', 'USARMY', 'GACWSP'): self.assertEqual(RUL[b]['AIBuildThis'], 'yes')
 

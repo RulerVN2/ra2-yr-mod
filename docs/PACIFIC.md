@@ -14,7 +14,7 @@ Nhật Bản, Hàn Quốc và Đông Nam Á (không gồm Việt Nam, Trung Qu�
 
 - **Mizuchi:** `SpeedType=Amphibious`. Địa hình đất thường (`Clear`) cho loại này chạy 80%, nên trên đất nó như xe tốc độ 6,4 (Grizzly 7); dưới nước đủ 8.
 - **Tengu:** bốn kiểu tháp như IFV (tên lửa, súng, sửa chữa, công nghệ). Chân bước bằng hoạt ảnh HVA của thân, xem `WORKFLOW.md`.
-- **Arashi:** phải có Air Force Command. Đạn cầu vồng nhìn thấy được, tản tối đa 0,6 ô; yếu khi địch áp sát dưới 4 ô.
+- **Arashi:** phải có Robot Control Center (bản 143, trước là Air Force Command). Đạn cầu vồng nhìn thấy được, tản tối đa 0,6 ô; yếu khi địch áp sát dưới 4 ô.
 - **Battle Fortress:** không có tháp xoay, theo cách của Battle Tortoise. Pháo mũi không gây sát thương cho lính nên xe tự đổi sang tên lửa. Cán được mọi xe thường, tự hồi máu. Chở 4 lính thay vì 5 như bản gốc.
 - Grizzly, IFV và Battle Fortress gốc không phe nào xây được nữa; AI chuyển sang quân mới (`tools/make_ai_teams.py`), có thêm đội "Pacific Siege Column" (2 Arashi, 3 Mizuchi, 2 Fubuki; bản 129).
 
@@ -52,13 +52,27 @@ Lính phóng lựu cấp 2, ID `PAGRN`. Ý tưởng, tên và tranh từ gói c�
 ## Missile Command (bản 129)
 ID `PAMISC`, 1500$, -150 điện, cần Air Force Command, mỗi người một nhà. Giữ Cryo Strike (hoặc Cryo Storm) và Rocket Rain, xem `SUPPORT_POWERS.md`. Không chiếm được.
 
+## Robot Control Center (bản 143)
+ID `GAROBO`, công trình cấp 2 **chỉ Pacific xây được**, nối Air Force Command với cấp 3. Vai trò như Orbital Uplink của America. Dùng hình và cameo gốc của game.
+
+| | Bản gốc | Bản 143 | Robot Ops Control Center (MO, chỉ Pacific Front) |
+|---|---|---|---|
+| Giá / máu / điện | 600 / 600 / -100 | 1500 / 1000 / -150 | 1500 / 1000 / -150 |
+| Cần | War Factory | Air Force Command | nhà cấp radar |
+| Mở | Robot Tank | Robot Tank, Arashi; cùng Battle Lab mở Battle Fortress và Cryo Nexus Spire | Zephyr Artillery; cùng Battle Lab mở Battle Tortoise, Blizzard Tank, Hailstorm |
+
+- Mất điện hoặc mất nhà thì Robot Tank tắt máy, như bản gốc. Robot Tank của Pacific nay lên cấp được.
+- Trận tự nhiên ba máy mức Khó (Wine): máy Pacific tự lên Air Force Command (355), Battle Lab (637), Robot Control Center (782), Cryo Nexus Spire (2101) rồi mua Tachira (3043). Máy không xét điều kiện nhà khi gọi quân (như bản gốc), nên vẫn có thể ra Arashi trước đó.
+- Fubuki, Hwarang, Cryo Shark và Missile Command vẫn chỉ cần Air Force Command, nên chưa xây nhà này vẫn có quân cấp 2.
+- European Coalition không còn nhà này và Robot Tank; máy chơi Châu Âu gọi Estoc thay vào. Robot Tank của America là xe riêng, không cần nhà này.
+
 ## Cryo Nexus Spire (bản 130)
 ID `PACRYO`, công trình cấp 4, đối xứng với Laser Tech Center (America) và Chrono Warshop (European Coalition). Ý tưởng, tên và tranh từ gói của tác giả mod; hình dựng lại từ đầu (`tools/orbital_uplink/nexus.js`).
 
 | | Gói gốc | Cryo Nexus Spire | Chrono Warshop |
 |---|---|---|---|
 | Giá / máu / giáp / điện | 2800 / 1450 / bê tông / -180 | 2500 / 1000 / gỗ / -150 | 2500 / 1000 / gỗ / -150 |
-| Cần | Battle Lab, War Factory | Battle Lab | Battle Lab |
+| Cần | Battle Lab, War Factory | Battle Lab, Robot Control Center (bản 143) | Battle Lab |
 
 - Đổi Cryo Strike thành Cryo Storm; tên lửa vẫn phóng từ Missile Command nên phải giữ cả hai nhà. Mất nhà thì về lại Cryo Strike.
 - Tự nâng cấp Arashi (đạn làm chậm), Fubuki (hơi lạnh lan ra quân đứng cạnh, tầm thêm 0,5 ô) và Hwarang (lựu đạn làm chậm).
@@ -79,8 +93,8 @@ ID `PATCF`, xe cấp 4, cần War Factory, Battle Lab và Cryo Nexus Spire. Mode
 - **Không khoá được lính**: gặp lính chỉ dùng súng dò tầm, nên cần chở lính hoặc có xe hộ tống. Không bắn được máy bay.
 - **Lưỡng cư** như Archelon và Gharial của Mental Omega: bánh xích với `SpeedType=Hover`. Pháo chỉ còn 50% sát thương lên tàu, để nó đổ bộ chứ không thay hạm đội.
 - Hình: thu còn 79%, tô lại khối bằng `to_khoi.py` hệ số .8; mép dưới thêm bánh tì và mắt xích, tấm giáp hông gọn lại, ba đèn ngắn thay dải đèn dài (`tools/fit_tachira.py`). Xác xe `patcfdie`, `patcfdi2`; khung khoá `tools/make_tachira_fx.py`.
-- AI: đội "Pacific Tachira Assault" (1 Tachira, 2 Mizuchi, 2 Tengu), cần có Cryo Nexus Spire.
-- Thử trong game thật (Wine), xe rỗng, không có lính bên trong: thắng 3 Rhino (2700$) còn dưới nửa máu; hạ được Apocalypse rồi thua chiếc Rhino đi kèm (2900$); một mình đánh chìm hai Heavy Destroyer (2300$), còn trên nửa máu, dù pháo đã giảm một nửa lên tàu; bơi từ biển lên bờ rồi bắn tiếp; 4 Conscript lên xe và xuống bằng Deploy. Chưa quay được cảnh lính bắn từ trong xe (cách làm giống Battle Fortress), chưa thử cấp tinh nhuệ, chưa thấy AI mua.
+- AI: đội "Pacific Tachira Assault" (1 Tachira, 2 Mizuchi, 2 Tengu) và "Pacific Loaded Tachira" (chở sẵn 2 Guardian G.I., 2 SEAL, như Battle Tortoise của MO; bản 143), cần có Cryo Nexus Spire.
+- Thử trong game thật (Wine), xe rỗng, không có lính bên trong: thắng 3 Rhino (2700$) còn dưới nửa máu; hạ được Apocalypse rồi thua chiếc Rhino đi kèm (2900$); một mình đánh chìm hai Heavy Destroyer (2300$), còn trên nửa máu, dù pháo đã giảm một nửa lên tàu; bơi từ biển lên bờ rồi bắn tiếp; 4 Conscript lên xe và xuống bằng Deploy. Bản 143: hai G.I., một Conscript và một Guardian G.I. ngồi trong xe đều bắn được, tên lửa và lửa nòng xuất phát từ hông xe. Cấp tinh nhuệ xem `VETERANCY.md`.
 
 ## Black Eagle (ID `BEAG`, bản 137)
 Tiêm kích hai động cơ sơn đen, hai vạch băng trên lưng, hai tên lửa Cryo to dưới cánh. Hình tự dựng: `tools/make_allied_jets.py`, `to_khoi.py` hệ số .6.

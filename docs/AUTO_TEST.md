@@ -69,7 +69,27 @@ Thiếu `ra2.mix` vẫn thử được phần lớn: đặt MIX rỗng 10 byte v
 Game không bỏ qua đội có quân bị khóa: đội đó vẫn được lập, đứng chờ mãi và chiếm chỗ. Trước bản 125 máy Mỹ có 46 trong 63 kịch bản như vậy (gọi GI, Grizzly, IFV, Harrier), máy Nga 15 trong 51, Châu Âu 6 và Pacific 25 trong 59; đo trong trận thì máy Mỹ 794 giây không ra xe tăng nào.
 
 - `python3 tools/make_ai_teams.py <aimd.ini gốc> <rulesmd.ini gốc>` sinh lại phần cuối `mod/aimod.ini`: giữ chiến thuật, trọng số, sĩ số gốc, chỉ thay quân theo bảng `THAY`.
-- Đổi quân của phe nào (khóa, mở, đổi `RequiredHouses`) thì chạy lại lệnh này. `pack_mod.py` từ chối đóng gói nếu còn kịch bản hỏng.
+- Đổi quân của phe nào (khóa, mở, đổi `RequiredHouses`) thì chạy lại lệnh này. `pack_mod.py` từ chối đóng gói nếu còn kịch bản hỏng, hoặc có đơn vị chiến đấu nào chưa đội nào của phe đó gọi tới (bản 143).
+
+### Dạy máy dùng hết quân mới (bản 143)
+Rà lại thì mỗi phe còn 3 đến 6 đơn vị máy không bao giờ mua: Carrier, Aegis Cruiser, SEAL, Dolphin (mọi phe Đồng Minh), Humvee, PeaceTrooper, Sniper, Medic, Radar Truck, Chrono Tank, Boris, Flame Trooper của Russia, Morzh, Blast Runner, Demolition Truck. Đã thêm 20 đội vào bảng `THEM`, đội hình và mức ưu tiên theo đội tương đương của Mental Omega.
+
+- **Đội tàu lấy xưởng đóng tàu làm điều kiện.** Trước đây đội Molniya và Akula chỉ hỏi Battle Lab hay Citadel, nên trên bản đồ không có biển vẫn được lập rồi đứng chờ mãi.
+- **Bật cả mức Dễ.** Các đội riêng của mod trước chỉ bật cho Vừa và Khó; Mental Omega cho mức Dễ dùng một phần ba số đội.
+- Không dạy: quân ăn cắp công nghệ (Yuri Clone, Psi-Corp Trooper, Chrono Ivan, Chrono Commando) và ba loại vận tải, vì máy không đổ bộ.
+
+Thử trong game (Wine): dựng sẵn căn cứ đủ nhà cho máy mức Khó, tăng tốc sản xuất, ghi giây đầu tiên thấy từng loại quân. Mọi đơn vị chiến đấu của mod đều đã được máy mua ít nhất một lần, ở America, European, Pacific, Russia, Latin Union và Eastern Bastion.
+
+- Đội của máy có điều kiện về phía địch: Krechet chỉ được gọi khi địch có trên 2 nhà điện, chó chỉ khi địch có Spy (theo bản gốc). Trận thử thiếu mấy thứ đó thì không thấy, không phải lỗi.
+- Mỗi lần mở lô mới phải đợi lô cũ đóng hẳn (`wineserver` biến mất) thêm khoảng 14 giây, không thì game treo lúc nạp.
+- Bản đồ thử không có quặng thì đặt `HarvestersPerRefinery=0,0,0`, không thì máy đào đậu chết ở cửa xưởng và chặn quân ra.
+
+### Nâng cấp đổi loại xe làm kẹt xưởng của máy (sửa ở bản 143)
+Laser Tech Center, Chrono Warshop, Napalm Storage, Nuclear Converter và Cryo Nexus Spire đổi xe sang loại khác (Abrams thành Abrams laser). Trước bản 143 xe đổi ngay khi vừa ra xưởng, nên đội đang gom quân của máy không nhận ra nó, đặt mua lại mãi, và xưởng xe chỉ lo cho đội đó tới khi đội bị giải tán (5000 khung, khoảng 338 giây). Có Laser Tech Center máy Mỹ chỉ ra được Abrams; bỏ nhà đó đi thì ra gần đủ mọi xe.
+
+- Người chơi: như cũ, có nhà là đổi ngay (`SW.AllowAI=no`).
+- Máy: nhà phát dấu chờ cho xe mỗi 6 giây; xe vào tầm bắn mục tiêu thì dấu mất và xe mới đổi. Lúc đó đội đã đủ quân và đã lên đường.
+- Thêm nâng cấp kiểu này thì phải làm đủ hai nửa; `tests/test_ai_upgrades.py` kiểm tra.
 
 
 ## Đạn vọt qua mục tiêu (bản 126)

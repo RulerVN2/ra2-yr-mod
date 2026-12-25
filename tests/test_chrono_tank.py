@@ -26,7 +26,7 @@ class ChronoTank(unittest.TestCase):
             zs = [P(2, k[2]) * 6.034 for k in tip]; self.assertTrue(min(zs) < z < max(zs))
 
     def test_upgrade_comes_from_warshop(self):
-        sw = R['GACWSP']['SuperWeapons'].split(','); self.assertEqual(sw, ['EURewindSW', 'EUCHUpgradeSW']); s = R['EUCHUpgradeSW']; self.assertIn('EUCHUpgradeSW', R['SuperWeaponTypes'].values())
+        sw = R['GACWSP']['SuperWeapons'].split(','); self.assertEqual(sw, ['EURewindSW', 'EUCHUpgradeSW', 'EULabAISW']); s = R['EUCHUpgradeSW']; self.assertIn('EUCHUpgradeSW', R['SuperWeaponTypes'].values())
         self.assertEqual((s['Convert0.From'], s['Convert0.To'], s['Convert0.AffectedHouses'], s['SW.ShowCameo'], s['SW.AutoFire']), ('EUCHT', 'EUCHTL', 'owner', 'no', 'yes')); self.assertEqual({k: v for k, v in s.items() if k.startswith('SW.') and k != 'SW.RequiredHouses'}, {k: v for k, v in R['M1LaserUpgrade'].items() if k.startswith('SW.') and k != 'SW.RequiredHouses'})
 
     def test_beams(self):

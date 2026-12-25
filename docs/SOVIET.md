@@ -236,7 +236,7 @@ Tên tiếng Nga nghĩa là hải mã. Xe lội nước bọc thép chở lính 
 - Xe không có tháp, phải quay mũi về phía địch. Điểm yếu là pháo chống tăng tầm xa và máy bay.
 - Đi dưới nước theo kiểu Robot Tank (`SpeedType=Hover`, `MovementZone=AmphibiousDestroyer`), chạy bằng cơ chế xe xích. `WaterImage=SVMRZW` (Ares) đổi hình khi ở dưới nước: thân chìm đến vây thép, tấm chắn sóng dựng lên, ống thở kéo cao, có bọt sóng.
 - Hình tự tạc (`tools/make_morzh.py`): thân thuyền ôm hai xích, hai ống phun lửa như cặp ngà, hai cửa nóc dài cho lính. Xác xe: thêm `xac` vào lệnh để tách buồng lái cho `make_wrecks.py`. Âm thanh `SVMorzhAttack`, `SVMorzhMove`.
-- Giọng nói mượn giọng xe Soviet chung. Máy tính chưa biết dùng xe này. Kiểm tra: `tests/test_morzh.py`. Chưa thử trong game.
+- Giọng nói mượn giọng xe Soviet chung. Máy tính có đội ba Morzh và đội hai Morzh kèm hai V3 (Latin: hai Vulcan) từ bản 143. Kiểm tra: `tests/test_morzh.py`. Chưa thử trong game.
 
 ## V3 Launcher (ID `V3`, hình `SVV3`; mọi nước Soviet)
 - Vẫn là xe xích phóng một quả tên lửa đặt nghiêng trên lưng như bản gốc. Hình tự tạc (`tools/make_v3.py`): hai ca bin trước, giàn nâng, thùng dụng cụ; sau khi phóng xe còn lại giàn trống (`SVV3WO`).
@@ -271,7 +271,7 @@ Mỗi nước Soviet một bản. Eastern Bastion và Latin Union chưa tách th
 - **Phím triển khai** cho nổ tại chỗ (`Deployer`, `DeployFire`, `DeployFireWeapon=0`). Bị bắn hỏng cũng nổ như vậy. Không tự lao vào địch khi chưa có lệnh. `Size=6` nên không lên được xe chở quân.
 - Vùng xăng cháy của Blast Runner dùng cơ chế phóng xạ tùy biến của Phobos (`[RadiationTypes] SVNapalmRad`, màu cam, đầu đạn `SVNapalmWH`), chỉ hại lính và xe nhẹ, không hại công trình. Bảy vệt lửa là hình (`SVFireSpreadWH` qua `ExtraWarheads`).
 - Hình tự tạc (`tools/make_demo_trucks.py`): xe tải mũi dài chở quả bom có cánh đuôi thò ra sau; xe tám bánh mang thùng chì đứng, khe sáng xanh, nắp vẽ dấu phóng xạ; xe khung ống bốn bánh buộc thùng xăng và thuốc nổ. Vụ nổ `tools/make_demo_fx.py`: quả lửa, nấm hạt nhân nhỏ, lửa xăng. Âm thanh `SVDemoBlast`, `SVNukeBlast`, `SVNapalmBlast`.
-- Máy tính: đội cảm tử của Libya chuyển sang Warhead Carrier. Máy chơi Nga, Iraq, Cuba chưa biết dùng xe mới.
+- Máy tính: đội cảm tử của Libya chuyển sang Warhead Carrier. Từ bản 143 máy Russia gọi Demolition Truck, Latin gọi đôi Blast Runner.
 - Kiểm tra: `tests/test_demo_trucks.py`. Chưa thử trong game.
 
 ## Svarog Cannon (ID `EBSVG`, chỉ Eastern Bastion)

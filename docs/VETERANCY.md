@@ -54,4 +54,22 @@ Cựu binh **trâu hơn**, tinh nhuệ mới **mạnh hơn**. Vũ khí tinh nhu�
 | F-22 Raptor (Laser) (`USF22L`) | 1400 | 7 / 14 | 105 / 210 | x1.40 | x1.87 |
 | Thunderbird (`USTHBD`) | 2000 | 10 / 20 | 150 / 300 | x1.40 | x2.35 |
 
-Chưa thử trong game.
+## Rà lại toàn bộ vũ khí tinh nhuệ (bản 143)
+Mental Omega nhân đều x1,4 cho mọi đơn vị. Rà cả năm phe thì hai chục khẩu của mod vượt x1,6, vì vừa có vũ khí tinh nhuệ mạnh hơn vừa có `FIREPOWER`. Nay mọi khẩu nằm trong x1,25 đến x1,6; `tools/elite_gain.py` in khẩu nào lệch và `tests/test_elite_gain.py` giữ khoảng đó.
+
+- Nặng nhất: Tachira Fortress x2,3 và x1,8, Voevoda x1,8, Strazh x2,2, Colibri x1,85, Prism Gunship, Bulldog, US Ranger, Tank Hunter, Apache, Linebacker, Skyhammer, vận tải thủy, Carrier và máy bay của nó: về khoảng x1,45.
+- Tachira và Battle Fortress tinh nhuệ nay tự hồi máu như mọi xe khác.
+
+Đo trong game (Wine), một chiếc tinh nhuệ đấu với quân mới ra lò:
+
+| Tinh nhuệ | Đấu với | Kết quả |
+|---|---|---|
+| Tachira 3000$ | 5 Rhino, 4500$ | thắng sau 25 giây |
+| Apocalypse 2000$, Svarog 2100$, Aegis AI Tank 2200$ | 3 Rhino, 2700$ | đều thắng, 33 đến 45 giây |
+| Rhino 900$ | 2 Rhino, 1800$ | hạ một rồi thua |
+| Molniya 1500$ | 2 Heavy Destroyer, 2300$ | thắng, 43 giây |
+| Voevoda 1200$ | Heavy Destroyer và Sea Scorpion, 1750$ | thắng, 56 giây |
+| Heavy Destroyer 1150$ | như trên | hai bên cùng chìm, 67 giây |
+| Prism Vessel, Cryo Shark, Laser Cruiser | như trên | hạ Sea Scorpion rồi thua Destroyer |
+| Akula 2400$ | 3 Heavy Destroyer, 3450$ | hạ hai rồi thua |
+| Piranha 650$ | 1 Heavy Destroyer, 1150$ | thua |

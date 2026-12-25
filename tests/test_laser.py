@@ -83,11 +83,12 @@ class SideLaser(unittest.TestCase):
 
     def test_apache_lock_as_measured_in_game(self):
         # Phep dien lai o tren khong khop Apache (loat hai ten lua). Do trong game that, bia 3000 mau: ban thuong 134 giay; khoa 46 hay 34 khung: 158 giay (cham hon!);
-        # khoa 20 den 24 khung voi laser 33 / nhip 24: 109 giay, tinh nhue 64 so voi 81. Muon doi cac so nay thi phai do lai bang game (docs/AUTO_TEST.md).
-        self.assertTrue(20 <= int(R['APLaserGapWH']['AttachEffect.DurationOverrides']) <= 24); self.assertEqual([(R[w]['Damage'], R[w]['ROF'], R[w]['Burst']) for w in ('APLaser', 'APLaserE')], [('33', '24', '2'), ('41', '24', '2')])
+        # khoa 20 den 24 khung voi laser 33 / nhip 24: 109 giay, tinh nhue 64 so voi 81. Muon doi nhip hay thoi gian khoa thi phai do lai bang game (docs/AUTO_TEST.md).
+        # Ban 143 chi ha sat thuong tinh nhue (41 con 34, ten lua 58 con 50) cho khop x1,4 cua MO, nhip va khoa giu nguyen; ban khong laser ha cung ti le.
+        self.assertTrue(20 <= int(R['APLaserGapWH']['AttachEffect.DurationOverrides']) <= 24); self.assertEqual([(R[w]['Damage'], R[w]['ROF'], R[w]['Burst']) for w in ('APLaser', 'APLaserE')], [('33', '24', '2'), ('34', '24', '2')])
 
     def test_infantry_damage_unchanged(self):
-        for l, dmg, rof in (('M1TwinLaser', 45, 27), ('M1TwinLaserE', 55, 24), ('APLaser', 42, 32), ('APLaserE', 50, 30)):
+        for l, dmg, rof in (('M1TwinLaser', 45, 27), ('M1TwinLaserE', 55, 24), ('APLaser', 42, 32), ('APLaserE', 42, 30)):
             w = R[l]; self.assertAlmostEqual(float(w['Damage']) / (int(w['ROF']) + 4), dmg / (rof + 4), delta=.06, msg=l)
 
     def test_wiring(self):

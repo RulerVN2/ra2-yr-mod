@@ -9,28 +9,45 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AIMOD = os.path.join(ROOT, 'mod', 'aimod.ini')
 MO, DONG = '; >>> tu sinh boi tools/make_ai_teams.py, dung sua tay', '; <<< het phan tu sinh'
 EU = ('Germans', 'French', 'British'); SOV = ('Russians', 'Confederation', 'Africans', 'Arabs'); ALL = ('Americans', 'Alliance') + EU
-NHOM = {'US': ('Americans',), 'PA': ('Alliance',), 'EU': EU, 'RU': ('Russians',), 'LA': ('Confederation',)}
+NHOM = {'US': ('Americans',), 'PA': ('Alliance',), 'EU': EU, 'RU': ('Russians',), 'LA': ('Confederation',)}; DA = ('Africans', 'Arabs')
 THAY = {
     'US': dict(E1='USRNGR', GGI='USTHNT', MTNK='USBDG', FV='USBRD', SREF='USSKYH', MGTK='USM1', ORCA='USF22', ROBO='USROBO', DOG='ADOG'),
-    'PA': dict(ORCA='BEAG', MTNK='PAMIZ', MGTK='PAMIZ', FV='PATNG', SREF='PAZEP', BFRT='PABFR', DOG='ADOG'), 'EU': dict(MTNK='EULNC', FV='EUBST', DOG='ADOG'), 'RU': dict(HTK='SVMDV', SHK='SVVOLT'), 'LA': dict(SUB='LTPRN')}
+    'PA': dict(ORCA='BEAG', MTNK='PAMIZ', MGTK='PAMIZ', FV='PATNG', SREF='PAZEP', BFRT='PABFR', DOG='ADOG'), 'EU': dict(MTNK='EULNC', FV='EUBST', ROBO='TNKD', DOG='ADOG'), 'RU': dict(HTK='SVMDV', SHK='SVVOLT'), 'LA': dict(SUB='LTPRN')}
 # Doi co Battle Fortress: xe cho linh khong co ban tuong duong, dung doi xe tang cap 3 voi kich ban cua doi "2 Battle Forts"
 PHAO_DAI = {'US': {'M': [(2, 'USM1'), (1, 'USSKYH'), (1, 'USLBK')], 'H': [(4, 'USM1'), (2, 'USSKYH'), (1, 'USLBK')]},
             'EU': {'M': [(2, 'EUPGS')], 'H': [(3, 'EUPGS'), (1, 'SREF')]}}
-VAT = {'PA': {'BFRT': 'PABFR'}, 'US': {'GAROBO': 'AMRADR', 'BFRT': 'USORBT', 'GATECH/BF': 'USORBT'}, 'EU': {'BFRT': 'GACWSP', 'GATECH/BF': 'GACWSP'}}
+VAT = {'PA': {'BFRT': 'PABFR'}, 'US': {'GAROBO': 'AMRADR', 'BFRT': 'USORBT', 'GATECH/BF': 'USORBT'}, 'EU': {'GAROBO': 'GAAIRC', 'BFRT': 'GACWSP', 'GATECH/BF': 'GACWSP'}}
 BF_GOC = '044091AC-G'
+# Bat ca muc De (ban 143): Mental Omega cung cho may De dung mot phan ba so doi, neu khong thi choi muc De khong bao gio gap quan moi.
 # Doi rieng cua phe: ten, phe, nha phai co, cap, quan, doi goc muon chien thuat, trong so
 THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, 'USTHNT'), (2, 'USMTR'), (1, 'USCMED')], '0617FC8C-G', 50),
         ('America Apaches', NHOM['US'], 'USORBT', 6, [(2, 'USAPCH')], '09B4F12C-G', 60),
         ('America Thunderbirds', NHOM['US'], 'GATECH', 9, [(2, 'USTHBD')], '0CAC9EFC-G', 50),
         ('America Laser Cruisers', NHOM['US'], 'GAYARD', 7, [(2, 'USLCR'), (1, 'DEST')], '0CA1E67C-G', 40),
-        ('Russia Molniya Group', NHOM['RU'], 'NATECH', 7, [(2, 'SVMLN'), (2, 'HYD')], '0CA18BAC-G', 50), ('Russia Akula Bombard', NHOM['RU'], 'SVURAL', 9, [(2, 'SVAKL')], '0EC2038C-G', 50),
+        ('Russia Molniya Group', NHOM['RU'], 'NAYARD', 7, [(2, 'SVMLN'), (2, 'HYD')], '0CA18BAC-G', 50), ('Russia Akula Bombard', NHOM['RU'], 'NAYARD', 9, [(2, 'SVAKL')], '0EC2038C-G', 50),
         ('Eastern Voevoda Group', ('Africans', 'Arabs'), 'NAYARD', 6, [(2, 'EBVVD'), (2, 'HYD')], '0CA18BAC-G', 50), ('Soviet Smoke Escort', SOV, 'NAYARD', 6, [(1, 'SVTMN'), (3, 'HYD')], '0CA18BAC-G', 30),
         ('Europe Prism Vessels', EU, 'GAYARD', 6, [(3, 'EUPRV'), (1, 'DEST')], '0CA1E67C-G', 45), ('Pacific Cryo Sharks', NHOM['PA'], 'GAYARD', 6, [(3, 'PACSH'), (1, 'DEST')], '0CA1E67C-G', 45),
         ('America Aegis Column', NHOM['US'], 'USLRLAB', 9, [(1, 'USAIT'), (3, 'USBDG'), (1, 'USLBK')], '0CABE7DC-G', 60),
         ('Europe Prism Troopers', EU, 'USARMY', 4, [(3, 'EUPRT'), (3, 'GGI')], '0617FC8C-G', 50),
         ('Europe Lancer Column', EU, 'GAAIRC', 5, [(4, 'EULNC'), (2, 'EUBST')], '0CABE7DC-G', 60),
         ('Pacific Tachira Assault', NHOM['PA'], 'PACRYO', 9, [(1, 'PATCF'), (2, 'PAMIZ'), (2, 'PATNG')], '0CABE7DC-G', 60),
-        ('Pacific Siege Column', NHOM['PA'], 'GAAIRC', 5, [(2, 'PAZEP'), (3, 'PAMIZ'), (2, 'PAFBK')], '0A6E210C-G', 60), ('Pacific Hwarang Squad', NHOM['PA'], 'GAAIRC', 4, [(4, 'PAGRN'), (3, 'E1')], '0617FC8C-G', 60), ('Pacific Frost Column', NHOM['PA'], 'GAAIRC', 5, [(3, 'PAFBK'), (4, 'PAMIZ')], '0A6E210C-G', 60)]
+        ('Pacific Siege Column', NHOM['PA'], 'GAROBO', 5, [(2, 'PAZEP'), (3, 'PAMIZ'), (2, 'PAFBK')], '0A6E210C-G', 60), ('Pacific Hwarang Squad', NHOM['PA'], 'GAAIRC', 4, [(4, 'PAGRN'), (3, 'E1')], '0617FC8C-G', 60), ('Pacific Frost Column', NHOM['PA'], 'GAAIRC', 5, [(3, 'PAFBK'), (4, 'PAMIZ')], '0A6E210C-G', 60),
+        # Ban 143: day AI dung moi don vi con bo quen. Doi hinh, dieu kien va muc uu tien theo doi tuong duong cua Mental Omega.
+        # Doi tau lay xuong dong tau lam dieu kien: ban do khong co bien thi khong bao gio goi, khoi chiem cho cua doi khac.
+        ('America SEAL Squad', NHOM['US'], 'AMRADR', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30), ('Allied SEAL Squad', NHOM['PA'] + EU, 'GAAIRC', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30),
+        ('America Humvee Raid', NHOM['US'], 'GAWEAP', 2, [(3, 'USHMV')], '0CA48EFC-G', 30), ('America PeaceTroopers', NHOM['US'], 'USORBT', 8, [(3, 'USPTRO'), (2, 'USTHNT'), (1, 'USCMED')], '0617FC8C-G', 50),
+        ('Allied Carrier Group', ALL, 'GAYARD', 9, [(1, 'CARRIER'), (1, 'AEGIS'), (2, 'DEST')], '0CAC330C-G', 40), ('Allied Dolphins', ALL, 'GAYARD', 6, [(2, 'DLPH'), (2, 'DEST')], '0CA1E67C-G', 30),
+        ('Europe Snipers', EU, 'USARMY', 5, [(2, 'SNIPE'), (3, 'E1'), (1, 'USCMED')], '0617FC8C-G', 40), ('Europe Radar Raid', EU, 'GAWEAP', 3, [(2, 'EURDT'), (2, 'EUBST')], '09B4FB7C-G', 30),
+        ('Europe Chrono Column', EU, 'GATECH', 8, [(2, 'EUCHT'), (3, 'EULNC')], '0CABE7DC-G', 50),
+        ('Pacific Loaded Tachira', NHOM['PA'], 'PACRYO', 9, [(1, 'PATCF'), (2, 'GGI'), (2, 'GHOST')], '07C257EC-G', 50),
+        ('Russia Boris', NHOM['RU'], 'NATECH', 9, [(1, 'BORIS'), (2, 'SVFLMT')], '09B52C8C-G', 50), ('Eastern Boris', DA, 'EBNHRT', 9, [(1, 'BORIS'), (2, 'SVFLMT')], '09B52C8C-G', 50),
+        ('Latin Boris', NHOM['LA'], 'LTWLAB', 9, [(1, 'BORIS'), (2, 'SVBRAND')], '09B52C8C-G', 50), ('Russia Flame Troopers', NHOM['RU'], 'SVCOMM', 5, [(4, 'SVFLMT'), (5, 'E2')], '0F71A013-G', 40),
+        ('Soviet Morzh Assault', NHOM['RU'] + DA, 'NARADR', 5, [(3, 'SVMRZ')], '0C31CA7C-G', 50), ('Soviet Morzh Siege', NHOM['RU'] + DA, 'NARADR', 8, [(2, 'SVMRZ'), (2, 'V3')], '0CA1683C-G', 40),
+        ('Latin Morzh Assault', NHOM['LA'], 'NARADR', 5, [(3, 'SVMRZL')], '0C31CA7C-G', 50), ('Latin Morzh Siege', NHOM['LA'], 'LTWLAB', 8, [(2, 'SVMRZL'), (2, 'LTVUL')], '0CA1683C-G', 40),
+        ('Russia Demolition Truck', NHOM['RU'], 'NARADR', 10, [(1, 'DTRUCK')], '0CACCB7C-G', 40), ('Latin Blast Runners', NHOM['LA'], 'NARADR', 10, [(2, 'SVBRN')], '0CACCB7C-G', 40),
+        ('Eastern Warhead Carrier', ('Arabs',), 'NARADR', 10, [(1, 'SVWHC')], '0CACCB7C-G', 40), ('Europe Tank Destroyers', ('French', 'British'), 'GAWEAP', 5, [(3, 'TNKD'), (2, 'EUBST')], '0CABE7DC-G', 50)]
+# May khong can biet mua: do an cap cong nghe moi co, xe va tau cho linh (may khong do bo), don vi chua ai co
+KHONG_DAY = {'YURI', 'PTROOP', 'CIVAN', 'CCOMAND', 'SAPC', 'LCRF', 'SHAD'}
 
 
 def read(p, o=None):
@@ -70,6 +87,17 @@ def broken(ai, D):
     return r
 
 
+def forgotten(ai, D):
+    """{phe: don vi mua duoc ma khong doi nao cua may goi toi}"""
+    r = {}
+    for side, houses in ((1, ALL), (2, SOV)):
+        for h in houses:
+            co = {u for _, f in triggers(ai, side, (h,)) for t in (f[1], f[14]) for _, u in units(ai, t)}
+            m = [u for l in ('InfantryTypes', 'VehicleTypes', 'AircraftTypes') for u in dict.fromkeys(D[l].values()) if buyable(D, u, h) and int(D[u]['TechLevel']) <= 10 and u not in co | KHONG_DAY]
+            if m: r[h] = m
+    return r
+
+
 def generate(ai, D):
     n = [0]; doi, quan, kb, moi = {}, {}, [], []
     def ma(): n[0] += 1; return f'0F71B{n[0]:03X}-G'
@@ -101,7 +129,7 @@ def generate(ai, D):
                 kb.append(f"{k if not i else ma()}={','.join(x)}")
     for ten, houses, nha, cap, ds, goc, w in THEM:
         doi[ten] = (ma(), goc, quan.setdefault(tuple(ds), ma()), ten)
-        kb += [f"{ma()}={ten} {h},{doi[ten][0]},{h},{cap},1,{nha},01000000030{'0' * 53},{w}.000000,10.000000,70.000000,1,0,{2 if houses[0] in SOV else 1},0,<none>,0,1,1" for h in houses]
+        kb += [f"{ma()}={ten} {h},{doi[ten][0]},{h},{cap},1,{nha},01000000030{'0' * 53},{w}.000000,10.000000,70.000000,1,0,{2 if houses[0] in SOV else 1},0,<none>,1,1,1" for h in houses]
     o = [MO, '[AITriggerTypes]'] + kb + ['', '[TaskForces]'] + [f'+={i}' for i in quan.values()] + ['', '[TeamTypes]'] + [f'+={d[0]}' for d in doi.values()] + ['']
     for ds, i in quan.items(): o += [f'[{i}]', 'Name=' + ', '.join(f'{x} {u}' for x, u in ds)] + [f'{j}={x},{u}' for j, (x, u) in enumerate(ds)] + ['Group=-1', '']
     for i, goc, tf, ten in doi.values(): o += [f'[{i}]'] + [f'{a}=' + {'Name': ten, 'TaskForce': tf}.get(a, b) for a, b in ai[goc].items()] + ['']
@@ -114,4 +142,4 @@ if __name__ == '__main__':
         s = re.sub(rf'(?s)\n*{re.escape(MO)}.*?{re.escape(DONG)}\n', '\n', s); open(AIMOD, 'w', encoding='utf8').write(s)
         khoi = generate(read(AIMOD, read(aim)), D); open(AIMOD, 'w', encoding='utf8').write(s.rstrip() + '\n\n' + khoi)
     b = broken(read(AIMOD, read(aim)), D); print(len(b), 'kich ban hong'); [print(' ', *x) for x in b]
-    sys.exit(bool(b))
+    q = forgotten(read(AIMOD, read(aim)), D); print('khong ai day:', q or 'het'); sys.exit(bool(b or q))

@@ -34,7 +34,7 @@
 | Prism Vessel và Cryo Shark ở bờ, gặp 2 Heavy Rhino và 4 Conscript | 2300$ / 2040$ | hạ 4 Conscript và 1 Heavy Rhino, mất cả hai (38, 91) |
 | 2 Akula nhận lệnh bắn 2 nhà điện trên bờ | | cả hai nhà điện sập (28, 32) |
 
-Khi đo còn thấy cụm khói `HTRKPUFF` của bản gốc có tâm xanh lá trên thân tàu, nên `FlakTWH` đổi sang `SMKPUFF`. Chưa đo cấp tinh nhuệ và chưa xem AI tự mua bốn tàu này.
+Khi đo còn thấy cụm khói `HTRKPUFF` của bản gốc có tâm xanh lá trên thân tàu, nên `FlakTWH` đổi sang `SMKPUFF`. Cấp tinh nhuệ xem `VETERANCY.md`; máy tự mua cả bốn tàu (bản 143, `AUTO_TEST.md`).
 
 # Tuman và Voevoda (bản 140)
 
@@ -69,4 +69,4 @@ Cả hai cần Naval Shipyard và Radar.
 | Thuỷ lôi cách Destroyer 1,5 ô | nổ ngay; Destroyer còn sống |
 | 5 Conscript lên Tuman trên bờ | tàu lướt lên cạn, cả 5 lính lên tàu; nhấn Deploy thì cả 5 xuống |
 
-Chưa đo cấp tinh nhuệ và chưa xem AI tự mua hai tàu này.
+Voevoda tinh nhuệ xem `VETERANCY.md` (Tuman không gây sát thương nên không đo); máy tự mua cả hai tàu (bản 143, `AUTO_TEST.md`).
