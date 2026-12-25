@@ -13,7 +13,7 @@ def doc(ten):
 
 
 R, A = doc('rulesmod.ini'), doc('artmod.ini')
-VXL = 'aldes aldeswo aldestur allct allcttur alcvn alcvnwo alasw alhrn'.split()
+VXL = 'aldes aldeswo aldestur allct allcttur alcvn alcvnwo alasw alhrn alags'.split()
 
 
 def tep(ten):
@@ -30,7 +30,7 @@ class HaiQuan(unittest.TestCase):
     def test_du_tep(self):
         for t in VXL:
             for d in ('vxl', 'hva'): self.assertTrue(os.path.exists(os.path.join(G, 'assets', 'allied', f'{t}.{d}')), t)
-        for u, t in (('DEST', 'aldes'), ('CARRIER', 'alcvn'), ('LCRF', 'allct')):
+        for u, t in (('DEST', 'aldes'), ('CARRIER', 'alcvn'), ('LCRF', 'allct'), ('AEGIS', 'alags')):
             self.assertEqual(R[u]['Image'].lower(), t); a = A[t.upper()]; self.assertEqual(a['Voxel'], 'yes')
             for k in ('CameoPCX', 'AltCameoPCX'):
                 b = tep(a[k]); w = struct.unpack_from('<4H', b, 4); self.assertEqual((w[2] - w[0] + 1, w[3] - w[1] + 1), (60, 48))

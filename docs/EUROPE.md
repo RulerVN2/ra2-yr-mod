@@ -240,3 +240,8 @@ Theo ý tác giả: chỉ cầm súng chống tăng và chỉ dùng vũ khí đ�
 - **Hình:** `tools/make_ggi.py` ghép nửa người lúc hạ súng của sprite gốc lên đôi chân đang đứng, đi, bắn; vẽ lại ống phóng ở các khung chết, reo mừng, xếp bao cát. Cùng cách với các bản GGI vác tên lửa phổ biến trong cộng đồng, nhưng tự dựng, không lấy file của mod khác.
 - **`ggi.shp` không nằm trong repo** vì là hình gốc của game đã sửa (giống `ltnk*`), chỉ đi kèm bản đóng gói. Tự tạo: `python3 tools/make_ggi.py <ggi.shp gốc> <ggi.shp ra>`. Thiếu file này thì game dùng hình gốc.
 - Cameo Tactical Chrono Shift từ bản 120 là cameo gốc của game (`CHROICON`).
+
+## Intruder (ID `ORCA`, bản 137)
+- Hình riêng `EUITR` thay hình gốc của game: máy bay cất cánh ngắn, cánh vai cụp xuống, cửa hút lớn hai bên, một đuôi đứng, bốn giá treo. Cỡ 79 x 55 x 23, mốc Harrier của Mental Omega 79 x 52 x 16, hình gốc 51 x 41 x 14.
+- Chỉ đổi hình và cameo. Giá 1200$, máu 150, tên lửa 150 giữ nguyên.
+- Dựng lại: `python3 tools/make_allied_jets.py <normals.json> <thư mục> euitr`, `to_khoi.py` hệ số .9.

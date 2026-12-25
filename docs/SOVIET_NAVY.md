@@ -5,7 +5,7 @@ Cả ba phe Liên Xô dùng chung. Đổi hình và cameo, **giữ nguyên giá,
 | Đơn vị | Model | Điểm chính | Mốc Mental Omega (dài x rộng x cao) | Của mod |
 |---|---|---|---|---|
 | **Typhoon Attack Sub** (`SUB`) | `svsub` | thân dẹt đôi, mười nắp ống phóng trước tháp, tháp chỉ huy bậc thang, hai chân vịt trong vòng | Typhoon 96 x 33 x 38 | 97 x 31 x 38 |
-| **Sea Scorpion** (`HYD`) | `svhyd`, `svhydtur` | xuồng có hai phao bên, tháp flak đôi xoay được | Seawolf 74 x 55 x 33 | 76 x 34 x 37 |
+| **Sea Scorpion** (`HYD`) | `svhyd`, `svhydtur` | xuồng có hai phao bên, tháp flak đôi xoay được | Seawolf 74 x 55 x 33 | 76 x 50 x 37 (bản 137 nới hai phao ra bằng tay đỡ, trước đó rộng 34) |
 | **Dreadnought** (`DRED`) | `svdrd`, `svdrdwo`, `svdms` | boong mũi dài, hai tên lửa cỡ lớn, tháp chỉ huy như pháo đài, đai giáp hai bên, ống tên lửa dự trữ dọc mạn | Kuznetsov 149 x 43 x 50 | 168 x 47 x 69 |
 | **Armored Transport** (`SAPC`) | `svtrs` | tàu đệm khí kiểu Zubr: khoang hàng dài, cửa mũi, sáu quạt nâng, ba quạt đẩy | Zubr 109 x 69 x 40 | 102 x 62 x 44 |
 

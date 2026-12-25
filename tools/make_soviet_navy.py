@@ -1,6 +1,6 @@
 """Hai quan Lien Xo (ban 135), tac tu dau; dang theo tau cung loai cua game goc, chi tiet theo tau that cua Nga
 svsub  Typhoon Attack Sub: than doi det, hai hang nap ong phong truoc thap, thap chi huy bac thang, hai chan vit trong vong.
-svhyd  Sea Scorpion: xuong cao toc ba than, buong lai kinh vat, thap phao flak doi xoay duoc (svhydtur).
+svhyd  Sea Scorpion: xuong cao toc ba than, hai phao ben dang rong bang tay do (rong 50 nhu Seawolf cua Mental Omega), buong lai kinh vat, thap phao flak doi xoay duoc (svhydtur).
 svdrd  Dreadnought (lam lai ban 136): than rong co dai giap, hai ten lua co lon tren gia nghieng, thap chi huy nhu phao dai, ong ten lua du tru doc hai man, ong khoi lon, ra-da dia; ban wo la khi ten lua da phong.
 svdms  ten lua cua Dreadnought, cung khoi voi qua nam tren gia.
 svtrs  Armored Transport: tau dem khi, khoang hang dai, sau quat nang hai ben, cua do bo, ba quat day.
@@ -60,14 +60,16 @@ def tau_ngam():
 
 # ---------------------------------------------------------------- Sea Scorpion
 def bo_cap():
-    f, y, z = p = grid(38, 38, 19, 0, 40); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
-    hb = I(f, [-37, -34, -8, 10, 24, 33, 37.5], [9.6, 10.4, 11, 10, 6.6, 2.6, .3]); dk = I(f, [-37, 0, 16, 37], [11.4, 12, 14, 18.4]); w = hb * I(z, [0, 5, 9, 18], [.55, .86, 1, 1.04]); q = (a < w) & (z < dk) & (f > -37) & (f < 26 + z * .7)
+    f, y, z = p = grid(38, 38, 26, 0, 40); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
+    hb = I(f, [-37, -34, -8, 10, 24, 33, 37.5], [10.8, 11.8, 12.4, 11.2, 7.2, 2.8, .3]); dk = I(f, [-37, 0, 16, 37], [11.4, 12, 14, 18.4]); w = hb * I(z, [0, 5, 9, 18], [.55, .86, 1, 1.04]); q = (a < w) & (z < dk) & (f > -37) & (f < 26 + z * .7)
     put(q, X2); h = q & (a > w - 1.2); put(h & (z < 8) & (z > 3), X3); put(q & (z < 2.6), DEN); put(q & (z > 2.6) & (z < 4), 19); put(h & (abs(z - 8.4) < .5), X1); s = q & (z > dk - .9) & (a < w - .8); put(s, TOI); put(h & (z > dk - 2.4) & (f > 2), 19); put(h & (z > dk - .9), K1)
     for x in (-24, -10, 6, 18): put(h & (abs(f - x) < .3) & (z > 4), TOI)
     sao(put, h, 20.4, 9.6, f, z, 2.7); put(h & (abs(f - 30) < 1.3) & (abs(z - 13) < 1.1), DEN)
     # hai phao ben, tay do
-    c = a - 14.4; fw = np.clip((13 - f) / 20, 0, 1)**.7 * np.where(f < -28, .84, 1); top = 7.6 + np.clip(f - 2, 0, 11) * .22; q = (abs(c + np.clip(f + 4, 0, 20) * .05) < 2.7 * fw * I(z, [0, 3, 6.4, 8.6], [.6, 1, .95, .6])) & (f > -33) & (f < 13) & (z < top); put(q, X2); put(q & (z < 2.2), DEN); put(q & (z > top - 1), K1); put(q & (z > 3.6) & (z < 5.2) & (c > .5) & (f > -31), 19); put(q & (f < -32) & (abs(c) < 1.5) & (z > 3) & (z < 6), DEN)
-    for x in (-24, -4): put((abs(f - x) < 3 - abs(z - 9.4) * .4) & (a > 8) & (a < 13.4) & (abs(z - 7.6 - np.clip(13 - a, 0, 5) * .4) < 1.1), K3)
+    c = a - 21.2; fw = np.clip((24 - f) / 26, 0, 1)**.62 * np.where(f < -30, .84, 1); top = 8.4 + np.clip(f + 2, 0, 24) * .14; w2 = 3.6 * fw * I(z, [0, 3, 6.8, 9.4], [.55, 1, .96, .62]); q = (abs(c) < w2) & (f > -35) & (f < 24) & (z < top); put(q, X2); put(q & (z < 2.2), DEN); put(q & (z > top - 1), K1); k = q & (abs(c) > w2 - 1.1); put(k & (z > 4) & (z < 5.8) & (c > 0) & (f > -33) & (f < 18), 19); put(q & (f < -34) & (abs(c) < 1.9) & (z > 3) & (z < 6.4), DEN)
+    for x in (-22, -6, 10): put(k & (abs(f - x) < .35) & (z > 2.4), TOI)
+    for x0, x1 in ((-29, -16), (-9, 4)):                                                                          # hai tay do rong moi ben, mat vat, nep toi
+        zt = 12.2 - np.clip(a - 10, 0, 12) * .3; g = (f > x0 + np.clip(a - 10, 0, 9) * .16) & (f < x1 - np.clip(a - 10, 0, 9) * .16) & (a > 9) & (a < 21) & (z < zt) & (z > zt - 3.4); put(g, K3); put(g & (z > zt - .9), K2); put(g & (z > zt - .9) & (abs(f - (x0 + x1) / 2) < 2.6) & (a > 13) & (a < 17.4), 19); put(g & (z > zt - .9) & (abs(a - 18) < .4), TOI)
     # mui: neo, tang; buong lai vat mat
     put((np.hypot(f - 28, y) < 1.4) & (z > 14) & (z < dk + 1.6), X1); put(s & (abs(f - 23.4) < .5) & (a < 5), K1)
     q = hop(put, p, 2, 21, -8, 8, 11, 16.6, .1, (K1, K2, K3)); e = np.clip(z - 16, 0, 9); q = (f > 3.4 + e * .1) & (f < 17 - e * .75) & (a < 6.8 - e * .22) & (f + a < 21 - e * .8) & (z > 16) & (z < 23.6); put(q, K2); o = (a > 5.7 - e * .22) | (f > 15.8 - e * .75) | (f + a > 19.6 - e * .8)

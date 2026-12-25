@@ -290,6 +290,7 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 - Bị phá thì lò phản ứng rò rỉ: nổ nhẹ 65, phóng xạ 80 (Nuwa Cannon cũng vậy).
 - So với gói gốc của chủ mod: bỏ khiên ERA 350 máu, hiệu ứng làm mềm giáp 25% và diệt lính trong nhà, vì cộng dồn thì quá mạnh so với Nuwa Cannon; giữ giá, máu, mã `EBSVG`.
 - Hình tự dựng (`tools/make_svarog.py`, rồi `tools/blender/to_khoi.py` hệ số .95). Model trong gói dài khoảng 50 đơn vị và dùng bảng màu khác nên vào game sẽ nhỏ và sai màu. Loa giảm giật rộng 20% thân xe, hơn mức 15% của xe tăng, vì khẩu pháo lớn là nét riêng của xe này.
+- Bản 137 thu còn 90% (hệ số trong `tools/fit_units.py`): 92 x 50 x 45, mốc Nuwa Cannon của Mental Omega 73 x 47 x 33.
 - Xác nổ hai kiểu, pháo bật khỏi bệ: thêm `xac` vào lệnh rồi `make_wrecks.py`. Đạn, vệt và vụ nổ: `tools/make_svarog_fx.py`. Âm thanh `SVSvarogAttack`, `SVSvarogImpact`. Giọng nói mượn Apocalypse.
 - Cameo từ tranh của chủ mod (`tools/cameo_src/svarog.jpg`).
 - Máy tính Eastern Bastion có Nuclear Heart thì gọi đội một Svarog Cannon và hai Bogatyr.
@@ -354,6 +355,7 @@ Xe tăng hạng nặng Tier 3 theo tranh và khối mẫu của chủ mod. "Garr
 - Xe nổ thì Firebrand có 90% cơ hội thoát ra, cựu binh 95%, tinh nhuệ 100%. Xe lên cấp thì người trong xe cũng lên theo.
 - **Thay chỗ Apocalypse:** từ bản 108 Latin Union không đóng được Apocalypse, giống Mental Omega. Hai đội Apocalypse của máy tính Latin đổi thành bốn Iron Garra (khó) và một Iron Garra (vừa).
 - Máy tính Latin Union có Latin War Lab còn gọi đội hai Iron Garra và ba Firebrand; Firebrand của máy chạy bộ, không tự lên xe.
+- Bản 137 thu còn 90%: 94 x 51 x 52, mốc Catastrophe Tank của Mental Omega 75 x 48 x 22.
 - Hình: `tools/make_irongarra.py`, rồi `tools/blender/to_khoi.py` hệ số .95. Cameo: `tools/cameo_src/irongarra.jpg` kèm mặt nạ. Âm thanh `LTGarraAttack`. Giọng nói và tiếng động cơ mượn Apocalypse.
 - Kiểm tra: `tests/test_irongarra.py`. Chưa thử trong game.
 

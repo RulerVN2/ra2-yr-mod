@@ -53,10 +53,10 @@ class IronGarra(unittest.TestCase):
 
     def test_muzzles_sit_on_the_model(self):
         import make_irongarra as M
-        r = lambda *v: ','.join(str(round(6.034 * x)) for x in v); self.assertEqual((P['PrimaryFireFLH'], P['SecondaryFireFLH'], P['AlternateFLH0']), (r(M.GF, 0, M.GZ), r(M.RF + 2, M.RY, M.RZ), r(M.FF, M.FY, M.FZ)))
-        q, V = points(F('latin', 'ltmsttur.vxl')); self.assertLess(abs(q[:, 0].max() - M.GF), 1); C = np.array([v[0] for v in V.values()]); red = q[np.isin(C, (201, 202))]; self.assertEqual({(y > M.RY, z > M.RZ) for y, z in red[:, 1:]}, {(a, b) for a in (False, True) for b in (False, True)})
+        r = lambda *v: ','.join(str(round(round(6.034 * x) * .9)) for x in v); self.assertEqual((P['PrimaryFireFLH'], P['SecondaryFireFLH'], P['AlternateFLH0']), (r(M.GF, 0, M.GZ), r(M.RF + 2, M.RY, M.RZ), r(M.FF, M.FY, M.FZ)))
+        q, V = points(F('latin', 'ltmsttur.vxl')); self.assertLess(abs(q[:, 0].max() - M.GF * .9), 1); C = np.array([v[0] for v in V.values()]); red = q[np.isin(C, (201, 202))]; self.assertEqual({(y > M.RY * .9, z > M.RZ * .9) for y, z in red[:, 1:]}, {(a, b) for a in (False, True) for b in (False, True)})
         for i in range(4): f, y, z = (float(v) / 6.034 for v in P[f'SecondaryFireFLH.Burst{i}'].split(',')); self.assertLess(np.linalg.norm(red - (f, y, z), axis=1).min(), 1.5, 'moi ten lua ra tu mot ong')
-        self.assertLess(np.linalg.norm(q - (M.FF, M.FY, M.FZ), axis=1).min(), 2, 'lua phun ra tu ong canh nong')
+        self.assertLess(np.linalg.norm(q - np.array((M.FF, M.FY, M.FZ)) * .9, axis=1).min(), 2, 'lua phun ra tu ong canh nong')
 
     def test_colours_and_size(self):
         for n in ('ltmst.vxl', 'ltmsttur.vxl'): self.assertFalse({v[0] for v in points(F('latin', n))[1].values()} & set(range(204, 256)), 'mau hong cua bang mau goc')

@@ -6,6 +6,7 @@ pacst      Cryo Strike: vong ngam xanh chum lai, dau dan cryo roi xuong;  pacbu 
 pabmm / pabmh  bui bang o dau phat va cho trung cua tia Cryo
 pagmz      khoi o mieng sung phong luu cua Hwarang
 paice      bong tuyet nho ben phai don vi dang bi lanh (khong trum len than);  pachl  hoi bang khi dan cryo trung;  pafrz  linh chet cong thanh khoi bang roi vo
+pacmb      ten lua Cryo cua Black Eagle no
 Chay: python3 tools/make_pacific_fx.py assets/pacific
 """
 import sys
@@ -84,16 +85,17 @@ def tinh_the(f, x, y, cx, cy, w, h, nghieng, o=BANG, k=1.):
     """mot tinh the bang nhon: ba mat sang, vua, toi"""
     v = (cy - y) / h; m0 = (v >= 0) & (v <= 1); c = cx + nghieng * v * h; u = (x - c) / (w * np.interp(v, [0, .25, 1], [.72, 1, .06])); m = m0 & (abs(u) <= 1); lt = np.where(u < -.25, .98, np.where(u < .3, .68, .40)) * k - .10 * (1 - v); f[m] = muc(o, lt)[m]; e = m0 & (abs(u) > 1) & (abs(x - c) < w * np.interp(v, [0, .25, 1], [.72, 1, .06]) + 1); f[e] = 6
 
-def no_bang(R=2., N=26):
-    W, H = int(R * 130), int(R * 118); cy = H / 2 - R * SY - 10; x, y = grid(W, H); y = y - cy; r = np.hypot(x / SX, y / SY); g = np.hypot(x / SX**2, y / SY**2) / np.maximum(r, .01); D = np.random.default_rng(8).random((H, W)); G = np.random.default_rng(21); A = [(i * 2.39996, ((i + .5) / 26)**.5, G.uniform(.7, 1.25), G.uniform(-.2, .2)) for i in range(26)]; out = []
+def no_bang(R=2., N=26, co=1.):
+    """co: co cum suong va chop trang, ban nho cho ten lua Black Eagle"""
+    W, H = int(R * 130), int(R * 118); cy = H / 2 - R * SY - 10 if co == 1 else 6; x, y = grid(W, H); y = y - cy; r = np.hypot(x / SX, y / SY); g = np.hypot(x / SX**2, y / SY**2) / np.maximum(r, .01); D = np.random.default_rng(8).random((H, W)); G = np.random.default_rng(21); A = [(i * 2.39996, ((i + .5) / 26)**.5, G.uniform(.7, 1.25), G.uniform(-.2, .2)) for i in range(26)]; out = []
     for k in range(N):
         t = k / (N - 1); f = np.zeros((H, W), np.uint8); q = (R + .25) * ease(t * 1.7); v = np.clip(1 - abs(r - q) / (.05 + .22 * (1 - t)), 0, 1) * (1 - t)**.7; m = v > .30 + .5 * D; f[m] = muc(BANG, .5 + .5 * v)[m]
         for a, s, z, w in sorted(A, key=lambda p: p[1] * np.sin(p[0])):       # suong toe thap ra moi phia
-            c = R * s * ease(t * 2); hat(f, x, y, D * .95, SX * c * np.cos(a) * 1.02, SY * c * np.sin(a) - 7 * z * ease(t * 1.4), (6 + 11 * ease(t * 1.6)) * z, BANG, 1.05 - .45 * t, .95 * (1 - t)**1.1)
+            c = R * s * ease(t * 2); hat(f, x, y, D * .95, SX * c * np.cos(a) * 1.02, SY * c * np.sin(a) - 7 * z * ease(t * 1.4), (6 + 11 * ease(t * 1.6)) * z * co, BANG, 1.05 - .45 * t, .95 * (1 - t)**1.1)
         for i in range(22):                                                  # manh bang vang
             a, s, h = i * 2.39996 + .4, 13 + 23 * ((i * 7) % 11) / 11, 10 + 27 * ((i * 5) % 7) / 7; X = SX * R * .85 * ease(t * 1.5) * np.cos(a) * s / 36; Y = SY * R * .85 * ease(t * 1.5) * np.sin(a) * s / 36 - h * 4 * t * (1 - t) * 1.5
             if t < .8: m = abs(x - X) + abs(y - Y) * .8 < 2.6 * (1 - t * .6); f[m] = 60 if i % 3 else 50
-        if k < 5: hat(f, x, y, D * .5, 0, -6, 34 - 5 * k, BANG, 1.25, 1)
+        if k < 5: hat(f, x, y, D * .5, 0, -6, (34 - 5 * k) * co, BANG, 1.25, 1)
         f[:1] = f[-1:] = 0; f[:, :1] = f[:, -1:] = 0; out.append(f)
     return out
 
@@ -190,5 +192,5 @@ def phut(N=7, W=40, H=34):
 
 if __name__ == '__main__':
     o = sys.argv[1]; chi = set(sys.argv[2:]); open(f'{o}/pafx.pal', 'wb').write((palette() / 255 * 63).round().astype(np.uint8).tobytes())
-    for n, fn in (('palch', lambda: phong(6)), ('palcc', lambda: phong(1, True)), ('parnm', ngam), ('parka', lambda: roi(1)), ('parkb', lambda: roi(-1)), ('pacst', cryo), ('pacsu', lambda: cryo(2.5)), ('pacbu', no_bang), ('pacbs', lambda: no_bang(2.5)), ('pacfd', dong), ('pacfs', lambda: dong(2.5)), ('paice', tuyet), ('pachl', hoi), ('pafrz', linh), ('parht', no_dat), ('pabmm', lambda: bui(6, 2.6, 4, 1.15)), ('pabmh', lambda: bui(9, 3.6, 10, 1.1)), ('pagmz', phut)):
+    for n, fn in (('palch', lambda: phong(6)), ('palcc', lambda: phong(1, True)), ('parnm', ngam), ('parka', lambda: roi(1)), ('parkb', lambda: roi(-1)), ('pacst', cryo), ('pacsu', lambda: cryo(2.5)), ('pacbu', no_bang), ('pacbs', lambda: no_bang(2.5)), ('pacmb', lambda: no_bang(.8, 20, .55)), ('pacfd', dong), ('pacfs', lambda: dong(2.5)), ('paice', tuyet), ('pachl', hoi), ('pafrz', linh), ('parht', no_dat), ('pabmm', lambda: bui(6, 2.6, 4, 1.15)), ('pabmh', lambda: bui(9, 3.6, 10, 1.1)), ('pagmz', phut)):
         if not chi or n in chi: shp(f'{o}/{n}.shp', fn())

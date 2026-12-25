@@ -23,7 +23,7 @@ class Missiles(unittest.TestCase):
         for p in SHARED: self.assertIn(R[p]['Image'].removesuffix('E') if R[p]['Image'].endswith('E') else R[p]['Image'], ART, p)
 
     def test_elite_weapons_leave_a_red_trail(self):
-        E = 'MissileLauncherE HoverMissileE USHoverE USATE USLBMissileE APSalvoE APSalvoLE F22MissileE F22MissileLE MedusaE MaverickE Maverick2E Maverick3E SVKrechetMissileE'.split()
+        E = 'MissileLauncherE HoverMissileE USHoverE USATE USLBMissileE APSalvoE APSalvoLE F22MissileE F22MissileLE MedusaE MaverickE Maverick3E SVKrechetMissileE'.split()
         for w in E: self.assertEqual(A[R[R[w]['Projectile']]['Image']]['LineTrailColor'], RED, w)
 
     def test_launch_flash_and_smoke(self):
@@ -34,7 +34,7 @@ class Missiles(unittest.TestCase):
         self.assertEqual((R['MammothTusk']['Anim'], R['MammothTusk']['Projectile']), ('MSLFRS', 'SVSeeker'))
 
     def test_only_looks_changed(self):
-        for w in ('HoverMissile', 'CRMissileLauncher', 'Medusa', 'MaverickE', 'Maverick2E', 'Maverick3', 'Maverick3E', 'MammothTusk'): self.assertLessEqual(set(R[w]) - {'Report', 'Damage', 'ROF'}, {'Anim', 'Projectile', 'Image'}, w)
+        for w in ('HoverMissile', 'CRMissileLauncher', 'Medusa', 'MaverickE', 'Maverick3', 'Maverick3E', 'MammothTusk'): self.assertLessEqual(set(R[w]) - {'Report', 'Damage', 'ROF', 'Burst', 'Burst.Delays'}, {'Anim', 'Projectile', 'Image'}, w)
 
 
 if __name__ == '__main__':

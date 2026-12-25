@@ -12,7 +12,8 @@ from polish_abrams import load, save
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); SO = os.path.join(ROOT, 'tools', 'fit_units.json')
 # he so phong: than ke ca thap va bien the. Moc: xe cung vai trong cac mod lon dai 60-85 don vi, xe phong drone dai hon han
-CO = {'usbdg': 1.12, 'usbrd': 1.18, 'ushmv': 1.25, 'uslbk': 1.12, 'usm1': 1.08, 'usskyh': 1.45, 'usskyd': 1.5, 'usskyb': 1.3, 'usrob': 1.08, 'usf22': 1.12, 'eupgs': 1.22, 'usthbd': 1.25, 'svbrn': 1.15}
+CO = {'usbdg': 1.12, 'usbrd': 1.18, 'ushmv': 1.25, 'uslbk': 1.12, 'usm1': 1.08, 'usskyh': 1.45, 'usskyd': 1.5, 'usskyb': 1.3, 'usrob': 1.08, 'usf22': 1.12, 'eupgs': 1.22, 'usthbd': 1.25, 'svbrn': 1.15,
+      'ebsvg': .9, 'ltmst': .9}                                    # ban 137: hai xe phao cap 3 dai hon xe cung loai cua Mental Omega (Nuwa Cannon 73, Catastrophe 75), thu mot phan muoi
 MY = ('usa_t1', 'usa_t2', 'usa_t3', 'allied')                       # do My va Dong Minh sang hon, ha manh hon do Xo Viet
 
 def heso(n): return next((s for k, s in CO.items() if n.startswith(k)), 1)
@@ -69,7 +70,7 @@ def art(text, cu):
     out, s, ten = [], 1, None
     for l in text.split('\n'):
         if m := re.match(r'\[(\w+)\]', l): ten = m[1].lower(); k = heso(ten); s = k / cu.get(ten, 1); cu.update({ten: k} if k != 1 else {})
-        elif s != 1 and (m := re.match(r'((?:LaserTrail\d+\.|Elite)?\w*FLH(?:\.Burst\d+)?=)([-\d, ]+)(.*)$', l)): l = m[1] + ','.join(str(round(float(v) * s)) for v in m[2].strip().split(',')) + (' ' + m[3] if m[3] else '')
+        elif s != 1 and (m := re.match(r'((?:LaserTrail\d+\.|Elite)?\w*FLH\d*(?:\.Burst\d+)?=)([-\d, ]+)(.*)$', l)): l = m[1] + ','.join(str(round(float(v) * s)) for v in m[2].strip().split(',')) + (' ' + m[3] if m[3] else '')
         out.append(l)
     return '\n'.join(out)
 

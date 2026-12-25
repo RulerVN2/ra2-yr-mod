@@ -1,9 +1,15 @@
 {
 "art": {
+"ebsvg": 0.9,
+"ebsvgdi2": 0.9,
+"ebsvgdie": 0.9,
 "eupgs": 1.22,
 "eupgsc": 1.22,
 "eupgsi": 1.22,
 "eupgsw": 1.22,
+"ltmst": 0.9,
+"ltmstdi2": 0.9,
+"ltmstdie": 0.9,
 "svbrn": 1.15,
 "usbdg": 1.12,
 "usbdgdi2": 1.12,
@@ -59,8 +65,12 @@
 "fe1ba96a1f97b645",
 1
 ],
+"alags": [
+"c1d4e45ee4eb65d6",
+1
+],
 "alasw": [
-"052f23ec90e138d6",
+"686af4fe534cfb19",
 1
 ],
 "alcmn": [
@@ -124,8 +134,8 @@
 1
 ],
 "ebsvg": [
-"6635ef02b8f006ea",
-1
+"60e471afa047ed07",
+0.9
 ],
 "eubst": [
 "97acb789a391c009",
@@ -171,6 +181,10 @@
 "12d27733f5559245",
 1
 ],
+"euitr": [
+"bbb959ec73ab027e",
+1
+],
 "eulnc": [
 "9a2f3d8103577a19",
 1
@@ -212,12 +226,12 @@
 1
 ],
 "ltmst": [
-"9649238f10dd3ceb",
-1
+"a0aa345d4e3468b8",
+0.9
 ],
 "ltmsttur": [
-"affe4765350b6aaf",
-1
+"5558f5c6527f0064",
+0.9
 ],
 "ltnap": [
 "3c02f00606ddfc6d",
@@ -247,8 +261,16 @@
 "da685788fe80a481",
 1
 ],
+"pabeg": [
+"ce341980f6d34fa1",
+1
+],
 "pabfr": [
 "460c919b0da4b74e",
+1
+],
+"pacrm": [
+"c433e1256a557067",
 1
 ],
 "pafbk": [
@@ -360,11 +382,11 @@
 1
 ],
 "svhyd": [
-"94e41b4dd3539f55",
+"a297a29ad1ad802d",
 1
 ],
 "svhydtur": [
-"0fa94c4993e7e6c7",
+"e4dff7049f01a0ea",
 1
 ],
 "svkrc": [

@@ -40,11 +40,11 @@ class Svarog(unittest.TestCase):
         for q in U['DestroyAnim'].split(','): self.assertTrue(os.path.isfile(F('die', q.lower() + '.shp')))
         self.assertEqual(struct.unpack('<4H', open(F('ebloc', 'ebsgx.shp'), 'rb').read(8))[3], int(A['EBSGX']['End']) + 1); self.assertEqual(struct.unpack('<4H', open(F('ebloc', 'ebsgt.shp'), 'rb').read(8))[3], int(A['EBSGT']['End']) + 1)
         import make_svarog as M
-        self.assertEqual(P['PrimaryFireFLH'], f'{round(6.034 * M.GF)},0,{round(6.034 * M.GZ)}'); q, V = points(F('ebloc', 'ebsvg.vxl')); self.assertLess(abs(q[:, 0].max() - M.GF), 1); self.assertFalse({v[0] for v in V.values()} & set(range(204, 256)), 'mau hong cua bang mau goc')
+        self.assertEqual(P['PrimaryFireFLH'], f'{round(round(6.034 * M.GF) * .9)},0,{round(round(6.034 * M.GZ) * .9)}'); q, V = points(F('ebloc', 'ebsvg.vxl')); self.assertLess(abs(q[:, 0].max() - M.GF * .9), 1); self.assertFalse({v[0] for v in V.values()} & set(range(204, 256)), 'mau hong cua bang mau goc')
 
     def test_size_and_gun(self):
-        """to ngang Apocalypse; loa giam giat la net rieng cua xe nay nen duoc rong hon gioi han 15% cua xe tang, nhung khong qua 22% (tranh goc khoang 30%)"""
-        q, _ = points(F('ebloc', 'ebsvg.vxl')); h = points(F('soviet', 'svapx.vxl'))[0]; w = np.ptp(q[:, 1]); self.assertTrue(.85 < w / np.ptp(h[:, 1]) < 1.05); m = q[q[:, 0] > q[:, 0].max() - 8]; self.assertLess(np.ptp(m[abs(m[:, 2] - np.median(m[:, 2])) < 6][:, 1]) / w, .22)
+        """ban 137 thu con 90% (moc Nuwa Cannon cua MO): nho hon Apocalypse mot chut; loa giam giat la net rieng cua xe nay nen duoc rong hon gioi han 15% cua xe tang, nhung khong qua 22% (tranh goc khoang 30%)"""
+        q, _ = points(F('ebloc', 'ebsvg.vxl')); h = points(F('soviet', 'svapx.vxl'))[0]; w = np.ptp(q[:, 1]); self.assertTrue(.78 < w / np.ptp(h[:, 1]) < 1.05); m = q[q[:, 0] > q[:, 0].max() - 8]; self.assertLess(np.ptp(m[abs(m[:, 2] - np.median(m[:, 2])) < 6][:, 1]) / w, .22)
 
 
 if __name__ == '__main__': unittest.main()

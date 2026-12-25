@@ -21,6 +21,16 @@ Cả ba phe Đồng Minh dùng chung. Ý tưởng và ba bức tranh là của t
 - **Vạch trên sàn tàu sân bay** dày ít nhất 1,6 đơn vị (một điểm ảnh trong game) và không vẽ lưới hay vạch đôi: nét mảnh hơn bị vỡ thành răng cưa. Sàn sáng hơn đường băng như tàu của MO.
 - Osprey (`ALASW`) và Hornet (`ALHRN`) bay ra cùng kiểu với chiếc đậu trên sàn.
 
+## Aegis Cruiser và Osprey (bản 137)
+| | Bản này (dài x rộng x cao) | Mental Omega | Trước đó |
+|---|---|---|---|
+| **Aegis Cruiser** (`ALAGS`) | 117 x 38 x 51 | 117 x 32 x 48 | hình gốc của game, 95 x 40 x 37 |
+| **Osprey** lúc bay (`ALASW`) | 47 x 58 x 17 | 45 x 58 x 14 | 28 x 47 x 12 |
+
+- Aegis dựng mới bằng `aegis()` trong `tools/make_allied_navy.py`: thân dài mũi cong, vòm ra-đa ở mũi, bốn hộp tên lửa giữa tàu, tháp chóp tám cạnh mang tấm ra-đa phẳng lệch về đuôi, chảo ra-đa phía sau.
+- Tên lửa bắn luân phiên từ cả bốn hộp (`Burst=4`, `Burst.Delays=15`, mỗi hộp một điểm phóng). Vẫn 15 khung một quả, 42 sát thương nên hỏa lực như cũ; cấp tinh nhuệ hai bên cùng bắn. Giá, máu giữ nguyên.
+- Chiếc Osprey đậu trên sàn khu trục giữ cỡ nhỏ cho vừa bãi đáp.
+
 ## Đo trong game thật (Wine, bản đồ nước)
 | Tình huống | Kết quả |
 |---|---|

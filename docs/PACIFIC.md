@@ -64,6 +64,19 @@ ID `PACRYO`, công trình cấp 4, đối xứng với Laser Tech Center (Americ
 - Tự nâng cấp Arashi (đạn làm chậm), Fubuki (hơi lạnh lan ra quân đứng cạnh, tầm thêm 0,5 ô) và Hwarang (lựu đạn làm chậm).
 - Gói đặt Cryo Storm ngay tại nhà này, hồi 5 phút, 120 sát thương. Bản này giữ chiêu đã có, không sát thương, như Cryospear của MO.
 
+## Black Eagle (ID `BEAG`, bản 137)
+Tiêm kích hai động cơ sơn đen, hai vạch băng trên lưng, hai tên lửa Cryo to dưới cánh. Hình tự dựng: `tools/make_allied_jets.py`, `to_khoi.py` hệ số .6.
+
+| | Black Eagle | Black Eagle (Mental Omega) | Bản trước |
+|---|---|---|---|
+| Giá / máu | 1300 / 200 | 1300 / 260 | 1200 / 200 |
+| Tên lửa | 2 x 100, tinh nhuệ 2 x 150 | 2 x 100 | 1 x 200, tinh nhuệ 300 |
+| Cỡ | 82 x 70 x 22 | 81 x 73 x 14 | 61 x 46 x 15 |
+
+- Trúng thì mục tiêu chậm 30% và giáp kém 15% trong 3 giây, không cộng dồn, hiện bằng bông tuyết nhỏ như các vũ khí Cryo khác (`PAChillWH`). Lính chết đông thành băng.
+- Hai quả phóng lần lượt từ hai cánh; quả sau hưởng giáp đã giảm. Trong game thật, hai chiếc hạ một Rhino sau một lượt bay.
+- Vụ nổ `PACMB` nằm trong `tools/make_pacific_fx.py`.
+
 ## Đã thử trong game thật (Wine)
 - Bản 130: có Cryo Nexus Spire thì thanh chiêu hiện Cryo Storm, Fubuki và Arashi tự đổi sang bản nâng cấp ngay; không có thì hiện Cryo Strike và xe giữ bản thường. Trong một trận ba máy Pacific, máy tự xây Nexus ở khoảng giây 2160, sau Weather Controller; trận chạy hết, không văng.
 - Bản 129, với `ra2.mix` thật: tia ra đúng mũi xe; Cryo Strike giữ chân lính, Cryo Storm giữ cả xe tăng rồi thả ra; băng nằm dưới chân quân; Rocket Rain gây sát thương; Kagami tự hết giờ.

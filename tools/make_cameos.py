@@ -393,6 +393,12 @@ def u_scorpion(pal):
     def do():
         C, (f, y), z = __import__('make_soviet_navy').thap_flak(); return C, (f - 8., y), z
     import make_soviet_navy as N; N.thap_cameo = do; return tau(pal, ['bo_cap', 'thap_cameo'], -40, 14, 50, 30, 21.5, (-36, 36, 13), 8, dist=170, tone=.77, steel=.82)
+def m_tau_dm(ten, vox):
+    import make_linebacker as L, make_allied_navy as N; L.VOX = N.BR.VOX = vox; return [dense(getattr(N, n)(), vox) for n in ten]
+def u_aegis(pal):
+    return render(pal, m_tau_dm(['aegis'], 3.4), bien(seed=12), -38, 12, 53, 30, 23.5, dist=260, sunx=.8, team=(48, 78, 156), under=lambda im, pj: song(im, pj, -58, 58, 15, 12), shade=.4, tone=.84, steel=.92, lamps=(9, 33, 201))
+def u_intruder(pal): return render(pal, coarse([('assets/allied/euitr.vxl', 0.)]), allied(58, dat=None), 44, 26, 57, 30, 20.5, shade=0, lamps=(9, 33))
+def u_eagle(pal): return render(pal, coarse([('assets/pacific/pabeg.vxl', 0.)]), allied(64, dat=None), -42, 30, 57, 30, 20.5, shade=0, tone=.6, steel=.7, lamps=(9, 33, 188), glass=(70, 170, 200))
 def u_dread(pal): return tau(pal, ['chien_ham'], 36, 12, 53, 30, 23.5, (-82, 84, 18), 6, dist=300, vox=3, tone=.76, steel=.82)
 def u_zubr(pal): return tau(pal, ['dem_khi'], -36, 16, 52, 30, 21.5, (-50, 52, 31), 9, tone=.77, steel=.78)
 
@@ -485,6 +491,7 @@ def man(n):
 
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
+    'aegis': ('AEGIS CRUISER', 'assets/allied/', 'alags', u_aegis), 'intruder': ('INTRUDER', 'assets/allied/', 'euitr', u_intruder), 'eagle': ('BLACK EAGLE', 'assets/pacific/', 'pabeg', u_eagle),
     'typhoon': ('TYPHOON', 'assets/soviet/', 'svsub', u_typhoon), 'scorpion': ('SEA SCORPION', 'assets/soviet/', 'svhyd', u_scorpion), 'dread': ('DREADNOUGHT', 'assets/soviet/', 'svdrd', u_dread), 'stransport': ('TRANSPORT', 'assets/soviet/', 'svtrs', u_zubr),
     'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
     'colibri': ('COLIBRI', 'assets/latin/', 'ltclb', u_colibri), 'strazh': ('STRAZH', 'assets/ebloc/', 'ebstr', u_strazh),
@@ -520,7 +527,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'nexus', 'missile', 'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter', 'typhoon', 'scorpion', 'dread', 'stransport'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'nexus', 'missile', 'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter', 'typhoon', 'scorpion', 'dread', 'stransport', 'aegis', 'intruder', 'eagle'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None
