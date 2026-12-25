@@ -79,6 +79,10 @@ Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script
 - (Bản 88, nay chỉ dùng khi dựng thử) **Đồng Minh chung một nền ban ngày** (đối chiếu 47 cameo Đồng Minh và 69 cameo nhà của MO): `allied(seed, chân trời, 'dong'|'co'|'cat'|'duong'|None)`, trời nhạt nhiều mây, đất trầm; `None` là chỉ có trời, cho máy bay. Không tím, cam hoàng hôn hay xanh đêm. Thân xe thép sẫm (`tram`), vùng tối không đen đặc (`nang`), xe nằm giữa khung và rộng 50 đến 58 trên 60 điểm ảnh, dải tên xám trong. Đích đo: sáng trung bình khoảng 130, độ rực khoảng 25 đến 32.
 - Máy yếu bộ nhớ thì đặt `CAM_POOL=1` (Prism Gunship tốn nhất).
 - **Bộ binh:** giữ tranh của người chơi trong `tools/cameo_src`, chỉ chỉnh sáng và lên khung chung.
+- **Cameo bản 149** (28 tệp, 19 ô, tranh của tác giả mod). Mốc đo trên 550 cameo của Mental Omega: độ sáng trung vị 120, điểm cháy trắng (kênh cao nhất từ 250) trung vị 2,1%, 90% số cameo dưới 7,1%.
+  - Chín ô có tranh lớn (Thunderbird, F-22 Raptor, Laser Tech, Drop Control, Stingray, Carrier, Destroyer, Ore Purifier, Camaleon) thu lại từ `tools/cameo_src` bằng `make_infantry_cameo.py`: bảng `KHUNG` cắt khung, `vai()` nén chỗ quá sáng. Bản 60x48 kèm gói cháy tới 32%.
+  - Ambush, Resistance: chỉnh trong bảng `TRANH` của `make_power_cameos.py`. Warshop, Apache, Robot Tank: trộn 45% ô cũ với 55% ô của gói.
+  - Flak Cannon, Citadel, Converter, Apocalypse, Bombardier: dùng nguyên tệp của gói. ĐỪNG chạy lại `make_infantry_cameo.py apoc bombardier` vào `assets/`, sẽ mất bản đã chỉnh.
 - **Cameo chiêu hỗ trợ vẽ theo Mental Omega** (người dùng dặn, bản 117; đã xem đủ 94 cameo chiêu của MO):
   - Mỗi chiêu là một cảnh riêng kín khung, KHÔNG dùng nền chung của phe như cameo xe và nhà.
   - Một tông màu chủ đạo cho cả ảnh, mỗi chiêu một tông, liếc qua là phân biệt được.
