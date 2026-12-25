@@ -18,7 +18,7 @@ Germany, France và Great Britain gộp thành một phe chơi được. Đức 
 | 1 | Radar Truck (ID `EURDT`) | War Factory |
 | 2 | Sniper (ID `SNIPE`), Estoc (thay Arbalest, ID `TNKD`) | Air Force Command |
 | 2 | Prism Trooper (ID `EUPRT`), Combat Medic (ID `USCMED`, chung với America) | Barracks + Armory |
-| 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu | Air Force Command |
+| 2 | Grand Cannon (ID `GTGCAN`), tối đa 3 khẩu; từ bản 147 cả ba phe Đồng Minh đều xây được | Air Force Command |
 | 3 | Mirage Tank (ID `MGTK`), Prism Tank (ID `SREF`), Chrono Tank (ID `EUCHT`) | Battle Lab |
 | 1 | Công trình Shield Command (ID `GASHLD`), tối đa 1 | Allied Construction Yard + Power Plant + Ore Refinery |
 | 3 | Công trình Chrono Warshop (ID `GACWSP`), tối đa 1 | Battle Lab |

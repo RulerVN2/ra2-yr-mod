@@ -16,7 +16,7 @@ class Europe(unittest.TestCase):
         a, b, c = ({k: v for k, v in R[x].items() if k not in ('ListIndex', 'RandomSelectionWeight')} for x in ('Germans', 'French', 'British')); self.assertEqual(a, b); self.assertEqual(a, c)
 
     def test_locks(self):
-        for u in ('MGTK', 'SREF', 'TNKD', 'SNIPE', 'GTGCAN', 'EUPRT', 'EUCHT', 'EUCHTL', 'EUPGS', 'EURDT'): self.assertEqual(H(u, 'RequiredHouses'), EU, u); self.assertNotIn('ForbiddenHouses', R[u])
+        for u in ('MGTK', 'SREF', 'TNKD', 'SNIPE', 'EUPRT', 'EUCHT', 'EUCHTL', 'EUPGS', 'EURDT'): self.assertEqual(H(u, 'RequiredHouses'), EU, u); self.assertNotIn('ForbiddenHouses', R[u])
         for u, v in R.items():                                              # khong duoc ghi thieu nuoc: ca ba hoac khong nuoc nao
             for k in ('RequiredHouses', 'ForbiddenHouses', 'SW.RequiredHouses'):
                 if k in v: self.assertIn(H(u, k) & EU, (set(), EU), (u, k))

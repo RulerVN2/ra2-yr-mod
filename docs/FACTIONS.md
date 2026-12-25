@@ -23,6 +23,14 @@
 - Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
 - Hải quân Liên Xô dùng chung: Typhoon Attack Sub, Sea Scorpion, Dreadnought, Armored Transport dựng lại ở bản 135 (`SOVIET_NAVY.md`).
 
+## Công trình chung đã đổi (bản 147)
+- **Bỏ Spy Satellite** ở mọi phe. Muốn nhìn xa: Orbital Scan (America), Radar Truck (European Coalition), Recon Drone (Pacific Coalition).
+- **Bỏ Service Depot** của Đồng Minh và Xô Viết. Mental Omega cũng bỏ (`NADPT`, "Old Service Depot", `TechLevel=-1`).
+- **MCV** trước cần Service Depot, giờ cần xưởng xe + radar như Mental Omega.
+- **Grand Cannon** cho cả ba phe Đồng Minh, mỗi người chơi tối đa 3 khẩu, cần Air Force Command.
+- Sửa xe khi không còn Service Depot: Đồng Minh cho Engineer vào IFV (Bradley, Halberd, Tengu); European Coalition thêm Bulwark, Overdrive. Xô Viết không có cách sửa xe riêng, trừ xe tinh nhuệ tự hồi máu và nhà Machine Shop.
+- Nhà có sẵn trên bản đồ vẫn chạy bình thường.
+
 ## Khối xã hội chủ nghĩa Châu Á (dự kiến)
 - **Trung Quốc**: đông, xe chậm nhưng rất trâu, EMP. **EMP chỉ dành cho Trung Quốc**, không phe nào khác được dùng làm bản sắc.
 - **Việt Nam**: phòng thủ răn đe, bất đối xứng, khắc chế đối phương, quân đoàn cân bằng.

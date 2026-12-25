@@ -13,7 +13,7 @@
 
 ## Orbital Uplink (ID `USORBT`, hình `GAORBT`)
 
-Thay Spy Satellite Uplink của riêng America; các nước Đồng Minh khác vẫn dùng công trình gốc. Không còn mở toàn bản đồ.
+Thay Spy Satellite Uplink của riêng America. Không còn mở toàn bản đồ. Từ bản 147 các phe Đồng Minh khác cũng không xây Spy Satellite nữa.
 
 | | |
 |---|---|
