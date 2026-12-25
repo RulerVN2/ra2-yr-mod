@@ -534,17 +534,18 @@ Mental Omega để tham chiếu: ba nhà nghiên cứu Xô Viết đều 5000$, 
 ## Tesla Cannon (ID `NATCAN`, hình `NASTCN`, tháp `NASTCT`, bản 148)
 Pháo phòng thủ cấp 3, dùng chung cho cả ba phe Xô Viết. Ý tưởng, tên và tranh của tác giả mod; hình dựng lại theo tranh.
 
-| | Tesla Cannon | Grand Cannon (mod, trước bản 150) | Hammer Defense (Mental Omega) |
+| | Tesla Cannon (bản 151) | Grand Cannon (bản 150) | Hammer Defense (Mental Omega) |
 |---|---|---|---|
-| Giá, máu, điện | 2200 / 1700 / -150 | 2000 / 1700 / -100 | 1800 / 1650 / -150 |
-| Sát thương, nhịp | 150 / 125 | 150 / 120 | 140 / 140 |
-| Tầm | 3 đến 14 | 3 đến 15 | 4 đến 14 |
-| Lính / xe / công trình | 75, 70, 65 / 95, 90, 70 / 20% | 40, 40, 35 / 110, 105, 75 / 20% | 35, 35, 30 / 110, 105, 60 / 15% |
-| Cần | một trong ba nhà nghiên cứu | Air Force Command | nhà nghiên cứu |
+| Giá, máu, điện | 1800 / 1650 / -150 | 1800 / 1650 / -150 | 1800 / 1650 / -150 |
+| Sát thương, nhịp | 140 / 140 | 145 / 140 | 140 / 140 |
+| Tầm | 4 đến 14 | 4 đến 14 | 4 đến 14 |
+| Lính / xe / công trình | 50, 50, 45 / 95, 90, 60 / 15% | 35, 35, 30 / 110, 105, 60 / 15% | 35, 35, 30 / 110, 105, 60 / 15% |
+| Cần | một trong ba nhà nghiên cứu | Battle Lab | nhà nghiên cứu |
 
-- Tối đa 3 khẩu (Grand Cannon từ bản 150 không còn giới hạn). Không bắn máy bay.
+- Không giới hạn số khẩu (bản 148 đến 150: tối đa 3 khẩu, 2200$, 1700 máu, 150 / 125, lính 75, 70, 65%). Không bắn máy bay.
+- Khác Hammer Defense có chủ ý: có choáng và đau hơn với lính, bù lại yếu hơn với xe nhẹ và xe vừa.
 - Trúng đạn thì lính và xe địch trong 1,5 ô choáng nửa giây, cùng hiệu ứng với Rhino (`SVRhinoStunAE`). Gói gốc dùng EMP; bỏ vì EMP chỉ dành cho Trung Quốc.
-- Đã đo trong game trên cùng bia, trước khi Grand Cannon bị hạ ở bản 150: diệt lính nhanh hơn Grand Cannon, diệt xe chậm hơn, phá công trình ngang nhau.
+- Đo trong game trên cùng bia (bản 151): hạ lính 13 giây (Grand Cannon 24), hạ xe 32 (23), phá công trình 260 (251).
 - Hình: 110 x 120 px (Hammer Defense 126 x 111), nền 2x2. Dựng: `node tools/orbital_uplink/build.js <tạm> teslacannon`, `dump.js`, `tools/blender/nha.py`, `tools/blender/ghep.py`. `SC.scale` phóng cả cảnh.
 - Hiệu ứng `tools/make_tesla_fx.py` (`svtco` quả cầu, `svtcm` đầu nòng, `svtch` chỗ trúng); tiếng `SVTeslaCannonAttack`, `SVTeslaCannonImpact`. Cameo: tranh gốc, `tools/make_infantry_cameo.py teslacannon`.
 - `PrimaryFireFLH=408,0,160` chỉnh theo ảnh chụp trong game: độ cao tính từ hình học (379) làm chớp lửa nằm trên đầu nòng 34 px.
