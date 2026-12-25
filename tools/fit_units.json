@@ -315,8 +315,20 @@
 "e40a952545fc25dd",
 1.15
 ],
+"svdms": [
+"a67c236797160b57",
+1
+],
 "svdmt": [
 "9f3b6a7c5fee8e1c",
+1
+],
+"svdrd": [
+"dd462d75b453d4db",
+1
+],
+"svdrdwo": [
+"157de77e0eb49d6d",
 1
 ],
 "svflt": [
@@ -345,6 +357,14 @@
 ],
 "svhrvu": [
 "f442e16a73fd2e14",
+1
+],
+"svhyd": [
+"94e41b4dd3539f55",
+1
+],
+"svhydtur": [
+"0fa94c4993e7e6c7",
 1
 ],
 "svkrc": [
@@ -385,6 +405,14 @@
 ],
 "svsps": [
 "872f72d26fdb0b11",
+1
+],
+"svsub": [
+"b67d0665f0b2b2c2",
+1
+],
+"svtrs": [
+"c9c34bef2c636418",
 1
 ],
 "svv3": [

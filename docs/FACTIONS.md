@@ -16,6 +16,7 @@
 - Nhà nghiên cứu (bản 113): Russia có Red Star Citadel rồi Ural Secret Center; Latin Union có Latin War Lab rồi Napalm Storage; Eastern Bastion có Nuclear Heart rồi Nuclear Converter. Chi tiết ở `SOVIET.md`.
 - Xe tăng chủ lực (bản 122): Russia có Rhino, Latin Union có Jaguar, Eastern Bastion có Bogatyr.
 - Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
+- Hải quân Liên Xô dùng chung: Typhoon Attack Sub, Sea Scorpion, Dreadnought, Armored Transport dựng lại ở bản 135 (`SOVIET_NAVY.md`).
 
 ## Khối xã hội chủ nghĩa Châu Á (dự kiến)
 - **Trung Quốc**: đông, xe chậm nhưng rất trâu, EMP. **EMP chỉ dành cho Trung Quốc**, không phe nào khác được dùng làm bản sắc.

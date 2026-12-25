@@ -375,6 +375,27 @@ def u_stingray(pal):
     return render(pal, m_stingray(), scene(19, (44, 22, 66), (170, 96, 150), (92, 76, 88), 12, cloud=(.42, (200, 130, 190), .6), far=('hill', (84, 50, 92), 10, 4)), -38, 15, 54, 30, 24, team=(150, 54, 190), key=(1.2, 1.06, 1.14), tone=.86)
 
 # ---------- cong trinh: sprite cua chinh no tren canh ve ----------
+# ---------- hai quan Lien Xo (ban 135): nen tuyet cong nghiep o xa, bien lanh phia truoc ----------
+def bien(hz=23, seed=3):
+    im = tundra(); k = np.clip((yy / S - hz) / (48 - hz), 0, 1)[..., None]; w = streak(seed, 30, 7)[..., None]; sea = V3(72, 92, 106) * (1 - k) + V3(26, 42, 56) * k; sea = sea * (.72 + .5 * w) + 70 * np.clip(w - .66, 0, 1) * (1.2 - k); a = np.clip((yy - hz * S) / (.7 * S), 0, 1)[..., None]
+    return im * (1 - a) + sea * a
+def song(im, pj, f0, f1, b, seed, k=.8):
+    """bot nuoc doc mon nuoc va vet song sau duoi"""
+    n = noise((H, W), seed, 9, 3)
+    for y in (-b, b):
+        for x in np.linspace(f0, f1, 70): c = pj((x, y * min(1, (f1 - x) / (.3 * (f1 - f0)) + .1), 0)); m = np.exp(-(((xx - c[0]) / (2.6 * S))**2 + ((yy - c[1]) / (.62 * S))**2)) * (.25 + .9 * n) * k * .62; im[:] = mix(im, (206, 218, 224), np.clip(m, 0, .8))
+def m_tau(ten, vox):
+    import make_linebacker as L, make_soviet_navy as N; L.VOX = vox; return [dense(getattr(N, n)(), vox) for n in ten]      # tau to: o khoi tho hon xe de khong het bo nho
+def tau(pal, ten, yaw, el, span, cx, cy, moc, seed, dist=230, vox=4, **kw):
+    return render(pal, m_tau(ten, vox), bien(seed=seed), yaw, el, span, cx, cy, dist=dist, sunx=-.8 if yaw > 0 else .8, team=(206, 26, 22), key=KEY, under=lambda im, pj: song(im, pj, *moc, seed), shade=.4, **kw)
+def u_typhoon(pal): return tau(pal, ['tau_ngam'], 40, 13, 54, 30.5, 23, (-44, 45, 11), 4, tone=.9, steel=1.25)
+def u_scorpion(pal):
+    def do():
+        C, (f, y), z = __import__('make_soviet_navy').thap_flak(); return C, (f - 8., y), z
+    import make_soviet_navy as N; N.thap_cameo = do; return tau(pal, ['bo_cap', 'thap_cameo'], -40, 14, 50, 30, 21.5, (-36, 36, 13), 8, dist=170, tone=.77, steel=.82)
+def u_dread(pal): return tau(pal, ['chien_ham'], 30, 12, 53, 30, 22.5, (-74, 72, 17), 6, dist=300, vox=3, tone=.76, steel=.82)
+def u_zubr(pal): return tau(pal, ['dem_khi'], -36, 16, 52, 30, 21.5, (-50, 52, 31), 9, tone=.77, steel=.78)
+
 def house(pal, shp, bg, w, x, y, glow, live=True, k=3, own=None, im=None, **kw):
     from make_orbital_cameos import sprite
     im = im or sprite(pal, shp, live, k, own, **kw); im = im.crop(im.getbbox()); im = im.resize((int(w * S), int(im.height * w * S / im.width)), Image.LANCZOS); L = Image.new('RGBA', (W, H)); L.paste(im, (int(x * S), int(y * S))); L = np.array(L, np.float32); a = L[..., 3] / 255
@@ -464,6 +485,7 @@ def man(n):
 
 UNITS = {
     'bulldog': ('BULLDOG', T1, 'usbdg', u_bulldog), 'bradley': ('BRADLEY', T1, 'usbrd', u_bradley), 'humvee': ('HUMVEE', T1, 'ushmv', u_humvee), 'mirage': ('MIRAGE TANK', 'assets/allied/', 'acmir', u_mirage), 'prism': ('PRISM TANK', 'assets/allied/', 'acprs', u_prism),
+    'typhoon': ('TYPHOON', 'assets/soviet/', 'svsub', u_typhoon), 'scorpion': ('SEA SCORPION', 'assets/soviet/', 'svhyd', u_scorpion), 'dread': ('DREADNOUGHT', 'assets/soviet/', 'svdrd', u_dread), 'stransport': ('TRANSPORT', 'assets/soviet/', 'svtrs', u_zubr),
     'vulcan': ('VULCAN', 'assets/latin/', 'ltvul', u_vulcan),
     'colibri': ('COLIBRI', 'assets/latin/', 'ltclb', u_colibri), 'strazh': ('STRAZH', 'assets/ebloc/', 'ebstr', u_strazh),
     'ural': ('URAL CENTER', 'assets/soviet/', 'svura', b_lab('assets/soviet/ngural.shp', 1, 7, 0, 46, sang=.92), False), 'warlab': ('WAR LAB', 'assets/latin/', 'ltwla', b_lab('assets/latin/nglwar.shp', 2, 6, 0, 46, glow=(140, 84, 40)), False), 'napalm': ('NAPALM STORE', 'assets/latin/', 'ltnas', b_lab('assets/latin/ngnaps.shp', 2, 7, 0, 46, glow=(150, 84, 36)), False),
@@ -498,7 +520,7 @@ def job(a):
     if hi: Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{hi}/{u}.png')
     return u
 # cameo Xo Viet do tac gia mod lam lai (goi cameo Lien Xo): file trong assets/soviet la ban chuan, khong duoc ve de len
-MOI = {'nexus', 'missile', 'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
+MOI = {'nexus', 'missile', 'radartruck', 'vulcan', 'airbase', 'sapsan', 'colibri', 'strazh', 'ural', 'warlab', 'napalm', 'heart', 'converter', 'typhoon', 'scorpion', 'dread', 'stransport'}                                                        # don vi them sau ban 89 thi ghi ten vao day de duoc ghi vao assets/
 BY_HAND = set(UNITS) - MOI                                              # ca bo cameo hien tai la anh cua tac gia mod (tools/restamp_cameos.py)
 if __name__ == '__main__':
     pal = np.array(json.load(open(sys.argv[1]))['pal'], np.float32); out = '' if sys.argv[2] == '-' else sys.argv[2]; w = [q for q in (sys.argv[3] if len(sys.argv) > 3 else '').split(',') if q] or list(UNITS); hi = sys.argv[4] if len(sys.argv) > 4 else None
