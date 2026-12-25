@@ -34,7 +34,7 @@ class Ashigaru(unittest.TestCase):
 
     def test_ngoi_xe(self):
         """moi loai linh moi ngoi trong IFV phai ra dung sung cua no"""
-        for v in ('FV', 'USBRD', 'EUBST', 'PATNG'): self.assertEqual((R[v]['WeaponCount'], R[v]['Weapon20'], R[v]['WeaponTurretIndex20']), ('20', 'PAFrostCar', '3'))
+        for v in ('FV', 'USBRD', 'EUBST', 'PATNG'): self.assertEqual((R[v]['Weapon20'], R[v]['WeaponTurretIndex20']), ('PAFrostCar', '3')); self.assertGreaterEqual(int(R[v]['WeaponCount']), 20); self.assertIn('Weapon20FLH', A[R[v].get('Image', v)])
         self.assertEqual(int(R['PAFAG']['IFVMode']) + 1, 20)
         for u in ('EUSAS', 'PASAM'): self.assertEqual(R[u]['IFVMode'], '4', u)              # tieu lien cua Navy SEAL, khong phai tia lang kinh
 

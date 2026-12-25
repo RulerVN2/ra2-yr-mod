@@ -506,8 +506,28 @@ def calderahit(k):                                                     # bon nap
 def frost(k):                                                          # sung Cryo cam tay: mot nhip nen khi bat ra, hoi lanh rit ngan, vun bang lach cach; ngan va gon hon tia cua Fubuki
     z = k.sweep(.34, lambda t, f: min(1, t / .006) * np.exp(-t / .09) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1500 + 3200 * np.exp(-t / .05))) / .8)**2)); c = add(*[(metal(k, (k.r.uniform(2300, 3600), k.r.uniform(4000, 6200)), .02, .1), .05 + .16 * k.r.random(), k.r.uniform(.05, .14)) for _ in range(6)])
     return add((shot(k, 420, .40, .14, 2.0, .12), 0, .75), (z / np.abs(z).max(), .002, .62), (tone(.2, 980, 420, .05, .07), 0, .16), (tone(.2, 165, 74, .045, .06), 0, .85), (c, 0, 1))
+def valen(k):                                                          # sung chrono: nap rit len rat ngan, tia bat ra tram va chac, duoi ngan nga nhu dong ho rung
+    z = k.sweep(.30, lambda t, f: min(1, t / .006) * np.exp(-t / .08) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (700 + 2600 * np.exp(-t / .06))) / .8)**2))
+    return add((shot(k, 360, .5, .16, 2.3, .14), 0, .9), (tone(.07, 420, 1500, .03, .04, saw), 0, .16), (tone(.3, 1250, 310, .07, .1), .01, .26), (tone(.26, 150, 62, .06, .08), 0, 1.), (z / np.abs(z).max(), .004, .5), (metal(k, (1480, 2230, 3320), .05, .3), .05, .14))
+def timelock(k):                                                       # Time Lock: thoi gian bi hut nguoc lai, dam tay xuong dat, roi ba tieng tich tac cham dan
+    r = k.sweep(.42, lambda t, f: (t / .42)**2.2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (300 + 2600 * (t / .42)**1.6)) / .7)**2)); tk = metal(k, (1850, 2790, 4100), .02, .09)
+    return add((r / np.abs(r).max(), 0, .5), (weigh(k, add((cannon(k, 1.15, .7, 2.4), 0, 1), (tone(.8, 96, 48, .2, .3), 0, .8)), .55, .9, (.0,), size=1.3, room=.3, drive=1.5), .40, 1), (tone(.9, 620, 208, .22, .3), .42, .22), (tk, .62, .34), (tk, .86, .28), (tk, 1.16, .22))
+def yukino(k):                                                         # Yukino: hai not pha le noi nhau, luong lanh luot qua, manh bang roi
+    q = k.r.uniform(.97, 1.03); z = k.sweep(.36, lambda t, f: np.sin(np.pi * min(1, t / .3))**.8 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (900 + 3600 * t)) / .7)**2)); c = add(*[(metal(k, (k.r.uniform(2300, 3600), k.r.uniform(4000, 6200)), .02, .1), .06 + .2 * k.r.random(), k.r.uniform(.04, .1)) for _ in range(5)])
+    return add((metal(k, (740 * q, 1482 * q, 2230 * q), .09, .34), 0, .5), (metal(k, (988 * q, 1980 * q, 2960 * q), .08, .3), .06, .42), (z / np.abs(z).max(), 0, .55), (shot(k, 300, .3, .14, 1.8, .1), 0, .5), (tone(.24, 210, 88, .05, .08), 0, .9), (c, 0, 1))
+def icenova(k):                                                        # Ice Nova: hit lanh, no tram rong, bang moc rac rac ra xa roi vo vun
+    r = k.sweep(.3, lambda t, f: (t / .3)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (800 + 3200 * t / .3)) / .7)**2)); z = k.sweep(1.1, lambda t, f: min(1, t / .02) * np.exp(-t / .32) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1100 + 2400 * np.exp(-t / .15))) / .9)**2))
+    c = add(*[(k.burst(.04, 1500, 8000, lambda f: 1, lambda f: .006), .02 + .05 * i + k.r.uniform(0, .03), .30 * .9**i) for i in range(10)]); v = add(*[(metal(k, (k.r.uniform(1700, 3200), k.r.uniform(3400, 6000)), .04, .2), .55 + .6 * k.r.random(), k.r.uniform(.05, .14)) for _ in range(12)])
+    return add((r / np.abs(r).max(), 0, .35), (weigh(k, add((cannon(k, 1.25, .9, 2.6), 0, 1), (z / np.abs(z).max(), 0, .8)), .55, 1.1, size=1.5, room=.3, drive=1.5), .26, 1), (c, .28, 1), (v, .26, 1))
+def chuong(k):                                                         # tam cho giong noi cua Yukino: chum ba not pha le nhe, moi bien the mot thu tu
+    n = k.r.permutation((784, 988, 1175, 1480))[:3]; return add(*[(metal(k, (f, 2.01 * f, 3.02 * f), .12, .42), .085 * i, .5 - .08 * i) for i, f in enumerate(n)], (tone(.25, 392, 370, .08, .1), 0, .22))
 
 SOUNDS = {
+    'EUValenAttack':       (valen,     'euvla', 4, 62, 4, 7),
+    'EUValenLock':         (timelock,  'euvlk', 1, 78, 2, 10),
+    'PAYukinoAttack':      (yukino,    'payka', 4, 58, 4, 7),
+    'PAYukinoNova':        (icenova,   'paykn', 1, 80, 2, 10),
+    'PAYukinoVoice':       (chuong,    'paykv', 4, 50, 1, 5),
     'PAFrostAttack':       (frost,     'pafga', 4, 58, 4, 6),
     'SVSpetsAttack':       (spetsrifle, 'svspf', 4, 60, 4, 6),
     'SVSpetsThrow':        (spetsthrow, 'svspt', 2, 50, 3, 6),

@@ -23,6 +23,7 @@ def he_so(D, u):
     q = lambda w: num(D[w].get('Damage')) * max(1, num(D[w].get('Burst'), 1)) / nhip(D, w)
     for k in ('Primary', 'Secondary'):
         a = s.get(k); b = s.get('Elite' + k) or a
+        if a in D and D[a].get('AreaFire') == D[a].get('FireOnce') == 'yes' and s.get('DeployFireWeapon') == '1': continue   # chieu bam D cua hero: hieu luc co dinh, khong tang theo cap
         if a in D and b in D and a not in DUNG_CU and num(D[a].get('Damage')) > 0: yield k, a, q(b) * fp / q(a)
 
 

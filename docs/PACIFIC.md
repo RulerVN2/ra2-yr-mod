@@ -125,6 +125,21 @@ Bộ binh cấp 3, cần Barracks và Battle Lab. Hình `tools/make_ashigaru.py`
 - Trận thử cùng tiền (3300$): 6 Ashigaru và 3 Rhino + 10 Conscript gần như hòa. 4 Ashigaru thắng 4 Volt Trooper, thua sát nút 2 Rhino.
 - AI: đội "Pacific Ashigaru Squad".
 
+## Yukino (ID `PAYUK`, bản 146)
+Hero của Pacific Coalition, cần Barracks, Battle Lab và Cryo Nexus, mỗi lần một người. Hình và cameo dựa trên mẫu người dùng gửi, dựng lại bằng `tools/make_heroes.py`; đòn băng `tools/make_heroes_fx.py`.
+
+| | Yukino | Norio (Mental Omega) |
+|---|---|---|
+| Giá / máu / tốc độ | 1500 / 300 / 6 | 1500 / 290, bay |
+| Vũ khí | 2 tia x 55, nhịp 36, tầm 7,5 | 6 tên lửa x 45, nhịp 40, tầm 8,5 |
+
+- Tia băng mạnh với lính, vừa với xe, gần như vô dụng với nhà. Kẻ trúng chậm 30% và giảm giáp 15% trong 3 giây (`PAChillWH`, không cộng dồn).
+- **Ice Nova (phím D):** đóng băng địch trong 3,5 ô và gây 140 sát thương; lính yếu vỡ thành băng, xe đứng yên không bắn được 4 giây. Nạp lại 360 khung (24 giây). Không đụng quân mình, nhà, công trình phòng thủ và máy bay.
+- Lướt trên mặt nước (cùng cách với Samurai). Miễn nhiễm tâm linh, không bị xe cán, tự hồi máu.
+- Lên IFV hoặc Tengu: bắn tia băng (`IFVMode=21`, `Weapon22`), không dùng được chiêu.
+- Khác gói gốc: bỏ EMP (EMP chỉ dành cho Trung Quốc), giá 1800 xuống 1500, bỏ bộ di chuyển Hover vốn dành cho xe.
+- Giọng nói đang là tiếng chuông băng tạm, chưa có lời thoại.
+
 ## Black Eagle (ID `BEAG`, bản 137)
 Tiêm kích hai động cơ sơn đen, hai vạch băng trên lưng, hai tên lửa Cryo to dưới cánh. Hình tự dựng: `tools/make_allied_jets.py`, `to_khoi.py` hệ số .6.
 

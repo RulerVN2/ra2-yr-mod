@@ -47,9 +47,9 @@ class ChronoTank(unittest.TestCase):
 
     def test_freeze_skips_buildings(self):
         """cong trinh, nhat la phong thu, khong bi dong bang va khong bi xoa"""
-        self.assertEqual([k for k, d in R.items() if 'EUCHFreezeAE' in d.get('AttachEffect.AttachTypes', '')], ['EUCHBeamWH', 'EUCHBeamLWH'])
-        for h in ('EUCHBeamWH', 'EUCHBeamLWH'): self.assertEqual(R[h]['EffectsRequireVerses'], 'yes')
-        for h in ('EUCHBeamWH', 'EUCHBeamLWH', 'EUCHRiftWH', 'EUCHRiftEWH'): v = V(h); self.assertEqual(v[6:9], [0, 0, 0]); self.assertTrue(all(x > 0 for x in v[:6] + v[9:10])); self.assertEqual((R[h]['AffectsOwner'], R[h]['AffectsAllies']), ('no', 'no'))
+        self.assertEqual([k for k, d in R.items() if 'EUCHFreezeAE' in d.get('AttachEffect.AttachTypes', '')], ['EUCHBeamWH', 'EUCHBeamLWH', 'EUValenLockWH'])
+        for h in ('EUCHBeamWH', 'EUCHBeamLWH', 'EUValenLockWH'): self.assertEqual(R[h]['EffectsRequireVerses'], 'yes')
+        for h in ('EUCHBeamWH', 'EUCHBeamLWH', 'EUCHRiftWH', 'EUCHRiftEWH', 'EUValenLockWH'): v = V(h); self.assertEqual(v[6:9], [0, 0, 0]); self.assertTrue(all(x > 0 for x in v[:6] + v[9:10])); self.assertEqual((R[h]['AffectsOwner'], R[h]['AffectsAllies']), ('no', 'no'))
         z = R['EUCHFreezeAE']; self.assertEqual((float(z['SpeedMultiplier']), z['DisableWeapons']), (0, 'yes'))
         for w in ('EUCHBeam', 'EUCHBeamE', 'EUCHBeamL', 'EUCHBeamLE'): self.assertGreater(int(z['Duration']), int(R[w]['ROF']), 'ban lien tuc thi khong duoc roi bang')
         self.assertEqual((z['Animation'], z['ExpireWeapon'], z['ExpireWeapon.TriggerOn'], R[R['EUCHThaw']['Warhead']]['AnimList']), ('EUCHFZ', 'EUCHThaw', 'expire', 'EUCHFE'))

@@ -244,6 +244,27 @@ Xe che chắn cấp 4, cần War Factory và Chrono Warshop. Hình `tools/make_b
 - Thử trong game thật (Wine): Lancer được che sống lâu gấp đôi khi bị 3 Rhino bắn (18 và 40 giây so với 9 và 14); Apocalypse và lính cạnh xe hồi máu; Grizzly đứng sau Bulwark sống khi V3 bắn suốt trận, chiếc không có Bulwark bị hạ.
 - AI: đội "Europe Bulwark Column" (1 Bulwark, 3 Lancer, 1 Halberd).
 
+## Commander Valen (ID `EUVAL`, bản 146)
+Hero của European Coalition, cần Barracks, Battle Lab và Chrono Warpshop, mỗi lần một người. Hình `tools/make_heroes.py`, mặt đồng hồ và biểu tượng `tools/make_heroes_fx.py`.
+
+| | Commander Valen | Siegfried (Mental Omega) |
+|---|---|---|
+| Giá / máu / tốc độ | 1500 / 430 / 5, dịch chuyển | 1500 / 430 / 5, dịch chuyển |
+| Vũ khí | 120, nhịp 40, tầm 7,5 | 100, nhịp 210, tầm 12, tối thiểu 3 |
+| Làm chậm | 50% trong 60 khung | 50% trong 60 khung |
+| Chiêu | Time Lock: khóa địch 3,5 ô, 75 khung | ChronoFreeze: đóng băng 3,5 ô, 240 khung, cả hai phe |
+| Nạp chiêu | 360 khung | 360 khung |
+
+- Chrono Lance mạnh với lính, tốt với xe, yếu với nhà. Kẻ trúng hiện một đồng hồ nhỏ.
+- **Time Lock (phím D):** không gây sát thương. Địch trong 3,5 ô bị khóa thời gian 5 giây để quân khác kết liễu. Không khóa quân mình, nhà, công trình phòng thủ và máy bay.
+- Miễn nhiễm tâm linh, không bị xe cán, tự hồi máu, phát hiện tàng hình.
+- Lên IFV hoặc Halberd: bắn Chrono Lance (`IFVMode=20`, `Weapon21`), không dùng được chiêu.
+- Khác gói gốc: bỏ EMP (EMP chỉ dành cho Trung Quốc), giá 1800 xuống 1500. Mượn giọng Chrono Legionnaire.
+
+### Phím D của hai hero
+- Game gốc khóa cứng lệnh D của lính khi súng đang nạp (`0x700DF7`, đúng với mọi lính có `UndeployDelay`). Yuri gốc và Siegfried cũng vậy: đang bắn thì phải ra lệnh dừng (phím S) hoặc cho bước đi, rồi mới bấm D.
+- `UndeployDelay=30`, không phải 1 như Siegfried: đạn Tesla của Rhino làm choáng 15 khung; với 1 thì chiêu tắt giữa chừng và hero bắn xuống chân mình.
+
 ## Cách làm
 - `ListIndex` của Ares: nhỏ đứng trước, mặc định 100, âm là ẩn. `RandomSelectionWeight=0` để lượt ngẫu nhiên trong menu không ra hai nước ẩn.
 - Mọi luật khóa phe phải ghi đủ `Germans,French,British` (`tests/test_europe.py` kiểm tra).

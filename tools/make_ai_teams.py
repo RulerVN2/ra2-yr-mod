@@ -38,6 +38,8 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         ('Eastern Atomgrad Column', DA, 'EBNCNV', 9, [(2, 'EBATG'), (3, 'EBBGT')], '0CABE7DC-G', 60), ('Latin Caldera Column', NHOM['LA'], 'LTNAPS', 9, [(2, 'LTCLD'), (4, 'LTJAG')], '0CABE7DC-G', 60),
         ('Europe Bulwark Column', EU, 'GACWSP', 9, [(1, 'EUBLW'), (3, 'EULNC'), (1, 'EUBST')], '0CABE7DC-G', 60),
         ('Pacific Ashigaru Squad', NHOM['PA'], 'GATECH', 7, [(3, 'PAFAG'), (2, 'GGI')], '0617FC8C-G', 50),                                                # ban 145
+        # Ban 146: hero di cung ho ve. Chi co mot nguoi nen doi goi thua (45), khong chiem cho cua doi hinh chinh.
+        ('Europe Commander Valen', EU, 'GACWSP', 10, [(1, 'EUVAL'), (3, 'EUPRT')], '0617FC8C-G', 45), ('Pacific Yukino', NHOM['PA'], 'PACRYO', 10, [(1, 'PAYUK'), (3, 'PAFAG')], '0617FC8C-G', 45),
         # Ban 143: day AI dung moi don vi con bo quen. Doi hinh, dieu kien va muc uu tien theo doi tuong duong cua Mental Omega.
         # Doi tau lay xuong dong tau lam dieu kien: ban do khong co bien thi khong bao gio goi, khoi chiem cho cua doi khac.
         ('America SEAL Squad', NHOM['US'], 'AMRADR', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30), ('Allied SEAL Squad', NHOM['PA'] + EU, 'GAAIRC', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30),
