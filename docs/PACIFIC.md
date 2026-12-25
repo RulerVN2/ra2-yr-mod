@@ -80,7 +80,7 @@ ID `PATCF`, xe cấp 4, cần War Factory, Battle Lab và Cryo Nexus Spire. Mode
 - **Lưỡng cư** như Archelon và Gharial của Mental Omega: bánh xích với `SpeedType=Hover`. Pháo chỉ còn 50% sát thương lên tàu, để nó đổ bộ chứ không thay hạm đội.
 - Hình: thu còn 79%, tô lại khối bằng `to_khoi.py` hệ số .8; mép dưới thêm bánh tì và mắt xích, tấm giáp hông gọn lại, ba đèn ngắn thay dải đèn dài (`tools/fit_tachira.py`). Xác xe `patcfdie`, `patcfdi2`; khung khoá `tools/make_tachira_fx.py`.
 - AI: đội "Pacific Tachira Assault" (1 Tachira, 2 Mizuchi, 2 Tengu), cần có Cryo Nexus Spire.
-- Thử trong game thật (Wine), xe rỗng, không có lính bên trong: thắng 3 Rhino (2700$) còn dưới nửa máu; hạ được Apocalypse rồi thua chiếc Rhino đi kèm (2900$); bơi từ biển lên bờ rồi bắn tiếp; 4 Conscript lên xe và xuống bằng Deploy. Chưa quay được cảnh lính bắn từ trong xe (cách làm giống Battle Fortress), chưa thử cấp tinh nhuệ, chưa thấy AI mua.
+- Thử trong game thật (Wine), xe rỗng, không có lính bên trong: thắng 3 Rhino (2700$) còn dưới nửa máu; hạ được Apocalypse rồi thua chiếc Rhino đi kèm (2900$); một mình đánh chìm hai Heavy Destroyer (2300$), còn trên nửa máu, dù pháo đã giảm một nửa lên tàu; bơi từ biển lên bờ rồi bắn tiếp; 4 Conscript lên xe và xuống bằng Deploy. Chưa quay được cảnh lính bắn từ trong xe (cách làm giống Battle Fortress), chưa thử cấp tinh nhuệ, chưa thấy AI mua.
 
 ## Black Eagle (ID `BEAG`, bản 137)
 Tiêm kích hai động cơ sơn đen, hai vạch băng trên lưng, hai tên lửa Cryo to dưới cánh. Hình tự dựng: `tools/make_allied_jets.py`, `to_khoi.py` hệ số .6.
