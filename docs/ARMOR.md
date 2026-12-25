@@ -106,7 +106,7 @@ Lên xe tăng thì các súng này gần như không đổi. Giữ nguyên giá:
 | Rhino / Bulldog / Grizzly / Lasher | 400 / 350 / 300 / 300 → 460 / 430 / 430 / 400 | như cũ |
 | Estoc (thay Arbalest) | 400 → 460 | như cũ |
 | Apocalypse | 800 → 1000 | 1750 → 2000 |
-| Abrams | 650 → 540 | như cũ |
+| Abrams | 650 → 540 (560 từ bản 152) | như cũ |
 | Tesla Groza | 300 → 510 | 1200 → 1500 |
 | Mirage Tank | 200 → 420 | như cũ |
 | Prism Tank | 150 → 310 | 1200 → 1400 |

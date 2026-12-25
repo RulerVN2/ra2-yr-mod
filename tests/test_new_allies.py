@@ -50,9 +50,9 @@ class NewAllies(unittest.TestCase):
         for i, a in enumerate(e['CumulativeAnimations'].split(','), 1): b = open(F('allied', a.lower() + '.shp'), 'rb').read(); x, y, w, h = struct.unpack('<4H', b[8:16]); self.assertLess(max(w, h), 14); self.assertIn(a, R['Animations'].values()); self.assertTrue(os.path.isfile(F('allied', A[a]['CustomPalette'])))
 
     def test_tanks_are_worth_their_price(self):
-        """mau nhan hoa luc chia binh phuong gia, so voi Rhino: chenh khong qua mot phan tu; Lancer tinh o muc nong trung binh cua muoi phat"""
-        v = lambda u, w, x=1, c=0: num(u, 'Strength') * rate(w) * x / (c or num(u, 'Cost'))**2; r = v('HTNK', 'SVRhinoGun', 1, 900); m = float(R['EULancerHeatAE']['FirepowerMultiplier']); heat = np.mean([m**min(i, 5) for i in range(10)])
-        self.assertTrue(1 <= v('EULNC', 'EULancerGun', heat) / r < 1.25); self.assertTrue(.8 < v('PAMIZ', 'PAMizuchiGun') / r < 1, 'Mizuchi tra gia cho kha nang di bien')
+        """mau nhan hoa luc chia binh phuong gia, so voi Rhino cua Mental Omega (850$, 480 mau, 95 / 65); ben MO Cavalier 1,10 va Kappa 1,02 lan. Lancer tinh o muc nong trung binh cua muoi phat"""
+        v = lambda u, w, x=1, c=0: num(u, 'Strength') * rate(w) * x / (c or num(u, 'Cost'))**2; r = 480 * 95 / 65 / 850**2; m = float(R['EULancerHeatAE']['FirepowerMultiplier']); heat = np.mean([m**min(i, 5) for i in range(10)])
+        self.assertTrue(1 <= v('EULNC', 'EULancerGun', heat) / r < 1.25); self.assertTrue(.95 < v('PAMIZ', 'PAMizuchiGun') / r < 1.1, 'ngang Kappa Hover Tank')
 
     def test_mizuchi_swims(self): u = R['PAMIZ']; self.assertEqual((u['SpeedType'], u['MovementZone']), ('Amphibious', 'AmphibiousDestroyer'))
 

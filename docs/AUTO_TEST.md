@@ -110,6 +110,21 @@ Laser Tech Center, Chrono Warshop, Napalm Storage, Nuclear Converter và Cryo Ne
 
 Chưa thử: chơi mạng, mất điện, chiếm công trình, lính vào nhà dân, nghe âm thanh, máy có dùng chiêu của hai tướng không.
 
+## Đấu quân bằng tiền (bản 152)
+Một bản đồ 15 ô đất tách nhau, mỗi ô hai phe đấu tự động với cùng số tiền, nên một lần chạy đủ 15 cặp của sáu phe. Sáu bản đồ là 90 trận: đầu trận 6000$ (hai lượt, đổi bên), chỉ xe 6000$, giữa và cuối trận 12000$ (ba lượt).
+
+| Đồng Minh gặp Xô Viết | Trước (bản 151) | Bản 152, lần 1 | Bản 152, lần 2 |
+|---|---|---|---|
+| Chỉ xe tăng hàng đầu (9 trận) | thắng 4, thua 5 | thắng 8, thua 1 | thắng 8, thua 1 |
+| Đầu trận, có lính (18 trận) | thua 18 | thua 18 | thua 18 |
+| Giữa và cuối trận (27 trận) | thắng 3, thua 17 | thắng 3, thua 18 | thắng 3, thua 19 |
+
+Phần còn lại là trận chưa phân thắng bại khi hết giờ. Khi giá giảm thì phe đó được thêm xe cho đủ tiền.
+
+Trận chỉ có lính, 1500$ mỗi bên, hai lượt: 25 Conscript của Russia thắng cả 10 trận. Conscript 60$ / 125 máu và GI 120$ / 135 máu đều đúng số của Mental Omega; trong bài đo GI không hạ súng, nên Đồng Minh thiệt hơn khi người chơi.
+
+Giới hạn: đội hình tự chọn, quân lao thẳng vào nhau, không điều khiển tay; chưa tính máy bay, hải quân, tướng, chiêu và phòng thủ. Tăng máu hoặc giảm giá thêm cho Fubuki, Battle Fortress, Tachira, Arashi, Mirage, SREF, Aegis AI, và bỏ nổ lan của Flak Trooper, đã thử nhưng không đổi kết quả nên không giữ.
+
 Bẫy của bài thử:
 - Máy bay cần sân đặt sẵn trên bản đồ không tự cất cánh dù ghi `Hunt`; phải chọn và bấm chuột vào mục tiêu.
 - Bắn bản thường của chiêu khi đã có nhà nâng cấp thì chiêu nổ ở ô 0,0 và nhật ký báo `failed to detonate`. Trong game nút đó đã được thay bằng bản mạnh hơn.

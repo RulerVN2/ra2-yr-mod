@@ -279,7 +279,7 @@ Xe pháo hạt nhân dựng theo tranh của chủ mod. Chậm, trâu, bắn đ�
 
 | | Svarog Cannon | Apocalypse | Nuwa Cannon (Mental Omega) |
 |---|---|---|---|
-| Giá, máu, tốc độ | 2100, 1250, 3 | 2000, 1000, 4 | 2000, 1180, 4 |
+| Giá, máu, tốc độ | 2100, 1120, 3 (1250 máu trước bản 152) | 2000, 1000, 4 | 2000, 1180, 4 |
 | Vũ khí | 200 mỗi 120 khung hình, tầm 2 đến 9 | 2 x 110 mỗi 80, tầm 7,5 | 130 mỗi 120, tầm 1 đến 8,5 |
 | Nổ lan, phóng xạ | 2 ô, 80 | không | 2 ô, 100 |
 | Giây hạ Rhino / Abrams / Tesla Coil | 15 / 19 / 30 | 11 / 14 / 22 | |
@@ -444,7 +444,7 @@ Hai xe cấp 4, đối trọng của Apocalypse bên Russia. Mental Omega cũng 
 
 | | Atomgrad | Caldera | Apocalypse | Scud Launcher / Sentinel / Iron Dragon (MO) |
 |---|---|---|---|---|
-| Giá / máu / giáp / tốc độ | 2100 / 800 / heavy / 4 | 2000 / 740 / medium / 4 | 2000 / 1000 / heavy / 4 | 1600 / 360 / 4; 1500 / 540 / 5; 2000 / 640 / 4 |
+| Giá / máu / giáp / tốc độ | 2100 / 720 / heavy / 4 (800 máu trước bản 152) | 2000 / 740 / medium / 4 | 2000 / 1000 / heavy / 4 | 1600 / 360 / 4; 1500 / 540 / 5; 2000 / 640 / 4 |
 | Đánh đất | 2 x 115, nhịp 125, tầm 3 đến 10, phóng xạ 60 | 180, nhịp 105, tầm 4 đến 13, lửa cháy | 2 x 110, nhịp 80, tầm 7,5 | Scud tầm 7 đến 20; Iron Dragon 80, nhịp 160, tầm 7 đến 14 |
 | Đánh trời | phím D: 2 x 70, nhịp 95, tầm 12 | không | có tên lửa | Sentinel 6 x 70, nhịp 121, tầm 10,5 |
 | Cần | War Factory, Nuclear Converter | War Factory, Napalm Storage | War Factory, Ural Secret Center | |

@@ -41,8 +41,8 @@ Cựu binh **trâu hơn**, tinh nhuệ mới **mạnh hơn**. Vũ khí tinh nhu�
 | Bulldog Battle Tank (`USBDG`) | 750 | 4 / 8 | 57 / 113 | x1.40 | x2.40 |
 | Bradley IFV (`USBRD`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x2.06 |
 | Apache (`USAPCH`) | 1350 | 7 / 14 | 102 / 203 | x1.40 | x2.42 |
-| M1 Abrams (`USM1`) | 1600 | 8 / 16 | 120 / 240 | x1.40 | x1.94 |
-| M1 Abrams (Laser) (`USM1L`) | 1600 | 8 / 16 | 120 / 240 | x1.40 | x1.89 |
+| M1 Abrams (`USM1`) | 1400 | 7 / 14 | 105 / 210 | x1.40 | x1.94 |
+| M1 Abrams (Laser) (`USM1L`) | 1400 | 7 / 14 | 105 / 210 | x1.40 | x1.89 |
 | Apache (Laser) (`USAPCHL`) | 1350 | 7 / 14 | 102 / 203 | x1.40 | x2.37 |
 | Humvee (`USHMV`) | 400 | 2 / 4 | 30 / 60 | x1.40 | x2.13 |
 | Robot Tank (`USROBO`) | 600 | 3 / 6 | 45 / 90 | x1.40 | x1.96 |
