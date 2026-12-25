@@ -393,7 +393,7 @@ def u_scorpion(pal):
     def do():
         C, (f, y), z = __import__('make_soviet_navy').thap_flak(); return C, (f - 8., y), z
     import make_soviet_navy as N; N.thap_cameo = do; return tau(pal, ['bo_cap', 'thap_cameo'], -40, 14, 50, 30, 21.5, (-36, 36, 13), 8, dist=170, tone=.77, steel=.82)
-def u_dread(pal): return tau(pal, ['chien_ham'], 30, 12, 53, 30, 22.5, (-74, 72, 17), 6, dist=300, vox=3, tone=.76, steel=.82)
+def u_dread(pal): return tau(pal, ['chien_ham'], 36, 12, 53, 30, 23.5, (-82, 84, 18), 6, dist=300, vox=3, tone=.76, steel=.82)
 def u_zubr(pal): return tau(pal, ['dem_khi'], -36, 16, 52, 30, 21.5, (-50, 52, 31), 9, tone=.77, steel=.78)
 
 def house(pal, shp, bg, w, x, y, glow, live=True, k=3, own=None, im=None, **kw):

@@ -2,7 +2,8 @@
 svv3to   roi be: luong lua phut xuong san xe, bui khoi xoe hai ben (Missile.TakeOffAnim, dat o duoi ten lua)
 svv3tr   duoi ten lua: loi lua nong roi thanh cuon khoi trang xam no dan (Missile.TrailerAnim)
 svv3h    cho trung: lon hon Apocalypse mot bac; svv3he: tinh nhue
-Chay: python3 tools/make_v3_fx.py assets/soviet
+svdmh    ten lua Dreadnought cho trung (ban 136), lon hon V3 mot bac; svdme: tinh nhue
+Chay: python3 tools/make_v3_fx.py assets/soviet [ten...]
 """
 import sys
 from multiprocessing import Pool
@@ -41,4 +42,4 @@ def job(a):
 
 if __name__ == '__main__':
     with Pool(4) as p:
-        for r in p.imap(job, [('svv3to', takeoff, ()), ('svv3tr', trail, ()), ('svv3h', blast, (1.5, 22, 31, 1., 9)), ('svv3he', blast, (1.85, 25, 47, 1.05, 13))]): print(*r)
+        for r in p.imap(job, [q for q in [('svv3to', takeoff, ()), ('svv3tr', trail, ()), ('svv3h', blast, (1.5, 22, 31, 1., 9)), ('svv3he', blast, (1.85, 25, 47, 1.05, 13)), ('svdmh', blast, (2.05, 26, 53, 1.05, 14)), ('svdme', blast, (2.35, 28, 59, 1.08, 16))] if len(sys.argv) < 3 or q[0] in sys.argv[2:]]): print(*r)

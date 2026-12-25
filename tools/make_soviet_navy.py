@@ -1,7 +1,7 @@
 """Hai quan Lien Xo (ban 135), tac tu dau; dang theo tau cung loai cua game goc, chi tiet theo tau that cua Nga
 svsub  Typhoon Attack Sub: than doi det, hai hang nap ong phong truoc thap, thap chi huy bac thang, hai chan vit trong vong.
 svhyd  Sea Scorpion: xuong cao toc ba than, buong lai kinh vat, thap phao flak doi xoay duoc (svhydtur).
-svdrd  Dreadnought: mui cao, hai ten lua lon tren gia nghieng, thap chi huy bac thang, ra-da luoi, ong khoi, san dap; ban wo la khi ten lua da phong.
+svdrd  Dreadnought (lam lai ban 136): than rong co dai giap, hai ten lua co lon tren gia nghieng, thap chi huy nhu phao dai, ong ten lua du tru doc hai man, ong khoi lon, ra-da dia; ban wo la khi ten lua da phong.
 svdms  ten lua cua Dreadnought, cung khoi voi qua nam tren gia.
 svtrs  Armored Transport: tau dem khi, khoang hang dai, sau quat nang hai ben, cua do bo, ba quat day.
 Kich thuoc theo tau cung loai cua Mental Omega (docs/SOVIET_NAVY.md); khong dung khoi cua game goc hay cua mod nao.
@@ -19,7 +19,6 @@ K1, K2, K3, K4, K5 = 70, 72, 73, 74, 76                                         
 X1, X2, X3, TOI, DEN = 50, 53, 55, 57, 60                                                          # xam vo tau, san, khe
 KINH, DO, DONG = 9, 201, 148
 TF, ZF = -8., 14.                                                                                  # thap phao Sea Scorpion
-MF, MY, MZ, MG = 10., 9.4, 21.4, .1                                                                # duoi ten lua tren Dreadnought, do nghieng gia phong
 
 def sao(put, h, cf, cz, f, z, R):
     """sao do phang tren mat hong"""
@@ -93,49 +92,61 @@ def thap_flak():
     return C, (f, y), ZF
 
 # ---------------------------------------------------------------- Dreadnought
-def ten_lua(put, p, f0, cy, z0, g=0., L=38.):
-    """ten lua hanh trinh: than toi, mui va canh mau phe, duoi tru; f0 la duoi"""
-    f, y, z = p; u = (f - f0) + (z - z0) * g; v = (z - z0) - (f - f0) * g; b = abs(y - cy); r = np.hypot(b, v); R = I(u, [0, 1.6, 4, L - 11, L - 7, L - 2.4, L], [2.4, 3, 3.4, 3.4, 3.1, 1.6, .2]); q = (u > 0) & (u < L) & (r < R)
-    put(q, K2); put(q & (u < 2.2), 59); put(q & (u > L - 10), 21); put(q & (abs(u - 7) < 1), 21); put(q & (abs(u - L + 11) < .7), X1); put(q & (abs(u - 18) < .4), K5); put(q & (abs(b) < .7) & (v > 0) & (u > 9) & (u < 25), K4)
-    w = (abs(v) < .7) & (b < 7.4) & (u > 9 + (b - 3) * .9) & (u < 17.4 - (b - 3) * .35); put(w & ~q, K3); put(w & (b > 5.8), 21); t = ((abs(v) < .7) & (b < 6)) | ((b < .7) & (v > 0) & (v < 6.6)); put(t & ~q & (u > .4 + np.maximum(r - 3, 0) * .5) & (u < 6), 21); put((r < 1.6) & (u > -.8) & (u < .6), DEN)
+def ten_lua(put, p, f0, cy, z0, g=0., L=48., B=4.9):
+    """ten lua hanh trinh co lon: than kaki, dau dan, canh va duoi mau phe, duoi tru; f0 la duoi"""
+    f, y, z = p; u = (f - f0) + (z - z0) * g; v = (z - z0) - (f - f0) * g; b = abs(y - cy); r = np.hypot(b, v); R = B * I(u, [0, 1.6, 4, L - 13, L - 8, L - 2.6, L], [.72, .9, 1, 1, .92, .48, .06]); q = (u > 0) & (u < L) & (r < R)
+    put(q, K2); put(q & (u < 2.4), 59); put(q & (u > L - 12), 21); put(q & (abs(u - 8) < 1.2), 21); put(q & (abs(u - L + 13.2) < 1), DEN); put(q & (abs(u - 22) < .6), K5); put(q & (b < 1.1) & (v > 0) & (u > 11) & (u < 31), K4)
+    w = (abs(v) < .9) & (b < B + 4.6) & (u > 11 + (b - B) * 1.1) & (u < 21 - (b - B) * .4); put(w & ~q, K3); put(w & (b > B + 2.6), 21); t = ((abs(v) < .9) & (b < B + 3)) | ((b < .9) & (v > 0) & (v < B + 3.6)); put(t & ~q & (u > .4 + np.maximum(r - B, 0) * .5) & (u < 7.4), 21); put((r < B * .52) & (u > -.8) & (u < .6), DEN)
 
+DOI = -8.                                                                                          # thuong tang Dreadnought lui ve sau
+MF, MY, MZ, MG = 7., 11.2, 25., .1                                                                 # duoi ten lua tren Dreadnought, do nghieng gia phong
 def chien_ham(may=1):
-    f, y, z = p = grid(75, 75, 22, 0, 56); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
-    hb = I(f, [-74, -70, -46, -10, 18, 44, 62, 74.5], [12, 14.4, 17.6, 18.6, 17, 11.4, 5, .3]); dk = I(f, [-74, -47.4, -46.6, 20, 50, 74], [11.4, 11.4, 15.4, 15.8, 17.6, 22]); w = hb * I(z, [0, 9, 16, 22], [.66, .94, 1, 1.05]) - np.maximum(f - 44, 0) * np.clip(13 - z, 0, 13) * .03
-    q = (a < w) & (z < dk) & (f < 58 + z * .78); put(q, 51); h = q & (a > w - 1.4); put(q & (z < 2.8), DEN); put(q & (z > 2.8) & (z < 4.8), 19); put(h & (z > 4.8) & (z < 7.4), X2); s = q & (z > dk - 1) & (a < w - 1); put(s, TOI); put(h & (z > dk - 1), X1)
-    for x in (-60, -38, -18, 2, 24, 44): put(h & (abs(f - x) < .4) & (z > 4.8), X3)
-    put(h & (abs(z - 11.4) < .6) & (np.mod(f + 80, 4) < 1.1) & (f > -40) & (f < 42), DEN); sao(put, h, 51, 13, f, z, 3.4); put(h & (abs(f - 61) < 1.6) & (abs(z - 14.4) < 1.3), DEN)
-    for x0, x1 in ((-34, -24), (-14, -4)): m = h & (f > x0) & (f < x1) & (z > 9) & (z < 14.2); put(m, K3); put(m & (f > x0 + 1) & (f < x1 - 1) & (z > 10) & (z < 13.4), DEN)
-    put(h & (f > -46) & (f < 40) & (z > dk - 2.6) & (z < dk - 1), 19)
-    # mui: tam chan song chu V, neo, coc buoc; o phong thang dung giua hai gia ten lua
-    v = f + a * .9; put((abs(v - 60) < .8) & (a < w - .8) & (z > 16) & (z < dk + 2), X1)
-    for x, u in ((66, 0), (55, 4), (55, -4)): put((np.hypot(f - x, y - u) < 1.1) & (z > 15) & (z < dk + 1.5), X1)
-    q = hop(put, p, 14, 50, -3.8, 3.8, 14, 18.6, .1, (K3, K3, K4)); put(q & (z > 17.6) & (np.mod(f - 14, 4.4) < 3.4) & (np.mod(y + 3.8, 3.8) < 2.9) & (f > 15) & (f < 49), X3)
-    # gia phong nghieng, tam chan lua, ten lua
+    """tuan duong ham hang nang: than rong co dai giap hai ben, mui cao, thap chi huy nhu phao dai, ong ten lua du tru doc hai man"""
+    f, y, z = p = grid(83, 87, 24, 0, 69); a = abs(y); C = np.zeros(f.shape, np.uint8); put = painter(C)
+    # than dai, boong mui dai va thon nhu Kuznetsov cua Mental Omega (ban 136: 149 -> 168 don vi)
+    hb = I(f, [-82, -76, -54, -18, 10, 40, 66, 86.5], [12.6, 15.8, 17.8, 18.2, 17.4, 13.6, 6.8, .3]); dk = I(f, [-82, 6, 44, 86], [15.6, 16, 18.4, 26]); w = hb * I(z, [0, 9, 16, 25], [.68, .95, 1, 1.08]) - np.maximum(f - 48, 0) * np.clip(15 - z, 0, 15) * .032
+    q = (a < w) & (z < dk) & (f < 66 + z * .79); put(q, 52); h = q & (a > w - 1.5); put(q & (z < 3), DEN); put(q & (z > 3) & (z < 5), 19); s = q & (z > dk - 1) & (a < w - 1.2); put(s, TOI); put(h & (z > dk - 1.2), X1); put(h & (z > dk - 3.4) & (z < dk - 1.2) & (f > 8), 19)
+    for x in (18, 34, 50): put(h & (abs(f - x) < .5) & (z > 5), X3)
+    sao(put, h, 58, 14.4, f, z, 4.4); m = (abs(f - 72) < 2.2) & (a < w + 1) & (a > w - 2) & (abs(z - 18) < 1.7); put(m, DEN)
+    # mui: tam chan song chu V, coc neo, tap AK-630 truoc
+    v = f + a * .9; put((abs(v - 70) < 1) & (a < w - .8) & (z > 18) & (z < dk + 2.6), X1); put((np.hypot(f - 76, y) < 1.4) & (z > 18) & (z < dk + 1.8), X1); q = hop(put, p, 50, 60, -4.6, 4.6, 16, 22, .2, (K1, K2, K3)); ak(put, p, 55, 0, 21.6)
+    f = f - DOI; p = (f, y, z)                                                                    # tu day tro xuong tinh theo goc cu, ca khoi thuong tang lui ve sau
+    # dai giap hai ben: tam vat, khe chia, vach mau phe
+    bw = 22 * I(f, [-66, -60, 6, 17], [.86, 1, 1, .84]) - np.abs(z - 9) * .28; q = (a < bw) & (a > 14) & (f > -66) & (f < 17 - np.abs(z - 9) * .5) & (z > 1.6) & (z < 14.6); put(q, K3); o = q & (a > bw - 1.5); put(o & (z < 3.4), DEN); put(q & (z > 13.4), K1); put(o & (z > 11.2) & (z < 13), 19); put(o & (z < 6.4) & (z > 3.4), K4); put(q & (f > 13.6), K2)
+    for x in (-54, -42, -30, -18, -6, 6): put(o & (abs(f - x) < .55) & (z > 3.4), DEN)
+    # gia phong, tam chan lua, ten lua lon
+    q = hop(put, p, 13, 50, -4.4, 4.4, 14, 20.4, .1, (X1, K3, K4))
     for t in (-1, 1):
-        zc = MZ + (f - MF) * MG; m = (f > MF + 1) & (f < MF + 30) & (abs(y - t * MY) < 4) & (z > 14) & (z < zc - 1.6); k_ = np.mod(f - MF, 9); m &= (z > zc - 3.2) | (abs(k_ - 4) < .8) | (abs(k_ - 4 - (z - 17)) < .7); put(m, X2); put(m & (z > zc - 3.2), X1)
-        m = (f > MF - 3.6 + (z - 15) * -.12) & (f < MF - 1.8 - (z - 15) * .12) & (abs(y - t * MY) < 5) & (z > 15) & (z < 25); put(m, X2); put(m & (z > 23.8), 19)
+        zc = MZ + (f - MF) * MG; k_ = np.mod(f - MF, 11); m = (f > MF + 1) & (f < MF + 36) & (abs(y - t * MY) < 4.6) & (z > 14) & (z < zc - 3) & ((z > zc - 5) | (k_ < 3.2)); put(m, X2); put(m & (z > zc - 5), X1)
+        m = (f > MF - 4.4) & (f < MF - 1.6 - (z - 15) * .08) & (abs(y - t * MY) < 6.6) & (z > 15) & (z < 31); put(m, X2); put(m & (z > 29.4), 19)
         if may: ten_lua(put, p, MF, t * MY, MZ, MG)
-        else: put((abs(abs(y - t * MY) - 2) < .7) & (f > MF + 2) & (f < MF + 29) & (z > zc - 2) & (z < zc - .7), X1)
-    # thap chi huy bac thang
-    q = hop(put, p, -44, 5, -13, 13, 14, 20.4, .1, (TOI, K2, K3)); m = q & (a > 11.6) & (z > 16.6) & (z < 18.4); put(m & (np.mod(f + 50, 4.4) < 1.6), DEN)
-    q = hop(put, p, -16, 5, -10.8, 10.8, 20, 27, .16, (K1, K2, K3)); m = q & (z > 23) & (z < 24.6) & ((a > 9) | (f > 3)); put(m & (np.mod(f + y + 60, 3.4) < 1.6), DEN)
-    e = z - 27; q = (f > -14.4 + e * .1) & (f < 3.6 - e * .3) & (a < 9.4 - e * .14) & (f + a < 9.6 - e * .3) & (z > 27) & (z < 33.4); put(q, K2); o = (a > 8.2 - e * .14) | (f > 2.4 - e * .3) | (f + a > 8.2 - e * .3); g = q & o & (z > 29.2) & (z < 31.6) & (f > -8); put(g, KINH); put(g & (np.mod(f * .7 + a * .7 + 40, 2.9) < .6), DEN); put(q & o & (z > 31.8) & (z < 32.8), 19); put(q & (z > 32.6), K1); put(q & o & (z < 28.4), K4)
-    q = hop(put, p, -14, -1.6, -5.8, 5.8, 33, 42, .2, (K1, K2, K3)); put(q & (z > 36) & (z < 39) & (a > 2.8) & (f > -10) & (f < -6), TOI); sao(put, q & (a > 3.6), -8, 37.4, f, z, 2.3)
-    for t in (-1, 1): put((abs(f + 8) < 3) & (a < 10.6) & (a > 4) & (abs(z - 35) < .7), K3); cau(put, p, -8, t * 9, 36.6, 2.2); put((np.hypot(f + 9, y - t * 11.6) < 3) & (z > 26) & (z < 28), K3); ak(put, p, -9, t * 11.6, 27.4)
-    put(seg(p, None, (-8, 0, 41), (-8, 0, 55), 1.2), K4); m = (abs(f + 6 + (z - 48) * .2) < .8) & (a < 8.4) & (abs(z - 48) < 3); put(m, X1); put(m & ((np.mod(y + 20, 2.8) < 1.2) & (np.mod(z, 2.2) < 1.1)), DEN); put(m & (abs(abs(z - 48) - 2.6) < .5), 19)                           # ra-da luoi lon
-    put((abs(z - 53) < .5) & (abs(f + 8) < .7) & (a < 3.6), TOI); d = np.sqrt((f - 1)**2 + y**2 + (z - 33.4)**2); put((d < 3.8) & (z > 33), X1); put((d < 3.8) & (z > 33) & (z < 34.2), TOI)
-    # khoi ong khoi va cot sau
-    q = hop(put, p, -34, -18, -8.4, 8.4, 20, 30, .16, (K1, K2, K3)); put(q & (z > 29) & (a < 5) & (f > -31) & (f < -21), DEN); put(q & (z > 26.6) & (z < 28.6), 19); put(q & (a > 6.4) & (z > 21.6) & (z < 25.4) & (np.mod(f + 40, 2.4) < 1.1) & (f > -31) & (f < -21), DEN)
-    for t in (-1, 1): put(seg(p, None, (-26, t * 2.6, 29), (-28, t * 2.6, 35), 2), X3); put(seg(p, None, (-27.6, t * 2.6, 34), (-28.4, t * 2.6, 36.4), 1.4), DEN)
-    q = hop(put, p, -43, -36, -5, 5, 20, 31, .14, (K1, K2, K3)); put(seg(p, None, (-39.6, 0, 30), (-39.6, 0, 41), .9), K4); k = np.hypot(f + 39.6, z - 37); m = (abs(y) < 6.4) & (abs(z - 37 - abs(y) * .12) < 1.5) & (abs(f + 38.2) < .8); put(m, X1); put(m & (np.mod(y + 20, 2.4) < .9), TOI); put((np.hypot(f + 39.6, y) < 2.4) & (z > 30) & (z < 33.4), X1)
-    # san dap sau: vong trang, sao; hai AK-630
-    c = np.hypot(f + 61, y); g = q0 = (z > 10.4) & (z < 11.4) & (a < w - 1) & (f < -48); put(g, TOI); put(g & (abs(c - 8.6) < 1), 44); u, v = f + 61, y; t = np.arctan2(v, u); put(g & (c < np.minimum(7 * .42 / np.maximum(np.cos((t + np.pi / 5) % (2 * np.pi / 5) - np.pi / 5), .3) * 1.12, 7)), 19); put(g & (abs(a - 12) < .5) & (f > -70), 150)
-    for t in (-1, 1): ak(put, p, -43.6, t * 9.4, 20)
-    return C, (f, y), 0.
+        else: put((abs(abs(y - t * MY) - 2.6) < .9) & (f > MF + 2) & (f < MF + 35) & (z > zc - 3.4) & (z < zc - 1.4), X1)
+    # ong ten lua du tru xep cheo doc hai man, nap mau phe
+    for x in (-34, -9):
+        for t in (-1, 1):
+            for c, b_ in ((16.2, 18), (21, 18), (18.6, 22)):
+                A, B = np.array((x - 12., t * c, b_)), np.array((x + 11., t * c, b_ + 3.4)); g = lambda k: tuple(A + (B - A) * k); put(seg(p, None, g(0), g(1), 2.2), K3 if c != 18.6 else K2); put(seg(p, None, g(.93), g(1), 2.5), X3); put((abs(f - x - 13) < .8) & (np.hypot(y - t * c, z - b_ - 3.5) < 1.7), 19)
+                for k in (.12, .5): put(seg(p, None, g(k), g(k + .03), 2.5), X3)
+    # thap chi huy: khoi giap bac thang, dai cua so lon, ngoi sao, canh dai chi huy
+    q = hop(put, p, -46, 2.4, -13.8, 13.8, 14, 24, .1, (TOI, K2, K3)); q = hop(put, p, -21, 2.4, -12.4, 12.4, 23, 36, .2, (K1, K3, K4)); sao(put, q & (a > 9), -9.6, 29.6, f, z, 4.4); put(q & (z > 33.4) & (z < 34.8) & (np.mod(f + y + 60, 4) < 2), DEN)
+    e = z - 36; k_ = np.maximum(e - 5, 0); q = (f > -18 + e * .1) & (f < 4.4 - e * .1 - k_ * .3) & (a < 13 - k_ * .7) & (f + a < 12.4 - e * .1 - k_ * .5) & (z > 35) & (z < 44); put(q, K2); o = (a > 11.6 - k_ * .7) | (f > 3 - e * .1 - k_ * .3) | (f + a > 10.8 - e * .1 - k_ * .5); g = q & o & (z > 38) & (z < 40.4) & (f > -11); put(g, KINH); put(g & (np.mod(f * .7 + a * .7 + 40, 3.4) < 1.2), DEN); put(q & o & (z > 41) & (z < 42.4), 19); put(q & (z > 43), K1); put(q & o & (z < 37), K4)
+    q = hop(put, p, -17, -3, -7.4, 7.4, 43, 54, .24, (K1, K2, K3)); m = q & (z > 45.4) & (z < 50.4) & (f > -5.4 - (z - 43) * .24) & (a < 4.2); put(m, X2); put(m & (np.mod(y + 20, 2.8) < .9), DEN); put(q & (z > 51.4) & (z < 53), X3)
+    for t in (-1, 1): put((abs(f + 10) < 3.4) & (a < 12.6) & (a > 5) & (abs(z - 45.4) < .9), K3); cau(put, p, -10, t * 11, 47.2, 2.8)
+    put(seg(p, None, (-10, 0, 53), (-10, 0, 67.6), 1.4), K4); m = (abs(f + 7.6 + (z - 59.6) * .22) < 1) & (a < 11) & (abs(z - 59.6) < 3.8); put(m, X1); put(m & (np.mod(y + 20.6, 3.6) < 1.5) & (np.mod(z, 2.6) < 1.3), DEN); put(m & (z - 59.6 > 2.8), 19); put((abs(z - 65.4) < .7) & (abs(f + 10) < .9) & (a < 4.6), TOI)
+    # ong khoi lon
+    q = hop(put, p, -39, -21, -9.4, 9.4, 23, 34, .18, (K1, K3, K4)); put(q & (a > 7) & (z > 26) & (z < 31) & (np.mod(f + 40, 3) < 1.5) & (f > -36) & (f < -24), DEN)
+    m = ((f + 30.6)**2 / 40 + y**2 / 34 < 1); m_ = m & (z > 33) & (z < 45 + (f + 30) * .14); put(m_, X3); put(m_ & (z > 41), 59); put(m_ & (z > 37) & (z < 39), 19); put(m_ & ((f + 30.6)**2 / 26 + y**2 / 22 < 1) & (z > 42), 0); put(m & ((f + 30.6)**2 / 26 + y**2 / 22 < 1) & (z > 36) & (z < 42.2), DEN)
+    # cot sau: ra-da dia lon ngoanh ve sau
+    q = hop(put, p, -56, -43, -8.4, 8.4, 15, 28, .2, (K1, K2, K3)); q = hop(put, p, -53, -46, -3.8, 3.8, 27, 34, .16, (K1, K2, K3)); d = np.sqrt((f + 47)**2 + y**2 + (z - 39)**2); m = (abs(d - 8.4) < 1) & (f < -51.4) & (z > 33); put(m, X1); put(m & (np.hypot(y, z - 39) > 6.2), X3); put(seg(p, None, (-49, 0, 33), (-54, 0, 39), 1.3), TOI); put(seg(p, None, (-54, 0, 39), (-59.6, 0, 39), .8), TOI)
+    # boong sau: sau nap gieng phong thang dung, tap AK-630
+    q = hop(put, p, -72, -57, -10.4, 10.4, 14, 18, .1, (K3, K3, K4))
+    for x in (-68, -61):
+        for c in (-7, 0, 7): k = np.hypot(f - x, y - c); m = (k < 3) & (z > 17) & (z < 19); put(m, X3); put(m & (k < 1.9), 19)
+    for t in (-1, 1): ak(put, p, -50, t * 12.4, 16); ak(put, p, 1.6, t * 14.6, 15.8)
+    return C, (f + DOI, y), 0.
 
 def qua():
-    f, y, z = p = grid(3, 40, 9, -5, 9); C = np.zeros(f.shape, np.uint8); ten_lua(painter(C), p, 0, 0, 0); return C, (f, y), -5.
+    f, y, z = p = grid(3, 50, 11, -7, 12); C = np.zeros(f.shape, np.uint8); ten_lua(painter(C), p, 0, 0, 0); return C, (f, y), -7.
 
 # ---------------------------------------------------------------- tau dem khi
 def dem_khi():
@@ -168,5 +179,5 @@ if __name__ == '__main__':
     if 'svsub' in X: emit(o, nn, 'svsub', *tau_ngam())
     if 'svhyd' in X: emit(o, nn, 'svhyd', *bo_cap()); emit(o, nn, 'svhydtur', *thap_flak())
     if 'svtrs' in X: emit(o, nn, 'svtrs', *dem_khi())
-    if 'svdrd' in X: LB.VOX = BR.VOX = 1.6; emit(o, nn, 'svdrd', *chien_ham()); emit(o, nn, 'svdrdwo', *chien_ham(0)); emit(o, nn, 'svdms', *qua())      # dai 150 don vi: o khoi to hon de khong qua 255
-    F = lambda *v: ','.join(str(round(6.034 * x)) for x in v); print('  FLH svhyd', F(19.5, 3, ZF + 19.8), 'TurretOffset', F(TF), 'svdrd', F(MF, MY, MZ), 'svsub', F(46, 0, 9))
+    if 'svdrd' in X: LB.VOX = BR.VOX = 1.48; emit(o, nn, 'svdrd', *chien_ham()); emit(o, nn, 'svdrdwo', *chien_ham(0)); emit(o, nn, 'svdms', *qua())      # dai 168 don vi: o khoi to hon de khong qua 255
+    F = lambda *v: ','.join(str(round(6.034 * x)) for x in v); print('  FLH svhyd', F(19.5, 3, ZF + 19.8), 'TurretOffset', F(TF), 'svdrd', F(MF + DOI, MY, MZ), 'svsub', F(46, 0, 9))
