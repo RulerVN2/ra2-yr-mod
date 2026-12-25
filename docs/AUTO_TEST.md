@@ -94,3 +94,24 @@ Laser Tech Center, Chrono Warshop, Napalm Storage, Nuclear Converter và Cryo Ne
 
 ## Đạn vọt qua mục tiêu (bản 126)
 Đạn bám (`ROT` lớn) đi mỗi khung một bước dài; bước dài hơn bán kính nổ thì ở vài khoảng cách hẹp nó nổ lệch và gây 0 sát thương. Bắn một khoảng cách không đủ để thấy: phải quét nhiều khoảng cách lẻ. `TankShot` đã quét 180 khoảng cách, xem `TANK_SHOTS.md`.
+
+## Thử toàn diện bản 146 (25/12/2026)
+60 trận tự chạy trong máy ảo, không trận nào văng hay treo, nhật ký không có dòng đọc INI hỏng. Không phải sửa gì trong mod.
+
+| Phần | Cách thử | Kết quả |
+|---|---|---|
+| Vũ khí | Mọi đơn vị và tháp phòng thủ, thường và tinh nhuệ, bắn Grizzly, GI, Pillbox, Destroyer, Kirov, Rocketeer; so giây hạ với giây tính từ INI | Khớp. Chỗ lệch đều có lý do: hết đạn phải nạp (Colibri), nghỉ giữa hai quả lựu đạn (Spetsnaz), súng quay nhanh dần, pháo cối tản đạn, Vulcan bắn tản |
+| Support power | 6 phe, từng chiêu vào một cụm bia; B-52 và Wall Destroyer có bài riêng | Đều ra chiêu đúng chỗ |
+| Máy mua quân | 9 trận có sẵn căn cứ đủ công trình | Mọi quân mới của 6 phe đều được mua, kể cả Valen và Yukino. Krechet chỉ thấy ở trận máy đánh máy |
+| Máy đánh máy | 6 trận ba phe, có cả Yuri | 5 trận chạy hết giờ, 1 trận có phe thắng |
+| Lưu và nạp | Nạp file lưu tự động của 3 trận trên rồi chơi tiếp | Cả 3 nạp được |
+| Thanh xây dựng | 7 phe, đủ công trình | Đủ nút, đúng tên, đúng cameo |
+| Máy bay | Bấm chuột ra lệnh cho F-22, Thunderbird, Black Eagle, Sapsan; trực thăng tự đánh | Đều trúng |
+
+Chưa thử: chơi mạng, mất điện, chiếm công trình, lính vào nhà dân, nghe âm thanh, máy có dùng chiêu của hai tướng không.
+
+Bẫy của bài thử:
+- Máy bay cần sân đặt sẵn trên bản đồ không tự cất cánh dù ghi `Hunt`; phải chọn và bấm chuột vào mục tiêu.
+- Bắn bản thường của chiêu khi đã có nhà nâng cấp thì chiêu nổ ở ô 0,0 và nhật ký báo `failed to detonate`. Trong game nút đó đã được thay bằng bản mạnh hơn.
+- Đợi file `xong` của lần chạy cũ thì đọc nhầm kết quả cũ: xem giờ của file.
+- Nạp trận: thêm `LoadSaveGame=yes` và `SaveGameName=AUTOSAVE1.SAV` vào `[Settings]` của `spawn.ini`.
