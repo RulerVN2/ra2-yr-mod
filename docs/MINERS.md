@@ -25,7 +25,7 @@ Hai xe đào quặng dùng chung cho mọi nước trong phe. Kinh tế giữ ng
 - Bụi đào quặng riêng cho từng xe, bụi nằm đúng miệng xúc ở cả tám hướng. Mỏ vàng văng vụn vàng, mỏ đá quý (loại quặng số 1) văng vụn xanh tím. Dùng `OreGathering.*` của Phobos; bốn loại quặng đều khai báo, thiếu loại nào thì loại đó rơi về hình của game gốc.
 - Thứ tự khung: khối thứ k ứng với hướng 7 − k (0 là bắc, theo chiều kim đồng hồ).
 - Chrono Miner nhảy: vòng thu lại rồi tắt ở chỗ cũ (`ALCWO`), loé hẹp rồi vòng nở ra ở nhà máy lọc (`ALCWI`), có vệt sáng xanh mảnh theo xe. Hình nhỏ và tắt nhanh để không che căn cứ.
-- Tiếng: `SVMinerGun`, `ALMinerMove`, `ALMinerWarpOut`, `ALMinerWarpIn`. War Miner vẫn dùng tiếng máy `ROMinerMove`.
+- Tiếng: War Miner có `SVMinerGun` và tiếng máy `ROMinerMove`. **Chrono Miner giữ nguyên tiếng của game gốc** (người dùng dặn, bản 157): dịch chuyển là `ChronoMinerTeleport`, không có tiếng máy hay tiếng trúng đạn riêng.
 
 ## Học từ Mental Omega
 Máu 1200 / 1100, tiền bán lại một nửa, không tự cán lính, tầm súng 6, thùng hất lên khi đổ quặng, vệt sáng sau Chrono Miner. Không theo: sức chứa 20 / 10 của họ, vì quặng của họ đáng giá hơn.

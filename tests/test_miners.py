@@ -49,7 +49,7 @@ class Miners(unittest.TestCase):
         self.assertNotEqual(C['WarpIn'], C['WarpOut'])
         for k in ('WarpIn', 'WarpOut'):
             n = C[k]; self.assertIn(n, R['Animations'].values()); self.assertEqual(len(G.load(os.path.join(AL, n.lower() + '.shp'))) - 1, int(A[n]['End']))
-        for k in ('ChronoInSound', 'ChronoOutSound', 'MoveSound'): self.assertIn(C[k], SND['SoundList'].values() if 'SoundList' in SND else SND)
+        for k in ('ChronoInSound', 'ChronoOutSound', 'MoveSound'): self.assertNotIn(k, C)                # ban 157: giu tieng goc
         self.assertEqual(A['ALCMN']['UseLineTrail'], 'yes')
 
     def test_files(self):

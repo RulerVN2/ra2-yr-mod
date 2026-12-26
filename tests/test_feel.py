@@ -10,7 +10,7 @@ class Feel(unittest.TestCase):
     def test_damage_feedback(self):
         """trung dan nang: moi xe deu keu va boc khoi tu noc, tieng xe Xo Viet rieng"""
         for U, s in ((SOVIET, 'SVVehicleHit'), (WEST, 'USVehicleHit')):
-            for u in U: self.assertEqual((R[u]['DamageSound'], R[u]['DamageSmokeOffset']), (s, '100, 100, 275'), u)
+            for u in U: self.assertEqual((R[u].get('DamageSound'), R[u]['DamageSmokeOffset']), (None if u == 'CMIN' else s, '100, 100, 275'), u)   # Chrono Miner giu tieng goc
 
     def test_turning_is_fair(self):
         """cung hang thi xoay nhanh nhu nhau o moi phe, khong phe nao duoc loi"""
