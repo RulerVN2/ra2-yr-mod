@@ -502,10 +502,30 @@ Hero riêng của Russia, cần Barracks, Red Star Citadel và Ural Secret Cente
 - Tesla Overload tác dụng lên Boris (+25%), như Overcharge của Mental Omega với Volkov.
 - Lên IFV, Humvee, Halberd hoặc Tengu: bắn sét (`IFVMode=23`, `Weapon24`).
 - AI: đội "Russia Boris" (1 Boris, 2 Volt Trooper). Đội "Latin Boris" đã bỏ.
-- Latin Union hiện không có hero.
+- Từ bản 164 Latin Union có hero riêng là Comandante Reyes, xem mục dưới.
 - Mỗi hero kia có thêm một chiêu phím D; Boris không có, bù lại sét nhảy sang kẻ bên cạnh.
 - Thử trong game thật (Wine), cấp thường, mỗi trận một mình: gặp 1 Rhino và 9 Conscript thì hạ 8 lính rồi ngã ở giây 30 (Valen 6 lính, Orlov 4 lính, đều không dùng chiêu). Gặp 2 Rhino thì hạ cả hai ở giây 22 và 38 rồi còn sống (Orlov 22 và 42). Gặp một Sentry Gun thì phá xong ở giây 18 và còn sống. Bắn từ Halberd, Tengu và Humvee đều chạy đúng.
 - Bản nháp đầu mạnh hơn (sét 60, 540 máu, hạ sạch 9 Conscript ở giây 26, 2 Rhino ở giây 17 và 30) nên đã giảm.
+
+## Comandante Reyes (ID `LTREY`, bản 164)
+Hero của Latin Union, cần Barracks, Latin War Lab và Napalm Storage, mỗi lần một người. Mẫu, tranh cameo và ý tưởng của tác giả mod; hình dựng lại bằng `tools/make_reyes.py`, vòng lửa `tools/make_heroes_fx.py`, viên đạn `tools/make_ban144_fx.py`, tiếng `tools/make_sounds.py`.
+
+| | Comandante Reyes | Morales (Mental Omega) | Commander Valen | Boris |
+|---|---|---|---|---|
+| Giá / máu / tốc độ | 1500 / 420 flak / 5 | 1500 / 240 / 7 | 1500 / 430 plate / 5, dịch chuyển | 1500 / 520 plate / 5 |
+| Vũ khí chính | súng phóng napalm 88, nhịp 44, tầm 7,5, nổ 1,7 ô, để lại đất cháy | súng bắn tỉa 300, nhịp 180, tầm 15 | 120, nhịp 40, tầm 7,5 | sét 52, nhịp 30, tầm 7,5 |
+| Cấp tinh nhuệ | 114, nhịp 42, tầm 8 | | | 68, nhịp 28, tầm 8 |
+| Vũ khí phụ | Firestorm Ring (phím D) | gọi máy bay | Time Lock (phím D) | cầu điện |
+
+- **Vì sao không theo Morales:** Morales là lính bắn tỉa, còn Latin Union của mod này xoay quanh napalm (Vulcan, Caldera, Firebrand). Chỉ lấy của Morales khung hero: giá, giới hạn một người, cấp công nghệ 10, miễn nhiễm tâm linh.
+- **Súng phóng napalm:** đạn bay vòng qua tường và qua lính đứng trước, không bắn được máy bay. Rất mạnh với lính đứng cụm, khá với nhà, kém với giáp dày.
+- **Firestorm Ring (phím D):** vòng lửa bung ra 3,5 ô quanh người, 150 sát thương ở giữa, 70% ở mép, chỉ hại địch. Đất còn cháy một lúc và làm đau cả lính mình. Nạp lại 360 khung (24 giây) như ba hero có chiêu kia; phải bấm S trước nếu Reyes đang bắn.
+- Giáp `flame` là giáp flak chịu được lửa, nên Reyes đi qua đất cháy của chính mình. Phóng xạ vẫn làm đau như thường.
+- Lên IFV, Humvee, Halberd hoặc Tengu: bắn napalm (`IFVMode=24`, `Weapon25`).
+- AI: đội "Latin Comandante Reyes" (1 Reyes, 3 Firebrand).
+- Khác gói gốc: giá 1800 xuống 1500 cho bằng các hero khác; súng 85 nhịp 52 thành 88 nhịp 44, đạn bay nhanh hơn để không trượt lính đang chạy; chiêu nạp theo đạn; đạn thường đốt được cả quân mình khi ép bắn, như mọi súng khác; hình vẽ lại 408 khung.
+- Thử trong game thật (Wine), cấp thường, một mình, không dùng chiêu: gặp 1 Rhino và 9 Conscript thì 8 lính chết trước khi Reyes ngã ở giây 24, lính thứ chín cháy ở giây 25 (Boris 8, Valen 6, Orlov 4). Gặp 2 Rhino thì đổi mạng với một chiếc ở giây 34 (Boris và Orlov hạ cả hai, Valen một). Vậy Reyes chuyên trị lính đứng cụm. Firestorm Ring, thanh lính của Latin Union và bắn từ Halberd, Tengu, Humvee đều chạy đúng. Mỗi cảnh đo một lượt với số cuối cùng.
+- Ba bản nháp trước yếu hơn (đạn bay 45 đến 60, hạ 3 đến 5 lính) vì đạn vòng cung trượt lính đang chạy.
 
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
 - Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Từ bản 113 chỉ Russia xây; hai phe kia có nhà nghiên cứu riêng, xem mục dưới.

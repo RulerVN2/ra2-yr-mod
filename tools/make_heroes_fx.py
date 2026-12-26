@@ -1,9 +1,10 @@
-"""Hieu ung cua cac hero ban 146 va 161 (docs/EUROPE.md, docs/PACIFIC.md, docs/SOVIET.md). Moi thu nam sat dat hoac la bieu tuong nho, khong trum len don vi.
+"""Hieu ung cua cac hero ban 146, 161 va 164 (docs/EUROPE.md, docs/PACIFIC.md, docs/SOVIET.md). Moi thu nam sat dat hoac la bieu tuong nho, khong trum len don vi.
 allied/euvtl.shp    Time Lock cua Valen: mat dong ho ban kinh 3,5 o hien tren dat, kim quet mot vong roi dung khung, tan (euprfx.pal)
 allied/euvsl.shp    bieu tuong dong ho nho canh ke dang bi lam cham (pafx.pal)
 pacific/payuknv.shp Ice Nova cua Yukino: hai vong tinh the bang moc tu trong ra ngoai toi 3,5 o roi vo (pafx.pal)
 ebloc/ebors.shp     Core Surge cua Orlov: vong phong xa lan toi 3,5 o, dau ba canh phong xa sang len tren dat roi tan (svlqfx.pal)
-Chay: python3 tools/make_heroes_fx.py assets
+latin/ltreyr.shp    Firestorm Ring cua Reyes: vong luoi lua chay lan tu chan nguoi ra toi 3,5 o, dat chay xem, tan thanh khoi (svafx.pal)
+Chay: python3 tools/make_heroes_fx.py assets [ten]
 """
 import sys
 import numpy as np
@@ -56,4 +57,22 @@ def loi(R=3.5, N=24):
         z = o[-1]; z[:1] = z[-1:] = 0; z[:, :1] = z[:, -1:] = 0
     return o
 
-if __name__ == '__main__': o = sys.argv[1]; shp(o + '/ebloc/ebors.shp', loi()); shp(o + '/allied/euvtl.shp', khoa()); shp(o + '/allied/euvsl.shp', dongho()); shp(o + '/pacific/payuknv.shp', nova())
+def vonglua(R=3.5, N=26, seed=41):
+    """mep lua chay ra ngoai theo mat dat, luoi lua dung thap de khong che quan; ben trong chi con dat chay xem va vai dom lua sot; cuoi cung la khoi mong"""
+    from make_tesla_fx import noise, smoke
+    W, H = int(R * 2 * SX + 44) // 2 * 2, int(R * 2 * SY + 76) // 2 * 2; by = 14; o = []; g = np.random.default_rng(seed); n1 = 74; T = [(TAU * (i + g.uniform(-.3, .3)) / n1, g.uniform(.90, 1.05), g.uniform(.6, 1.25), g.uniform(0, 6.28)) for i in range(n1)]; S = [(g.uniform(0, TAU), g.uniform(.2, .8), g.uniform(.55, .9), g.uniform(0, 6.28)) for _ in range(13)]
+    for t in range(N):
+        k = Ink(W, H); q = t / (N - 1); e = ease(min(1, (t + 1) / 9)); tan = np.clip((t - 12) / 12, 0, 1); n = noise(k, seed, .8, 22 * q); m = np.full_like(k.a, -9.); Z = R * e; r = np.hypot(k.x / SX, (k.y - by) / SY)
+        L = [(SX * Z * z * np.cos(a), SY * Z * z * np.sin(a), (8 + 13 * np.sin(np.pi * min(1, .2 + .8 * q))) * s * (1 - .75 * tan), s, f) for a, z, s, f in T] + [(SX * Z * z * np.cos(a), SY * Z * z * np.sin(a), 10 * s * (1 - tan), s * .8, f) for a, z, s, f in S if t > 4]
+        for x, y, h, s, f in L:
+            if h < 2: continue
+            z = (by + y - k.y) / h; w = 8.6 * s * (.5 + .5 * e); m = np.maximum(m, 1 - np.hypot((k.x - x - 2.6 * np.sin(5 * z + f + 9 * q) * np.clip(z, 0, 1)) / (w * np.clip(1.1 - .75 * z, .2, 1.1)), np.clip(abs(z - .22) - .1, 0, 9) / .64) - .55 * tan)
+        v = np.clip(m * 1.8 + .22 + (n - .5) * (1.2 + 1.4 * q), 0, 1); nen = np.clip(m, 0, 1); k.a = v * np.clip(.24 + .62 * nen + (n - .5) * 1.1 - .35 * tan, .15, 1.15) * (m > -.3)
+        if t < 5: k.a = np.maximum(k.a, np.clip(1.2 - r / (.5 + .34 * t) + (n - .5) * .7, 0, 1) * (1.5, 1.3, 1., .75, .5)[t])                                                       # loe duoi chan
+        E = k.out(.25); C = [(SX * Z * z * .94 * np.cos(a), by + SY * Z * z * .94 * np.sin(a) - 10 - 16 * q, 8.5 * s) for a, z, s, f in T[::3]]
+        f = smoke(k, C, seed + 9, .75, 14 * q, .1 + .9 * max(0, q - .30)) if q > .25 else E * 0; f = np.where(f > 0, 33 + (f.astype(int) - 33) * 6 // 10, 0)
+        xem = (r < Z * .97) & (noise(k, seed + 40, 1.5) + .9 * np.clip(r / max(Z, .1) - .84, -.45, .1) - .3 * tan > .54); z_ = xem.shape[0] // H; f = np.where((f == 0) & xem[z_ // 2::z_, z_ // 2::z_] & (t > 1), 34, f); o.append(np.where(E > 0, E, f).astype(np.uint8)); o[-1][:1] = o[-1][-1:] = 0; o[-1][:, :1] = o[-1][:, -1:] = 0
+    return o
+
+FX = {'ebloc/ebors': loi, 'allied/euvtl': khoa, 'allied/euvsl': dongho, 'pacific/payuknv': nova, 'latin/ltreyr': vonglua}
+if __name__ == '__main__': [shp(f'{sys.argv[1]}/{n}.shp', FX[n]()) for n in sys.argv[2:] or FX]

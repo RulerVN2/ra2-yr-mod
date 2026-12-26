@@ -6,6 +6,7 @@ ebloc/ebata   dan phong khong cua Atomgrad no tren troi: vong tron deu, khong co
 ebloc/ebatm   ten lua cua Atomgrad (voxel), than xam toi, dai xanh phong xa
 latin/ltchx   dan napalm cua Caldera: qua lua lon, xang tat ra thanh vong         svafx.pal
 latin/ltcsh   qua dan do nong cua Caldera (1 khung, bang mau don vi)
+latin/ltrsh   dan sung phong cua Comandante Reyes, cung mau, nho bang nua (ban 164)
 allied/eubwi  bieu tuong khien nho tren don vi duoc Bulwark che (mot hinh, hai nhip sang)  euchfx.pal
 allied/eubwp  khung trong, chi de giu nhip phat song cua Bulwark
 soviet/svspn  qua luu dan dang bay (1 khung, bang mau don vi)
@@ -88,6 +89,12 @@ def field(N=30, W=8, H=8):
 def nade():
     y, x = np.mgrid[0:6, 0:6] - 2.5; r = np.hypot(x, y); return [np.where(r < 1.6, 55, np.where(r < 2.9, 60, 0)).astype(np.uint8)]
 
+def shell_nho():
+    """dan napalm cua Reyes: cung mau voi dan Caldera, nho bang nua"""
+    y, x = np.mgrid[0:8, 0:8] - 3.5; r = np.hypot(x, y); g = np.zeros((8, 8), np.uint8)
+    for R, c in ((3.6, 189), (2.9, 185), (2.1, 181), (1.2, 176)): g[r < R] = c
+    return [g]
+
 def rocket(nj, out):
     C = missile(15.4, 1.75, 3.1, 57, 60, 62, 59, True); x = np.arange(C.shape[0]) / V; r = np.hypot(*np.meshgrid(np.arange(-7, 8) / V, np.arange(-7, 8) / V, indexing='ij')); b = (abs(x - 5.6) < .9)[:, None, None] & (r < 1.9)[None]; C[b & (C > 0)] = 174
     head, L = load('assets/usa_t1/usbdgtur.vxl'); t0 = L[0][0]; h = open('assets/usa_t1/usbdgtur.hva', 'rb').read(); d = np.array(C.shape); size = d / V; mn = -size / 2
@@ -99,5 +106,5 @@ if __name__ == '__main__':
     nj, A = sys.argv[1:3]
     with Pool(4) as p: P = p.map(job, range(8))
     mix = lambda Q: [Q[i % 4][i // 4] for i in range(26)]
-    for n, F in (('soviet/svspg', blast(.5, 14, 43, 1.1, 8)), ('ebloc/ebrsm', buck()), ('ebloc/ebatx', mix(P[4:])), ('ebloc/ebata', airburst()), ('latin/ltchx', mix(P[:4])), ('latin/ltcsh', [shell()]), ('pacific/pasls', slash()), ('allied/eubwi', shield_icon()), ('allied/eubwp', field()), ('soviet/svspn', nade())): shp(f'{A}/{n}.shp', F); print(n, len(F), F[0].shape)
+    for n, F in (('soviet/svspg', blast(.5, 14, 43, 1.1, 8)), ('ebloc/ebrsm', buck()), ('ebloc/ebatx', mix(P[4:])), ('ebloc/ebata', airburst()), ('latin/ltchx', mix(P[:4])), ('latin/ltcsh', [shell()]), ('latin/ltrsh', shell_nho()), ('pacific/pasls', slash()), ('allied/eubwi', shield_icon()), ('allied/eubwp', field()), ('soviet/svspn', nade())): shp(f'{A}/{n}.shp', F); print(n, len(F), F[0].shape)
     rocket(nj, A + '/ebloc/ebatm')

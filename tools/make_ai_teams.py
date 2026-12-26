@@ -41,6 +41,7 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         # Ban 146: hero di cung ho ve. Chi co mot nguoi nen doi goi thua (45), khong chiem cho cua doi hinh chinh.
         ('Europe Commander Valen', EU, 'GACWSP', 10, [(1, 'EUVAL'), (3, 'EUPRT')], '0617FC8C-G', 45), ('Pacific Yukino', NHOM['PA'], 'PACRYO', 10, [(1, 'PAYUK'), (3, 'PAFAG')], '0617FC8C-G', 45),
         ('Eastern Commissar Orlov', DA, 'EBNCNV', 10, [(1, 'EBORL'), (2, 'EBRSG')], '0617FC8C-G', 45),                                                  # ban 161
+        ('Latin Comandante Reyes', NHOM['LA'], 'LTNAPS', 10, [(1, 'LTREY'), (3, 'SVBRAND')], '0617FC8C-G', 45),                                         # ban 164
         # Ban 143: day AI dung moi don vi con bo quen. Doi hinh, dieu kien va muc uu tien theo doi tuong duong cua Mental Omega.
         # Doi tau lay xuong dong tau lam dieu kien: ban do khong co bien thi khong bao gio goi, khoi chiem cho cua doi khac.
         ('America SEAL Squad', NHOM['US'], 'AMRADR', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30), ('Allied SEAL Squad', NHOM['PA'] + EU, 'GAAIRC', 6, [(3, 'GHOST'), (2, 'ADOG')], '0617FC8C-G', 30),

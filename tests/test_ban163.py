@@ -48,7 +48,7 @@ class Boris(unittest.TestCase):
 
     def test_ngoi_xe(self):
         k = int(U['IFVMode']) + 1
-        for v in ('FV', 'USBRD', 'EUBST', 'PATNG'): self.assertEqual((R[v]['WeaponCount'], R[v][f'Weapon{k}'], R[v][f'WeaponTurretIndex{k}']), (str(k), 'SVBorisCar', '3')); self.assertIn(f'Weapon{k}FLH', A[R[v].get('Image', v)])
+        for v in ('FV', 'USBRD', 'EUBST', 'PATNG'): self.assertEqual((R[v][f'Weapon{k}'], R[v][f'WeaponTurretIndex{k}']), ('SVBorisCar', '3')); self.assertGreaterEqual(int(R[v]['WeaponCount']), k); self.assertIn(f'Weapon{k}FLH', A[R[v].get('Image', v)])
 
     def test_overload(self):
         for h in ('SVOverloadWH', 'SVOverloadUWH'): self.assertIn('BORIS', R[h]['DetonateOnAllMapObjects.AffectTypes'].split(','))

@@ -45,7 +45,7 @@ class Hero(unittest.TestCase):
 
     def test_ngoi_xe(self):
         for v in ('FV', 'USBRD', 'EUBST', 'PATNG'):
-            self.assertEqual(R[v]['WeaponCount'], '24')
+            self.assertEqual(R[v]['WeaponCount'], '25')
             for u, (_, _, _, c, *_) in H.items(): k = int(R[u]['IFVMode']) + 1; self.assertEqual((R[v][f'Weapon{k}'], R[v][f'WeaponTurretIndex{k}']), (c, '3')); self.assertIn(f'Weapon{k}FLH', A[R[v].get('Image', v)]); self.assertNotIn('Ammo', R[c])
 
     def test_ai(self):

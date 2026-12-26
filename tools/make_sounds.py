@@ -536,7 +536,17 @@ def borisbom(k):                                                       # cau die
     u = t_(.13); up = np.sin(2 * np.pi * (320 * u + 6200 * u**2)) * (u / .13)**1.5; T = .55; t = t_(T); hum = tone(T, 210, 104, .12, .2, saw) * (1 + .6 * np.sin(2 * np.pi * 50 * t))
     return add((up, 0, .16), (weigh(k, add((cannon(k, 1.12, .62, 2.6), 0, 1), (hum, .004, .36), (crack(.0014), 0, .6)), .5, .78, size=1.3, room=.24, drive=1.8), .12, 1))
 
+def reyes(k):                                                          # sung phong napalm cua Reyes: nen hoi bup trong ong thep, o quay nhich mot nac, duoi lua xi theo qua dan
+    z = k.sweep(.55, lambda t, f: min(1, t / .02) * np.exp(-max(0, t - .05) / .13) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (380 + 1100 * np.exp(-t / .08))) / 1.1)**2))
+    return add((weigh(k, add((cannon(k, .98, .42, 2.4), 0, 1), (tone(.22, k.j(210), 92, .05, .08), 0, .55), (z / np.abs(z).max(), .008, .62)), .42, .66, size=1.15, room=.18, drive=1.6), 0, 1), (metal(k, (520, 980, 1650), .02, .12), .20, .22))
+def firering(k):                                                       # Firestorm Ring: van dau mo rit, bup lua tram, gio lua chay vong ra ngoai roi lach tach tat
+    r_ = k.sweep(.34, lambda t, f: (t / .34)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (900 + 2200 * t / .34)) / .7)**2)); z = k.sweep(1.7, lambda t, f: min(1, t / .06) * np.exp(-max(0, t - .22) / .42) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (230 + 1000 * np.exp(-t / .24))) / 1.25)**2) * (1 + .3 * np.sin(2 * np.pi * 7 * t)))
+    c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .45 + .085 * i + k.r.uniform(0, .05), k.r.uniform(.05, .16)) for i in range(13)])
+    return add((r_ / np.abs(r_).max(), 0, .24), (weigh(k, add((cannon(k, 1.4, 1.1, 2.7), 0, .9), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .56, 1.35, size=1.5, room=.27, drive=1.65), .30, 1))
+
 SOUNDS = {
+    'LTReyesAttack':       (reyes,     'lreyf', 4, 68, 4, 7),
+    'LTReyesRing':         (firering,  'lreyn', 1, 82, 2, 10),
     'SVBorisAttack':       (boris,     'sbrsf', 4, 66, 4, 7),
     'SVBorisBomb':         (borisbom,  'sbrsb', 3, 72, 3, 8),
     'EBOrlovAttack':       (orlov,     'eborf', 4, 62, 4, 7),
