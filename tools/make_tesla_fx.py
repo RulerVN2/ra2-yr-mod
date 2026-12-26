@@ -2,7 +2,7 @@
 chi cho trung doi thanh chop dien xanh co vai tia ngan, roi khoi xam tan di nhu cu no dan phao binh thuong.
 svtht cho trung; svthte ban tinh nhue, to hon; svtst vai tia lua nho nhay tren ke dang choang.
 svgzm chop o qua cau cua Tesla Groza khi phong dien; svgzh cho trung cua no: chop va tia bo lan sat dat, it khoi, khong no nhu dan phao. svvth ban nho cho Volt Trooper.
-svtco qua cau dien bay cua Tesla Cannon, svtcm chop dau nong, svtch cho trung (chop to, tia bo lan 2 o, khoi thua).
+svtco qua cau dien bay cua Tesla Cannon (svbrp ban nho cho dai bac tay cua Boris), svtcm chop dau nong, svtch cho trung (chop to, tia bo lan 2 o, khoi thua).
 Bang mau svtfx.pal: 1..31 cham, xanh dien, trang; 33..63 khoi xam tu toi den sang.
 Chay: python3 tools/make_tesla_fx.py assets/soviet
 """
@@ -72,12 +72,12 @@ def corona(N=6, z=1.):
         o.append(k.out(.26))
     return o
 
-def orb(N=8):
+def orb(N=8, z=1.):
     """qua cau dien dang bay: loi trang tron dac, quang xanh gon, ba tia ngan bam quanh doi cho moi khung"""
     o = []
     for t in range(N):
-        g = np.random.default_rng(870 + t); k = Ink(32, 32); d = np.hypot(k.x, k.y); k.a = np.maximum(k.a, np.clip(1.55 - d / 5.6, 0, 1.3)); k.a = np.maximum(k.a, .42 * np.clip(1 - (d - 5) / 3.2, 0, 1))
-        for j in range(3): a = 6.283 * (j / 3 + t * .19) + g.uniform(-.4, .4); b = a + g.uniform(.7, 1.3); r = g.uniform(9.5, 12.5); arc(k, g, (6 * np.cos(a), 6 * np.sin(a)), (r * np.cos(b), r * np.sin(b)), .9, 1.1, .3, 5, .3)
+        g = np.random.default_rng(870 + t); k = Ink(int(32 * z), int(32 * z)); d = np.hypot(k.x, k.y) / z; k.a = np.maximum(k.a, np.clip(1.55 - d / 5.6, 0, 1.3)); k.a = np.maximum(k.a, .42 * np.clip(1 - (d - 5) / 3.2, 0, 1))
+        for j in range(3): a = 6.283 * (j / 3 + t * .19) + g.uniform(-.4, .4); b = a + g.uniform(.7, 1.3); r = g.uniform(9.5, 12.5); arc(k, g, (6 * z * np.cos(a), 6 * z * np.sin(a)), (r * z * np.cos(b), r * z * np.sin(b)), .9, 1.1, .3, 5, .3)
         o.append(k.out(.26))
     return o
 
@@ -94,7 +94,7 @@ def ground(z=1., N=11, seed=31):
     return o
 
 if __name__ == '__main__':
-    for n, F in (('svgzm', corona()), ('svgzh', ground(1.3)), ('svgzhe', ground(1.65, 12, 43)), ('svvth', ground(.8, 9, 57)), ('svtht', hit()), ('svthte', hit(1.4, 17, 11)), ('svtst', stun()), ('svtco', orb()), ('svtcm', corona(7, 1.7)), ('svtch', ground(2.05, 14, 77))): shp(f'{sys.argv[1]}/{n}.shp', F)
+    for n, F in (('svgzm', corona()), ('svgzh', ground(1.3)), ('svgzhe', ground(1.65, 12, 43)), ('svvth', ground(.8, 9, 57)), ('svtht', hit()), ('svthte', hit(1.4, 17, 11)), ('svtst', stun()), ('svtco', orb()), ('svbrp', orb(z=.625)), ('svtcm', corona(7, 1.7)), ('svtch', ground(2.05, 14, 77))): shp(f'{sys.argv[1]}/{n}.shp', F)
     v = np.linspace(0, 1, 31)[:, None]; pal = np.zeros((256, 3)); lo, mid, hi = np.array([(26, 34, 130), (84, 132, 255), (240, 248, 255)], float)
     pal[1:32] = np.where(v < .55, lo + (mid - lo) * v / .55, mid + (hi - mid) * (v - .55) / .45); pal[33:64] = np.array((44, 44, 52.)) + (np.array((206, 206, 212.)) - (44, 44, 52)) * v
     open(sys.argv[1] + '/svtfx.pal', 'wb').write((pal / 4).astype(np.uint8).tobytes())

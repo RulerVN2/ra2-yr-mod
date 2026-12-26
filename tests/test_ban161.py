@@ -35,7 +35,7 @@ class Orlov(unittest.TestCase):
 
     def test_ngoi_xe(self):
         k = int(U['IFVMode']) + 1
-        for v in ('FV', 'USBRD', 'EUBST', 'PATNG'): self.assertEqual((R[v]['WeaponCount'], R[v][f'Weapon{k}'], R[v][f'WeaponTurretIndex{k}']), (str(k), 'EBOrlovCar', '3')); self.assertIn(f'Weapon{k}FLH', A[R[v].get('Image', v)])
+        for v in ('FV', 'USBRD', 'EUBST', 'PATNG'): self.assertGreaterEqual(int(R[v]['WeaponCount']), k); self.assertEqual((R[v][f'Weapon{k}'], R[v][f'WeaponTurretIndex{k}']), ('EBOrlovCar', '3')); self.assertIn(f'Weapon{k}FLH', A[R[v].get('Image', v)])
         self.assertNotIn('Ammo', R['EBOrlovCar'])
 
     def test_mau(self):
@@ -50,10 +50,6 @@ class Orlov(unittest.TestCase):
                     if d[j] not in (0, 12): n += 1; s += 16 <= d[j] < 32
                     j += 1
         self.assertTrue(.15 <= s / n <= .30, s / n)
-
-    def test_boris(self):
-        """ban 162: Eastern Bastion chi co Orlov, Boris con cho Russia va Latin Union; may khong duoc goi don vi phe no khong xay duoc"""
-        self.assertEqual(set(R['BORIS']['RequiredHouses'].split(',')), {'Russians', 'Confederation'}); t = open(os.path.join(ROOT, 'mod', 'aimod.ini')).read(); self.assertNotIn('Eastern Boris', t); self.assertIn('Russia Boris', t); self.assertIn('Latin Boris', t)
 
     def test_ai(self): self.assertIn('=1,EBORL\n', open(os.path.join(ROOT, 'mod', 'aimod.ini')).read())
 

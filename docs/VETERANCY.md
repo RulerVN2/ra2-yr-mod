@@ -23,7 +23,6 @@ Cựu binh **trâu hơn**, tinh nhuệ mới **mạnh hơn**. Vũ khí tinh nhu�
 ## Trường hợp riêng
 - **Skyhammer:** drone ném bom, xe mẹ lên cấp. Drone phải `Trainable=yes` thì Ares mới chuyển kinh nghiệm (`Experience.SpawnOwnerModifier=100%`); drone theo cấp của xe mẹ (`Promote.IncludeSpawns`). Trước đây xe này không bao giờ lên cấp.
 - **Aircraft Carrier, Destroyer:** nhận 75% kinh nghiệm từ máy bay của mình.
-- **Boris:** nhận 75% kinh nghiệm từ MiG mình gọi.
 - **Bradley, IFV, Battle Fortress:** khi xe đã tinh nhuệ, lính trong xe nhận kinh nghiệm thay.
 - **Robot Tank của Mỹ:** nay lên cấp được.
 - Giảm vũ khí tinh nhuệ quá mạnh: IFV, Bradley, Rocketeer, Aegis Cruiser, Dolphin. War Miner tinh nhuệ được tăng vì bản gốc bắn lính yếu hơn lúc mới ra lò.

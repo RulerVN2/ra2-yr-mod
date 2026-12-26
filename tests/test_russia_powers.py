@@ -39,7 +39,7 @@ class RussiaPowers(unittest.TestCase):
         e = R['SVOverloadAE']; self.assertEqual((e['FirepowerMultiplier'], e['Cumulative']), ('1.25', 'no')); self.assertIn('SVOverloadAE', R['AttachEffectTypes'].values())
         for sw, d in (('SVOverloadSW', '150'), ('SVOverloadUSW', '225')):
             w = R[R[sw]['Detonate.Weapon']]; h = R[w['Warhead']]; P = 'DetonateOnAllMapObjects'; self.assertEqual((w['Damage'], h['CellSpread'], h['AttachEffect.DurationOverrides'], h['AttachEffect.AttachTypes']), ('0', '0', d, 'SVOverloadAE'), 'CellSpread phai bang 0 de khong lan sang don vi dung canh')
-            self.assertEqual((h[P], set(L(h[P + '.AffectTypes'])), h[P + '.AffectHouses']), ('yes', {'TTNK', 'HTNK', 'SVVOLT'}, 'owner'))
+            self.assertEqual((h[P], set(L(h[P + '.AffectTypes'])), h[P + '.AffectHouses']), ('yes', {'TTNK', 'HTNK', 'SVVOLT', 'BORIS'}, 'owner'))
         a = A['SVOVA']; q = shp(os.path.join(SV, 'svova.shp')); self.assertEqual((a['Layer'], a['LoopCount'], a['CustomPalette']), ('top', '-1', 'svtfx.pal')); self.assertLess((q > 0).mean(), .02, 'chi mot mui ten nho, khong trum don vi')
 
     def test_drops(self):

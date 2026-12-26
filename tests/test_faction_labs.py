@@ -24,7 +24,7 @@ class Labs(unittest.TestCase):
         self.assertEqual(L(R['GenericPrerequisites']['SVLAB']), ['NATECH', 'LTWLAB', 'EBNHRT'])
         for k in ('PrerequisiteTech',): self.assertLessEqual({'GATECH', 'NATECH', 'YATECH', 'LTWLAB', 'EBNHRT'}, set(L(R['General'][k])))
         self.assertLessEqual({'GATECH', 'NATECH', 'YATECH', 'LTWLAB', 'EBNHRT'}, set(L(R['AI']['BuildTech'])))
-        for u in ('BORIS', 'ZEP', 'DRED', 'SQD', 'DESO', 'NAINDP', 'NANRCT', 'NAIRON', 'NAMISL'): self.assertIn('SVLAB', L(R[u]['Prerequisite']), u); self.assertNotIn('NATECH', L(R[u]['Prerequisite']), u)
+        for u in ('ZEP', 'DRED', 'SQD', 'DESO', 'NAINDP', 'NANRCT', 'NAIRON', 'NAMISL'): self.assertIn('SVLAB', L(R[u]['Prerequisite']), u); self.assertNotIn('NATECH', L(R[u]['Prerequisite']), u)
         self.assertEqual(R['APOC']['Prerequisite'], 'NAWEAP,SVURAL')
         for u in ('LTMST', 'LTVUL', 'LTVUM'): self.assertIn('LTWLAB', L(R[u]['Prerequisite']))
         for u in ('EBSVG', 'EBSTR', 'SVLIQ'): self.assertIn('EBNHRT', L(R[u]['Prerequisite']))

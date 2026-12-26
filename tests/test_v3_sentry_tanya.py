@@ -76,7 +76,7 @@ class Tanya(Base):
 
     def test_ifv(self):
         k = int(self.U['IFVMode']) + 1; self.assertEqual(k, 19)
-        for u in ('FV', 'USBRD'): self.assertEqual((R[u]['WeaponCount'], R[u][f'Weapon{k}'], R[u][f'WeaponTurretIndex{k}']), ('23', 'USHelionCar', '3')); self.assertIn(f'Weapon{k}FLH', A[u])
+        for u in ('FV', 'USBRD'): self.assertEqual((R[u]['WeaponCount'], R[u][f'Weapon{k}'], R[u][f'WeaponTurretIndex{k}']), ('24', 'USHelionCar', '3')); self.assertIn(f'Weapon{k}FLH', A[u])
 
     def test_sequence(self):
         seq = A[A['USTANY']['Sequence']]; [self.assertIn(k, seq) for k in ('Tread', 'Swim', 'WetAttack', 'WetIdle1', 'WetDie1', 'WetDie2', 'Paradrop')]

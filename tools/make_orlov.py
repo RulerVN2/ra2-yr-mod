@@ -104,27 +104,30 @@ def tuong():
     cp(g(5.0, 0, 0), g(6.0, 0, 0), .86, 'thep2', .86); cp(g(6.7, 0, 0), g(6.75, 0, 0), .5, 'den'); bx(g(.1, 0, .1), (.35, .5, .55), 'da', .2, R); cp(g(2.2, -.2, -.75), g(2.9, .1, -.7), .62, 'da')
     return f
 
-def cameo(out):
+def chan_dung(out, f, MAU, ten_file, nhan, goc=-27, cao=-2.55, rong=19.6, sang=('sang',), quang=(26, 84, 20), chay=(104, 240, 80)):
     """cameo tam (cho tranh cua chu mod): tuong ban than dung khoi, nen tuyet xam chung cua phe Xo Viet, khong co hieu ung ban"""
     from make_hero_cameo import finish
     from make_cameos import tundra
     from make_infantry_cameo import GREY
     from PIL import Image, ImageFilter
-    MAU = {'hat_bang': (128, 26, 24), 'hat_vien': (92, 78, 48), 'hat_vai': (86, 88, 62), 'vai': (80, 82, 58), 'vai2': (66, 68, 50), 'do': (150, 32, 28), 'gld': (206, 156, 58), 'thep': (124, 130, 132), 'thep2': (72, 78, 82), 'den': (30, 31, 35), 'da': (44, 41, 40), 'da2': (62, 50, 40), 'sang': (110, 246, 84)}; MAU |= {'hat_thep': MAU['thep'], 'hat_thep2': MAU['thep2']}
-    W, H = 480, 384; f = tuong(); a, e = np.radians(-27), np.radians(3); fw = -V(np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)); rt = unit(np.cross(fw, V(0, 0, 1))); up = np.cross(rt, fw)
-    xs, ys = np.meshgrid((np.arange(W) + .5 - W / 2) / W, (H / 2 - np.arange(H) - .5) / W); o = V(0, .0, -2.55) + (xs.ravel()[:, None] * rt + ys.ravel()[:, None] * up) * 19.6 - fw * 30; P = (f.c, f.b); n = len(o); t = np.zeros(n); live = np.arange(n); hit = np.full(n, -1); sdf = A.sdf
+    W, H = 480, 384; a, e = np.radians(goc), np.radians(3); fw = -V(np.cos(e) * np.cos(a), np.cos(e) * np.sin(a), np.sin(e)); rt = unit(np.cross(fw, V(0, 0, 1))); up = np.cross(rt, fw)
+    xs, ys = np.meshgrid((np.arange(W) + .5 - W / 2) / W, (H / 2 - np.arange(H) - .5) / W); o = V(0, .0, cao) + (xs.ravel()[:, None] * rt + ys.ravel()[:, None] * up) * rong - fw * 30; P = (f.c, f.b); n = len(o); t = np.zeros(n); live = np.arange(n); hit = np.full(n, -1); sdf = A.sdf
     for _ in range(80):
         d, i = sdf(P, o[live] + t[live, None] * fw); g = d < .012; hit[live[g]] = i[g]; t[live] += d; live = live[~g & (t[live] < 60)]
     h = np.nonzero(hit >= 0)[0]; p = o[h] + t[h, None] * fw; N3 = np.stack([sdf(P, p + .03 * v)[0] - sdf(P, p - .03 * v)[0] for v in np.eye(3)], 1); N3 /= np.linalg.norm(N3, axis=1)[:, None] + 1e-9; ten = [q[-1] for q in P[0]] + [q[-1] for q in P[1]]; m = np.array([ten[i] for i in hit[h]]); base = np.array([MAU[q] for q in m], float)
     sun = unit(rt * -.75 + up * .8 - fw * .5); s = np.zeros(len(h), bool); q = p + N3 * .08; k = np.full(len(h), .06)
     for _ in range(26): d = sdf(P, q + sun * k[:, None])[0]; s |= d < .012; k += np.maximum(d, .04)
-    ao = np.clip(sdf(P, p + N3 * .9)[0] / .9, 0, 1) * .5 + np.clip(sdf(P, p + N3 * .25)[0] / .25, 0, 1) * .5; dif = np.clip(N3 @ sun, 0, 1) * ~s; kim = np.isin(m, ('thep', 'thep2', 'hat_thep', 'hat_thep2', 'gld')); den = np.isin(m, ('den', 'da', 'da2')); sp = np.clip(N3 @ unit(sun - fw), 0, 1); rim = np.clip(1 + N3 @ fw, 0, 1)**3 * np.clip(N3 @ rt * .8 + .5, 0, 1)
-    ban = np.clip(M.noise(p * 1.3) * .5 + .5 * M.noise(p[:, [2, 0, 1]] * 3.1), -2, 2); soi = np.sin(p @ V(31, 23, 37)) * np.sin(p @ V(-27, 33, 19)); base = base * (1 + .10 * ban + np.where(kim | den, .0, .07) * soi)[:, None]; mon = kim & (ban > 1.05); base[mon] *= .66                                    # vai soi, thep co vet mon
-    col = base * (dif[:, None] * V(1.45, 1.36, 1.2) + ((.42 + .24 * N3[:, 2]) * ao)[:, None] * V(.82, .92, 1.08)) + (sp**np.where(kim, 30, np.where(den, 14, 8)) * ~s * np.where(kim, 170, np.where(den, 70, 12)))[:, None] * V(1, .97, .9) + (rim * ao * 80)[:, None] * V(.8, .95, 1.1); r = m == 'sang'; col[r] = np.array((104, 240, 80)) * (.55 + .55 * np.clip(-N3[r] @ fw, 0, 1))[:, None]
+    ao = np.clip(sdf(P, p + N3 * .9)[0] / .9, 0, 1) * .5 + np.clip(sdf(P, p + N3 * .25)[0] / .25, 0, 1) * .5; dif = np.clip(N3 @ sun, 0, 1) * ~s; kim = np.isin(m, ('thep', 'thep2', 'hat_thep', 'hat_thep2', 'gld')); long_ = np.char.startswith(m, 'long'); den = np.isin(m, ('den', 'da', 'da2')); sp = np.clip(N3 @ unit(sun - fw), 0, 1); rim = np.clip(1 + N3 @ fw, 0, 1)**3 * np.clip(N3 @ rt * .8 + .5, 0, 1)
+    ban = np.clip(M.noise(p * 1.3) * .5 + .5 * M.noise(p[:, [2, 0, 1]] * 3.1), -2, 2); soi = np.sin(p @ V(31, 23, 37)) * np.sin(p @ V(-27, 33, 19)); base = base * (1 + .10 * ban + np.where(long_, .30, np.where(kim | den, .0, .07)) * soi)[:, None]; mon = kim & (ban > 1.05); base[mon] *= .66                                    # vai soi, thep co vet mon
+    col = base * (dif[:, None] * V(1.45, 1.36, 1.2) + ((.42 + .24 * N3[:, 2]) * ao)[:, None] * V(.82, .92, 1.08)) + (sp**np.where(kim, 30, np.where(den, 14, 8)) * ~s * np.where(kim, 170, np.where(den, 70, 12)))[:, None] * V(1, .97, .9) + (rim * ao * 80)[:, None] * V(.8, .95, 1.1); r = np.isin(m, sang); col[r] = (np.array([chay if q == 'sang' else MAU[q] for q in m[r]], float).reshape(-1, 3)) * (.55 + .55 * np.clip(-N3[r] @ fw, 0, 1))[:, None]
     im = np.array(Image.fromarray(tundra(71, 25).astype(np.uint8)).resize((W, H), Image.LANCZOS), float); mk = np.zeros(n); mk[h] = 1; mk = mk.reshape(H, W); b = lambda z, w: np.array(Image.fromarray((z * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(w)), float)[..., None] / 255; im *= 1 - .45 * b(mk, 16)
-    L = np.zeros((n, 3)); L[h] = col; im = np.where(mk[..., None] > 0, L.reshape(H, W, 3), im * (1 - .5 * b(mk, 1))); gl = np.zeros(n); gl[h[r]] = 1; im += b(gl.reshape(H, W), 8) * V(26, 84, 20)
-    Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(out + '/eborl_lon.png')
-    for q in (False, True): finish(im, 'ORLOV', f"{out}/eborl{'el' if q else 'ic'}.pcx", q, **GREY)
+    L = np.zeros((n, 3)); L[h] = col; im = np.where(mk[..., None] > 0, L.reshape(H, W, 3), im * (1 - .5 * b(mk, 1))); gl = np.zeros(n); gl[h[r]] = 1; im += b(gl.reshape(H, W), 8) * V(*quang)
+    Image.fromarray(im.clip(0, 255).astype(np.uint8)).save(f'{out}/{ten_file}_lon.png')
+    for q in (False, True): finish(im, nhan, f"{out}/{ten_file}{'el' if q else 'ic'}.pcx", q, **GREY)
+
+def cameo(out):
+    MAU = {'hat_bang': (128, 26, 24), 'hat_vien': (92, 78, 48), 'hat_vai': (86, 88, 62), 'vai': (80, 82, 58), 'vai2': (66, 68, 50), 'do': (150, 32, 28), 'gld': (206, 156, 58), 'thep': (124, 130, 132), 'thep2': (72, 78, 82), 'den': (30, 31, 35), 'da': (44, 41, 40), 'da2': (62, 50, 40), 'sang': (110, 246, 84)}; MAU |= {'hat_thep': MAU['thep'], 'hat_thep2': MAU['thep2']}
+    chan_dung(out, tuong(), MAU, 'eborl', 'ORLOV')
 
 if __name__ == '__main__':
     if sys.argv[1] == 'cameo': cameo(sys.argv[2]); sys.exit()

@@ -529,7 +529,16 @@ def surge(k):                                                          # Core Su
     r = k.sweep(.42, lambda t, f: (t / .42)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 1500 * (t / .42)**1.5)) / .6)**2)); z = k.sweep(1.5, lambda t, f: min(1, t / .05) * np.exp(-t / .42) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (190 + 700 * np.exp(-t / .3))) / 1.)**2)); n = t_(1.3); h = saw(2 * np.pi * np.cumsum(58 + 60 * np.exp(-n / .35)) / SR) * np.exp(-n / .38) * (1 + .3 * np.sin(2 * np.pi * 12 * n))
     return add((r / np.abs(r).max(), 0, .42), (metal(k, (210, 385, 690, 1180), .05, .3), .40, .4), (weigh(k, add((cannon(k, 1.45, 1.1, 2.9), 0, 1), (z / np.abs(z).max(), .02, .75), (h, .03, .32)), .6, 1.2, size=1.6, room=.3, drive=1.6), .40, 1), (geiger(k, 1.3, lambda q: 120 * np.exp(-q / .4) + 6), .5, .26))
 
+def boris(k):                                                          # tay phao Tesla cua Boris: cu bop co khi, set xe toac chac nhu dai bac nho, tieng lach tach chuyen sang ke ben canh, u dien tram; day hon Volt Trooper, gon hon Groza
+    T = .46; t = t_(T); gate = np.repeat(k.r.random(int(T * 180) + 2) > .4, SR // 180)[:len(t)]; z = k.sweep(T, lambda q, f: min(1, q / .002) * np.exp(-q / .11) * (np.exp(-.5 * (np.log2(np.maximum(f, 20) / (1000 + 3400 * np.exp(-q / .06))) / .8)**2))); n = min(len(z), len(gate)); z = z[:n] / np.abs(z).max() * (.3 + .7 * gate[:n]); hum = tone(T, k.j(172), 88, .06, .13, saw) * (1 + .5 * np.sin(2 * np.pi * 50 * t))
+    return add((metal(k, (640, 1210, 2300), .02, .14), 0, .28), (weigh(k, np.tanh(1.7 * add((crack(.0011), 0, 1.1), (z, 0, 1.), (z, .10, .38), (hum, .002, .40), (cannon(k, .82, .34, 2.0), 0, .55))), .42, .60, size=1.15, room=.2, drive=1.7), .012, 1))
+def borisbom(k):                                                       # cau dien pha nha: tu nap rit ngan, cu day tram, dien ri theo qua cau bay di
+    u = t_(.13); up = np.sin(2 * np.pi * (320 * u + 6200 * u**2)) * (u / .13)**1.5; T = .55; t = t_(T); hum = tone(T, 210, 104, .12, .2, saw) * (1 + .6 * np.sin(2 * np.pi * 50 * t))
+    return add((up, 0, .16), (weigh(k, add((cannon(k, 1.12, .62, 2.6), 0, 1), (hum, .004, .36), (crack(.0014), 0, .6)), .5, .78, size=1.3, room=.24, drive=1.8), .12, 1))
+
 SOUNDS = {
+    'SVBorisAttack':       (boris,     'sbrsf', 4, 66, 4, 7),
+    'SVBorisBomb':         (borisbom,  'sbrsb', 3, 72, 3, 8),
     'EBOrlovAttack':       (orlov,     'eborf', 4, 62, 4, 7),
     'EBOrlovSurge':        (surge,     'eborn', 1, 80, 2, 10),
     'EUValenAttack':       (valen,     'euvla', 4, 62, 4, 7),

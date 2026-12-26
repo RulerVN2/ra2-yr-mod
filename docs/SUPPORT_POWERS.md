@@ -8,7 +8,7 @@ Cách xếp theo Mental Omega: nhà đầu trận có một chiêu nhẹ, nhà n
 | Commissariat | Instant Shelter (`SVFieldBunkerSW`): một Battle Bunker | 800$, 5,5 | | Instant Shelter 800$, 5,5 |
 | Radar Tower | Emergency Grid (`SVGridSW`): +1000 điện trong 30 giây | 500$, 5 | +1200 điện | không có |
 | Red Star Citadel | Tank Drop (`SVTankDropSW`): 4 Rhino, 2 Medved APC | 3500$, 8 | 5 Rhino | 4 xe chống tăng, 2400$, 6,5 |
-| Red Star Citadel | Tesla Overload (`SVOverloadSW`): Tesla Groza, Rhino, Volt Trooper cả bản đồ +25% sát thương, 10 giây | 1000$, 5 | 15 giây | Overcharge: +50%, 20 giây, vùng 5 ô, 1000$, 5 |
+| Red Star Citadel | Tesla Overload (`SVOverloadSW`): Tesla Groza, Rhino, Volt Trooper, Boris cả bản đồ +25% sát thương, 10 giây | 1000$, 5 | 15 giây | Overcharge: +50%, 20 giây, vùng 5 ô, 1000$, 5 |
 | Red Star Citadel | Terror Drop (`SVTerrorDropSW`): 2 Terror Drone | 1100$, 5 | | 2 Terror Drone, 1100$, 5 |
 | Ural Secret Center | Elite Training (`SVEliteTrainSW`): 45 giây | 1500$, 8 | cần Ural | Elite Reserves 1500$, 8, khoảng 1,5 phút |
 

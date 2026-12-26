@@ -480,8 +480,32 @@ Hero của Eastern Bastion, cần Barracks, Nuclear Heart và Nuclear Converter,
 - Lên IFV hoặc Halberd: bắn tia phóng xạ (`IFVMode=22`, `Weapon23`), không dùng được chiêu.
 - Khác gói gốc: giá 1800 xuống 1500 và súng 78 mỗi 22 khung xuống 80 mỗi 30 khung cho ngang các hero khác; phóng xạ mỗi phát 35 xuống 20; chiêu nạp theo đạn thay vì theo nhịp bắn; tên chiêu "Chernobyl Surge" đổi thành Core Surge để khỏi gọi tên một thảm họa có thật. Mượn giọng Boris.
 - AI: đội "Eastern Commissar Orlov" (1 Orlov, 2 Rad Breacher).
-- Bản 162: Eastern Bastion không còn Boris (`RequiredHouses=Russians,Confederation`), vì mỗi phe chỉ nên có một hero. Russia và Latin Union vẫn giữ Boris.
+- Bản 162: Eastern Bastion không còn Boris (`RequiredHouses=Russians,Confederation`), vì mỗi phe chỉ nên có một hero. Từ bản 163 Latin Union cũng không còn; Boris là hero riêng của Russia, xem mục dưới.
 - Thử trong game thật (Wine), không dùng chiêu: gặp 1 Rhino và 9 Conscript thì Orlov hạ 4 lính rồi ngã ở giây 19, Valen hạ 6 lính rồi ngã ở giây 18. Gặp 2 Rhino thì Orlov hạ cả hai (3 trên 3 lượt), Valen hạ một. Vậy Orlov thiên về chống xe, Valen thiên về chống lính. Core Surge, mũi tên ăn mòn và ghế Halberd đều chạy đúng.
+
+## Boris (ID `BORIS`, bản 163)
+Hero riêng của Russia, cần Barracks, Red Star Citadel và Ural Secret Center, mỗi lần một người. Giữ ID và giọng của Boris gốc, thay hình, vũ khí và chỉ số. Hình và cameo tạm `tools/make_boris.py`, quả cầu điện `tools/make_tesla_fx.py`, tiếng `tools/make_sounds.py`.
+
+**Cốt truyện:** sau một trận đánh suýt mất mạng, Boris được đưa về Ural Secret Center. Các kỹ sư giữ lại nửa người còn sống và dựng nửa kia bằng thép: chân piston, lồng ngực bọc giáp, một mắt đỏ, và cánh tay phải là một khẩu đại bác Tesla. Mũ lông, bộ râu và cái tính cũ thì vẫn vậy.
+
+| | Boris | Volkov (Mental Omega) | Commissar Orlov | Commander Valen |
+|---|---|---|---|---|
+| Giá / máu / tốc độ | 1500 / 520 plate / 5 | 1500 / 600 / 6 | 1500 / 480 / 5 | 1500 / 430 / 5, dịch chuyển |
+| Vũ khí chính | sét 52, nhịp 30, tầm 7,5 | sét 60, nhịp 30, tầm 8 | tia phóng xạ 80, nhịp 30, tầm 7 | 120, nhịp 40, tầm 7,5 |
+| Sét nhảy | 24 rồi 14, trong 3 ô | 35, 25, thêm một lần nữa, trong 4 ô | không | không |
+| Hiệu ứng | khựng 15 khung, như đạn Tesla của Rhino | EMP 30 khung | ăn mòn giáp 25% | làm chậm 50% |
+| Vũ khí phụ | cầu điện 120, nhịp 50, nổ 1,3 ô, chỉ bắn nhà | bom 150, nhịp 50, nổ 1,5 ô | Core Surge (phím D) | Time Lock (phím D) |
+
+- **Hai vũ khí tự chọn, không có phím D:** sét không ăn vào nhà, nên gặp nhà game tự chuyển sang cầu điện, đúng cách Volkov chuyển từ VolkovBolt sang VolkovBomb.
+- **Không dùng EMP**, vì EMP là của Trung Quốc. Chỉ kẻ trúng trực tiếp bị khựng, kẻ dính sét nhảy thì không.
+- Không còn gọi MiG và không còn cầm AK, như Volkov.
+- Tesla Overload tác dụng lên Boris (+25%), như Overcharge của Mental Omega với Volkov.
+- Lên IFV, Humvee, Halberd hoặc Tengu: bắn sét (`IFVMode=23`, `Weapon24`).
+- AI: đội "Russia Boris" (1 Boris, 2 Volt Trooper). Đội "Latin Boris" đã bỏ.
+- Latin Union hiện không có hero.
+- Mỗi hero kia có thêm một chiêu phím D; Boris không có, bù lại sét nhảy sang kẻ bên cạnh.
+- Thử trong game thật (Wine), cấp thường, mỗi trận một mình: gặp 1 Rhino và 9 Conscript thì hạ 8 lính rồi ngã ở giây 30 (Valen 6 lính, Orlov 4 lính, đều không dùng chiêu). Gặp 2 Rhino thì hạ cả hai ở giây 22 và 38 rồi còn sống (Orlov 22 và 42). Gặp một Sentry Gun thì phá xong ở giây 18 và còn sống. Bắn từ Halberd, Tengu và Humvee đều chạy đúng.
+- Bản nháp đầu mạnh hơn (sét 60, 540 máu, hạ sạch 9 Conscript ở giây 26, 2 Rhino ở giây 17 và 30) nên đã giảm.
 
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
 - Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Từ bản 113 chỉ Russia xây; hai phe kia có nhà nghiên cứu riêng, xem mục dưới.
@@ -505,7 +529,7 @@ Theo cách của Mental Omega: mỗi phe một nhà nghiên cứu, đồ dùng c
 
 Mental Omega để tham chiếu: ba nhà nghiên cứu Xô Viết đều 5000$, 1500 máu, -300 điện, 3x3; Nuclear Converter là nâng cấp 800$ gắn vào lò phản ứng. Ở đây giữ giá Citadel để ba phe Xô Viết cân nhau.
 
-- **Điều kiện dùng chung `SVLAB`** (`[GenericPrerequisites]` của Ares) = Citadel, War Lab hoặc Nuclear Heart. Áp dụng cho Boris, Desolator, Kirov, Dreadnought, Giant Squid, Industrial Plant, Nuclear Reactor, Iron Curtain, Nuclear Missile Silo.
+- **Điều kiện dùng chung `SVLAB`** (`[GenericPrerequisites]` của Ares) = Citadel, War Lab hoặc Nuclear Heart. Áp dụng cho Desolator, Kirov, Dreadnought, Giant Squid, Industrial Plant, Nuclear Reactor, Iron Curtain, Nuclear Missile Silo.
 - **Đồ riêng:** Apocalypse cần Ural Secret Center. Iron Garra, Vulcan cần War Lab. Svarog, Strazh, Liquidator cần Nuclear Heart.
 - Phe khác chiếm Construction Yard Soviet vẫn xây được Citadel như bản gốc (`ForbiddenHouses` chỉ chặn Latin Union và Eastern Bastion).
 - **Chiêu hỗ trợ**: xem `SUPPORT_POWERS.md`. Nga đã có từ bản 115, Eastern Bastion từ bản 116; Latin Union làm sau, `SuperWeapon` và `SuperWeapon2` của hai nhà Latin vẫn trống.
