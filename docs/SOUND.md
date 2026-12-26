@@ -22,8 +22,17 @@ Bản 166: kíp xe M1 Abrams, 25 câu tiếng Anh do tác giả mod viết và t
 | `M1CrewMG` | 3 | lệnh bắn bằng súng máy đôi (`USM1`) | không có |
 | `M1CrewLaser` | 5 | lệnh bắn bằng laser (`USM1L`) | 5 |
 
+
+Bản 167: Linebacker và Skyhammer, 45 câu (gói `Linebacker_Skyhammer_V1` của tác giả mod, cùng cách làm).
+
+| Xe | Chọn | Đi | Lệnh bắn |
+|---|---|---|---|
+| Linebacker (`USLBK`, `USLBKL`) | `CrewLBSelect` 6 | `CrewLBMove` 6 | `CrewLBGuns` 5 hoặc `CrewLBLaser` 5; `CrewLBMissile` 3 |
+| Skyhammer (`USSKYH`) | `CrewSHSelect` 6 | `CrewSHMove` 6 | `CrewSHLaunch` 8 |
+
+- Linebacker là xe Gattling: ra lệnh lúc dàn súng đang ở lượt pháo hoặc laser thì ra câu pháo hoặc laser, đang ở lượt tên lửa thì ra `CrewLBMissile` (đã thu trong game). Xe Gattling của MO chỉ dùng một nhóm lệnh bắn.
 - `VoiceSecondaryWeaponAttack` là khóa của Ares, MO cũng dùng: https://ares-docs.readthedocs.io/en/latest/bugfixes/type1/firingvoicesandveterancy.html
-- `Volume=85` như giọng game gốc và MO. Độ to đo được -14,6 dB, MO -14,7 dB. Khoảng lặng trước câu cắt từ khoảng 50 còn khoảng 10 ms bằng `tools/trim_voice.py` (MO 0 đến 40 ms).
+- `Volume=85` như giọng game gốc và MO. Độ to đo được -14,6 dB (Abrams) và -14,1 dB (Linebacker, Skyhammer), MO -14,7 dB. Khoảng lặng trước câu cắt từ khoảng 50 còn khoảng 10 ms bằng `tools/trim_voice.py` (MO 0 đến 40 ms).
 - Đã thu tiếng game thật bằng PulseAudio trong máy ảo rồi so với từng file: chọn, đi, bắn pháo, bắn lính bằng súng máy và bằng laser đều ra đúng nhóm.
 
 ## So với Mental Omega

@@ -736,7 +736,10 @@ def write(p, x):
     with wave.open(p, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR // 2); w.writeframes((x * 32767).round().astype('<i2').tobytes())
 
 # Giong noi cua don vi: file co san trong assets/sound (don bang tools/trim_voice.py), khong sinh bang may. Dau $ va Volume=85 theo cach ghi cua game goc va Mental Omega.
-VOICES = {'M1Crew' + n: [f'vam1{c}{i + 1}' for i in range(k)] for n, c, k in (('Select', 's', 6), ('Move', 'm', 6), ('Cannon', 'a', 5), ('Laser', 'l', 5), ('MG', 'g', 3))}
+_VOICES = {'M1Crew': ('vam1', dict(Select='s6', Move='m6', Cannon='a5', Laser='l5', MG='g3')),
+           'CrewLB': ('vlb', dict(Select='s6', Move='m6', Guns='a5', Laser='l5', Missile='r3')),
+           'CrewSH': ('vsh', dict(Select='s6', Move='m6', Launch='a8'))}
+VOICES = {u + n: [f'{p}{c[0]}{i + 1}' for i in range(int(c[1]))] for u, (p, G) in _VOICES.items() for n, c in G.items()}
 
 def ini():
     o = ['; Am thanh vu khi cua mod. Sinh tu tools/make_sounds.py, khong sua tay.', '', '[SoundList]'] + [f'+={n}' for n in (*SOUNDS, *VOICES)]
