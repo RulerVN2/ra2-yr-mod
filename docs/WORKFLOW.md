@@ -83,6 +83,9 @@ Cả bộ (xe, máy bay, công trình, bộ binh, support power) do một script
   - Chín ô có tranh lớn (Thunderbird, F-22 Raptor, Laser Tech, Drop Control, Stingray, Carrier, Destroyer, Ore Purifier, Camaleon) thu lại từ `tools/cameo_src` bằng `make_infantry_cameo.py`: bảng `KHUNG` cắt khung, `vai()` nén chỗ quá sáng. Bản 60x48 kèm gói cháy tới 32%.
   - Ambush, Resistance: chỉnh trong bảng `TRANH` của `make_power_cameos.py`. Warshop, Apache, Robot Tank: trộn 45% ô cũ với 55% ô của gói.
   - Flak Cannon, Citadel, Converter, Apocalypse, Bombardier: dùng nguyên tệp của gói. ĐỪNG chạy lại `make_infantry_cameo.py apoc bombardier` vào `assets/`, sẽ mất bản đã chỉnh.
+- **Cameo bản 155** (24 tệp, 14 ô, tranh của tác giả mod, nền cảnh thật riêng từng xe):
+  - Chín xe (Apache, Bulldog, Bradley, Linebacker, Skyhammer, Rhino, Flak Track, V3, Medved) thu lại từ `tools/cameo_src/xe` bằng `make_vehicle_cameos.py`: quay trái theo `TRAI`, nén chỗ cháy trắng. Đừng chạy `make_cameos.py` cho các xe này.
+  - Humvee, Robot Tank, Warshop, Ambush, Resistance dùng tệp của gói (Resistance, Humvee dịu bớt màu gắt). ĐỪNG chạy lại `make_power_cameos.py` cho Ambush, Resistance, Warshop vào `assets/`.
 - **Cameo chiêu hỗ trợ vẽ theo Mental Omega** (người dùng dặn, bản 117; đã xem đủ 94 cameo chiêu của MO):
   - Mỗi chiêu là một cảnh riêng kín khung, KHÔNG dùng nền chung của phe như cameo xe và nhà.
   - Một tông màu chủ đạo cho cả ảnh, mỗi chiêu một tông, liếc qua là phân biệt được.
