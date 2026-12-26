@@ -13,7 +13,10 @@ from restamp_cameos import TRAI, quay
 SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameo_src', 'xe')
 XE = {'usapc': ('APACHE', 1.12), 'usbdg': ('BULLDOG', 1), 'usbrd': ('BRADLEY', 1.08), 'uslbk': ('LINEBACKER', 1.05), 'ussky': ('SKYHAMMER', 1),
       'svrhn': ('RHINO TANK', 1.03), 'svflt': ('FLAK TRACK', 1), 'svv3': ('V3 LAUNCHER', 1.05), 'svmdv': ('MEDVED APC', 1),
-      'usm1': ('M1 ABRAMS', 1.12), 'alcmn': ('CHRONO MINER', 1.06)}       # ten, do sang (usm1, alcmn: tranh 5:4 lay ca khung)
+      'usm1': ('M1 ABRAMS', 1.12), 'alcmn': ('CHRONO MINER', 1.06),
+      'acmir': ('MIRAGE TANK', 1.2), 'acprs': ('PRISM TANK', 1.06), 'euchr': ('CHRONO TANK', 1.22)}      # ten, do sang (tu usm1 tro di: tranh 5:4 lay ca khung)
+TIM = {'usm1', 'alcmn', 'acmir', 'acprs', 'euchr'}                          # tranh son xanh tim, keo ve xanh duong nhu cac xe khac
+SAN = {'acprs', 'euchr'}                                                   # tranh goc da quay trai san
 
 def net(a, k=.6):
     g = np.exp(-np.arange(-3, 4) ** 2 / 1.28); g /= g.sum(); b = np.pad(a, ((3, 3), (3, 3), (0, 0)), mode='edge')
@@ -26,9 +29,9 @@ def vai(a, tu=205, den=247):
 def ve(u, elite=False):
     ten, s = XE[u]; im = Image.open(f'{SRC}/{u}.jpg').convert('RGB'); k = im.height / 864; hop = (36 * k, 0, 1116 * k, 864 * k) if im.width / im.height > 1.3 else (0, 0, im.width, im.height)
     a = np.array(im.resize((60, 48), Image.LANCZOS, hop), np.float32); a = vai((net(a) * 1.15 - 10).clip(0, 300) * s)
-    if u in ('usm1', 'alcmn'): m = np.clip((a[..., 2] - a[..., :2].max(-1) - 25) / 40, 0, 1); a[..., 1] += m * 20   # son xanh tim -> xanh duong nhu cac xe My khac
-    if u == 'alcmn': g = (a @ (.3, .59, .11))[..., None]; a = g + (a - g) * .8                      # tranh goc dam mau hon cac xe canh ben
-    if u not in TRAI: a = a[:, ::-1]                                       # quay() lat guong: lat truoc thi thanh giu nguyen huong
+    if u in TIM: m = np.clip((a[..., 2] - a[..., :2].max(-1) - 25) / 40, 0, 1); a[..., 1] += m * 20
+    if u in TIM and u != 'usm1': g = (a @ (.3, .59, .11))[..., None]; a = g + (a - g) * .8                      # tranh goc dam mau hon cac xe canh ben
+    if u not in TRAI or u in SAN: a = a[:, ::-1]                                       # quay() lat guong: lat truoc thi thanh giu nguyen huong
     a = quay(a, elite); dai(a); chu(a, ten); return a
 
 if __name__ == '__main__':

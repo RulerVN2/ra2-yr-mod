@@ -5,7 +5,7 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from make_vehicle_cameos import XE, ve
 from restamp_cameos import TRAI
-O = {'usa_t1': 'usbdg usbrd ushmv', 'usa_t2': 'usapc', 'usa_t3': 'uslbk ussky usm1', 'soviet': 'svrhn svflt svv3 svmdv'}
+O = {'usa_t1': 'usbdg usbrd ushmv', 'usa_t2': 'usapc', 'usa_t3': 'uslbk ussky usm1', 'soviet': 'svrhn svflt svv3 svmdv', 'allied': 'acmir acprs euchr'}
 anh = lambda d, n: np.array(Image.open(os.path.join(ROOT, 'assets', d, n + '.pcx')).convert('RGB'), float)
 
 
@@ -20,7 +20,7 @@ class Cameo155(unittest.TestCase):
         a = anh('allied', 'alcmnic')[2:40, 2:57]; self.assertLess((a.max(-1) >= 250).mean(), .071); self.assertTrue(85 < (a @ (.3, .59, .11)).mean() < 165); self.assertLess(abs(ve('alcmn')[2:40, 2:57] - a).mean(), 6)
 
     def test_hai_huong(self):
-        self.assertTrue(3 <= len(set(XE) & TRAI) <= 7)
+        self.assertTrue(1 / 3 <= len(set(XE) & TRAI) / len(XE) <= 2 / 3)
         for d, v in O.items():
             for u in v.split():
                 if u not in XE: continue
