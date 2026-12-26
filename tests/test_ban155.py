@@ -5,7 +5,7 @@ from PIL import Image
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from make_vehicle_cameos import XE, ve
 from restamp_cameos import TRAI
-O = {'usa_t1': 'usbdg usbrd ushmv', 'usa_t2': 'usapc', 'usa_t3': 'uslbk ussky', 'soviet': 'svrhn svflt svv3 svmdv'}
+O = {'usa_t1': 'usbdg usbrd ushmv', 'usa_t2': 'usapc', 'usa_t3': 'uslbk ussky usm1', 'soviet': 'svrhn svflt svv3 svmdv'}
 anh = lambda d, n: np.array(Image.open(os.path.join(ROOT, 'assets', d, n + '.pcx')).convert('RGB'), float)
 
 
