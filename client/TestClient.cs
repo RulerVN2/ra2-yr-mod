@@ -18,6 +18,33 @@ using System.Windows.Forms;
 
 namespace RA2TestClient
 {
+    // ---------------------------------------------------------------- MIX khong ma hoa, co danh sach ten: cung dinh dang voi tools/pack_mod.py
+    static class Mix
+    {
+        const string Lmd = "local mix database.dat";
+        static int Id(string name)
+        {
+            string n = name.ToUpperInvariant(); int a = n.Length & ~3, k = n.Length & 3; if (k > 0) n += (char)k + new string(n[a], 3 - k);
+            uint c = 0xFFFFFFFF; foreach (char ch in n) { c ^= (byte)ch; for (int i = 0; i < 8; i++) c = (c & 1) != 0 ? c >> 1 ^ 0xEDB88320 : c >> 1; } return (int)~c;
+        }
+        public static Dictionary<string, byte[]> Read(byte[] b)
+        {
+            int n = BitConverter.ToUInt16(b, 4), at = 10 + 12 * n; if ((BitConverter.ToInt32(b, 0) & 0x20000) != 0 || at + (long)BitConverter.ToUInt32(b, 6) > b.Length) throw new Exception("MIX?");
+            var raw = new Dictionary<int, byte[]>(); for (int i = 0; i < n; i++) { int o = 10 + 12 * i; var v = new byte[BitConverter.ToInt32(b, o + 8)]; Buffer.BlockCopy(b, at + BitConverter.ToInt32(b, o + 4), v, 0, v.Length); raw[BitConverter.ToInt32(b, o)] = v; }
+            byte[] db = raw[Id(Lmd)]; var r = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase);
+            foreach (string x in Encoding.ASCII.GetString(db, 52, db.Length - 52).Split('\0')) if (x.Length > 0 && x != Lmd) r[x] = raw[Id(x)];
+            if (r.Count != n - 1) throw new Exception("MIX?"); return r;
+        }
+        public static byte[] Build(Dictionary<string, byte[]> f)
+        {
+            byte[] names = Encoding.ASCII.GetBytes(string.Concat(f.Keys.Select(x => x.ToLowerInvariant()).OrderBy(x => x, StringComparer.Ordinal).Concat(new[] { Lmd }).Select(x => x + "\0"))); var db = new MemoryStream();
+            var w = new BinaryWriter(db); w.Write(Encoding.ASCII.GetBytes("XCC by Olaf van der Spek")); w.Write(new byte[] { 0x1a, 4, 0x17, 0x27, 0x10, 0x19, 0x80, 0 }); foreach (int v in new[] { 52 + names.Length, 0, 0, 5, f.Count + 1 }) w.Write(v); w.Write(names);
+            var all = new SortedDictionary<int, byte[]>(); foreach (var e in f) all.Add(Id(e.Key), e.Value); all.Add(Id(Lmd), db.ToArray());
+            var o = new MemoryStream(); w = new BinaryWriter(o); w.Write(0); w.Write((ushort)all.Count); w.Write(all.Values.Sum(v => v.Length)); int at = 0; foreach (var e in all) { w.Write(e.Key); w.Write(at); w.Write(e.Value.Length); at += e.Value.Length; }
+            foreach (var e in all) w.Write(e.Value); return o.ToArray();
+        }
+    }
+
     // ---------------------------------------------------------------- INI: sua tung dong, giu nguyen phan con lai
     class Ini
     {
@@ -349,24 +376,26 @@ namespace RA2TestClient
         public string Update(Action<string> say)
         {
             say(L.S("Đang tải mod...", "Downloading mod...")); byte[] z = Get(ModZip, kb => say(L.S("Đang tải mod: {0} KB", "Downloading mod: {0} KB", kb))); string sha = Regex.Match(Encoding.ASCII.GetString(z, Math.Max(0, z.Length - 40), Math.Min(40, z.Length)), "^[0-9a-f]{40}$").Value;
-            var want = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); byte[] sound = null, ai = null;
+            var want = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); var art = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase); byte[] sound = null, ai = null;
             using (var a = new ZipArchive(new MemoryStream(z), ZipArchiveMode.Read))
                 foreach (var e in a.Entries)
                 {
                     if (e.Name.Length == 0) continue; string p = e.FullName.Substring(e.FullName.IndexOf('/') + 1); string[] d = p.Split('/');
-                    if (d[0] == "assets" && d.Length == 3) want[e.Name] = Read(e);
+                    if (Has(MixFile) && (d[0] == "assets" && d.Length == 3 && !e.Name.EndsWith(".csf") || d[0] == "mod" && d.Length == 3 && d[1] == "dev" && e.Name.EndsWith(".pcx"))) art[e.Name] = Read(e);       // goi gon: hinh va tieng nam trong MIX
+                    else if (d[0] == "assets" && d.Length == 3) want[e.Name] = Read(e);
                     else if (p == "mod/rulesmod.ini" || p == "mod/artmod.ini" || d[0] == "mod" && d.Length == 3 && d[1] == "dev") want[e.Name] = Read(e);
                     else if (p == "mod/soundmod.ini") sound = Read(e);
                     else if (p == "mod/aimod.ini") ai = Read(e);
-                    else if (p == "client/TestClient.bat" || p == "client/choi.bat") want[e.Name] = Read(e);
+                    else if (d[0] == "client" && d.Length == 2 && p.EndsWith(".bat")) want[e.Name] = Read(e);
                     else if (d[0] == "client" && d.Length == 2) want[Home + "/" + e.Name] = Read(e);
                     else if (d[0] == "launcher" && HasPlayClient) want[p.Substring(9)] = Read(e);                                                                     // cau hinh va giao dien cua client kieu MO
                 }
-            if (!want.ContainsKey("rulesmod.ini") || want.Count < 50) throw new Exception(L.S("Gói tải về không giống mod (chỉ có {0} file). Chưa thay gì.", "The download does not look like the mod (only {0} files). Nothing was changed.", want.Count));
+            if (!want.ContainsKey("rulesmod.ini") || want.Count + art.Count < 50) throw new Exception(L.S("Gói tải về không giống mod (chỉ có {0} file). Chưa thay gì.", "The download does not look like the mod (only {0} files). Nothing was changed.", want.Count + art.Count));
             foreach (var m in new[] { new KeyValuePair<string, byte[]>("soundmd.ini", sound), new KeyValuePair<string, byte[]>("aimd.ini", ai) })
                 if (m.Value != null && Has(m.Key)) { Ini s = Ini.Load(P(m.Key)); s.Merge(new Ini(Ini.Raw.GetString(m.Value)), false); want[m.Key] = Ini.Raw.GetBytes(s.ToString()); }
             if (want.ContainsKey("test.ini") && Has("test.ini")) { Ini s = Ini.Load(P("test.ini")); s.Merge(new Ini(Ini.Raw.GetString(want["test.ini"])), true); want["test.ini"] = Ini.Raw.GetBytes(s.ToString()); }     // giu phan rieng cua nguoi dung
             string list = P(Home, "files.txt"), back = P(Home, "backup", DateTime.Now.ToString("yyyyMMdd-HHmmss")); int changed = 0, added = 0, gone = 0;
+            if (art.Count > 0) PutMix(art, back, ref changed, ref added, ref gone);
             foreach (var w in want)
             {
                 string t = P(w.Key); byte[] old = File.Exists(t) ? File.ReadAllBytes(t) : null; if (old != null && old.SequenceEqual(w.Value)) continue;
@@ -376,6 +405,18 @@ namespace RA2TestClient
             if (File.Exists(list)) foreach (string f in File.ReadAllLines(list)) if (f.Length > 0 && !want.ContainsKey(f) && !f.Contains("..") && File.Exists(P(f))) { Keep(back, f, P(f)); File.Delete(P(f)); gone++; }                  // chi xoa file do client tung cai
             File.WriteAllLines(list, want.Keys.Where(k => k != "soundmd.ini" && k != "aimd.ini" && k != "test.ini").ToArray()); if (sha.Length > 0) File.WriteAllText(P(Home, "version.txt"), sha);
             return changed + added + gone == 0 ? L.S("Mod đã là bản mới nhất.", "The mod is up to date.") : L.S("Đã cập nhật: {0} file đổi, {1} file mới, {2} file bỏ.", "Updated: {0} changed, {1} new, {2} removed.", changed, added, gone) + (want.ContainsKey(Home + "/TestClient.cs") && !SameClient() ? L.S(" Client có bản mới: đóng rồi mở lại TestClient.bat.", " The client has a new version: close it and open TestClient.bat again.") : "");
+        }
+        const string MixFile = "expandmd50.mix";
+        // Thay file ngay trong MIX. _mod_client/mix.txt ghi ten file cua repo, nen ltnk*, ggi.shp (khong co tren repo) duoc giu nguyen.
+        void PutMix(Dictionary<string, byte[]> art, string back, ref int changed, ref int added, ref int gone)
+        {
+            if (Running().Length > 0) throw new Exception(L.S("Hãy đóng game trước khi cập nhật.", "Close the game before updating.")); var mix = Mix.Read(File.ReadAllBytes(P(MixFile))); string list = P(Home, "mix.txt"); int was = changed + added + gone;
+            Action<string, byte[]> old = (n, v) => { Directory.CreateDirectory(back); File.WriteAllBytes(Path.Combine(back, n), v); };
+            foreach (var w in art) { byte[] v; if (!mix.TryGetValue(w.Key, out v)) added++; else if (v.SequenceEqual(w.Value)) continue; else { old(w.Key, v); changed++; } mix[w.Key] = w.Value; }
+            if (File.Exists(list)) foreach (string f in File.ReadAllLines(list)) if (f.Length > 0 && !art.ContainsKey(f) && mix.ContainsKey(f)) { old(f, mix[f]); mix.Remove(f); gone++; }
+            if (changed + added + gone > was) { File.WriteAllBytes(P(MixFile + ".tam"), Mix.Build(mix)); File.Delete(P(MixFile)); File.Move(P(MixFile + ".tam"), P(MixFile)); }
+            File.WriteAllLines(list, art.Keys.ToArray());
+            foreach (string f in art.Keys) if (File.Exists(P(f))) { Keep(back, f, P(f)); File.Delete(P(f)); }                                                                  // file roi cu che mat file trong MIX
         }
         public bool HasPlayClient { get { return File.Exists(P("Resources", "clientdx.exe")); } }
         bool SameClient() { string a = P(Home, "TestClient.cs"), b = P(Home, "built.txt"); return !File.Exists(b) || File.Exists(a) && File.ReadAllBytes(a).SequenceEqual(File.ReadAllBytes(b)); }

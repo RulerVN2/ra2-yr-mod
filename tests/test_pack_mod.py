@@ -12,6 +12,11 @@ class PackTest(unittest.TestCase):
         r = P.read_mix(P.build_mix(f)); r.pop(P.LMD)
         self.assertEqual(r, {k.lower(): v for k, v in f.items()})
 
+    def test_old_files(self):                    # don-file-cu.bat: danh sach du moi hinh, tieng dang co, khong dong vao INI hay file la
+        c = os.path.join(P.ROOT, 'client'); L = open(os.path.join(c, 'file_cu.txt')).read().split(); A = {n for n in P.collect_assets([]) if not n.endswith('.csf')}
+        self.assertTrue({x.rsplit('.', 1)[1] for x in L} <= {'shp', 'vxl', 'hva', 'pcx', 'pal', 'wav'}); self.assertGreater(len(A & set(L)), 1500); self.assertIn('usbdgic.pcx', A & set(L))
+        for f in ('choi.bat', 'TestClient.bat'): self.assertIn('call don-file-cu.bat im', open(os.path.join(c, f)).read())
+
     def test_merge(self):
         with tempfile.TemporaryDirectory() as d:
             w = lambda n, t: open(os.path.join(d, n), "w").write(t)

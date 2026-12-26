@@ -151,6 +151,14 @@ class Run(unittest.TestCase):
         s.assertIn('mới nhất', s.cli('--update', **e)); s.assertEqual(len(os.listdir(bk)), 1); s.assertEqual(s.get('test.ini').decode(), t)
         del f['assets/x/f3.shp']; s.assertIn('1 file bỏ', s.cli('--update', **s.mod_zip(f))); s.assertFalse(os.path.exists(os.path.join(s.g, 'f3.shp'))); s.assertTrue(os.path.exists(os.path.join(s.g, 'ltnk.vxl')))
 
+    def test_update_mix(s):                            # goi gon (ban 160): cap nhat ghi thang vao MIX, khong rai file roi
+        import pack_mod as PM
+        f = {f'assets/x/f{i}.shp': str(i) for i in range(60)}; f.update({'assets/x/st50.csf': 'csf', 'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'art', 'mod/dev/us.pcx': 'P', 'mod/dev/test.ini': '[A]\r\nB=1\r\n', 'client/TestClient.cs': 'x', 'client/don-file-cu.bat': 'z'})
+        s.put('expandmd50.mix', PM.build_mix({'f1.shp': b'cu', 'f2.shp': b'2', 'bo.shp': b'bo', 'ltnk.vxl': b'mine', 'abcd.wav': b''})); s.put('_mod_client/mix.txt', 'f1.shp\nf2.shp\nbo.shp\n'); s.put('rulesmod.ini', 'old'); s.put('f2.shp', 'roi cu'); e = s.mod_zip(f); s.cli('--update', **e)
+        m = PM.read_mix(s.get('expandmd50.mix')); m.pop(PM.LMD); s.assertEqual(m, {**{f'f{i}.shp': str(i).encode() for i in range(60)}, 'us.pcx': b'P', 'ltnk.vxl': b'mine', 'abcd.wav': b''}); s.assertEqual(s.get('expandmd50.mix'), PM.build_mix(m))
+        s.assertEqual(sorted(x for x in os.listdir(s.g) if x != '_mod_client'), ['artmod.ini', 'don-file-cu.bat', 'expandmd50.mix', 'rulesmod.ini', 'st50.csf', 'test.ini'])
+        bk = os.path.join(s.h, 'backup'); b = os.path.join(bk, os.listdir(bk)[0]); s.assertEqual({n: open(os.path.join(b, n)).read() for n in os.listdir(b)}, {'f1.shp': 'cu', 'bo.shp': 'bo', 'f2.shp': 'roi cu', 'rulesmod.ini': 'old'}); s.assertIn('mới nhất', s.cli('--update', **e))
+
     def test_update_play_client(s):                    # co client kieu MO thi nut cap nhat thay ca giao dien; khong co thi bo qua launcher/
         z = {**{f'assets/x/f{i}.shp': str(i) for i in range(60)}, 'mod/rulesmod.ini': 'new', 'mod/artmod.ini': 'a', 'client/a.cs': '1', 'launcher/Resources/Game Options/a b.ini': 'L'}; f = os.path.join(s.g, 'Resources', 'Game Options', 'a b.ini')
         s.put('rulesmod.ini', 'old'); s.cli('--update', **s.mod_zip(z)); s.assertFalse(os.path.exists(f)); os.makedirs(os.path.join(s.g, 'Resources'), exist_ok=True); s.put('Resources/clientdx.exe', 'x'); s.cli('--update', **s.mod_zip(z)); s.assertTrue(os.path.exists(f))

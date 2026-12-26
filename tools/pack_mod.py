@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Dong goi mod thanh hai ban:
+"""Dong goi mod thanh ba ban:
+  <out>/gon/      it file, de gui nguoi choi: hinh, model, tieng gom het vao expandmd50.mix; INI van de roi cho de sua
   <out>/dev/      file roi, de thu nhanh (INI con dung [#include])
   <out>/release/  expandmd50.mix (hinh, model) + expandmd51.mix (INI da tron san), de phat hanh
 
@@ -146,8 +147,8 @@ def main(argv=None):
         for n, v in sorted(read_mix(open(o.list, 'rb').read()).items()): print(f'{len(v):>9}  {n}')
         return 0
     if not o.base: a.error('can --base')
-    dev, rel = (os.path.join(o.out, x) for x in ('dev', 'release'))
-    for d in (dev, rel):
+    dev, rel, gon = (os.path.join(o.out, x) for x in ('dev', 'release', 'gon'))
+    for d in (dev, rel, gon):
         if os.path.isdir(d) and os.listdir(d): raise SystemExit(f'{d} dang co file; xoa hoac chon --out khac')
         os.makedirs(d, exist_ok=True)
     A = collect_assets(o.extra); ini = {}
@@ -179,6 +180,12 @@ def main(argv=None):
         b = build_mix(files); back = read_mix(b); back.pop(LMD)
         assert back == {k.lower(): v for k, v in files.items()}, 'doc lai khong khop'
         open(os.path.join(rel, name), 'wb').write(b); print(name, len(files), 'file,', len(b), 'byte')
+    thu = {os.path.basename(p): p for p in glob.glob(os.path.join(ROOT, 'mod', 'dev', '*.pcx'))}; hinh = {n: p for n, p in {**A, **thu}.items() if not n.endswith('.csf')}
+    open(os.path.join(gon, 'expandmd50.mix'), 'wb').write(build_mix({n: open(p, 'rb').read() for n, p in hinh.items()}))
+    for f in os.listdir(dev):
+        if f not in hinh: p = os.path.join(dev, f); (shutil.copytree if os.path.isdir(p) else shutil.copy)(p, os.path.join(gon, f))
+    cua = os.path.join(ROOT, 'assets')                                                                  # mix.txt: file co tren repo, de client biet cai nao duoc phep bo khi cap nhat
+    open(os.path.join(gon, '_mod_client', 'mix.txt'), 'w').write(''.join(n + '\n' for n, p in sorted(hinh.items()) if p.startswith(cua) or n in thu)); print('gon:', len(os.listdir(gon)), 'muc o ngoai cung')
     loose = sorted(A) + ['rulesmod.ini', 'artmod.ini'] + sorted(ini) + ['extenginerules.ini', 'extengineart.ini', 'uiext.ini', 'test.ini']
     for f, t in (('chuyen-sang-mix.bat', BAT.replace('{moves}', '\n'.join(f'if exist "{n}" move "{n}" _file_roi >nul' for n in loose))), ('hoan-tac.bat', UNDO)):
         open(os.path.join(rel, f), 'w', newline='\r\n').write(t)
