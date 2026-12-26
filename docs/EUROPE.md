@@ -32,7 +32,7 @@ Thay Grizzly và IFV. Ý tưởng, tên và tranh từ gói của tác giả mod
 
 | Đơn vị | Giá / máu / giáp / tốc độ | Vũ khí | Mental Omega đối chiếu |
 |---|---|---|---|
-| **Lancer** | 750 / 450 / vừa / 6 (850 / 410 trước bản 152) | 62, nhịp 55, tầm 6 | Cavalier 750 / 450 / vừa / 6, 60, nhịp 45, tầm 6 |
+| **Lancer** | 750 / 430 / vừa / 6 (450 máu trước bản 168; 850 / 410 trước bản 152) | 62, nhịp 55, tầm 6 | Cavalier 750 / 450 / vừa / 6, 60, nhịp 45, tầm 6 |
 | **Halberd IFV** | 650 / 300 / nhẹ / 8 | tên lửa 28 x2, nhịp 42, tầm 6,5 | Archon AMC 650 / 330 / vừa / 7, 25 x2, nhịp 35, tầm 6 |
 
 - **Lancer nóng dần:** mỗi phát bắn tăng sát thương 8,5%, tối đa 5 nấc (gấp rưỡi), nguội sau 20 giây ngừng bắn. Một mũi tên cam trên xe đầy dần theo nấc (`tools/make_heat_icon.py`). Mới vào trận yếu hơn Grizzly, đánh lâu thì mạnh hơn: hợp phòng thủ.

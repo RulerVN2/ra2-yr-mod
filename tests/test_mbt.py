@@ -30,9 +30,9 @@ class MBT(unittest.TestCase):
         j, h, b = R['LTJAG'], R['HTNK'], R['EBBGT']; self.assertLess(int(j['Cost']), int(b['Cost'])); self.assertGreater(int(j['Speed']), int(b['Speed'])); self.assertGreater(int(j['TurretROT']), int(h['TurretROT'])); self.assertLess(int(j['Strength']), .85 * int(h['Strength'])); self.assertLess(int(R['LTJaguarGun']['ROF']), int(R['SVRhinoGun']['ROF'])); self.assertLess(rate('LTJaguarGun'), rate('SVRhinoGun'))
 
     def test_value_for_money(self):
-        """mau nhan hoa luc chia binh phuong gia, so voi Rhino (900$): khong xe nao loi qua mot phan tu, vi Rhino con co dan Tesla lam choang"""
-        v = lambda u, w, x=1, c=0: int(R[u]['Strength']) * rate(w) * x / (c or int(R[u]['Cost']))**2; r = v('HTNK', 'SVRhinoGun', 1, 900)
-        for u, w, x in (('LTJAG', 'LTJaguarGun', 1), ('EBBGT', 'EBBogatyrGun', 1.125)): self.assertTrue(1 <= v(u, w, x) / r < 1.25, (u, v(u, w, x) / r))
+        """mau nhan hoa luc chia binh phuong gia cua ca sau xe tang chu luc: xe loi nhat khong qua xe kem nhat 1,3 lan (truoc ban 168 Bulldog hon Rhino 1,56 lan; MO 1,2). Do bang tran that o docs/BALANCE.md"""
+        v = lambda u, w, x=1, c=0: int(R[u]['Strength']) * rate(w) * x / (c or int(R[u]['Cost']))**2; V = {u: v(u, w, x) for u, w, x in (('HTNK', 'SVRhinoGun', 1.05), ('LTJAG', 'LTJaguarGun', 1), ('EBBGT', 'EBBogatyrGun', 1.125), ('USBDG', 'US105', 1), ('EULNC', 'EULancerGun', 1.2), ('PAMIZ', 'PAMizuchiGun', 1))}; self.assertLess(max(V.values()) / min(V.values()), 1.3, V)
+        self.assertTrue(.85 < np.mean([V[u] for u in ('HTNK', 'LTJAG', 'EBBGT')]) / np.mean([V[u] for u in ('USBDG', 'EULNC', 'PAMIZ')]) < 1.15, 'hai khoi ngang nhau')
 
     def test_every_fourth_shot_adds_the_side_gun(self):
         """choi lai chuoi ban: ba phat thuong, phat thu tu hai vien roi moi xoa so dem; tong gap ruoi"""

@@ -163,6 +163,8 @@ America gặp Xô Viết, lính hạ súng từ đầu trận và giữ chỗ, x
 Giới hạn: đội hình tự chọn, quân lao thẳng vào nhau, không điều khiển tay; chưa tính máy bay, hải quân, tướng, chiêu và phòng thủ. Tăng máu hoặc giảm giá thêm cho Fubuki, Battle Fortress, Tachira, Arashi, Mirage, SREF, Aegis AI, và bỏ nổ lan của Flak Trooper, đã thử nhưng không đổi kết quả nên không giữ.
 
 Bẫy của bài thử:
+- **Mức khó của máy làm lệch kết quả.** `[HouseHandicaps] Multi2=2` cho đối thủ dùng mục `[Difficult]` của rules: giáp x 0,8 và nhịp bắn chậm 20%. Mọi phép đo đấu tay đôi trước bản 168 dùng mức này, nên bên mình (hero, tăng tinh nhuệ...) trông mạnh hơn thật. Từ bản 168 đặt `Multi2=1`, và luôn đánh cả hai chiều vì bên của người chơi vẫn nhỉnh hơn do đi trước.
+- Chia bản đồ thành đảo bằng ô nước (tile 322) thì một ván chạy được bốn trận riêng.
 - Máy bay cần sân đặt sẵn trên bản đồ không tự cất cánh dù ghi `Hunt`; phải chọn và bấm chuột vào mục tiêu.
 - Bắn bản thường của chiêu khi đã có nhà nâng cấp thì chiêu nổ ở ô 0,0 và nhật ký báo `failed to detonate`. Trong game nút đó đã được thay bằng bản mạnh hơn.
 - Đợi file `xong` của lần chạy cũ thì đọc nhầm kết quả cũ: xem giờ của file.

@@ -7,7 +7,7 @@ Nhật Bản, Hàn Quốc và Đông Nam Á (không gồm Việt Nam, Trung Qu�
 
 | Tầng | Đơn vị | Thay cho | Giá / máu / giáp / tốc độ | Vũ khí | Mental Omega đối chiếu |
 |---|---|---|---|---|---|
-| 1 | **Mizuchi** (ID `PAMIZ`), xe tăng lội nước | Grizzly | 750 / 420 / vừa / 8 (900$ trước bản 152) | 76, nhịp 57, tầm 6 | Kappa Hover Tank 750 / 420 / vừa / 10, pháo 60, nhịp 45, tầm 6 |
+| 1 | **Mizuchi** (ID `PAMIZ`), xe tăng lội nước | Grizzly | 750 / 420 / vừa / 8 (900$ trước bản 152) | 78, nhịp 57, tầm 6 | Kappa Hover Tank 750 / 420 / vừa / 10, pháo 60, nhịp 45, tầm 6 |
 | 1 | **Tengu** (ID `PATNG`), người máy đổi vũ khí theo lính | IFV | 650 / 290 / nhẹ / 8 (750$ trước bản 152) | tên lửa 26 x2, nhịp 36, tầm 6,5; chở lính súng thì dùng súng máy 30, nhịp 15 | Stryker IFV 600 / 275 / nhẹ / 8, 25 x2, nhịp 35, tầm 6 |
 | 2 | **Arashi** (ID `PAZEP`), pháo tự hành tầm xa | chưa có | 1300 / 340 / nhẹ / 4 | 135, nhịp 120, tầm 4 đến 13, nổ lan 1,4 ô | Zephyr Artillery 950 / 360 / vừa / 5, 85, nhịp 110, tầm 5 đến 14 |
 | 3 | **Battle Fortress** (ID `PABFR`), pháo đài chở 4 lính bắn ra | Battle Fortress gốc | 2100 / 1120 / nặng / 4 | pháo mũi 70, nhịp 60, tầm 6; tên lửa 32 x2, nhịp 48, bắn cả máy bay | Battle Tortoise 1900 / 1250 / nặng / 4, 4 lính, tên lửa 40 x2, nhịp 60 |

@@ -10,9 +10,9 @@ force = lambda amp, d, w=W: (.04 - d * 2.5e-5) * amp / 100 / w           # cong 
 
 
 class Rhino(unittest.TestCase):
-    def test_strength_is_unchanged(self):
-        for w, burst, wh in (('SVRhinoGun', None, 'AP'), ('SVRhinoGunE', '2', 'RHINAPE')): v = R[w]; self.assertEqual((v['Damage'], v['ROF'], v['Range'], v.get('Burst'), v['Warhead']), ('68' if burst else '90', '65', '6', burst, wh))
-        for k in ('Speed', 'Cost', 'Weight'): self.assertNotIn(k, R['HTNK'])
+    def test_numbers_like_mental_omega(self):
+        for w, burst, wh in (('SVRhinoGun', None, 'AP'), ('SVRhinoGunE', '2', 'RHINAPE')): v = R[w]; self.assertEqual((v['Damage'], v['ROF'], v['Range'], v.get('Burst'), v['Warhead']), ('72' if burst else '95', '65', '6', burst, wh))
+        self.assertEqual((R['HTNK']['Cost'], R['HTNK']['Strength']), ('850', '480')); [self.assertNotIn(k, R['HTNK']) for k in ('Speed', 'Weight')]
 
     def test_files(self):
         t = R['HTNK']; self.assertEqual(t['Image'], 'SVRHN'); a = A['SVRHN']

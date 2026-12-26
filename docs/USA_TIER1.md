@@ -8,12 +8,12 @@ Thay 4 lựa chọn cũ của nước **Americans** bằng 4 đơn vị mới. C
 |---|---|---|---|---|---|
 | US Ranger (`USRNGR`) | G.I. (`E1`) | 140 | 145 | 5 | Barracks (`GAPILE`) |
 | Tank Hunter (`USTHNT`) | Guardian GI (`GGI`) | 300 | 165 | 4 | Barracks (`GAPILE`) |
-| Bulldog Battle Tank (`USBDG`) | Grizzly (`MTNK`) | 700 | 430 | 7 | War Factory (`GAWEAP`) |
+| Bulldog Battle Tank (`USBDG`) | Grizzly (`MTNK`) | 700 | 395 | 7 | War Factory (`GAWEAP`) |
 | Bradley IFV (`USBRD`) | IFV (`FV`) | 600 | 200 | 10 | War Factory (`GAWEAP`) |
 | Humvee (`USHMV`) | thêm mới | 400 | 260 | 11 | War Factory (`GAWEAP`) |
 
 ## Điểm đặc biệt
-- **Bulldog**: pháo chính 105 mm (67 sát thương) đánh xe và công trình. Đạn phụ 34 sát thương chỉ đánh bộ binh địch và gây hiệu ứng **choáng** 24 khung (đứng yên, khóa vũ khí; không cộng dồn, có thể làm mới).
+- **Bulldog**: pháo chính 105 mm (65 sát thương) đánh xe và công trình. Đạn phụ 34 sát thương chỉ đánh bộ binh địch và gây hiệu ứng **choáng** 24 khung (đứng yên, khóa vũ khí; không cộng dồn, có thể làm mới).
 - **Bradley**: dùng đúng hệ IFV gốc, xem mục "Bradley theo hệ IFV" ở cuối.
 - **Ranger**: M4 tầm 5,5; từ bản 154 hạ súng được (phím D). Dùng làm lính thả dù của Mỹ.
 - **Tank Hunter**: rocket 54 sát thương, tầm 7, đánh được cả máy bay; đầu đạn mạnh với xe, yếu với bộ binh.

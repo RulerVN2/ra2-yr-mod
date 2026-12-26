@@ -36,7 +36,7 @@ class Armor(unittest.TestCase):
         t = lambda u, g='SVRhinoGun': seconds(R, g, u)
         for u in 'HTNK EBBGT EULNC PAMIZ MTNK USBDG LTNK TNKD MGTK EUCHT'.split(): self.assertTrue(20 <= t(u) <= 28, (u, t(u)))
         self.assertTrue(17 <= t('LTJAG') < 20, 'Jaguar co y mong hon xe tang thuong')
-        for u in 'HTK FV USBRD EUBST PATNG USHMV EURDT USROBO SREF YTNK'.split(): self.assertTrue(11 <= t(u) <= 16, (u, t(u)))
+        for u in 'HTK FV USBRD EUBST PATNG USHMV EURDT USROBO SREF YTNK'.split(): self.assertTrue(10.5 <= t(u) <= 16, (u, t(u)))
         self.assertTrue(30 < t('USM1') < t('APOC') and t('APOC') < 65); self.assertGreater(t('SVMDV'), t('HTK') * 1.2)
         for u in ('SVRhinoGun', 'LTJaguarGun', 'EBBogatyrGun', 'PAMizuchiGun', 'US105', '105mm', 'ATGUN'): self.assertTrue(22 <= t('HTNK', u) <= 28, (u, t('HTNK', u)))
 

@@ -122,17 +122,18 @@ Giống Mental Omega, mỗi phe Xô Viết một chiếc: Russia giữ Rhino, La
 | | Rhino (`HTNK`) | Jaguar (`LTJAG`) | Bogatyr (`EBBGT`) | Mental Omega: Rhino / Jaguar / Qilin |
 |---|---|---|---|---|
 | Phe | Russia | Latin Union | Eastern Bastion | |
-| Giá | 900 | 700 | 900 | 850 / 750 / 900 |
-| Máu, giáp | 460, medium | 360, medium | 440, medium | 480 / 435 / 510, medium |
+| Giá (bản 168) | 850 | 700 | 850 | 850 / 750 / 900 |
+| Máu, giáp | 480, medium | 380, medium | 470, medium | 480 / 435 / 510, medium |
 | Tốc độ | 6 | 7 | 6 | 5 / 6 / 4 |
 | Xoay thân / tháp | 7 / 10 | 8 / 14 | 7 / 10 | 8 / 9 |
-| Sát thương / nhịp / tầm | 90 / 65 / 6 | 60 / 48 / 5,75 | 85 / 60 / 6 | 95 / 65 / 6; 85 / 65 / 6; 2 x 65 / 65 / 6 |
-| Tinh nhuệ | 2 x 68 / 65 / 6 | 78 / 42 / 6,25 | 110 / 52 / 6,5 | |
+| Sát thương / nhịp / tầm | 95 / 65 / 6 | 66 / 48 / 6 | 88 / 60 / 6 | 95 / 65 / 6; 85 / 65 / 6; 2 x 65 / 65 / 6 |
+| Tinh nhuệ | 2 x 72 / 65 / 6 | 86 / 42 / 6,5 | 114 / 52 / 6,5 | |
 | Nét riêng | phát thứ ba là đạn Tesla | rẻ, nhanh, tháp quay lẹ, bắn dày | phát thứ tư có nòng phụ bắn kèm, tổng +50% | |
 | Pháo Rhino hạ trong | 25 giây | 19 giây | 24 giây | |
 
+- **Bản 168 cân lại với tăng Đồng Minh**, số đo ở `BALANCE.md`. Dòng dưới là lịch sử của bản 122.
 - **Số đã chỉnh so với bản chủ mod đưa:** Jaguar 650 → 700$, 340 → 360 máu, 65 → 60 sát thương; Bogatyr 850 → 900$, 420 → 440 máu, nhịp 58 → 60. Tốc độ tăng một bậc vì Rhino của mod chạy 6 chứ không phải 5. Tính máu nhân hỏa lực chia bình phương giá thì hai xe lời hơn Rhino khoảng 17% và 10% (bản đầu lời tới 38%); bù lại Rhino làm choáng được. `tests/test_mbt.py` giữ mức này dưới 25%.
-- **Nòng phụ của Bogatyr** đếm bằng `SVRhinoCountAE` như Rhino. Đủ ba viên thì đổi sang `EBBogatyrPair`: nòng chính rồi 5 khung hình sau tới nòng phụ, mỗi viên 64. Không được xóa số đếm ngay trong loạt hai viên, vì xe sẽ đổi vũ khí giữa chừng; `EBBogatyrRestAE` chờ 15 khung hình rồi mới xóa.
+- **Nòng phụ của Bogatyr** đếm bằng `SVRhinoCountAE` như Rhino. Đủ ba viên thì đổi sang `EBBogatyrPair`: nòng chính rồi 5 khung hình sau tới nòng phụ, mỗi viên 66 (64 trước bản 168). Không được xóa số đếm ngay trong loạt hai viên, vì xe sẽ đổi vũ khí giữa chừng; `EBBogatyrRestAE` chờ 15 khung hình rồi mới xóa.
 - **Nuclear Enchantment** tác động lên mọi xe của người chơi nên Bogatyr nhận đủ: +30% sát thương, bắn nhanh hơn 10%, chạy nhanh hơn 15%, đổi lại giáp yếu đi, trong 20 giây.
 - **Hình:** `tools/make_jaguar.py`, `tools/make_bogatyr.py`, rồi `tools/blender/to_khoi.py` hệ số .93 và .92. Dựng lại từ tranh, vì tháp pháo trong gói gốc bị sọc màu. Cỡ (dài kể cả nòng x ngang x cao): Jaguar 79 x 40 x 39, Bogatyr 89 x 45 x 40, Rhino 87 x 44 x 35. Bản 123 bỏ hai thùng dầu nằm ngang sau đuôi Jaguar theo ý chủ mod (cả model lẫn cameo), màu phe chuyển sang chắn bùn sau. Khung thanh uran xanh sau tháp Bogatyr là phần thêm vào cho hợp phe hạt nhân.
 - **Cameo:** tranh của chủ mod (`tools/cameo_src/jaguar.jpg`, `bogatyr.jpg` kèm mặt nạ), nền trời xám chung của khối. Tên hai tranh trong gói bị đảo: tranh rừng cọ là Jaguar, tranh khu nhà máy là Bogatyr. Bogatyr lật ngang để nhìn về phía ngược với Svarog.

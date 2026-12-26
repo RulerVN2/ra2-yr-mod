@@ -41,3 +41,29 @@ Số giây để **10 lính** (chưa lên cấp trừ khi ghi rõ, bắn liên t
 | `PTBuck` | PeaceTrooper | 25 / 10 / 6% |
 
 Lính súng trường mới: dùng `Warhead=RifleWH`, không dùng `SA`. Giữ mọi cột trên 2% để lính vẫn tự bắn trả xe. `tests/test_balance.py` kiểm tra.
+
+# Xe tăng chủ lực hai khối (bản 168)
+
+| | Giá | Máu | Sát thương / nhịp / tầm | Mental Omega |
+|---|---|---|---|---|
+| Bulldog | 700 | 430 → 395 | 67 → 65 / 48 / 6 | 700, 395, 65 / 45 |
+| Lancer | 750 | 450 → 430 | 62 / 55 / 6 | Cavalier 750, 450, 60 / 45 |
+| Mizuchi | 750 | 420 | 76 → 78 / 57 / 6 | Kappa 750, 420, 60 / 45 |
+| Rhino | 900 → 850 | 460 → 480 | 90 → 95 / 65 / 6 | 850, 480, 95 / 65 |
+| Jaguar | 700 | 360 → 380 | 60 → 66 / 48 / 5,75 → 6 | 750, 435, 85 / 65 |
+| Bogatyr | 900 → 850 | 440 → 470 | 85 → 88 / 60 / 6 (nòng phụ 64 → 66) | Qilin 900, 510, 2 x 65 / 65 |
+
+Bản tinh nhuệ tăng cùng tỉ lệ. Đo trong game thật (Wine): 5 đến 11 xe mỗi bên, tiền ngang nhau, đất trống, không ai điều khiển, mỗi cặp đánh cả hai chiều. Số là phần quân còn lại của Đồng Minh trừ của Xô Viết, trung bình các trận.
+
+| | Rhino | Jaguar | Bogatyr |
+|---|---|---|---|
+| Bulldog, bản 167 | +78% | +83% | +83% |
+| Bulldog, bản 168 | -4% | +14% | -9% |
+| Lancer, bản 167 | +75% | +22% | chưa đo |
+| Lancer, bản 168 | -3% | -25% | +25% |
+| Mizuchi, bản 167 | chưa đo | chưa đo | 0% |
+| Mizuchi, bản 168 | +16% | -10% | +7% |
+
+- Mỗi cặp 2 đến 6 trận; một trận có thể lệch tới 50% về bên đi trước, nên sai khác dưới khoảng 20% coi như ngang.
+- 7 Apocalypse và 10 Abrams (14000$): Apocalypse còn 2 và 3 xe.
+- Số phát cần để hạ được làm tròn lên, nên 10 máu có thể đổi hẳn kết quả: Bogatyr 460 máu chết sau 8 phát Bulldog, 470 máu là 9 phát.
