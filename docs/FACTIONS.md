@@ -19,7 +19,7 @@
 - **Latin Union** (Mỹ Latinh): phục kích, tốc độ, khói và napalm, rẻ.
 - Nhà nghiên cứu (bản 113): Russia có Red Star Citadel rồi Ural Secret Center; Latin Union có Latin War Lab rồi Napalm Storage; Eastern Bastion có Nuclear Heart rồi Nuclear Converter. Chi tiết ở `SOVIET.md`.
 - Xe tăng chủ lực (bản 122): Russia có Rhino, Latin Union có Jaguar, Eastern Bastion có Bogatyr.
-- Quân mới (bản 144): Russia có Spetsnaz; Eastern Bastion có Rad Breacher và Atomgrad (cấp 4); Latin Union có Caldera (cấp 4). Xem `SOVIET.md`.
+- Quân mới (bản 144): Russia có Spetsnaz; Eastern Bastion có Rad Breacher và Atomgrad (cấp 4); Latin Union có Caldera (cấp 4). Xem `SOVIET.md`, bản 161 thêm hero Commissar Orlov cho Eastern Bastion.
 - Dùng chung cả ba phe: Airbase (sân bay) và máy bay cường kích Sapsan, xem `SOVIET.md`.
 - Hải quân Liên Xô dùng chung: Typhoon Attack Sub, Sea Scorpion, Dreadnought, Armored Transport dựng lại ở bản 135 (`SOVIET_NAVY.md`).
 

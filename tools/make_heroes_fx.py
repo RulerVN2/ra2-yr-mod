@@ -1,7 +1,8 @@
-"""Hieu ung cua hai hero ban 146 (docs/EUROPE.md, docs/PACIFIC.md). Moi thu nam sat dat hoac la bieu tuong nho, khong trum len don vi.
+"""Hieu ung cua cac hero ban 146 va 161 (docs/EUROPE.md, docs/PACIFIC.md, docs/SOVIET.md). Moi thu nam sat dat hoac la bieu tuong nho, khong trum len don vi.
 allied/euvtl.shp    Time Lock cua Valen: mat dong ho ban kinh 3,5 o hien tren dat, kim quet mot vong roi dung khung, tan (euprfx.pal)
 allied/euvsl.shp    bieu tuong dong ho nho canh ke dang bi lam cham (pafx.pal)
 pacific/payuknv.shp Ice Nova cua Yukino: hai vong tinh the bang moc tu trong ra ngoai toi 3,5 o roi vo (pafx.pal)
+ebloc/ebors.shp     Core Surge cua Orlov: vong phong xa lan toi 3,5 o, dau ba canh phong xa sang len tren dat roi tan (svlqfx.pal)
 Chay: python3 tools/make_heroes_fx.py assets
 """
 import sys
@@ -42,4 +43,17 @@ def nova(R=3.5, N=24):
         f[:1] = f[-1:] = 0; f[:, :1] = f[:, -1:] = 0; o.append(f)
     return o
 
-if __name__ == '__main__': o = sys.argv[1]; shp(o + '/allied/euvtl.shp', khoa()); shp(o + '/allied/euvsl.shp', dongho()); shp(o + '/pacific/payuknv.shp', nova())
+def loi(R=3.5, N=24):
+    """dau ba canh phong xa trai phang tren dat: canh va vong lan ra cung nhau, mep sang, ruot thua bang diem lam tam; dat con am i bui sang o cuoi"""
+    W, H = int(R * 2 * SX + 24), int(R * 2 * SY + 16); x, y = grid(W, H); u, v = x / SX, y / SY; r = np.hypot(u, v); a = np.arctan2(v, u); B = bay(W, H); D = np.random.default_rng(8).random((H, W)); o = []
+    c = abs((a + np.pi / 2 + np.pi / 3) % (TAU / 3) - np.pi / 3)                                  # goc lech so voi truc canh gan nhat
+    for t in range(N):
+        g = ease(min(1, (t + 1) / 7)); q = R * g; tan = np.clip((t - 11) / 12, 0, 1); f = np.zeros((H, W)); w = .5 + .5 * np.sin(t * 1.1)
+        canh = (c < np.pi / 6) & (r > .30 * q) & (r < .80 * q); mep = np.minimum(np.minimum((np.pi / 6 - c) * r, r - .30 * q), .80 * q - r); f = np.where(canh, .34 + .10 * w, f); f = np.where(canh & (mep < .07), .80, f)
+        f = np.where(r < .17 * q, .74, f); f = np.where((r < q) & (r > .84 * q), np.maximum(f, .20 + .5 * ((r / q - .84) / .16)**2), f); f = np.where(abs(r - q) < .045 + .05 * (1 - g), 1., f)
+        f = np.where((r < q) & (f == 0) & (D > .965), .5, f); k = f * (1 - tan)**.7
+        o.append(np.where(k > .10 + .62 * B * (.55 + .45 * tan) * (f < .75), 1 + np.round(np.clip(k, 0, 1) * 29), 0).astype(np.uint8))
+        z = o[-1]; z[:1] = z[-1:] = 0; z[:, :1] = z[:, -1:] = 0
+    return o
+
+if __name__ == '__main__': o = sys.argv[1]; shp(o + '/ebloc/ebors.shp', loi()); shp(o + '/allied/euvtl.shp', khoa()); shp(o + '/allied/euvsl.shp', dongho()); shp(o + '/pacific/payuknv.shp', nova())

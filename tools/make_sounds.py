@@ -522,7 +522,16 @@ def icenova(k):                                                        # Ice Nov
 def chuong(k):                                                         # tam cho giong noi cua Yukino: chum ba not pha le nhe, moi bien the mot thu tu
     n = k.r.permutation((784, 988, 1175, 1480))[:3]; return add(*[(metal(k, (f, 2.01 * f, 3.02 * f), .12, .42), .085 * i, .5 - .08 * i) for i, f in enumerate(n)], (tone(.25, 392, 370, .08, .1), 0, .22))
 
+def orlov(k):                                                          # dai lien phong xa cua Orlov: cu nem tram, luong tia gam ngan, do phong xa lach tach tat nhanh; day hon Rad Breacher, ngan hon Liquidator
+    T = .42; t = t_(T); b = tone(T, k.j(270), 92, .07, .12, saw, .006) * (1 + .3 * np.sin(2 * np.pi * k.j(38) * t)); z = k.sweep(T, lambda q, f: min(1, q / .008) * np.exp(-q / .11) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (560 + 1700 * np.exp(-q / .07))) / .85)**2))
+    return add((shot(k, 300, .5, .16, 2.4, .14), 0, .8), (np.tanh(1.5 * add((b, 0, .8), (z / np.abs(z).max(), 0, .7))), .004, .62), (tone(.3, 140, 54, .06, .09), 0, 1.), (geiger(k, .34, lambda q: 80 * np.exp(-q / .14) + 5), .05, .2))
+def surge(k):                                                          # Core Surge: loi phan ung nap rit len, bao sung dam xuong dat, song phong xa cuon ra, do phong xa dap don dap roi thua dan
+    r = k.sweep(.42, lambda t, f: (t / .42)**2 * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (260 + 1500 * (t / .42)**1.5)) / .6)**2)); z = k.sweep(1.5, lambda t, f: min(1, t / .05) * np.exp(-t / .42) * np.exp(-.5 * (np.log2(np.maximum(f, 20) / (190 + 700 * np.exp(-t / .3))) / 1.)**2)); n = t_(1.3); h = saw(2 * np.pi * np.cumsum(58 + 60 * np.exp(-n / .35)) / SR) * np.exp(-n / .38) * (1 + .3 * np.sin(2 * np.pi * 12 * n))
+    return add((r / np.abs(r).max(), 0, .42), (metal(k, (210, 385, 690, 1180), .05, .3), .40, .4), (weigh(k, add((cannon(k, 1.45, 1.1, 2.9), 0, 1), (z / np.abs(z).max(), .02, .75), (h, .03, .32)), .6, 1.2, size=1.6, room=.3, drive=1.6), .40, 1), (geiger(k, 1.3, lambda q: 120 * np.exp(-q / .4) + 6), .5, .26))
+
 SOUNDS = {
+    'EBOrlovAttack':       (orlov,     'eborf', 4, 62, 4, 7),
+    'EBOrlovSurge':        (surge,     'eborn', 1, 80, 2, 10),
     'EUValenAttack':       (valen,     'euvla', 4, 62, 4, 7),
     'EUValenLock':         (timelock,  'euvlk', 1, 78, 2, 10),
     'PAYukinoAttack':      (yukino,    'payka', 4, 58, 4, 7),

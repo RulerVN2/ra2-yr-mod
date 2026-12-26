@@ -464,6 +464,24 @@ Hai xe cấp 4, đối trọng của Apocalypse bên Russia. Mental Omega cũng 
 | cùng nhóm đó lao vào 2 Atomgrad, 2 Bogatyr | y như đối chứng: thua, hạ 2 Rhino |
 | cùng nhóm đó lao vào 2 Caldera, 3 Jaguar | thua, hạ 2 Rhino và 1 Apocalypse |
 
+## Commissar Orlov (ID `EBORL`, bản 161)
+Hero của Eastern Bastion, cần Barracks, Nuclear Heart và Nuclear Converter, mỗi lần một người. Hình và cameo tạm `tools/make_orlov.py`, vòng Core Surge `tools/make_heroes_fx.py`, tiếng `tools/make_sounds.py`.
+
+| | Commissar Orlov | Commander Valen | Krukov (Mental Omega) | Volkov (Mental Omega) |
+|---|---|---|---|---|
+| Giá / máu / tốc độ | 1500 / 480 plate / 5 | 1500 / 430 plate / 5, dịch chuyển | 1500 / 360 / 6 | 1500 / 600 / 6 |
+| Vũ khí | tia phóng xạ 80, nhịp 30, tầm 7 | 120, nhịp 40, tầm 7,5 | tia phóng xạ 150, nhịp 30, tầm 7 | 60, nhịp 30, tầm 8 |
+| Hiệu ứng | ăn mòn giáp 25% trong 150 khung | làm chậm 50% trong 60 khung | phóng xạ mức 100 | bom 150, nổ 1,5 ô |
+| Chiêu | Core Surge: 150 sát thương, 3,5 ô, đất nhiễm xạ | Time Lock: khóa địch 3,5 ô | không | không |
+
+- Ăn mòn giáp dùng chung `EBStrazhAE` với Strazh: một mũi tên xanh cạnh mục tiêu, không cộng dồn, không ăn vào nhà. Kẻ dính chịu thêm 33% sát thương từ mọi đơn vị, nên sát thương gốc của Orlov ngang Valen chứ không hơn.
+- **Core Surge (phím D):** giống báng súng xuống đất, sóng phóng xạ chỉ hại địch và ăn mòn giáp cả đám. Đất còn nhiễm xạ một lúc, làm đau cả lính mình; Orlov, Liquidator và Rad Breacher miễn nhiễm. Nạp lại 360 khung (24 giây). Đang bắn thì phải dừng (phím S) rồi mới bấm D, như hai hero kia.
+- Miễn nhiễm tâm linh, không bị xe cán, tự hồi máu, phát hiện tàng hình.
+- Lên IFV hoặc Halberd: bắn tia phóng xạ (`IFVMode=22`, `Weapon23`), không dùng được chiêu.
+- Khác gói gốc: giá 1800 xuống 1500 và súng 78 mỗi 22 khung xuống 80 mỗi 30 khung cho ngang các hero khác; phóng xạ mỗi phát 35 xuống 20; chiêu nạp theo đạn thay vì theo nhịp bắn; tên chiêu "Chernobyl Surge" đổi thành Core Surge để khỏi gọi tên một thảm họa có thật. Mượn giọng Boris.
+- AI: đội "Eastern Commissar Orlov" (1 Orlov, 2 Rad Breacher).
+- Thử trong game thật (Wine), không dùng chiêu: gặp 1 Rhino và 9 Conscript thì Orlov hạ 4 lính rồi ngã ở giây 19, Valen hạ 6 lính rồi ngã ở giây 18. Gặp 2 Rhino thì Orlov hạ cả hai (3 trên 3 lượt), Valen hạ một. Vậy Orlov thiên về chống xe, Valen thiên về chống lính. Core Surge, mũi tên ăn mòn và ghế Halberd đều chạy đúng.
+
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)
 - Tên hiển thị trong game là **Red Star Citadel**. Chỉ thay hình, tên và cameo; giá, máu, điện, điều kiện xây giữ nguyên. Từ bản 113 chỉ Russia xây; hai phe kia có nhà nghiên cứu riêng, xem mục dưới.
 - Giữ dáng quen thuộc: thân gạch chia tầng, vòm củ hành nan vàng, ngôi sao đỏ trên đỉnh, hai cuộn Tesla ở hai góc.
