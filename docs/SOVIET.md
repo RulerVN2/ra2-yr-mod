@@ -484,9 +484,9 @@ Hero của Eastern Bastion, cần Barracks, Nuclear Heart và Nuclear Converter,
 - Thử trong game thật (Wine), không dùng chiêu: gặp 1 Rhino và 9 Conscript thì Orlov hạ 4 lính rồi ngã ở giây 19, Valen hạ 6 lính rồi ngã ở giây 18. Gặp 2 Rhino thì Orlov hạ cả hai (3 trên 3 lượt), Valen hạ một. Vậy Orlov thiên về chống xe, Valen thiên về chống lính. Core Surge, mũi tên ăn mòn và ghế Halberd đều chạy đúng.
 
 ## Boris (ID `BORIS`, bản 163)
-Hero riêng của Russia, cần Barracks, Red Star Citadel và Ural Secret Center, mỗi lần một người. Giữ ID và giọng của Boris gốc, thay hình, vũ khí và chỉ số. Hình và cameo tạm `tools/make_boris.py`, quả cầu điện `tools/make_tesla_fx.py`, tiếng `tools/make_sounds.py`.
+Hero riêng của Russia, cần Barracks, Red Star Citadel và Ural Secret Center, mỗi lần một người. Giữ ID và giọng của Boris gốc, thay hình, vũ khí và chỉ số. Từ bản 165 hình lính vẽ lại theo mẫu và tranh của tác giả mod (`tools/make_boris.py`), cameo là tranh của tác giả; quả cầu điện `tools/make_tesla_fx.py`, tiếng `tools/make_sounds.py`.
 
-**Cốt truyện:** sau một trận đánh suýt mất mạng, Boris được đưa về Ural Secret Center. Các kỹ sư giữ lại nửa người còn sống và dựng nửa kia bằng thép: chân piston, lồng ngực bọc giáp, một mắt đỏ, và cánh tay phải là một khẩu đại bác Tesla. Mũ lông, bộ râu và cái tính cũ thì vẫn vậy.
+**Cốt truyện:** sau một trận đánh suýt mất mạng, Boris được đưa về Ural Secret Center. Các kỹ sư giữ lại nửa người còn sống và dựng nửa kia bằng thép: chân piston, lồng ngực bọc giáp, nửa mặt trái là thép với một mắt điện xanh, tay phải thép ôm khẩu súng điện Tesla quấn vòng đồng, hai cuộn Tesla nhô sau vai. Bộ râu và cái tính cũ thì vẫn vậy.
 
 | | Boris | Volkov (Mental Omega) | Commissar Orlov | Commander Valen |
 |---|---|---|---|---|
@@ -499,6 +499,7 @@ Hero riêng của Russia, cần Barracks, Red Star Citadel và Ural Secret Cente
 - **Hai vũ khí tự chọn, không có phím D:** sét không ăn vào nhà, nên gặp nhà game tự chuyển sang cầu điện, đúng cách Volkov chuyển từ VolkovBolt sang VolkovBomb.
 - **Không dùng EMP**, vì EMP là của Trung Quốc. Chỉ kẻ trúng trực tiếp bị khựng, kẻ dính sét nhảy thì không.
 - Không còn gọi MiG và không còn cầm AK, như Volkov.
+- Bản 165, khác gói mẫu của tác giả: gói ghi giá 1800, 420 máu, sét 95 nhịp 24, EMP 15 khung và vẫn gọi MiG. Mod giữ số đã cân ở bản 163: 95 mỗi 24 khung là gấp 2,3 lần sát thương hiện tại, đã quá mạnh từ mức 60 mỗi 30 khung; EMP dành cho Trung Quốc; vũ khí phụ là cầu điện phá nhà thay cho MiG.
 - Tesla Overload tác dụng lên Boris (+25%), như Overcharge của Mental Omega với Volkov.
 - Lên IFV, Humvee, Halberd hoặc Tengu: bắn sét (`IFVMode=23`, `Weapon24`).
 - AI: đội "Russia Boris" (1 Boris, 2 Volt Trooper). Đội "Latin Boris" đã bỏ.
