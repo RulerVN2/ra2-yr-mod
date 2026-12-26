@@ -352,6 +352,10 @@ def heal(k):                                                             # may h
     n = lambda f, T: tone(T, f, f, .02, T * .45) + .35 * tone(T, 2 * f, 2 * f, .03, T * .3) + .12 * tone(T, 3 * f, 3 * f, .03, T * .2)
     T = .62; t = t_(T); hum = (np.sin(2 * np.pi * 110 * t) + .5 * np.sin(2 * np.pi * 220.7 * t)) * np.sin(np.pi * t / T)**1.2 * (1 + .25 * np.sin(2 * np.pi * 11 * t))
     return k.reverb(np.tanh(add((hum, 0, .55), (n(440, .22), 0, .5), (n(554, .22), .09, .5), (n(659, .36), .18, .6), (k.burst(.4, 1500, 6000, lambda f: 1, lambda f: .12), 0, .04))), .5, .25, 4200)
+def krotweld(k):                                                         # tia han cua Krot: tieng u dien am, lach tach tia lua nho, khong gat vi lap lai lien tuc
+    T = .7; t = t_(T); e = np.clip(t / .05, 0, 1) * np.clip((T - t) / .25, 0, 1); hum = (np.sin(2 * np.pi * 98 * t) + .6 * np.sin(2 * np.pi * 196.6 * t) + .35 * np.sin(2 * np.pi * 392 * t + 2 * np.sin(2 * np.pi * 6 * t))) * e * (1 + .3 * np.sin(2 * np.pi * 24 * t))
+    tia = [(k.burst(.05, 2200 + 500 * (i % 3), 7000, lambda f: 1, lambda f: .012), q, .16) for i, q in enumerate((.03, .1, .15, .24, .3, .41, .47))]
+    return k.reverb(np.tanh(add((hum, 0, .5), *tia, (tone(.2, 660, 880, .03, .1), 0, .16))), .35, .2, 5200)
 def rewind(k):                                                           # tieng hut nguoc dang len, roi ba not am di len
     T = .75; t = t_(T); up = (t / T)**2.2; x = (np.sin(2 * np.pi * np.cumsum(180 + 720 * up) / SR) * .6 + .3 * np.sin(2 * np.pi * np.cumsum(361 + 1440 * up) / SR)) * up; n = lambda f, T: tone(T, f, f, .02, T * .45) + .3 * tone(T, 2 * f, 2 * f, .03, T * .3)
     return k.reverb(np.tanh(add((x, 0, .7), (k.burst(.7, 900, 5000, lambda f: 1, lambda f: .3)[::-1], .02, .12), (n(523, .3), .74, .6), (n(659, .3), .83, .6), (n(784, .5), .92, .7))), .6, .28, 4200)
@@ -676,6 +680,7 @@ SOUNDS = {
     'USBombDrop':          (bombdrop, 'utbdr', 3, 62, 3, 7),
     'USOrbitalScan':       (scan,     'uoscn', 1, 78, 1, 1),
     'USMedicHeal':         (heal,     'umedh', 2, 38, 3, 3),
+    'SVKrotWeld':          (krotweld, 'skrtw', 3, 36, 3, 3),
     'USTargetMark':        (mark,     'uomrk', 1, 76, 1, 1),
     'EUChronoRewind':      (rewind,   'eurwd', 1, 72, 1, 1),
     'EUShieldUp':          (shieldup, 'eushu', 1, 78, 1, 1),

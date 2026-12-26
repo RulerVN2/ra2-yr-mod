@@ -24,6 +24,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'svapx':  dict(out='svapxdie', W=200, H=210, kind='pop', up=3.6, to=(-22, 30), spin=(2.9, .5), a=.62, fire=1.6, boom=26),   # xem make_apocalypse.py
     'svrhn':  dict(out='svrhndie', W=210, H=196, kind='pop', up=4.4, to=(-18, 27), spin=(3.6, .9), a=.62, fire=1.3, boom=22),   # hai thung dau no theo
     'svmdv':  dict(out='svmdvdie', W=196, H=190, kind='pop', up=5.2, to=(18, 26), spin=(5.2, 1.2), a=.62, fire=1.0),
+    'svkrot': dict(out='svkrtdie', W=192, H=190, kind='pop', up=5.4, to=(-20, 26), spin=(5.0, 1.2), a=.62, fire=.95, boom=20),   # thap han bat khoi mam, thung may phia sau no theo
     'svmrz':  dict(out='svmrzdie', W=222, H=200, kind='pop', up=4.6, to=(-18, 26), spin=(4.2, 1.1), a=.62, fire=1.45, boom=18),   # buong lai bat ra, hai binh nhien lieu no theo; tach san bang make_morzh.py ... xac
     'svgrz':  dict(out='svgrzdie', W=206, H=192, kind='pop', up=4.8, to=(20, 26), spin=(-4.4, 1.0), a=.62, fire=1.15, boom=20),   # may phat phia sau no theo
     'svv3':   dict(out='svv3die', W=216, H=206, kind='pop', up=4.4, to=(20, 28), spin=(2.6, .9), a=.62, fire=1.3, boom=16),   # gian nang cung ten lua bat ra, nhien lieu no theo; tach san bang make_v3.py

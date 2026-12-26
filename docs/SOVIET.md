@@ -181,6 +181,27 @@ Mỗi xe tự đếm phát bắn của riêng nó: hai phát thường, rồi m�
 - Hiệu ứng `SVGZM` (chớp ở đầu cuộn), `SVGZH`/`SVGZHE` (sét bò sát đất) vẽ bằng `tools/make_tesla_fx.py`. Khác đạn Tesla của Rhino: Rhino là đạn pháo, không có tia nối; Groza là tia điện thật.
 - Khả năng nạp điện cho Tesla Coil (`AssaultBolt`) giữ nguyên. Kiểm tra: `tests/test_groza.py`. Chưa thử trong game.
 
+## Krot Repair Truck (ID `SVKROT`, cả ba phe, bản 169)
+Xe sửa chữa 6x6, mẫu và tranh của tác giả mod. Lấp chỗ thiếu sau khi bỏ Service Depot: Đồng Minh có Engineer trong xe IFV, Xô Viết trước đó không có gì.
+
+| | Repair Drone (Mental Omega) | Gói gốc | Bản 169 |
+|---|---|---|---|
+| Giá | 900 | 600 | 600 |
+| Máu / giáp / tốc độ | 280 / riêng / 9, bay là là | 240 / light / 7 | 240 / light / 7 |
+| Hồi mỗi khung | 50 / 80 = 0,63 | 20 / 15 = 1,33 | 20 / 30 = 0,67 |
+| Tầm | 5 | 4 | 4 |
+| Cỡ model (dài x ngang x cao) | 35 x 37 x 37 | 51 x 28 x 34 | 70 x 32 x 40 |
+
+- Nhịp hồi giảm một nửa so với gói: ở mức 1,33 một xe 600$ gần xóa sạch sức bắn của một Rhino (95 / 65 = 1,46), hai xe đứng cạnh nhau là bất tử.
+- Chỉ sửa xe phe mình và đồng minh; không sửa lính, nhà, chính nó. Không có súng, không lên cấp (như Mental Omega). Đứng yên thì tự tìm xe hỏng trong 6 ô.
+- **Bẫy của game:** xe có vũ khí hồi máu ở chế độ Guard thường chỉ quét 2 ô quanh nó (số cứng trong `gamemd.exe`, 0x6F9030). `DefaultToGuardArea=yes` (cách của Repair Drone) cho nó về Area Guard sau mỗi lệnh đi nên quét đủ rộng.
+- Thử trong game (Wine): bấm cho đi rồi để yên, Krot tự lái tới sửa Rhino còn 23% rồi Apocalypse về đầy; lính bị thương và xe địch bên cạnh không được sửa.
+- Đánh 7 Bulldog (4900$), quân hai bên lao vào nhau: 5 Rhino thua cả hai chiều (đối phương còn 2 và 3 đến 4 xe); 5 Rhino + 1 Krot (4850$) thắng một chiều (còn 1 đến 2), thua chiều kia (đối phương còn 4); 6 Rhino (5100$) thắng cả hai (còn 3). Trong một trận chớp nhoáng thêm xe tăng vẫn lợi hơn, Krot đáng tiền ở quãng giữa hai trận.
+- Mở ngay ở War Factory. Máy tính chơi Xô Viết có ba đội "Repair Column": 4 đến 5 xe tăng chủ lực kèm một Krot.
+- Hình dựng lại vì model gói ngắn hơn Medved, tháp che gần hết xe và thân gần trắng: `tools/make_krot.py`, `tools/blender/to_khoi.py` hệ số .76, xác xe `make_wrecks.py svkrot` (`svkrtdie`, `svkrtdi2`).
+- Cameo: `tools/cameo_src/xe/svkrt.jpg` qua `make_vehicle_cameos.py`; xe giữ nguyên, nền đổi sang trời xám và đất tuyết của bộ Xô Viết, quay đầu sang trái.
+- Âm thanh `SVKrotWeld` tự tổng hợp. Kiểm tra: `tests/test_krot.py`.
+
 ## Medved APC (ID `SVMDV`, chỉ Nga)
 - Thay hẳn Flak Track cho Nga (`[HTK] ForbiddenHouses=Russians`). Các nước Soviet khác giữ Flak Track. Mở khóa cùng lúc, cùng nhà xây.
 - Tham chiếu cặp Halftrack / Tigr APC của Mental Omega: ở đó Tigr đắt hơn 9%, nhiều máu hơn 17% và lên một bậc giáp, chở 3 lính thay vì 2, chậm hơn một nấc. Flak Track gốc đã là giáp `heavy` nên phần bậc giáp đổi thành máu.

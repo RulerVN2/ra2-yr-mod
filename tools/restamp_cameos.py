@@ -11,7 +11,7 @@ PHU = {40: (.323, 7.2), 41: (.322, 10.5), 42: (.301, 10.8), 43: (.324, 9.8), 44:
 TEN = {e[2]: e[0] for e in UNITS.values()} | {'svbmb': 'BOMBARDIER', 'euprt': 'PRISM TROOPER'}
 
 # Quay dau xe ve ben trai cho thanh ben do deu tam tap (ban 98): Mental Omega cung nua trai nua phai. Chia xen ke theo thu tu nut cua tung phe.
-TRAI = {'svrhn', 'svv3', 'svkrc', 'svdmt', 'svwhc', 'svmrz', 'usbdg', 'usbrd', 'uslbk', 'usapc', 'usf22', 'acprs', 'euchr'}
+TRAI = {'svkrt', 'svrhn', 'svv3', 'svkrc', 'svdmt', 'svwhc', 'svmrz', 'usbdg', 'usbrd', 'uslbk', 'usapc', 'usf22', 'acprs', 'euchr'}
 
 def quay(a, elite):
     """lat guong anh da go chu; vach cap tinh nhue ve lai o goc trai tren nhu cu"""
