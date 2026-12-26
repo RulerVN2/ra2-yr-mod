@@ -16,6 +16,9 @@ class Cameo155(unittest.TestCase):
                 a, b = anh(d, u + 'ic'), anh(d, u + 'el'); self.assertEqual(a.shape, (48, 60, 3)); c = a[2:40, 2:57]
                 self.assertLess((c.max(-1) >= 250).mean(), .071, u); self.assertTrue(85 < (c @ (.3, .59, .11)).mean() < 165, u); self.assertLess(abs(a[:, 16:] - b[:, 16:]).mean(), 4, u)
 
+    def test_chrono_miner(self):
+        a = anh('allied', 'alcmnic')[2:40, 2:57]; self.assertLess((a.max(-1) >= 250).mean(), .071); self.assertTrue(85 < (a @ (.3, .59, .11)).mean() < 165); self.assertLess(abs(ve('alcmn')[2:40, 2:57] - a).mean(), 6)
+
     def test_hai_huong(self):
         self.assertTrue(3 <= len(set(XE) & TRAI) <= 7)
         for d, v in O.items():
