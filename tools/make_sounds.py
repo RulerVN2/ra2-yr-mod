@@ -735,10 +735,14 @@ def make(name):
 def write(p, x):
     with wave.open(p, 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR // 2); w.writeframes((x * 32767).round().astype('<i2').tobytes())
 
+# Giong noi cua don vi: file co san trong assets/sound (don bang tools/trim_voice.py), khong sinh bang may. Dau $ va Volume=85 theo cach ghi cua game goc va Mental Omega.
+VOICES = {'M1Crew' + n: [f'vam1{c}{i + 1}' for i in range(k)] for n, c, k in (('Select', 's', 6), ('Move', 'm', 6), ('Cannon', 'a', 5), ('Laser', 'l', 5), ('MG', 'g', 3))}
+
 def ini():
-    o = ['; Am thanh vu khi cua mod. Sinh tu tools/make_sounds.py, khong sua tay.', '', '[SoundList]'] + [f'+={n}' for n in SOUNDS]
+    o = ['; Am thanh vu khi cua mod. Sinh tu tools/make_sounds.py, khong sua tay.', '', '[SoundList]'] + [f'+={n}' for n in (*SOUNDS, *VOICES)]
     for n, (_, _, _, v, lim, sh, *more) in SOUNDS.items():
         more = ''.join(more).split('\n') if more else []; o += ['', f'[{n}]', 'Sounds=' + ' '.join(names(n))] + ([] if any(m.startswith('Control=') for m in more) else ['Control=random']) + [f'Volume={v}', 'VShift=8', f'FShift=-{sh} {sh}', f'Limit={lim}'] + more
+    for n, F in VOICES.items(): o += ['', f'[{n}]', 'Sounds=' + ' '.join('$' + f for f in F), 'Control=random', 'Volume=85']
     return '\n'.join(o) + '\n'
 
 if __name__ == '__main__':

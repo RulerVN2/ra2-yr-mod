@@ -11,6 +11,21 @@
 
 Support power của Orbital Uplink: `USOrbitalScan` (`uoscn1`) và `USTargetMark` (`uomrk1`), gọi bằng `SW.Sound`. Của Chrono Warshop: `EUChronoOverdrive` (`euovd1`) và `EUChronoRewind` (`eurwd1`). Force Shield: `EUShieldUp` (`eushu1`) khi bật, `EUShieldFade` (`eushf1`) khi sắp tắt.
 
+## Giọng đơn vị
+Bản 166: kíp xe M1 Abrams, 25 câu tiếng Anh do tác giả mod viết và tạo bằng giọng AI (gói `M1_Abrams_Voice_V3`), không lấy tiếng nào của game khác. Danh sách nằm ở `VOICES` trong `tools/make_sounds.py`.
+
+| Nhóm | Số câu | Khi nào | Abrams của MO |
+|---|---|---|---|
+| `M1CrewSelect` | 6 | chọn xe | 6 |
+| `M1CrewMove` | 6 | di chuyển | 6 |
+| `M1CrewCannon` | 5 | lệnh bắn bằng pháo | 5 |
+| `M1CrewMG` | 3 | lệnh bắn bằng súng máy đôi (`USM1`) | không có |
+| `M1CrewLaser` | 5 | lệnh bắn bằng laser (`USM1L`) | 5 |
+
+- `VoiceSecondaryWeaponAttack` là khóa của Ares, MO cũng dùng: https://ares-docs.readthedocs.io/en/latest/bugfixes/type1/firingvoicesandveterancy.html
+- `Volume=85` như giọng game gốc và MO. Độ to đo được -14,6 dB, MO -14,7 dB. Khoảng lặng trước câu cắt từ khoảng 50 còn khoảng 10 ms bằng `tools/trim_voice.py` (MO 0 đến 40 ms).
+- Đã thu tiếng game thật bằng PulseAudio trong máy ảo rồi so với từng file: chọn, đi, bắn pháo, bắn lính bằng súng máy và bằng laser đều ra đúng nhóm.
+
 ## So với Mental Omega
 Đo 485 vũ khí của MO 3.3.6 (đọc `soundmo.ini` và tiếng thật chỉ để lấy số liệu, không dùng lại mẫu nào). Trung vị:
 
