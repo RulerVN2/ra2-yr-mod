@@ -480,6 +480,7 @@ Hero của Eastern Bastion, cần Barracks, Nuclear Heart và Nuclear Converter,
 - Lên IFV hoặc Halberd: bắn tia phóng xạ (`IFVMode=22`, `Weapon23`), không dùng được chiêu.
 - Khác gói gốc: giá 1800 xuống 1500 và súng 78 mỗi 22 khung xuống 80 mỗi 30 khung cho ngang các hero khác; phóng xạ mỗi phát 35 xuống 20; chiêu nạp theo đạn thay vì theo nhịp bắn; tên chiêu "Chernobyl Surge" đổi thành Core Surge để khỏi gọi tên một thảm họa có thật. Mượn giọng Boris.
 - AI: đội "Eastern Commissar Orlov" (1 Orlov, 2 Rad Breacher).
+- Bản 162: Eastern Bastion không còn Boris (`RequiredHouses=Russians,Confederation`), vì mỗi phe chỉ nên có một hero. Russia và Latin Union vẫn giữ Boris.
 - Thử trong game thật (Wine), không dùng chiêu: gặp 1 Rhino và 9 Conscript thì Orlov hạ 4 lính rồi ngã ở giây 19, Valen hạ 6 lính rồi ngã ở giây 18. Gặp 2 Rhino thì Orlov hạ cả hai (3 trên 3 lượt), Valen hạ một. Vậy Orlov thiên về chống xe, Valen thiên về chống lính. Core Surge, mũi tên ăn mòn và ghế Halberd đều chạy đúng.
 
 ## Red Star Citadel (Soviet Battle Lab, ID `NATECH`, hình `NASLAB`)

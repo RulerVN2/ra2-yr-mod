@@ -49,7 +49,7 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         ('Europe Snipers', EU, 'USARMY', 5, [(2, 'SNIPE'), (3, 'E1'), (1, 'USCMED')], '0617FC8C-G', 40), ('Europe Radar Raid', EU, 'GAWEAP', 3, [(2, 'EURDT'), (2, 'EUBST')], '09B4FB7C-G', 30),
         ('Europe Chrono Column', EU, 'GATECH', 8, [(2, 'EUCHT'), (3, 'EULNC')], '0CABE7DC-G', 50),
         ('Pacific Loaded Tachira', NHOM['PA'], 'PACRYO', 9, [(1, 'PATCF'), (2, 'GGI'), (2, 'GHOST')], '07C257EC-G', 50),
-        ('Russia Boris', NHOM['RU'], 'NATECH', 9, [(1, 'BORIS'), (2, 'SVFLMT')], '09B52C8C-G', 50), ('Eastern Boris', DA, 'EBNHRT', 9, [(1, 'BORIS'), (2, 'SVFLMT')], '09B52C8C-G', 50),
+        ('Russia Boris', NHOM['RU'], 'NATECH', 9, [(1, 'BORIS'), (2, 'SVFLMT')], '09B52C8C-G', 50),
         ('Latin Boris', NHOM['LA'], 'LTWLAB', 9, [(1, 'BORIS'), (2, 'SVBRAND')], '09B52C8C-G', 50), ('Russia Flame Troopers', NHOM['RU'], 'SVCOMM', 5, [(4, 'SVFLMT'), (5, 'E2')], '0F71A013-G', 40),
         ('Soviet Morzh Assault', NHOM['RU'] + DA, 'NARADR', 5, [(3, 'SVMRZ')], '0C31CA7C-G', 50), ('Soviet Morzh Siege', NHOM['RU'] + DA, 'NARADR', 8, [(2, 'SVMRZ'), (2, 'V3')], '0CA1683C-G', 40),
         ('Latin Morzh Assault', NHOM['LA'], 'NARADR', 5, [(3, 'SVMRZL')], '0C31CA7C-G', 50), ('Latin Morzh Siege', NHOM['LA'], 'LTWLAB', 8, [(2, 'SVMRZL'), (2, 'LTVUL')], '0CA1683C-G', 40),

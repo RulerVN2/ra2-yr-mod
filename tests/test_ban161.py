@@ -51,6 +51,10 @@ class Orlov(unittest.TestCase):
                     j += 1
         self.assertTrue(.15 <= s / n <= .30, s / n)
 
+    def test_boris(self):
+        """ban 162: Eastern Bastion chi co Orlov, Boris con cho Russia va Latin Union; may khong duoc goi don vi phe no khong xay duoc"""
+        self.assertEqual(set(R['BORIS']['RequiredHouses'].split(',')), {'Russians', 'Confederation'}); t = open(os.path.join(ROOT, 'mod', 'aimod.ini')).read(); self.assertNotIn('Eastern Boris', t); self.assertIn('Russia Boris', t); self.assertIn('Latin Boris', t)
+
     def test_ai(self): self.assertIn('=1,EBORL\n', open(os.path.join(ROOT, 'mod', 'aimod.ini')).read())
 
 
