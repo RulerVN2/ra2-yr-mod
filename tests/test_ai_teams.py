@@ -36,7 +36,7 @@ class AiTeams(unittest.TestCase):
         for k, v in AI['AITriggerTypes'].items():
             f = v.split(',')
             for t in (f[1], f[14]): [co.setdefault(u, set()).add(f[2]) for _, u in M.units(AI, t)]
-        for ten in ('GHOST USHMV USPTRO CARRIER AEGIS DLPH SNIPE USCMED EURDT EUCHT PATCF BORIS SVFLMT SVMRZ SVMRZL SVBRN DTRUCK SVWHC SVTMN SVMLN SVAKL EUPRV PACSH USLCR EBVVD').split():
+        for ten in ('GHOST USHMV PAHAY USPTRO CARRIER AEGIS DLPH SNIPE USCMED EURDT EUCHT PATCF BORIS SVFLMT SVMRZ SVMRZL SVBRN DTRUCK SVWHC SVTMN SVMLN SVAKL EUPRV PACSH USLCR EBVVD').split():
             r = RUL.get(ten, {}).get('RequiredHouses'); can = set(r.split(',')) if r else set(); self.assertTrue(co.get(ten), ten); self.assertFalse(can - co[ten] - {'Africans'}, (ten, can - co[ten]))
 
     def test_boats_wait_for_a_shipyard(self):

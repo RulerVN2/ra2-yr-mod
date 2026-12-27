@@ -69,7 +69,7 @@ class Armor(unittest.TestCase):
     def test_ranks(self):
         """cuu binh trau hon, tinh nhue moi manh hon; khong con quai vat"""
         g = R['General']; self.assertEqual([float(g[k]) for k in ('VeteranRatio', 'VeteranArmor', 'VeteranCombat')], [4.5, 1.4, 1.4])
-        for u in 'HTNK LTJAG EBBGT APOC EBSVG LTMST LTVUL USBDG USM1 HTK USHMV EURDT USTHNT USRNGR SVMDV'.split(): v, e = power(R, u); self.assertAlmostEqual(v, 1.4); self.assertTrue(1.5 <= e <= 2.6, (u, e))
+        for u in 'HTNK LTJAG EBBGT APOC EBSVG LTMST LTVUL USBDG USM1 HTK USHMV EURDT PAHAY USTHNT USRNGR SVMDV'.split(): v, e = power(R, u); self.assertAlmostEqual(v, 1.4); self.assertTrue(1.5 <= e <= 2.6, (u, e))
 
     def test_ai_plays_fair(self):
         for d in ('Easy', 'Normal', 'Difficult'): self.assertEqual((float(R[d]['Armor']), float(R[d]['ROF']), R[d]['BuildTime']), (1., 1., '.6'))

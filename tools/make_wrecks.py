@@ -42,6 +42,7 @@ UNITS = {                                       # ten: file ra, co canvas, kieu 
     'pafbk':  dict(out='pafbkdie', W=206, H=196, kind='pop', up=5.4, to=(20, 26), spin=(5.2, 1.2), a=.62, fire=.8, boom=18),   # sung phong khong bat ra; khoi than va sung tach san bang make_fubuki.py ... <thu muc xac>
     'pazep':  dict(out='pazepdie', W=236, H=220, kind='pop', up=3.8, to=(-22, 30), spin=(2.6, .8), a=.62, fire=1.45, boom=16),   # phao nang bat khoi be, ho dan no theo
     'pabfr':  dict(out='pabfrdie', W=232, H=212, kind='pop', up=5.0, to=(-20, 32), spin=(4.6, 1.2), a=.62, fire=1.6, boom=18, rockets=5),   # be ten lua tren noc bat ra
+    'pahay':  dict(out='pahaydie', W=176, H=172, kind='pop', up=5.8, to=(18, 23), spin=(5.8, 1.3), a=.62, fire=.7),   # vo than tren bat khoi khung banh; tach san bang make_hayate.py ... <thu muc xac>
     'patng':  dict(out='patngdie', W=190, H=200, kind='pop', up=3.4, to=(20, 24), spin=(2.2, 1.0), a=.62, fire=.95, rockets=4),   # than tren do nhao khoi doi chan
     'svhrv':  dict(out='svhrvdie', W=214, H=200, kind='pop', up=5.4, to=(18, 28), spin=(5.6, 1.2), a=.62, fire=1.3, boom=18),   # thap sung bat ra, thung quang no theo; tach san bang make_miners.py ... xac
     'alcmn':  dict(out='alcmndie', W=214, H=200, kind='pop', up=4.2, to=(-20, 28), spin=(2.8, .8), a=.62, fire=1.15, boom=14),   # thung hang bat tung khoi lung xe

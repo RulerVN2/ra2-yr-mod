@@ -18,6 +18,26 @@ Nhật Bản, Hàn Quốc và Đông Nam Á (không gồm Việt Nam, Trung Qu�
 - **Battle Fortress:** không có tháp xoay, theo cách của Battle Tortoise. Pháo mũi không gây sát thương cho lính nên xe tự đổi sang tên lửa. Cán được mọi xe thường, tự hồi máu. Chở 4 lính thay vì 5 như bản gốc.
 - Grizzly, IFV và Battle Fortress gốc không phe nào xây được nữa; AI chuyển sang quân mới (`tools/make_ai_teams.py`), có thêm đội "Pacific Siege Column" (2 Arashi, 3 Mizuchi, 2 Fubuki; bản 129).
 
+## Hayate Scout (bản 170)
+Robot trinh sát Tier 1, ID `PAHAY`, mở ngay ở War Factory. Ý tưởng, tên và tranh từ gói của tác giả mod; hình dựng lại theo tranh (`tools/make_hayate.py`, `tools/blender/to_khoi.py` hệ số .7). Hayate nghĩa là gió mạnh.
+
+| | Gói gốc | Hayate Scout | Humvee (America) | Radar Truck (European Coalition) | Ranger (MO) | Airborne Humvee (MO) |
+|---|---|---|---|---|---|---|
+| Giá / máu / giáp | 450 / 175 / nhẹ | 400 / 200 / nhẹ | 400 / 260 / nhẹ | 600 / 240 / nhẹ | 400 / 200 / nhẹ | 500 / 260 / nhẹ |
+| Tốc độ / tầm nhìn | 10 / 10 | 12 / 12 | 11 / 9 | 10 / 14 | 8 / 5 | 9 / 6 |
+| Súng | 9 x3, nhịp 23, tầm 4,5 | 12 x3, nhịp 18, tầm 5,5 | 32, nhịp 20, tầm 6 | 24, nhịp 20, tầm 5,5 | 25, nhịp 25, tầm 6 | 35, nhịp 20, tầm 6 |
+| Riêng | không lên cấp | miễn điều khiển tâm trí và phóng xạ | chở 1 lính | dò tàng hình 9 ô | | chở 2 lính |
+
+- Vai trò: xe nhanh nhất nhóm, soi đường cho Arashi (bắn xa 13 ô, tự nhìn không tới). Không dò được tàng hình, không bắn máy bay.
+- Súng gắn chết dưới cằm như tranh: cả xe quay về mục tiêu, nên không vừa chạy vừa bắn ngang được. Game nghỉ vài khung hình giữa ba phát của một loạt nên nhịp thật chậm hơn con số.
+- Đo trong game (Wine), một xe bắn bia 500 máu: giáp nhẹ 53 giây (Humvee 47), Conscript 32 giây (Humvee 29).
+- Đánh thật: 5 Hayate (2000$) và 4 Humvee (1600$) mỗi bên thắng một phía bản đồ; 6 đấu 6 thì Humvee thắng trắng; 4 Hayate thắng 13 G.I. còn 3 xe; 5 Hayate thắng 3 Radar Truck; 5 Hayate thua 4 Terror Drone.
+- Lên cấp như các xe khác (gói gốc khóa lên cấp): cựu binh trâu hơn và nhìn xa hơn, tinh nhuệ tự sửa và chạy nhanh hơn.
+- Hình: mẫu gói 38 x 31, nhỏ hơn Humvee; bản 170 dài 49, ngang 37. Màu phe chỉ còn ở chắn bùn và viền vành. Xác xe `pahaydie`, `pahaydi2`: vỏ thân bật khỏi khung bánh.
+- Cameo: `tools/cameo_src/xe/pahay.jpg` qua `make_vehicle_cameos.py`; xe giữ nguyên, nền kéo về trời xám xanh như bộ Pacific, quay sang phải vì Mizuchi và Tengu quay trái.
+- Âm thanh `PAHayateAttack`, `PAHayateMove` tự tổng hợp; giọng dùng của Robot Tank có sẵn trong game.
+- AI: đội "Pacific Hayate Raid" (3 Hayate). Kiểm tra: `tests/test_hayate.py`.
+
 ## Fubuki (bản 129)
 Xe tia băng, ID `PAFBK`. Ý tưởng, tranh và chỉ số ban đầu từ gói của tác giả mod; voxel tạc lại theo tranh. Fubuki nghĩa là bão tuyết; không dùng tên "Blizzard Tank" vì đó là tên xe của Mental Omega.
 

@@ -144,6 +144,7 @@ def dshk(k):                                                            # 12,7 m
 def mg3(k):                                                              # 7,62 mm tu ve tren Radar Truck: nhip nhanh, tieng mong va gon hon .50 cua Humvee
     h = [i * k.j(.056, .04) for i in range(6)]
     return weigh(k, add(*[(shot(k, 610, .5, .11, 2.4, .1), q, 1 - .04 * i) for i, q in enumerate(h)], (metal(k, (2300, 3700), .01), .4, .05)), .24, .42, h)
+def hayategun(k): return weigh(k, add((shot(k, 720, .55, .1, 2.2, .08), 0, 1), (metal(k, (2700, 4100), .008), .01, .05)), .2, .26)      # mot phat, moi loat ba phat game tu goi ba lan
 def krechetgun(k):                                                       # phao 152 mm dat tren ba chan: no day va dai nhat phe Soviet, chan de thep rung theo
     return add((weigh(k, cannon(k, 1.4, 1.2, 3.0), .6, .95, size=1.45, room=.26, drive=1.8), 0, 1), (metal(k, (176, 312, 540, 905), .11, .5), .30, .15))
 def krechetmsl(k): return weigh(k, add((rocket(k, .95, 1750, 1., 1.3), 0, 1), (rocket(k, .8, 2150, .85, .6), .07, .5)), .36, .62, (0, .07))            # hai qua roi ong lech nhau mot nhip
@@ -428,6 +429,7 @@ def m_tengu(k):                                                          # nguoi
     return add((w(240, 420), 0, .22), (d(1), .27, 1), (w(420, 260), .42, .2), (w(260, 440), .56, .22), (d(1), .84, .9), (w(440, 240), .98, .16))
 def m_bradley(k): return engine(k, 31, 66, 2.4, tracks=.5, rough=.4)
 def m_humvee(k): return engine(k, 36, 88, 2.3, rough=.8, dark=1500)                      # V8 dau, banh lop, khong co xich
+def m_hayate(k): return engine(k, 26, 60, 2.2, (620, 1180, .3), .15, .25, 900)           # bon mo to dien trong banh: rit cao, nhe
 def m_radartruck(k): return engine(k, 31, 72, 2.5, rough=.6, dark=1200)                 # diesel tua bin nho, banh lop; em va tram hon Humvee
 def m_linebacker(k): return engine(k, 28, 58, 2.6, (420, 640, .10), .55, .35)
 def m_skyhammer(k): return engine(k, 20, 36, 3.1, (260, 520, .22), .42, .4, 520)        # xe nang, mo to dien nap may phong
@@ -610,6 +612,7 @@ SOUNDS = {
     'EULancerAttack':      (lancer,      'eulna', 4, 79, 4, 8),
     'EUHalberdAttack':     (halberd,     'eubsa', 3, 58, 4, 8),
     'PAMizuchiAttack':     (mizuchi,     'pamza', 4, 79, 4, 8),
+    'PAHayateAttack':      (hayategun, 'pahya', 4, 48, 4, 6),
     'PATenguAttack':       (tengu,       'patna', 3, 58, 4, 8),
     'PATenguGunAttack':    (tengugun,    'patgu', 3, 58, 4, 8),
     'PAArashiAttack':      (arashi,      'pazpa', 3, 84, 4, 7),
@@ -707,6 +710,7 @@ SOUNDS = {
     'EULancerMove':        (m_lancer,    'eulnm', 2, 44, 2, 8, MOVE),
     'EUHalberdMove':       (m_halberd,   'eubsm', 2, 42, 2, 8, MOVE),
     'PAMizuchiMove':       (m_mizuchi,   'pamzm', 2, 44, 2, 8, MOVE),
+    'PAHayateMove':        (m_hayate,    'pahym', 2, 40, 2, 8, MOVE),
     'PATenguMove':         (m_tengu,     'patnm', 2, 46, 2, 8, MOVE),
     'PAArashiMove':        (m_arashi,    'pazpm', 2, 46, 2, 8, MOVE),
     'PAFubukiMove':        (m_fubuki,    'pafbm', 2, 44, 2, 8, MOVE),
