@@ -10,7 +10,7 @@ class AiTeams(unittest.TestCase):
     def test_ids(self):
         ids = re.findall(r'(?m)^\[(\w{8}-G)\]', T); self.assertEqual(len(ids), len(set(ids)))
         kb = re.findall(r'(?m)^(\w{8}-G)=', KHOI); self.assertEqual(len(kb), len(set(kb))); self.assertGreater(len(kb), 150)
-        for k in kb: f = AI['AITriggerTypes'][k].split(','); self.assertEqual((len(f), len(f[6])), (18, 64), k); self.assertIn(f[2], M.ALL + M.SOV)
+        for k in kb: f = AI['AITriggerTypes'][k].split(','); self.assertEqual((len(f), len(f[6])), (18, 64), k); self.assertIn(f[2], M.ALL + M.SOV + M.YR)
 
     def test_teams_use_units_of_their_own_house(self):
         n = 0
@@ -42,7 +42,7 @@ class AiTeams(unittest.TestCase):
     def test_boats_wait_for_a_shipyard(self):
         """doi tau chi goi khi da co xuong: ban do khong co bien thi khong chiem cho cua doi khac"""
         for ten, _, nha, _, ds, _, _ in M.THEM:
-            if any(RUL.get(u, {}).get('Naval') == 'yes' or u in ('DEST', 'HYD', 'CARRIER', 'DLPH') for _, u in ds): self.assertIn(nha, ('GAYARD', 'NAYARD'), ten)
+            if any(RUL.get(u, {}).get('Naval') == 'yes' or u in ('DEST', 'HYD', 'CARRIER', 'DLPH') for _, u in ds): self.assertIn(nha, ('GAYARD', 'NAYARD', 'YAYARD'), ten)
 
     def test_loaded_tachira_has_room(self):
         ds = next(x for x in M.THEM if x[0] == 'Pacific Loaded Tachira')[4]; self.assertLessEqual(sum(n for n, u in ds if u != 'PATCF'), int(RUL['PATCF']['Passengers']))

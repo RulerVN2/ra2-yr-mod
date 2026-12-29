@@ -16,6 +16,7 @@ XE = {'usapc': ('APACHE', 1.12), 'usbdg': ('BULLDOG', 1), 'usbrd': ('BRADLEY', 1
       'usm1': ('M1 ABRAMS', 1.12), 'alcmn': ('CHRONO MINER', 1.06),
       'svkrt': ('KROT REPAIR', 1.04),
       'pahay': ('HAYATE', 1.02),
+      'yomen': ('OMEN', 1.08), 'ynaut': ('NAUTILUS', 1.16), 'yereb': ('EREBUS', 1.16), 'yscor': ('SCORPIO', 1.05),
       'acmir': ('MIRAGE TANK', 1.2), 'acprs': ('PRISM TANK', 1.06), 'euchr': ('CHRONO TANK', 1.22)}      # ten, do sang (tu usm1 tro di: tranh 5:4 lay ca khung)
 TIM = {'usm1', 'alcmn', 'acmir', 'acprs', 'euchr'}                          # tranh son xanh tim, keo ve xanh duong nhu cac xe khac
 SAN = {'acprs', 'euchr'}                                                   # tranh goc da quay trai san
@@ -60,5 +61,5 @@ if __name__ == '__main__':
     for u in sys.argv[2].split(',') if len(sys.argv) > 2 else XE:
         for e in ('ic', 'el'):
             f = f'{u}{e}.pcx'
-            if f not in nha and not (u == 'svkrt' and e == 'ic') and u != 'pahay': continue                                      # Chrono Miner khong len cap nen khong co ban tinh nhue
+            if f not in nha and not (u == 'svkrt' and e == 'ic') and u != 'pahay' and u[0] != 'y': continue                                      # Chrono Miner khong len cap nen khong co ban tinh nhue
             luu(ve(u, e == 'el'), nha[f] if out == '-' else f'{out}/{f}'); print(f)

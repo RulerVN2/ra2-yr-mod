@@ -8,7 +8,7 @@ gan nhu khong danh. Cach sua: giu chien thuat, trong so va si so goc, chi thay q
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AIMOD = os.path.join(ROOT, 'mod', 'aimod.ini')
 MO, DONG = '; >>> tu sinh boi tools/make_ai_teams.py, dung sua tay', '; <<< het phan tu sinh'
-EU = ('Germans', 'French', 'British'); SOV = ('Russians', 'Confederation', 'Africans', 'Arabs'); ALL = ('Americans', 'Alliance') + EU
+EU = ('Germans', 'French', 'British'); YR = ('YuriCountry',); SOV = ('Russians', 'Confederation', 'Africans', 'Arabs'); ALL = ('Americans', 'Alliance') + EU
 NHOM = {'US': ('Americans',), 'PA': ('Alliance',), 'EU': EU, 'RU': ('Russians',), 'LA': ('Confederation',)}; DA = ('Africans', 'Arabs')
 THAY = {
     'US': dict(E1='USRNGR', GGI='USTHNT', MTNK='USBDG', FV='USBRD', SREF='USSKYH', MGTK='USM1', ORCA='USF22', ROBO='USROBO', DOG='ADOG'),
@@ -57,7 +57,10 @@ THEM = [('America Combined Arms', NHOM['US'], 'USARMY', 3, [(4, 'USRNGR'), (3, '
         ('Soviet Morzh Assault', NHOM['RU'] + DA, 'NARADR', 5, [(3, 'SVMRZ')], '0C31CA7C-G', 50), ('Soviet Morzh Siege', NHOM['RU'] + DA, 'NARADR', 8, [(2, 'SVMRZ'), (2, 'V3')], '0CA1683C-G', 40),
         ('Latin Morzh Assault', NHOM['LA'], 'NARADR', 5, [(3, 'SVMRZL')], '0C31CA7C-G', 50), ('Latin Morzh Siege', NHOM['LA'], 'LTWLAB', 8, [(2, 'SVMRZL'), (2, 'LTVUL')], '0CA1683C-G', 40),
         ('Russia Demolition Truck', NHOM['RU'], 'NARADR', 10, [(1, 'DTRUCK')], '0CACCB7C-G', 40), ('Latin Blast Runners', NHOM['LA'], 'NARADR', 10, [(2, 'SVBRN')], '0CACCB7C-G', 40),
-        ('Eastern Warhead Carrier', ('Arabs',), 'NARADR', 10, [(1, 'SVWHC')], '0CACCB7C-G', 40), ('Europe Tank Destroyers', ('French', 'British'), 'GAWEAP', 5, [(3, 'TNKD'), (2, 'EUBST')], '0CABE7DC-G', 50)]
+        ('Eastern Warhead Carrier', ('Arabs',), 'NARADR', 10, [(1, 'SVWHC')], '0CACCB7C-G', 40), ('Europe Tank Destroyers', ('French', 'British'), 'GAWEAP', 5, [(3, 'TNKD'), (2, 'EUBST')], '0CABE7DC-G', 50),
+        # Ban 171: don vi moi cua Yuri. BSUB (Nautilus) da co san trong doi goc cua game
+        ('Yuri Crossbow Squad', YR, 'YABRCK', 2, [(4, 'YXBOW'), (4, 'INIT')], '0617FC8C-G', 40), ('Yuri Scorpio Pack', YR, 'YAWEAP', 3, [(2, 'YSCOR'), (3, 'LTNK')], '0CABE7DC-G', 40),
+        ('Yuri Omen Flight', YR, 'YATECH', 8, [(2, 'YOMEN')], '09B4F12C-G', 40), ('Yuri Erebus Bombard', YR, 'YAYARD', 9, [(2, 'YEREB')], '0EC2038C-G', 35)]
 # May khong can biet mua: do an cap cong nghe moi co, xe va tau cho linh (may khong do bo), don vi chua ai co
 KHONG_DAY = {'YURI', 'PTROOP', 'CIVAN', 'CCOMAND', 'SAPC', 'LCRF', 'SHAD'}
 
@@ -102,10 +105,10 @@ def broken(ai, D):
 def forgotten(ai, D):
     """{phe: don vi mua duoc ma khong doi nao cua may goi toi}"""
     r = {}
-    for side, houses in ((1, ALL), (2, SOV)):
+    for side, houses in ((1, ALL), (2, SOV), (3, YR)):
         for h in houses:
             co = {u for _, f in triggers(ai, side, (h,)) for t in (f[1], f[14]) for _, u in units(ai, t)}
-            m = [u for l in ('InfantryTypes', 'VehicleTypes', 'AircraftTypes') for u in dict.fromkeys(D[l].values()) if buyable(D, u, h) and int(D[u]['TechLevel']) <= 10 and u not in co | KHONG_DAY]
+            m = [u for l in ('InfantryTypes', 'VehicleTypes', 'AircraftTypes') for u in dict.fromkeys(D[l].values()) if buyable(D, u, h) and int(D[u]['TechLevel']) <= 10 and u not in co | KHONG_DAY and not (h in YR and u in ('FLAKT', 'YDOG', 'YADOG', 'YHVR'))]
             if m: r[h] = m
     return r
 
@@ -141,7 +144,7 @@ def generate(ai, D):
                 kb.append(f"{k if not i else ma()}={','.join(x)}")
     for ten, houses, nha, cap, ds, goc, w in THEM:
         doi[ten] = (ma(), goc, quan.setdefault(tuple(ds), ma()), ten)
-        kb += [f"{ma()}={ten} {h},{doi[ten][0]},{h},{cap},1,{nha},01000000030{'0' * 53},{w}.000000,10.000000,70.000000,1,0,{2 if houses[0] in SOV else 1},0,<none>,1,1,1" for h in houses]
+        kb += [f"{ma()}={ten} {h},{doi[ten][0]},{h},{cap},1,{nha},01000000030{'0' * 53},{w}.000000,10.000000,70.000000,1,0,{3 if houses == YR else 2 if houses[0] in SOV else 1},0,<none>,1,1,1" for h in houses]
     o = [MO, '[AITriggerTypes]'] + kb + ['', '[TaskForces]'] + [f'+={i}' for i in quan.values()] + ['', '[TeamTypes]'] + [f'+={d[0]}' for d in doi.values()] + ['']
     for ds, i in quan.items(): o += [f'[{i}]', 'Name=' + ', '.join(f'{x} {u}' for x, u in ds)] + [f'{j}={x},{u}' for j, (x, u) in enumerate(ds)] + ['Group=-1', '']
     for i, goc, tf, ten in doi.values(): o += [f'[{i}]'] + [f'{a}=' + {'Name': ten, 'TaskForce': tf}.get(a, b) for a, b in ai[goc].items()] + ['']

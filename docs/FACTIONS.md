@@ -50,6 +50,8 @@ Mỗi khối là **một dòng** trong danh sách chọn phe, có tên, cờ và
 | Latin Union | Confederation | | `latin` |
 | Yuri | YuriCountry | | gốc |
 
+- Yuri có đơn vị riêng từ bản 171 (`YURI.md`).
+
 - Game chỉ có sẵn mười nước nên phe mới phải mượn chỗ. Đây là cách đặt kỹ thuật, **không** có ý gắn các nước thật đó với khối nào.
 - Nước ẩn đi (`ListIndex=-1`, `RandomSelectionWeight=0`) vẫn giữ y hệt nước đại diện, vì AI gốc và bản đồ cũ còn gọi tới. Khoá đơn vị phải ghi đủ: `Germans,French,British` và `Africans,Arabs`.
 - Chưa tạo nước mới hẳn (`[Countries] 14=...`): client và bản đồ gọi nước theo số thứ tự, thêm vào giữa là lệch.
