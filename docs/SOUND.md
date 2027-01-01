@@ -62,3 +62,7 @@ Quy tắc khi làm tiếng mới:
 
 16 đơn vị Mỹ có giọng riêng (giọng AI, lời ở `docs/USA_VOICE_LINES.csv`) và tiếng vũ khí mới `VShot*`. `VX*Fx` gắn qua `ActivateSound`; khoá này game chỉ phát khi đơn vị được kích hoạt lại nên hầu hết có thể không nghe thấy. `VShot14` để dành (thêm `Report=VShot14` vào `[Robogun]` nếu muốn, sẽ đổi cả bên Pacific).
 Cờ Nga: `assets/factions/russvi.pcx` và `Russiaicon.png`, dựng lại bằng `sh tools/russia_flag.sh` (sau khi vẽ lại theme launcher).
+
+## Bản 175: thêm 76 câu cho lính Mỹ
+
+Ranger và Tank Hunter: 5 chọn, 5 di chuyển, 4 tấn công, 2 bị bắn, 3 chết. Chín đơn vị thường dùng: 4 / 4 / 4. Lời ở `docs/USA_VOICE_LINES_BOSUNG.csv`.

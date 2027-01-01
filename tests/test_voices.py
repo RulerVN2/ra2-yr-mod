@@ -34,5 +34,10 @@ class Giong(unittest.TestCase):
                 L.append(20 * np.log10(np.sqrt((e[e > e.max() * .1]**2).mean()))); self.assertLess(len(x) / 22050, 1.2 if n.endswith('Move') else 2.8, f)
         self.assertLess(max(L) - min(L), 4); self.assertTrue(-17 < np.mean(L) < -12.5)
 
+    def test_giong_linh_my(self):
+        """moi cau vx* nam trong dung mot nhom, file nao cung co; tong 130 cau goc + 76 cau bo sung"""
+        F = [f for n, v in M.VOICES.items() if n.startswith('VX') for f in v]; self.assertEqual(len(F), 206)
+        self.assertEqual(sorted(F), sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(G, 'assets', 'sound', 'vx*.wav'))))
+
 
 if __name__ == '__main__': unittest.main()

@@ -819,6 +819,18 @@ _VOICES = {'M1Crew': ('vam1', dict(Select='s6', Move='m6', Cannon='a5', Laser='l
            'CrewLB': ('vlb', dict(Select='s6', Move='m6', Guns='a5', Laser='l5', Missile='r3')),
            'CrewSH': ('vsh', dict(Select='s6', Move='m6', Launch='a8'))}
 _VOICES.update({'VXBDG': ('vx00', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXBRD': ('vx01', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXRNGR': ('vx02', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXTHNT': ('vx03', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXMTR': ('vx04', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXAPCH': ('vx05', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXPTRO': ('vx06', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXTHBD': ('vx07', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXF22': ('vx08', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXHMV': ('vx09', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXROBO': ('vx10', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXCMED': ('vx11', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1', 'Heal': 'h2'}), 'VXAIT': ('vx12', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXLCR': ('vx13', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXB52': ('vx14', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXSKYD': ('vx15', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'})})
+# USA additional voice lines
+_VOICES['VXRNGR'][1].update({'Select': 's5', 'Move': 'm5', 'Attack': 'a4', 'Alert': 'f2', 'Lost': 'd3'})
+_VOICES['VXTHNT'][1].update({'Select': 's5', 'Move': 'm5', 'Attack': 'a4', 'Alert': 'f2', 'Lost': 'd3'})
+_VOICES['VXBDG'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXBRD'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXMTR'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXAPCH'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXPTRO'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXF22'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXHMV'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXROBO'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
+_VOICES['VXCMED'][1].update({'Select': 's4', 'Move': 'm4', 'Attack': 'a4'})
 VOICES = {u + n: [f'{p}{c[0]}{i + 1}' for i in range(int(c[1]))] for u, (p, G) in _VOICES.items() for n, c in G.items()}
 
 def ini():
