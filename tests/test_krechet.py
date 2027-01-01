@@ -44,5 +44,14 @@ class Krechet(unittest.TestCase):
         for q in f[:22]: self.assertTrue(q.any()); self.assertFalse(q[0].any() or q[-1].any() or q[:, 0].any() or q[:, -1].any(), 'cham mep canvas')
         self.assertLessEqual(set(np.unique(np.array(f[22:]))), {0, 1}); self.assertTrue(((f[0] >= 16) & (f[0] < 32)).any(), 'phai co mau phe')
 
+    def test_chi_cua_nga(self):
+        """chi Nga dong duoc; may cua nuoc Soviet khac khong goi Krechet nua"""
+        self.assertEqual(U['RequiredHouses'], 'Russians')
+        ai = load(os.path.join(ROOT, 'mod', 'aimod.ini'))
+        co = {k for k, v in ai.items() if any(x.endswith(',SCHP') for x in v.values() if isinstance(x, str))}
+        for k, v in ai['AITriggerTypes'].items():
+            f = v.split(',')
+            if ai.get(f[1], {}).get('TaskForce') in co: self.assertEqual(f[2], 'Russians', k)
+
 
 if __name__ == '__main__': unittest.main()

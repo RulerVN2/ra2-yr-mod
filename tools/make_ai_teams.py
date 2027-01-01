@@ -9,10 +9,10 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); AIMOD = os.path.join(ROOT, 'mod', 'aimod.ini')
 MO, DONG = '; >>> tu sinh boi tools/make_ai_teams.py, dung sua tay', '; <<< het phan tu sinh'
 EU = ('Germans', 'French', 'British'); YR = ('YuriCountry',); SOV = ('Russians', 'Confederation', 'Africans', 'Arabs'); ALL = ('Americans', 'Alliance') + EU
-NHOM = {'US': ('Americans',), 'PA': ('Alliance',), 'EU': EU, 'RU': ('Russians',), 'LA': ('Confederation',)}; DA = ('Africans', 'Arabs')
+NHOM = {'US': ('Americans',), 'PA': ('Alliance',), 'EU': EU, 'RU': ('Russians',), 'LA': ('Confederation',), 'DA': ('Africans', 'Arabs')}; DA = NHOM['DA']
 THAY = {
     'US': dict(E1='USRNGR', GGI='USTHNT', MTNK='USBDG', FV='USBRD', SREF='USSKYH', MGTK='USM1', ORCA='USF22', ROBO='USROBO', DOG='ADOG'),
-    'PA': dict(ORCA='BEAG', MTNK='PAMIZ', MGTK='PAMIZ', FV='PATNG', SREF='PAZEP', BFRT='PABFR', DOG='ADOG'), 'EU': dict(MTNK='EULNC', FV='EUBST', ROBO='TNKD', DOG='ADOG'), 'RU': dict(HTK='SVMDV', SHK='SVVOLT'), 'LA': dict(SUB='LTPRN')}
+    'PA': dict(ORCA='BEAG', MTNK='PAMIZ', MGTK='PAMIZ', FV='PATNG', SREF='PAZEP', BFRT='PABFR', DOG='ADOG'), 'EU': dict(MTNK='EULNC', FV='EUBST', ROBO='TNKD', DOG='ADOG'), 'RU': dict(HTK='SVMDV', SHK='SVVOLT'), 'LA': dict(SCHP='LTCLB', SUB='LTPRN'), 'DA': dict(SCHP='ZEP')}
 # Doi co Battle Fortress: xe cho linh khong co ban tuong duong, dung doi xe tang cap 3 voi kich ban cua doi "2 Battle Forts"
 PHAO_DAI = {'US': {'M': [(2, 'USM1'), (1, 'USSKYH'), (1, 'USLBK')], 'H': [(4, 'USM1'), (2, 'USSKYH'), (1, 'USLBK')]},
             'EU': {'M': [(2, 'EUPGS')], 'H': [(3, 'EUPGS'), (1, 'SREF')]}}

@@ -646,3 +646,7 @@ Pháo phòng thủ cấp 3, dùng chung cho cả ba phe Xô Viết. Ý tưởng,
 
 ### Dựng lại hai công trình
 Dựng bằng `node tools/orbital_uplink/build.js <thư mục tạm> sovlab` (hoặc `flak`), rồi lọc từng file trừ `ngslab_a` bằng `python3 tools/vanilla_grade.py <palette.json> <vào.shp> <ra.shp> --warm`. `soviet.js` là bộ vật liệu chung cho nhà Soviet; `--warm` giữ tông gạch và đồng, nhà Đồng Minh không dùng. Chưa thử trong game.
+
+## Bản 176: Krechet chỉ của Nga
+
+`SCHP` có `RequiredHouses=Russians`. Máy Nga vẫn gọi đội "Soviet SChop"; đội tương ứng của Latin Union đổi sang Colibri, của Eastern Bastion sang Kirov (`THAY` trong `tools/make_ai_teams.py`).
