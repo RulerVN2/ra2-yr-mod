@@ -1,0 +1,77 @@
+﻿ID,Don vi,Giong,Nhom,WAV,Script,Nghia,Toi da (giay)
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Chọn,vx02s3,Rifle’s ready.,Súng sẵn sàng.,2.8
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Chọn,vx02s4,Talk to me.,Nói đi.,2.8
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Chọn,vx02s5,Boots on the ground.,Đã có mặt trên trận địa.,2.8
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Di chuyển,vx02m3,Moving out!,Xuất phát!,1.2
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Di chuyển,vx02m4,Double time!,Chạy nhanh!,1.2
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Di chuyển,vx02m5,"Got it, go!","Rõ, đi!",1.2
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Tấn công,vx02a3,Weapons free!,Tự do khai hỏa!,2.8
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Tấn công,vx02a4,Drop ’em!,Hạ chúng!,2.8
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Bị bắn,vx02f2,They’re all over us!,Địch bu kín rồi!,2.8
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Chết,vx02d2,Tell my squad…,Nhắn đội tôi…,2.8
+USRNGR,US Ranger,"Lính trẻ, nhanh, hào hứng",Chết,vx02d3,Ah! I’m done!,Á! Tôi tiêu rồi!,2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Chọn,vx03s3,Loaded and waiting.,"Đã nạp, đang chờ.",2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Chọn,vx03s4,Where’s the armor?,Xe tăng đâu?,2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Chọn,vx03s5,Tube’s ready.,Ống phóng sẵn sàng.,2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Di chuyển,vx03m3,New position.,Đổi vị trí.,1.2
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Di chuyển,vx03m4,Quiet steps.,Đi khẽ thôi.,1.2
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Di chuyển,vx03m5,Closing in.,Áp sát.,1.2
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Tấn công,vx03a3,"Eat this, tin can!","Nếm đi, hộp sắt!",2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Tấn công,vx03a4,Rocket out!,Tên lửa đi!,2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Bị bắn,vx03f2,Tank on me!,Xe tăng nhắm tôi!,2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Chết,vx03d2,It got me…,Nó bắn trúng rồi…,2.8
+USTHNT,Tank Hunter,"Trầm, điềm tĩnh, dân săn",Chết,vx03d3,Missed one…,Sót một chiếc…,2.8
+USBDG,Bulldog,"Trưởng xa khàn, lì",Chọn,vx00s3,Crew’s buckled in.,Tổ lái đã sẵn sàng.,2.8
+USBDG,Bulldog,"Trưởng xa khàn, lì",Chọn,vx00s4,Who needs biting?,Cần cắn đứa nào?,2.8
+USBDG,Bulldog,"Trưởng xa khàn, lì",Di chuyển,vx00m3,Tracks rolling.,Xích lăn.,1.2
+USBDG,Bulldog,"Trưởng xa khàn, lì",Di chuyển,vx00m4,Push forward!,Tiến lên!,1.2
+USBDG,Bulldog,"Trưởng xa khàn, lì",Tấn công,vx00a3,Crush ’em!,Nghiền nát!,2.8
+USBDG,Bulldog,"Trưởng xa khàn, lì",Tấn công,vx00a4,Shell’s away!,Đạn đi!,2.8
+USBRD,Bradley,"Lái xe chuyên nghiệp, gọn",Chọn,vx01s3,Ramp’s up.,Cửa sau đã đóng.,2.8
+USBRD,Bradley,"Lái xe chuyên nghiệp, gọn",Chọn,vx01s4,Squad carrier here.,Xe chở quân đây.,2.8
+USBRD,Bradley,"Lái xe chuyên nghiệp, gọn",Di chuyển,vx01m3,Hold tight!,Bám chắc!,1.2
+USBRD,Bradley,"Lái xe chuyên nghiệp, gọn",Di chuyển,vx01m4,Shifting up.,Lên số.,1.2
+USBRD,Bradley,"Lái xe chuyên nghiệp, gọn",Tấn công,vx01a3,Chain gun hot!,Pháo nòng xoay sẵn!,2.8
+USBRD,Bradley,"Lái xe chuyên nghiệp, gọn",Tấn công,vx01a4,Tube’s open!,Mở ống phóng!,2.8
+USMTR,Mortarman,"Già dặn, tỉ mỉ",Chọn,vx04s3,Got rounds.,Còn đạn.,2.8
+USMTR,Mortarman,"Già dặn, tỉ mỉ",Chọn,vx04s4,Need a spotter.,Cần trinh sát chỉ điểm.,2.8
+USMTR,Mortarman,"Già dặn, tỉ mỉ",Di chuyển,vx04m3,Haul it.,Vác đi.,1.2
+USMTR,Mortarman,"Già dặn, tỉ mỉ",Di chuyển,vx04m4,New pit.,Hố bắn mới.,1.2
+USMTR,Mortarman,"Già dặn, tỉ mỉ",Tấn công,vx04a3,Fire in the hole!,Đạn nổ đấy!,2.8
+USMTR,Mortarman,"Già dặn, tỉ mỉ",Tấn công,vx04a4,Drop one on ’em!,Thả một quả!,2.8
+USAPCH,Apache,"Phi công lạnh, qua bộ đàm",Chọn,vx05s3,Rotors spinning.,Cánh quạt đang quay.,2.8
+USAPCH,Apache,"Phi công lạnh, qua bộ đàm",Chọn,vx05s4,Gunship listening.,Trực thăng nghe.,2.8
+USAPCH,Apache,"Phi công lạnh, qua bộ đàm",Di chuyển,vx05m3,Nose down.,Chúi mũi.,1.2
+USAPCH,Apache,"Phi công lạnh, qua bộ đàm",Di chuyển,vx05m4,Sliding over.,Lượn sang.,1.2
+USAPCH,Apache,"Phi công lạnh, qua bộ đàm",Tấn công,vx05a3,Rockets hot!,Rocket sẵn!,2.8
+USAPCH,Apache,"Phi công lạnh, qua bộ đàm",Tấn công,vx05a4,Rake the line!,Quét cả hàng!,2.8
+USPTRO,PeaceTrooper,"To con, hài khô",Chọn,vx06s3,Shotgun’s loaded.,Shotgun đã nạp.,2.8
+USPTRO,PeaceTrooper,"To con, hài khô",Chọn,vx06s4,Keeping the peace.,Giữ gìn hòa bình đây.,2.8
+USPTRO,PeaceTrooper,"To con, hài khô",Di chuyển,vx06m3,Stepping in.,Vào đây.,1.2
+USPTRO,PeaceTrooper,"To con, hài khô",Di chuyển,vx06m4,Boots moving.,Đi thôi.,1.2
+USPTRO,PeaceTrooper,"To con, hài khô",Tấn công,vx06a3,Peace delivered!,Giao hòa bình tới!,2.8
+USPTRO,PeaceTrooper,"To con, hài khô",Tấn công,vx06a4,Breaching!,Phá cửa!,2.8
+USF22,F-22 Raptor,Phi công tự tin,Chọn,vx08s3,Radar’s clean.,Radar sạch.,2.8
+USF22,F-22 Raptor,Phi công tự tin,Chọn,vx08s4,"Raptor, go ahead.","Raptor nghe, nói đi.",2.8
+USF22,F-22 Raptor,Phi công tự tin,Di chuyển,vx08m3,Rolling in.,Lao vào.,1.2
+USF22,F-22 Raptor,Phi công tự tin,Di chuyển,vx08m4,New heading.,Đổi hướng.,1.2
+USF22,F-22 Raptor,Phi công tự tin,Tấn công,vx08a3,Missiles hot!,Tên lửa sẵn!,2.8
+USF22,F-22 Raptor,Phi công tự tin,Tấn công,vx08a4,Splash it!,Bắn hạ nó!,2.8
+USHMV,Humvee,"Tài xế lắm lời, vui",Chọn,vx09s3,Engine’s running.,Máy nổ sẵn.,2.8
+USHMV,Humvee,"Tài xế lắm lời, vui",Chọn,vx09s4,Hop on in!,Lên xe đi!,2.8
+USHMV,Humvee,"Tài xế lắm lời, vui",Di chuyển,vx09m3,Road trip!,Đi phượt!,1.2
+USHMV,Humvee,"Tài xế lắm lời, vui",Di chuyển,vx09m4,Hang a left.,Rẽ trái.,1.2
+USHMV,Humvee,"Tài xế lắm lời, vui",Tấn công,vx09a3,Spray ’em!,Xịt đạn!,2.8
+USHMV,Humvee,"Tài xế lắm lời, vui",Tấn công,vx09a4,Drive-by time!,Lướt qua bắn!,2.8
+USROBO,Robot Tank,"Giọng máy đều, không cảm xúc",Chọn,vx10s3,Awaiting input.,Chờ lệnh.,2.8
+USROBO,Robot Tank,"Giọng máy đều, không cảm xúc",Chọn,vx10s4,Systems nominal.,Hệ thống bình thường.,2.8
+USROBO,Robot Tank,"Giọng máy đều, không cảm xúc",Di chuyển,vx10m3,Moving.,Di chuyển.,1.2
+USROBO,Robot Tank,"Giọng máy đều, không cảm xúc",Di chuyển,vx10m4,Path set.,Đã đặt đường.,1.2
+USROBO,Robot Tank,"Giọng máy đều, không cảm xúc",Tấn công,vx10a3,Target acquired.,Đã khóa mục tiêu.,2.8
+USROBO,Robot Tank,"Giọng máy đều, không cảm xúc",Tấn công,vx10a4,Executing.,Thực thi.,2.8
+USCMED,Combat Medic,"Bình tĩnh, ấm",Chọn,vx11s3,Kit’s packed.,Túi cứu thương đủ.,2.8
+USCMED,Combat Medic,"Bình tĩnh, ấm",Chọn,vx11s4,Where’s it hurt?,Đau ở đâu?,2.8
+USCMED,Combat Medic,"Bình tĩnh, ấm",Di chuyển,vx11m3,Coming through!,Tránh đường!,1.2
+USCMED,Combat Medic,"Bình tĩnh, ấm",Di chuyển,vx11m4,Hold on!,Cố lên!,1.2
+USCMED,Combat Medic,"Bình tĩnh, ấm",Tấn công,vx11a3,Step away!,Lùi ra!,2.8
+USCMED,Combat Medic,"Bình tĩnh, ấm",Tấn công,vx11a4,Don’t make me.,Đừng ép tôi.,2.8
