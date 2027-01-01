@@ -67,3 +67,15 @@ Bản tinh nhuệ tăng cùng tỉ lệ. Đo trong game thật (Wine): 5 đến 
 - Mỗi cặp 2 đến 6 trận; một trận có thể lệch tới 50% về bên đi trước, nên sai khác dưới khoảng 20% coi như ngang.
 - 7 Apocalypse và 10 Abrams (14000$): Apocalypse còn 2 và 3 xe.
 - Số phát cần để hạ được làm tròn lên, nên 10 máu có thể đổi hẳn kết quả: Bogatyr 460 máu chết sau 8 phát Bulldog, 470 máu là 9 phát.
+
+## Bản 173: lính chống tăng cấp 1 vào nhà
+
+Mental Omega cho Guardian GI, Flak Trooper, Archer, Knightframe vào nhà dân (vũ khí riêng `UC...`, tầm 6). Bên mình Flak Trooper đã vào được, nay thêm:
+
+| Lính | Trong nhà: sát thương / nhịp (tinh nhuệ) | Tầm | Đối chiếu MO |
+|---|---|---|---|
+| Guardian GI | 40 / 50 (40 / 35) | 6 | Guardian GI 40 / 50, tầm 6 |
+| Tank Hunter | 54 / 46 (54 / 40) | 6 (ngoài trời 7) | Guardian GI |
+| Crossbowman | 50 / 55 (60 / 50) | 6 | Archer 54 / 65, tầm 6 |
+
+Giống MO, vũ khí trong nhà không bắn được máy bay. Đầu đạn giữ như ngoài trời nên vẫn yếu trước bộ binh.
