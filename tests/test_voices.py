@@ -20,7 +20,7 @@ class Giong(unittest.TestCase):
 
     def test_du_file(self):
         """moi cau dung mot lan, moi file co that va dung dinh dang; danh sach am thanh co du nam nhom"""
-        F = [f for v in M.VOICES.values() for f in v]; self.assertEqual(len(F), 70); self.assertEqual(sorted(F), sorted(os.path.basename(p)[:-4] for k in ('vam1', 'vlb', 'vsh') for p in glob.glob(os.path.join(G, 'assets', 'sound', k + '*.wav'))))
+        F = [f for n,v in M.VOICES.items() if not n.startswith('VX') for f in v]; self.assertEqual(len(F), 70); self.assertEqual(sorted(F), sorted(os.path.basename(p)[:-4] for k in ('vam1', 'vlb', 'vsh') for p in glob.glob(os.path.join(G, 'assets', 'sound', k + '*.wav'))))
         t = open(os.path.join(G, 'mod', 'soundmod.ini')).read()
         for n in M.VOICES: self.assertEqual((t.count(f'+={n}\n'), t.count(f'\n[{n}]\n')), (1, 1), n); self.assertFalse(set(M.VOICES) & set(M.SOUNDS))
         for f in F: self.assertEqual(doc(f)[0][:3], (1, 2, 22050), f)

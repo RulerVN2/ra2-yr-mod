@@ -57,3 +57,8 @@ Quy tắc khi làm tiếng mới:
 7. Vũ khí công thành và pháo lớn nhất đặt `Range=15` để nghe được từ xa hơn.
 
 `tests/test_sounds.py` canh phần trầm và thứ bậc to nhỏ.
+
+## Bản 174: giọng Mỹ và cờ Nga (gói của chủ mod)
+
+16 đơn vị Mỹ có giọng riêng (giọng AI, lời ở `docs/USA_VOICE_LINES.csv`) và tiếng vũ khí mới `VShot*`. `VX*Fx` gắn qua `ActivateSound`; khoá này game chỉ phát khi đơn vị được kích hoạt lại nên hầu hết có thể không nghe thấy. `VShot14` để dành (thêm `Report=VShot14` vào `[Robogun]` nếu muốn, sẽ đổi cả bên Pacific).
+Cờ Nga: `assets/factions/russvi.pcx` và `Russiaicon.png`, dựng lại bằng `sh tools/russia_flag.sh` (sau khi vẽ lại theme launcher).

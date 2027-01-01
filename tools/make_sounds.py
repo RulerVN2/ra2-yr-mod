@@ -550,7 +550,55 @@ def firering(k):                                                       # Firesto
     c = add(*[(k.burst(.03, 1400, 7000, lambda f: 1, lambda f: .004), .45 + .085 * i + k.r.uniform(0, .05), k.r.uniform(.05, .16)) for i in range(13)])
     return add((r_ / np.abs(r_).max(), 0, .24), (weigh(k, add((cannon(k, 1.4, 1.1, 2.7), 0, .9), (z / np.abs(z).max(), .02, 1), (c, 0, 1)), .56, 1.35, size=1.5, room=.27, drive=1.65), .30, 1))
 
+def usfieldshot(k, src, num):
+    x=SOUNDS[src][0](k)
+    freq=[116,218,690,467,158,288,305,126,825,182,262,357,374,790,102,542][num]
+    body=tone(.32,k.j(2.1*freq),freq*.62,.018,.069)
+    tail=metal(k,[freq*2.4,freq*3.8,freq*6.1],.024)
+    amp=max(abs(x))
+    return add((x,0,.91),(body,.003,.25*amp),(tail,.045+num*.003,.105*amp))
+    
+# USA V1
+def fieldfx(k, kind):
+    j = k.j
+    def hiss(T,lo,hi,tau):
+        return k.burst(T,lo,hi,lambda f:1,lambda f:tau,12)
+    if kind == 11:
+        return k.reverb(add((crack(.0016),0,1.5),(tone(.24,j(570),135,.014,.048),0,1),(hiss(.21,250,8100,.029),0,.95),(metal(k,[1600,3200],.017),.064,.23)),.27,.19)
+    if kind == 13:
+        return add((tone(.48,j(1620),270,.069,.104),0,.65),(tone(.5,250,73,.05,.17),0,.85),(hiss(.46,150,5200,.10),0,.53),(tone(.26,640,360,.02,.055),.066,.22))
+    if kind in (5,7,8,14,15):
+        T=1.45
+        t=t_(T)
+        f=j({5:19,7:88,8:157,14:61,15:272}[kind])
+        ph=2*np.pi*f*(t+.17*t*t)
+        env=np.sin(t*np.pi/T)**1.5
+        return env*((.6+.38*np.cos(ph if kind==5 else ph*.07))*hiss(T,53,2600 if kind!=15 else 4900,4)+.26*np.sin(3*ph)+.15*np.sin(6.01*ph)+.08*np.sin(ph*12.3))
+    f=j({0:76,1:122,2:890,3:410,4:275,6:595,9:182,10:855,12:1430}[kind])
+    if kind in (10,12):
+        return add((tone(.27,.62*f,f,.013,.094),0,.48),(tone(.42,f,f*1.52,.029,.126),.094,.34),(hiss(.4,200,4600,.09),0,.15))
+    if kind in (0,1,9):
+        return add((tone(.45,3*f,.7*f,.026,.125),0,.8),(hiss(.5,73,980,.13),0,1),(metal(k,[f*5,f*8],.046),.06,.42),(hiss(.25,1100,4400,.034),.13,.3))
+    return add((hiss(.21,440,7500,.04),0,.55),(metal(k,[f,f*2.33,f*5.6],.021),0,.7),(hiss(.19,210,4300,.027),.105,.85),(tone(.18,f*1.7,f*.55,.009,.043),.11,.7))
+
 SOUNDS = {
+    'VXBDGFx': (lambda k: fieldfx(k,0), 'qx00', 2, 36, 3, 6),
+    'VXBRDFx': (lambda k: fieldfx(k,1), 'qx01', 2, 36, 3, 6),
+    'VXRNGRFx': (lambda k: fieldfx(k,2), 'qx02', 2, 36, 3, 6),
+    'VXTHNTFx': (lambda k: fieldfx(k,3), 'qx03', 2, 36, 3, 6),
+    'VXMTRFx': (lambda k: fieldfx(k,4), 'qx04', 2, 36, 3, 6),
+    'VXAPCHFx': (lambda k: fieldfx(k,5), 'qx05', 2, 36, 3, 6),
+    'VXPTROFx': (lambda k: fieldfx(k,6), 'qx06', 2, 36, 3, 6),
+    'VXTHBDFx': (lambda k: fieldfx(k,7), 'qx07', 2, 36, 3, 6),
+    'VXF22Fx': (lambda k: fieldfx(k,8), 'qx08', 2, 36, 3, 6),
+    'VXHMVFx': (lambda k: fieldfx(k,9), 'qx09', 2, 36, 3, 6),
+    'VXROBOFx': (lambda k: fieldfx(k,10), 'qx10', 2, 36, 3, 6),
+    'VXCMEDFx': (lambda k: fieldfx(k,11), 'qx11', 2, 52, 3, 6),
+    'VXAITFx': (lambda k: fieldfx(k,12), 'qx12', 2, 36, 3, 6),
+    'VXLCRFx': (lambda k: fieldfx(k,13), 'qx13', 2, 52, 3, 6),
+    'VXB52Fx': (lambda k: fieldfx(k,14), 'qx14', 2, 36, 3, 6),
+    'VXSKYDFx': (lambda k: fieldfx(k,15), 'qx15', 2, 36, 3, 6),
+
     'LTReyesAttack':       (reyes,     'lreyf', 4, 68, 4, 7),
     'LTReyesRing':         (firering,  'lreyn', 1, 82, 2, 10),
     'SVBorisAttack':       (boris,     'sbrsf', 4, 66, 4, 7),
@@ -727,6 +775,28 @@ SOUNDS = {
     'SVMinerGun':          (twin23,      'smngn', 3, 62, 4, 6),
     'USSkyhammerMove':     (m_skyhammer, 'uskym', 2, 46, 2, 8, MOVE),
 }
+SOUNDS.update({
+    'VShot00': (lambda k: usfieldshot(k,'USBulldogAttack',0), 'zq00', 3, *SOUNDS['USBulldogAttack'][3:]),
+    'VShot01': (lambda k: usfieldshot(k,'USShockAttack',0), 'zq01', 3, *SOUNDS['USShockAttack'][3:]),
+    'VShot02': (lambda k: usfieldshot(k,'USBradleyAttack',1), 'zq02', 3, *SOUNDS['USBradleyAttack'][3:]),
+    'VShot03': (lambda k: usfieldshot(k,'USRangerAttack',2), 'zq03', 3, *SOUNDS['USRangerAttack'][3:]),
+    'VShot04': (lambda k: usfieldshot(k,'USTankHunterAttack',3), 'zq04', 3, *SOUNDS['USTankHunterAttack'][3:]),
+    'VShot05': (lambda k: usfieldshot(k,'USMortarAttack',4), 'zq05', 3, *SOUNDS['USMortarAttack'][3:]),
+    'VShot06': (lambda k: usfieldshot(k,'USApacheGunAttack',5), 'zq06', 3, *SOUNDS['USApacheGunAttack'][3:]),
+    'VShot07': (lambda k: usfieldshot(k,'USApacheRocketAttack',5), 'zq07', 3, *SOUNDS['USApacheRocketAttack'][3:]),
+    'VShot08': (lambda k: usfieldshot(k,'USApacheLaserAttack',5), 'zq08', 3, *SOUNDS['USApacheLaserAttack'][3:]),
+    'VShot09': (lambda k: usfieldshot(k,'USPeaceAttack',6), 'zq09', 3, *SOUNDS['USPeaceAttack'][3:]),
+    'VShot10': (lambda k: usfieldshot(k,'USBombDrop',7), 'zq10', 3, *SOUNDS['USBombDrop'][3:]),
+    'VShot11': (lambda k: usfieldshot(k,'USRaptorAttack',8), 'zq11', 3, *SOUNDS['USRaptorAttack'][3:]),
+    'VShot12': (lambda k: usfieldshot(k,'USRaptorLaserAttack',8), 'zq12', 3, *SOUNDS['USRaptorLaserAttack'][3:]),
+    'VShot13': (lambda k: usfieldshot(k,'USHumveeAttack',9), 'zq13', 3, *SOUNDS['USHumveeAttack'][3:]),
+    'VShot14': (lambda k: usfieldshot(k,'USBulldogAttack',10), 'zq14', 3, *SOUNDS['USBulldogAttack'][3:]),
+    'VShot15': (lambda k: usfieldshot(k,'USRobotLaserAttack',10), 'zq15', 3, *SOUNDS['USRobotLaserAttack'][3:]),
+    'VShot16': (lambda k: usfieldshot(k,'USAegisLaserAttack',12), 'zq16', 3, *SOUNDS['USAegisLaserAttack'][3:]),
+    'VShot17': (lambda k: usfieldshot(k,'USAegisMissileAttack',12), 'zq17', 3, *SOUNDS['USAegisMissileAttack'][3:]),
+    'VShot18': (lambda k: usfieldshot(k,'USBombDrop',14), 'zq18', 3, *SOUNDS['USBombDrop'][3:]),
+    'VShot19': (lambda k: usfieldshot(k,'USSkyBombAttack',15), 'zq19', 3, *SOUNDS['USSkyBombAttack'][3:]),
+})
 names = lambda n: [f'{SOUNDS[n][1]}{i + 1}' for i in range(SOUNDS[n][2])]
 
 def finish(x):
@@ -748,6 +818,7 @@ def write(p, x):
 _VOICES = {'M1Crew': ('vam1', dict(Select='s6', Move='m6', Cannon='a5', Laser='l5', MG='g3')),
            'CrewLB': ('vlb', dict(Select='s6', Move='m6', Guns='a5', Laser='l5', Missile='r3')),
            'CrewSH': ('vsh', dict(Select='s6', Move='m6', Launch='a8'))}
+_VOICES.update({'VXBDG': ('vx00', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXBRD': ('vx01', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXRNGR': ('vx02', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXTHNT': ('vx03', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXMTR': ('vx04', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXAPCH': ('vx05', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXPTRO': ('vx06', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXTHBD': ('vx07', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXF22': ('vx08', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXHMV': ('vx09', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXROBO': ('vx10', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXCMED': ('vx11', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1', 'Heal': 'h2'}), 'VXAIT': ('vx12', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXLCR': ('vx13', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXB52': ('vx14', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'}), 'VXSKYD': ('vx15', {'Select': 's2', 'Move': 'm2', 'Attack': 'a2', 'Alert': 'f1', 'Lost': 'd1'})})
 VOICES = {u + n: [f'{p}{c[0]}{i + 1}' for i in range(int(c[1]))] for u, (p, G) in _VOICES.items() for n, c in G.items()}
 
 def ini():

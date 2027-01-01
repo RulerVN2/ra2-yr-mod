@@ -1,0 +1,131 @@
+﻿ID,WAV,Script,Seconds
+USBDG,vx00s1,Bulldog here.,1.631
+USBDG,vx00s2,Gun’s hot.,1.408
+USBDG,vx00m1,Kick up some dust!,1.132
+USBDG,vx00m2,Rolling out.,1.135
+USBDG,vx00a1,Bite down hard!,1.473
+USBDG,vx00a2,Send it!,1.39
+USBDG,vx00f1,Lost a track!,1.326
+USBDG,vx00d1,Back it up!,1.005
+USBRD,vx01s1,Bradley ready.,1.455
+USBRD,vx01s2,Room for one.,1.469
+USBRD,vx01m1,Hang on back there!,1.14
+USBRD,vx01m2,Taking the lead.,1.14
+USBRD,vx01a1,Light ’em up!,1.538
+USBRD,vx01a2,Missile away!,1.56
+USBRD,vx01f1,Armor’s hit!,1.36
+USBRD,vx01d1,Get out!,0.88
+USRNGR,vx02s1,Ranger checking in!,1.212
+USRNGR,vx02s2,What’s the play?,1.237
+USRNGR,vx02m1,On my feet!,1.139
+USRNGR,vx02m2,Cutting across.,1.077
+USRNGR,vx02a1,Eyes on!,1.124
+USRNGR,vx02a2,Give ’em hell!,0.908
+USRNGR,vx02f1,I’m hit!,0.92
+USRNGR,vx02d1,Take cover!,0.856
+USTHNT,vx03s1,Tank Hunter ready.,1.6
+USTHNT,vx03s2,Got a visual.,1.483
+USTHNT,vx03m1,Moving up.,1.13
+USTHNT,vx03m2,Taking the ridge.,1.15
+USTHNT,vx03a1,Lock confirmed!,1.249
+USTHNT,vx03a2,Punch through!,1.217
+USTHNT,vx03f1,I’m pinned!,1.157
+USTHNT,vx03d1,Man down!,1.099
+USMTR,vx04s1,Mortar set.,0.961
+USMTR,vx04s2,Call the range.,1.225
+USMTR,vx04m1,Packing up.,0.909
+USMTR,vx04m2,Finding level ground.,1.14
+USMTR,vx04a1,Heads down!,0.86
+USMTR,vx04a2,Round away!,1.099
+USMTR,vx04f1,Too close!,0.983
+USMTR,vx04d1,Fall back!,0.826
+USAPCH,vx05s1,Apache on station.,1.608
+USAPCH,vx05s2,Eyes overhead.,1.619
+USAPCH,vx05m1,Banking left.,1.118
+USAPCH,vx05m2,Hugging the deck.,1.127
+USAPCH,vx05a1,Guns on target.,1.514
+USAPCH,vx05a2,Let ’em fly!,1.359
+USAPCH,vx05f1,Taking fire!,1.237
+USAPCH,vx05d1,We’re going down!,1.293
+USPTRO,vx06s1,Peace Trooper.,1.616
+USPTRO,vx06s2,Door duty again?,1.415
+USPTRO,vx06m1,Stack up!,1.132
+USPTRO,vx06m2,Right behind you.,1.123
+USPTRO,vx06a1,Clear the room!,1.446
+USPTRO,vx06a2,Knock knock!,1.613
+USPTRO,vx06f1,Medic!,1.382
+USPTRO,vx06d1,I’m down!,1.413
+USTHBD,vx07s1,Thunderbird ready.,1.366
+USTHBD,vx07s2,Clear to fly.,1.398
+USTHBD,vx07m1,Wheels up!,1.136
+USTHBD,vx07m2,Coming around.,1.147
+USTHBD,vx07a1,Bombs away!,1.266
+USTHBD,vx07a2,Drop the load!,1.357
+USTHBD,vx07f1,Engine’s out!,1.27
+USTHBD,vx07d1,Punching out!,1.149
+USF22,vx08s1,Raptor here.,1.621
+USF22,vx08s2,Sky’s clear.,1.366
+USF22,vx08m1,Going supersonic.,1.135
+USF22,vx08m2,On your wing.,1.135
+USF22,vx08a1,Fox three!,1.268
+USF22,vx08a2,Target locked.,1.189
+USF22,vx08f1,I’ve got a tail!,1.405
+USF22,vx08d1,Ejecting!,1.236
+USHMV,vx09s1,Humvee here!,1.613
+USHMV,vx09s2,Need a lift?,1.42
+USHMV,vx09m1,Floor it!,1.134
+USHMV,vx09m2,Taking the shortcut.,1.148
+USHMV,vx09a1,Open up!,1.463
+USHMV,vx09a2,Let it rip!,1.47
+USHMV,vx09f1,Tire’s blown!,1.519
+USHMV,vx09d1,Bail out!,1.499
+USROBO,vx10s1,Link established.,1.06
+USROBO,vx10s2,Unit online.,1.114
+USROBO,vx10m1,Route confirmed.,1.063
+USROBO,vx10m2,In transit.,0.883
+USROBO,vx10a1,Tracking.,0.975
+USROBO,vx10a2,Engaging.,1.129
+USROBO,vx10f1,Signal weak.,1.078
+USROBO,vx10d1,Link lost.,0.957
+USCMED,vx11s1,Medic here.,1.62
+USCMED,vx11s2,Who needs help?,1.486
+USCMED,vx11m1,On my way!,1.128
+USCMED,vx11m2,Hang in there.,1.131
+USCMED,vx11a1,Cover me!,1.359
+USCMED,vx11a2,Stay back!,1.181
+USCMED,vx11f1,I’m hit!,1.509
+USCMED,vx11d1,Need backup!,1.509
+USCMED,vx11h1,Hold still.,1.463
+USCMED,vx11h2,You’ll be fine.,1.548
+USAIT,vx12s1,Aegis online.,1.076
+USAIT,vx12s2,Systems green.,1.045
+USAIT,vx12m1,Path mapped.,0.963
+USAIT,vx12m2,Advancing.,1.074
+USAIT,vx12a1,Threat detected.,1.109
+USAIT,vx12a2,Intercepting.,1.205
+USAIT,vx12f1,Hull breach.,1.048
+USAIT,vx12d1,Shutting down.,1.024
+USLCR,vx13s1,Cruiser standing by.,1.577
+USLCR,vx13s2,Bridge here.,1.438
+USLCR,vx13m1,Set course.,1.151
+USLCR,vx13m2,All ahead full.,1.143
+USLCR,vx13a1,Focus the beam!,1.485
+USLCR,vx13a2,Fire at will!,1.602
+USLCR,vx13f1,Hull damage!,1.181
+USLCR,vx13d1,Abandon ship!,0.959
+USB52,vx14s1,Buff on station.,1.313
+USB52,vx14s2,Payload ready.,1.268
+USB52,vx14m1,Heading in.,1.073
+USB52,vx14m2,On final approach.,1.144
+USB52,vx14a1,Bomb bay open.,1.349
+USB52,vx14a2,Payload away!,1.42
+USB52,vx14f1,We’re losing fuel!,1.35
+USB52,vx14d1,Mayday!,1.207
+USSKYD,vx15s1,Drone online.,1.408
+USSKYD,vx15s2,Feed active.,1.244
+USSKYD,vx15m1,Vector set.,1.135
+USSKYD,vx15m2,Inbound.,1.137
+USSKYD,vx15a1,Diving.,0.748
+USSKYD,vx15a2,Final run.,1.298
+USSKYD,vx15f1,Signal fading.,1.108
+USSKYD,vx15d1,Disconnected.,1.488

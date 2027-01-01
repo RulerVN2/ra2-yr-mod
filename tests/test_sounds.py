@@ -16,8 +16,10 @@ class SoundTest(unittest.TestCase):
 
     def test_ini(self):                          # INI khop bang am thanh, moi tieng deu duoc dung
         self.assertEqual(open(os.path.join(ROOT, "mod", "soundmod.ini")).read(), M.ini())
-        used = set(re.findall(r"^(?:Report|DeploySound|AuxSound1|SW\.Sound|MoveSound|DamageSound|ChronoInSound|ChronoOutSound|StartSound|SpecialSound|VoiceSelect|DieSound)=(\w+)", open(os.path.join(ROOT, "mod", "rulesmod.ini")).read() + open(os.path.join(ROOT, "mod", "artmod.ini")).read(), re.M))
-        self.assertEqual(set(M.SOUNDS) - used, set())
+        used = set(re.findall(r"^(?:Report|DeploySound|AuxSound1|SW\.Sound|MoveSound|DamageSound|ChronoInSound|ChronoOutSound|StartSound|SpecialSound|VoiceSelect|DieSound|ActivateSound)=(\w+)", open(os.path.join(ROOT, "mod", "rulesmod.ini")).read() + open(os.path.join(ROOT, "mod", "artmod.ini")).read(), re.M))
+        # tieng cu cua linh My gio chi con lam nguon cho bien the VShot (goi USA V1, giu WAV cu); VShot14 la tuy chon cho phao Robot Tank
+        nguon = {'USAegisLaserAttack', 'USApacheGunAttack', 'USApacheLaserAttack', 'USApacheRocketAttack', 'USBradleyAttack', 'USBulldogAttack', 'USHumveeAttack', 'USPeaceAttack', 'USRangerAttack', 'USRaptorAttack', 'USRaptorLaserAttack', 'USRobotLaserAttack', 'USShockAttack', 'USSkyBombAttack', 'USSkyLaunch', 'VShot14'}
+        self.assertEqual(set(M.SOUNDS) - used, nguon)
 
     def test_weight(self):
         """do nang va phan cap to nho, moc lay tu so do tieng sung Mental Omega (docs/SOUND.md)"""
