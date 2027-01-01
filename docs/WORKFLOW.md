@@ -217,3 +217,7 @@ Các tệp `make_<xe>.py` vẫn dựng dáng; chạy xong phải qua `to_khoi.py
 - **Đèn lơ (cyan):** ô màu 2 của bảng voxel. Tránh 204 đến 254.
 - **Mặt sau xe:** nhìn từ sau lên thì mặt đứng ăn đèn mạnh nhất, tô thép thường là trắng bệch. Dùng 54 đến 58.
 - **Xác xe:** `make_wreck_parts.py` tách thân và tháp cho `make_wrecks.py`.
+
+## Ảnh cây công nghệ
+
+`python3 tools/make_tech_tree.py <INI nền> <thư mục game> <thư mục ảnh>` (cần `pillow`, `numpy`, `ra2mix`) vẽ mỗi phe một ảnh, đọc thẳng từ rules nên luôn khớp bản mod hiện tại. Trình bày theo trang Tech Tree của mentalomega.com. Ảnh có cameo gốc của game: không đưa lên repo.
