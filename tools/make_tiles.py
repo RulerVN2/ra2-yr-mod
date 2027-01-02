@@ -277,9 +277,13 @@ def wood(k):
 
 def sets():
     """(ten bo, tien to file, loai dat, mau radar thap/cao tinh tu anh, danh sach tile)"""
-    return [('ROCE LAT Dry Grass', 'qdry', TRANG, lat((188, 164, 88), 15, (1, 1, .6), dry_grass, 2.5)),
-            ('ROCE LAT Bare Soil', 'qsoil', TRANG, lat((148, 112, 76), 14, (1, .9, .7), soil)),
-            ('ROCE LAT Dark Pavement', 'qdpv', PAVE, lat((104, 104, 104), 6, (1, 1, 1), dark_pave)),
+    nen = []
+    for ten, pre, dat, tiles in (('Dry Grass', 'qdry', TRANG, lat((188, 164, 88), 15, (1, 1, .6), dry_grass, 2.5)),
+                                 ('Bare Soil', 'qsoil', TRANG, lat((148, 112, 76), 14, (1, .9, .7), soil)),
+                                 ('Dark Pavement', 'qdpv', PAVE, lat((104, 104, 104), 6, (1, 1, 1), dark_pave))):
+        # hai bo lien nhau: 4 mau kin roi 16 manh vien, de trinh ve ban do tu noi vien (LATGroups cua FA2sp)
+        nen += [(f'ROCE {ten}', pre, dat, tiles[:4]), (f'ROCE {ten} Edges', pre + 'e', dat, tiles[4:])]
+    return nen + [
             ('ROCE Tall Grass', 'qtall', TRANG, [tall(k) for k in range(6)]),
             ('ROCE Grass Flowers', 'qflow', TRANG, [flowers(k) for k in range(6)]),
             ('ROCE Clay', 'qclay', TRANG, [clay(k) for k in range(6)]),

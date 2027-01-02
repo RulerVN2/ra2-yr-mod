@@ -13,8 +13,8 @@ Nhóm loại tile theo các bộ Mental Omega thêm vào (tên đọc trong `tem
 | Faction Logos, Hatches | 6 mỗi bộ | đường |
 | Wood Planks | 6 | trống |
 
-Bộ LAT: tile 01–04 là mảng kín; 05–20 là viền, theo tổng các cạnh giáp cỏ: trên-phải 1, dưới-phải 2, dưới-trái 4, trên-trái 8 (tile 05 = 0, tile 20 = 15).
-Trình vẽ bản đồ không tự nối viền cho các bộ này.
+Mỗi nền LAT là hai bộ liền nhau: 4 mảng kín (`qdry`) và 16 mảnh viền (`qdrye`), viền 01–16 theo tổng các cạnh giáp cỏ: trên-phải 1, dưới-phải 2, dưới-trái 4, trên-trái 8 (cộng 1).
+Trình vẽ bản đồ của mod (bản 180, `docs/EDITOR.md`) tự nối viền.
 
 `pack_mod.py` nối `mod/temperatmod.ini` vào cuối `temperatmd.ini` nền (`--base`), nên số tile của bản đồ cũ không đổi. Thêm bộ mới phải thêm ở cuối.
 Đã thử trong game bằng bản đồ dựng thử. Chưa thử trong FinalAlert 2.
