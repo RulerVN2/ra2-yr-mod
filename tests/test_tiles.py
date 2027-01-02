@@ -18,7 +18,7 @@ class Tiles(unittest.TestCase):
         for f in glob.glob(os.path.join(ROOT, 'assets', 'tiles', '*.tem')):
             b = open(f, 'rb').read()
             self.assertEqual((len(b), struct.unpack('<5I', b[:20])), (1872, (1, 1, 60, 30, 20)), f)
-            self.assertIn(b[20 + 41], (11, 13, 14), f)                       # loai dat: duong, trong, gon
+            self.assertIn(b[20 + 41], (13, 14), f)                           # loai 11 (duong): game khong dat duoc xe xuat phat
             self.assertNotIn(0, b[72:972], f)                                # khong co diem thung
 
     def test_noi_vao_cuoi(self):

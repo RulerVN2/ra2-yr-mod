@@ -16,7 +16,7 @@ X, Y = (np.array(c, float) for c in zip(*XY))
 U = np.clip((X + .5 - 30) / 60 + (Y + .5 - 15) / 30 + .5, 0, .999)           # toa do tren mat dat: u tang ve phia duoi-phai
 V = np.clip((Y + .5 - 15) / 30 - (X + .5 - 30) / 60 + .5, 0, .999)           # v tang ve phia duoi-trai
 GRASS, TRANG = (164, 170, 82), 13                                            # mau trung binh cua o co goc; loai dat "trong"
-ROUGH, PAVE = 14, 11
+ROUGH, PAVE = 14, TRANG                          # be tong nen = loai 13 nhu LAT Pavement goc; 11 (duong) lam game khong dat duoc MCV len do
 
 
 def noise(n, seed):

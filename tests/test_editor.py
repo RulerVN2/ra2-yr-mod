@@ -18,4 +18,19 @@ class Editor(unittest.TestCase):
         for n in ('FAData.ini', 'FALanguage.ini', 'fa2extra_rulesmd.ini', 'FA2sp.dll', 'marble.mix', 'ddraw.dll'): self.assertFalse(BO.search(n), n)
 
 
+class Nguon(unittest.TestCase):
+    def test_zip_mcp_va_ten_script(self):
+        import json, tempfile, zipfile
+        from make_editor import mo_nguon, dat_mcp, doi_ten_script
+        d = tempfile.mkdtemp(); z = os.path.join(d, 'a.zip')
+        with zipfile.ZipFile(z, 'w') as f:
+            f.writestr('goi/FinalAlert2YR.dat', b'x'); f.writestr('goi/FAData.ini', b'MCP.Enable=true\r\nMCP.Port=1\r\n')
+            f.writestr('goi/Scripts/随机载具朝向.fscript', b'x')
+        g = mo_nguon(z); dat_mcp(g, False); doi_ten_script(g)
+        self.assertEqual(open(os.path.join(g, 'FAData.ini'), 'rb').read(), b'MCP.Enable=false\r\nMCP.Port=1\r\n')
+        self.assertEqual(os.listdir(os.path.join(g, 'Scripts')), ['Xoay xe ngau nhien.fscript'])
+        ten = json.load(open(os.path.join(ROOT, 'editor', 'script_names.json'), encoding='utf8'))
+        self.assertTrue(all(v.isascii() for v in ten.values())); self.assertEqual(len(set(ten.values())), len(ten))
+
+
 if __name__ == '__main__': unittest.main()
