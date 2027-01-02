@@ -108,6 +108,17 @@ class Merger:
     def bytes(s): return '\r\n'.join('\n'.join(b[1]).replace('\n', '\r\n') for b in s.out if b[1]).encode('latin1')
 
 
+def add_tiles(base, mod):
+    """noi cac bo tile cua mod vao cuoi temperatmd.ini, danh so tiep theo bo cuoi: ban do cu giu nguyen so tile"""
+    t = base.decode('latin1').replace('\r\n', '\n')
+    so = [int(x) for x in re.findall(r'(?m)^\[TileSet(\d{4})\]', t)]
+    if so != list(range(len(so))): raise SystemExit('temperatmd.ini: TileSet khong lien tuc')
+    n = iter(range(len(so), 10000))
+    moi = re.sub(r'(?m)^\[TileSet\d{4}\]', lambda m: f'[TileSet{next(n):04d}]', mod[mod.index('[TileSet'):])
+    i = re.search(r'(?m)^\[(?:Tunnel Floor|Waterfalls)', t); i = i.start() if i else len(t)
+    return (t[:i] + moi + '\n' + t[i:]).replace('\n', '\r\n').encode('latin1')
+
+
 def collect_assets(extra):
     files = {}
     for p in sorted(glob.glob(os.path.join(ROOT, 'assets', '*', '*'))) + [q for d in extra for q in sorted(glob.glob(os.path.join(d, '*')))]:
@@ -161,6 +172,12 @@ def main(argv=None):
         if mod and mod not in [x.split()[-1] for x in m.log]: m.include(os.path.join(ROOT, 'mod', mod))
         ini[n] = m.bytes(); print(n, '|', ', '.join(m.log) or 'giu nguyen', f'| {m.count} dong them')
         for x in sorted(set(m.notes)): print('   luu y:', x)
+    p = os.path.join(o.base, 'temperatmd.ini')
+    if os.path.isfile(p):
+        ini['temperatmd.ini'] = add_tiles(open(p, 'rb').read(), open(os.path.join(ROOT, 'mod', 'temperatmod.ini'), encoding='latin1').read())
+        print('temperatmd.ini | noi mod/temperatmod.ini')
+    else:
+        print('khong co temperatmd.ini trong --base: tile moi khong duoc khai bao')
     if 'aimd.ini' in ini:
         import make_ai_teams as M                                                                       # doi AI goi quan bi khoa thi phe do dung im
         hong = M.broken(M.read(M.AIMOD, M.read(os.path.join(o.base, 'aimd.ini'))), M.read(os.path.join(ROOT, 'mod', 'rulesmod.ini'), M.read(os.path.join(o.base, 'rulesmd.ini'))))
@@ -174,7 +191,7 @@ def main(argv=None):
     for p in glob.glob(os.path.join(ROOT, 'client', '*')): shutil.copy(p, dev if p.endswith('.bat') else os.path.join(dev, '_mod_client'))
     sha = subprocess.run(['git', '-C', ROOT, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
     if sha: open(os.path.join(dev, '_mod_client', 'version.txt'), 'w').write(sha)                       # de goi bao loi ghi dung ban mod
-    for n in ('soundmd.ini', 'aimd.ini'):
+    for n in ('soundmd.ini', 'aimd.ini', 'temperatmd.ini'):
         if n in ini: open(os.path.join(dev, n), 'wb').write(ini[n])                                     # ban nen khong co [#include], nen dua ban da tron
     for name, files in (('expandmd50.mix', {n: open(p, 'rb').read() for n, p in A.items()}), ('expandmd51.mix', ini)):
         b = build_mix(files); back = read_mix(b); back.pop(LMD)
