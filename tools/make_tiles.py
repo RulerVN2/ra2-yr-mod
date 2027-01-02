@@ -81,13 +81,13 @@ def stones(c, seed, n, color, r0, r1):
     return c
 
 
-def slab(color, seed, cells=2, gap=-26, fine=6):
+def slab(color, seed, cells=2, gap=-26, fine=6, hi=11, tam=7):
     """nen be tong: cells x cells tam moi o, khe toi co mep sang"""
     c = ground(color, seed, fine, 5, (1, 1, 1), base=31)
     r = np.random.default_rng(seed)
-    gu, gv = (U * cells).astype(int), (V * cells).astype(int); c += r.uniform(-7, 7, (cells, cells))[gu, gv][:, None]
+    gu, gv = (U * cells).astype(int), (V * cells).astype(int); c += r.uniform(-tam, tam, (cells, cells))[gu, gv][:, None]
     fu, fv = (U * cells) % 1, (V * cells) % 1; w = .035 * cells
-    shade(c, (fu < w) | (fv < w), gap); shade(c, ((fu >= w) & (fu < 2 * w)) | ((fv >= w) & (fv < 2 * w)), 11)
+    shade(c, (fu < w) | (fv < w), gap); shade(c, ((fu >= w) & (fu < 2 * w)) | ((fv >= w) & (fv < 2 * w)), hi)
     return c
 
 
@@ -110,9 +110,9 @@ def clear_mask(bits, seed):
     return m
 
 
-def lat(color, fine, tint, deco):
+def lat(color, fine, tint, deco, broad=9):
     """4 mau giua + 16 manh vien (manh 1 = kin, manh 16 = co bao quanh)"""
-    base = lambda s: deco(ground(color, s, fine, 9, tint), s)
+    base = lambda s: deco(ground(color, s, fine, broad, tint), s)
     out = [base(100 + k) for k in range(4)]
     for bits in range(16):
         c = base(200 + bits); m = clear_mask(bits, 300 + bits); g = ground(GRASS, 400 + bits, 17, 8)
@@ -127,14 +127,18 @@ def lat(color, fine, tint, deco):
 INDEX = {p: i for i, p in enumerate(XY)}
 
 
-def dry_grass(c, s): return tufts(c, s, 5, (176, 150, 84), (3, 6))
+def dry_grass(c, s):
+    """moi mau mot kieu dom rieng, tat dan ve mep o de van ghep khit; bui co thua, moi mau mot so luong"""
+    giua = np.clip(np.minimum(np.minimum(U, 1 - U), np.minimum(V, 1 - V)) * 5, 0, 1)
+    c += (noise(4, s * 7 + 3) * 11 * giua)[:, None] * np.array((1, .9, .5))
+    return tufts(c, s, (1, 3, 0, 2)[s % 4], (180, 156, 88), (2, 5))
 
 
 def soil(c, s): return stones(c, s, 7, (140, 112, 82), .018, .035)
 
 
 def dark_pave(c, s):
-    p = slab((104, 104, 104), s, 2); return crack(p, s, 1, -22) if s % 3 == 0 else p
+    p = slab((104, 104, 104), s, 2, -11, 6, 3, 2.5); return crack(p, s, 1, -22) if s % 3 == 0 else p
 
 
 def tall(k):
@@ -273,7 +277,7 @@ def wood(k):
 
 def sets():
     """(ten bo, tien to file, loai dat, mau radar thap/cao tinh tu anh, danh sach tile)"""
-    return [('ROCE LAT Dry Grass', 'qdry', TRANG, lat((188, 164, 88), 15, (1, 1, .6), dry_grass)),
+    return [('ROCE LAT Dry Grass', 'qdry', TRANG, lat((188, 164, 88), 15, (1, 1, .6), dry_grass, 2.5)),
             ('ROCE LAT Bare Soil', 'qsoil', TRANG, lat((148, 112, 76), 14, (1, .9, .7), soil)),
             ('ROCE LAT Dark Pavement', 'qdpv', PAVE, lat((104, 104, 104), 6, (1, 1, 1), dark_pave)),
             ('ROCE Tall Grass', 'qtall', TRANG, [tall(k) for k in range(6)]),
