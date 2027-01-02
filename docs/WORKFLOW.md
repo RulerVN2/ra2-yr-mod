@@ -221,3 +221,7 @@ Các tệp `make_<xe>.py` vẫn dựng dáng; chạy xong phải qua `to_khoi.py
 ## Ảnh cây công nghệ
 
 `python3 tools/make_tech_tree.py <INI nền> <thư mục game> <thư mục ảnh>` (cần `pillow`, `numpy`, `ra2mix`) vẽ mỗi phe một ảnh, đọc thẳng từ rules nên luôn khớp bản mod hiện tại. Trình bày theo trang Tech Tree của mentalomega.com. Ảnh có cameo gốc của game: không đưa lên repo.
+
+## Độ sáng của nhà (bản 177)
+- Đo khung đầu, bỏ bóng và màu phe: trung bình nhà mod ngang Mental Omega (95 so với 99) nhưng 10% điểm sáng nhất gắt hơn (186 so với 171), thấy rõ ở mái trắng và bồn trắng.
+- `python3 tools/tone_buildings.py <unittem.pal>` nén vùng sáng hơn 125 và làm ấm nhẹ. **Chạy nó sau mỗi lần dựng lại nhà bằng `make_*.py`;** `tests/test_tone_buildings.py` báo nếu quên.
